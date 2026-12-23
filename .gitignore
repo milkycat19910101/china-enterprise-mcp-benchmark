@@ -1,0 +1,20 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+*密钥*
+*secret*
+*token*
+*.bak
+
+# Excluded private directories (kept locally in parent workspace, not for upload)
+docs/
+runner/
+
+# Dependencies & OS artifacts
+node_modules/
+npm-debug.log*
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

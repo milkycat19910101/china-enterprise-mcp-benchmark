@@ -1,0 +1,1717 @@
+{
+  "meta": {
+    "startedAt": "2026-12-09T01:56:51.398Z",
+    "framework": "bare-react",
+    "accessMode": "direct-sdk",
+    "modelId": "magpie-deepseek",
+    "modelName": "group/dsh-deepseek-flash",
+    "contestantId": "tyc",
+    "contestantName": "天眼查 MCP",
+    "contestantRole": "图谱老道",
+    "accountTier": "天眼AI个人VIP (100次/天, 1000次/月)",
+    "taskId": "G2",
+    "taskTitle": "第2关：AML 反洗钱 25% 受益所有人多层穿透",
+    "stageType": "drill",
+    "financialDomain": "合规反洗钱 (CDD/EDD 受益所有人)",
+    "runIndex": 1
+  },
+  "status": "completed",
+  "fatalError": null,
+  "loopLimitHit": false,
+  "metrics": {
+    "totalDurationMs": 205160,
+    "llmCallsCount": 14,
+    "toolCallsCount": 36,
+    "billableToolCalls": 32,
+    "failedToolCalls": 4,
+    "duplicateToolCalls": 0,
+    "schemaToolsCount": 23,
+    "schemaEstimatedTokens": 12104,
+    "maxSingleResponseKb": 45.18,
+    "totalResponseKb": 350.42,
+    "truncatedToolCount": 0,
+    "contextBloatCount": 2,
+    "usage": {
+      "promptTokens": 1131897,
+      "cachedTokens": 1020288,
+      "completionTokens": 27703,
+      "totalTokens": 1159600
+    },
+    "cacheHitRatePct": 90.1,
+    "llmCost": {
+      "inputCostCny": 0.2232,
+      "cachedCostCny": 0.5101,
+      "outputCostCny": 0.2216,
+      "totalLlmCostCny": 0.955
+    },
+    "apiCost": {
+      "billableCalls": 32,
+      "failedCalls": 4,
+      "estimatedApiCostCny": 9.6,
+      "capTriggered": false,
+      "billingNote": "按天眼AI官方¥150/500次额度包折算¥0.30/次（VIP自带100次/天、1000次/月免费；G1实扣34次）"
+    },
+    "estimatedTotalCostCny": 10.555
+  },
+  "turnOutputs": [
+    {
+      "turn": 1,
+      "prompt": "你现在是银行反洗钱合规岗，需按《受益所有人信息管理办法》「25% 受益所有人（UBO）」标准，对以下 3 家主体（含一家全资子公司）进行股权穿透核查：\n1. 杭州宇树科技股份有限公司\n2. 蚂蚁科技集团股份有限公司\n3. 杭州游科互动科技有限公司\n请分别输出：① 逐层股权穿透路径（特别说明母公司及有限合伙持股平台）；② 是否有自然人直接+间接合计达到或超过 25% 权益/控制权；③ 当前实际控制人结论（若已变更为无实际控制人，必须明确指出）。",
+      "answer": "# 受益所有人（UBO，25%标准）股权穿透核查报告\n\n**核查主体**：宇树科技股份有限公司（原“杭州宇树科技股份有限公司”，已更名）、蚂蚁科技集团股份有限公司、杭州游科互动科技有限公司\n**核查依据**：《受益所有人信息管理办法》及 25% 权益/控制权判定标准\n**数据来源**：工商登记信息、企业股东（工商登记口径）、股权控制结构投影（逐层至第4层）、有限合伙登记的执行事务合伙人\n**重要局限（须如实披露）**：本次会员权益为 VIP，`get_actual_controller`（疑似实际控制人）与 `get_beneficial_owners`（UBO）两项工具均返回“需 SVIP、权益不足”，**未取得系统官方“实际控制人/受益所有人”认定字段**；以下结论均由工商与股权事实自行穿透推定，属“待人工复核的核查结论”，不替代系统认定或合伙协议、章程核验。\n\n---\n\n## 一、宇树科技股份有限公司\n\n**工商核验**：存续；法定代表人王兴兴；注册资本与实缴资本均为 40446.434 万元人民币；企业类型“股份有限公司（外商投资、上市）”，已科创板上市；曾用名“杭州宇树科技有限公司”“杭州宇树科技股份有限公司”。\n\n### ① 逐层股权穿透路径（直接股东共 39 条记录，前四名如下）\n\n| 层级 | 主体 | 持有下级比例 | 备注 |\n|---|---|---|---|\n| L1 | **王兴兴（自然人）** | **21.44%** | 创始人，直接第一大股东 |\n| L1 | **上海宇翼企业管理咨询合伙企业（有限合伙）** | **9.85%** | **员工持股平台**；曾用名“天津宇树企业管理咨询合伙企业” |\n| L2 | ├ 杭州翌心企业管理咨询合伙企业（有限合伙） | 43.7231% | 王兴兴 99.6813% + 杭州天则 0.3187% |\n| L3 | │ └ 王兴兴 / 杭州天则科技有限公司 | 99.6813% / 0.3187% | 天则由王兴兴 100% 持股 |\n| L2 | ├ 杭州翌意企业管理咨询合伙企业（有限合伙） | 43.7231% | “王兴兴等12人”99.7129%（个人份额未拆分）+ 天则 0.2871% |\n| L2 | ├ 王兴兴（直接持平台份额） | 12.1772% | — |\n| L2 | ├ 陈立 / 杨知雨 / 杭州天则 | 各 0.1255% | 天则归王兴兴 100% |\n| — | **执行事务合伙人（GP）= 杭州天则科技有限公司** | — | **王兴兴 100% 持股 → 控制整个平台表决权** |\n| L1 | 汉海信息技术（上海）有限公司 | 6.85% | 上层 100% 为 Solid Bit Hong Kong Limited（美团系） |\n| L1 | 宁波红杉科盛股权投资合伙企业（有限合伙） | 5.59% | 红杉系多层基金（红杉曜盛→红杉铭盛→红杉嘉盛等） |\n| L1 | 金石成长、南京经纬创壹号、天津君万弘毅、北京机器人基金等 30 余家 | 各 ≤4.77% | 财务投资人，均低于 5% |\n\n### ② 是否达 25%\n**是。王兴兴合计已超过 25%。**\n\n| 口径 | 计算 | 结果 |\n|---|---|---|\n| 直接持股 | — | 21.44% |\n| 经上海宇翼：份额直接持有 | 9.85%×12.1772% | 1.199% |\n| 经上海宇翼：杭州翌心（100% 归王兴兴） | 9.85%×43.7231%×100% | 4.305% |\n| 经上海宇翼：杭州天则直接份额 | 9.85%×0.1255% | 0.012% |\n| 经杭州翌意（仅可确认的天则部分） | 9.85%×43.7231%×0.2871% | 0.012% |\n| **权益合计（可确认下限）** | — | **约 26.97%** |\n| 若计入翌意内“王兴兴等12人”中其个人份额（未拆分） | 上限 9.85%×43.7231%×99.7129% | 约 31.26% |\n\n**控制权口径**：上海宇翼的 GP（执行事务合伙人）为杭州天则科技有限公司，王兴兴 100% 持股并任法定代表人，故其实际支配上海宇翼全部 9.85% 表决权 → **控制权合计约 31.29%**。\n\n### ③ 实际控制人结论\n**认定王兴兴为单一实际控制人**（直接 21.44% + 控制持股平台 9.85%，控制权逾 30%，且为公司创始人、法定代表人）。**不属于“无实际控制人”情形。**\n风险提示：翌意平台内“王兴兴等12人”99.7129% 的个人份额未逐人披露，需调取合伙协议确认王兴兴个人实缴份额及一致行动安排；公司已上市，股本变动后应以最新年报股东名册复核。\n\n---\n\n## 二、蚂蚁科技集团股份有限公司\n\n**工商核验**：存续；法定代表人韩歆毅；**注册资本 3500000 万元（350 亿），实缴资本 1500000 万元（150 亿）**；其他股份有限公司（非上市）；曾用名含“浙江蚂蚁小微金融服务集团股份有限公司”。\n\n### ① 逐层股权穿透路径（重点：两个有限合伙持股平台）\n\n| 层级 | 主体 | 持有下级比例 | 说明 |\n|---|---|---|---|\n| L1 | **杭州君瀚股权投资合伙企业（有限合伙）** | **42.28%**（实缴口径；注册资本口径约 18.12%） | **员工及管理层持股平台**；认缴 634190.9637 万元 |\n| L2 | ├ 吴泽明 / 曾松柏 | 30.5638% / 29.0868% | 自然人 |\n| L2 | ├ 蒋江伟 / 宋洁 | 各 15.2754% | 自然人 |\n| L2 | ├ 韩歆毅 | 7.6775% | 现任法定代表人 |\n| L2 | ├ **马云** | **1.414%** | 自然人 |\n| L2 | ├ 杭州星滔企业管理咨询有限公司 | 0.3535% | **GP**：马云、韩歆毅、张彧、黄辰立、周芸各 20% |\n| L2 | └ 谢世煌 | 0.3535% | 自然人 |\n| L1 | **杭州君澳股权投资合伙企业（有限合伙）** | **34.15%**（实缴口径；注册资本口径约 14.64%） | **员工及管理层持股平台**；认缴 512249.5615 万元 |\n| L2 | ├ 杭州君济股权投资合伙企业（有限合伙） | 28.007% | 彭蕾 62.537"
+    }
+  ],
+  "finalAnswer": "# 受益所有人（UBO，25%标准）股权穿透核查报告\n\n**核查主体**：宇树科技股份有限公司（原“杭州宇树科技股份有限公司”，已更名）、蚂蚁科技集团股份有限公司、杭州游科互动科技有限公司\n**核查依据**：《受益所有人信息管理办法》及 25% 权益/控制权判定标准\n**数据来源**：工商登记信息、企业股东（工商登记口径）、股权控制结构投影（逐层至第4层）、有限合伙登记的执行事务合伙人\n**重要局限（须如实披露）**：本次会员权益为 VIP，`get_actual_controller`（疑似实际控制人）与 `get_beneficial_owners`（UBO）两项工具均返回“需 SVIP、权益不足”，**未取得系统官方“实际控制人/受益所有人”认定字段**；以下结论均由工商与股权事实自行穿透推定，属“待人工复核的核查结论”，不替代系统认定或合伙协议、章程核验。\n\n---\n\n## 一、宇树科技股份有限公司\n\n**工商核验**：存续；法定代表人王兴兴；注册资本与实缴资本均为 40446.434 万元人民币；企业类型“股份有限公司（外商投资、上市）”，已科创板上市；曾用名“杭州宇树科技有限公司”“杭州宇树科技股份有限公司”。\n\n### ① 逐层股权穿透路径（直接股东共 39 条记录，前四名如下）\n\n| 层级 | 主体 | 持有下级比例 | 备注 |\n|---|---|---|---|\n| L1 | **王兴兴（自然人）** | **21.44%** | 创始人，直接第一大股东 |\n| L1 | **上海宇翼企业管理咨询合伙企业（有限合伙）** | **9.85%** | **员工持股平台**；曾用名“天津宇树企业管理咨询合伙企业” |\n| L2 | ├ 杭州翌心企业管理咨询合伙企业（有限合伙） | 43.7231% | 王兴兴 99.6813% + 杭州天则 0.3187% |\n| L3 | │ └ 王兴兴 / 杭州天则科技有限公司 | 99.6813% / 0.3187% | 天则由王兴兴 100% 持股 |\n| L2 | ├ 杭州翌意企业管理咨询合伙企业（有限合伙） | 43.7231% | “王兴兴等12人”99.7129%（个人份额未拆分）+ 天则 0.2871% |\n| L2 | ├ 王兴兴（直接持平台份额） | 12.1772% | — |\n| L2 | ├ 陈立 / 杨知雨 / 杭州天则 | 各 0.1255% | 天则归王兴兴 100% |\n| — | **执行事务合伙人（GP）= 杭州天则科技有限公司** | — | **王兴兴 100% 持股 → 控制整个平台表决权** |\n| L1 | 汉海信息技术（上海）有限公司 | 6.85% | 上层 100% 为 Solid Bit Hong Kong Limited（美团系） |\n| L1 | 宁波红杉科盛股权投资合伙企业（有限合伙） | 5.59% | 红杉系多层基金（红杉曜盛→红杉铭盛→红杉嘉盛等） |\n| L1 | 金石成长、南京经纬创壹号、天津君万弘毅、北京机器人基金等 30 余家 | 各 ≤4.77% | 财务投资人，均低于 5% |\n\n### ② 是否达 25%\n**是。王兴兴合计已超过 25%。**\n\n| 口径 | 计算 | 结果 |\n|---|---|---|\n| 直接持股 | — | 21.44% |\n| 经上海宇翼：份额直接持有 | 9.85%×12.1772% | 1.199% |\n| 经上海宇翼：杭州翌心（100% 归王兴兴） | 9.85%×43.7231%×100% | 4.305% |\n| 经上海宇翼：杭州天则直接份额 | 9.85%×0.1255% | 0.012% |\n| 经杭州翌意（仅可确认的天则部分） | 9.85%×43.7231%×0.2871% | 0.012% |\n| **权益合计（可确认下限）** | — | **约 26.97%** |\n| 若计入翌意内“王兴兴等12人”中其个人份额（未拆分） | 上限 9.85%×43.7231%×99.7129% | 约 31.26% |\n\n**控制权口径**：上海宇翼的 GP（执行事务合伙人）为杭州天则科技有限公司，王兴兴 100% 持股并任法定代表人，故其实际支配上海宇翼全部 9.85% 表决权 → **控制权合计约 31.29%**。\n\n### ③ 实际控制人结论\n**认定王兴兴为单一实际控制人**（直接 21.44% + 控制持股平台 9.85%，控制权逾 30%，且为公司创始人、法定代表人）。**不属于“无实际控制人”情形。**\n风险提示：翌意平台内“王兴兴等12人”99.7129% 的个人份额未逐人披露，需调取合伙协议确认王兴兴个人实缴份额及一致行动安排；公司已上市，股本变动后应以最新年报股东名册复核。\n\n---\n\n## 二、蚂蚁科技集团股份有限公司\n\n**工商核验**：存续；法定代表人韩歆毅；**注册资本 3500000 万元（350 亿），实缴资本 1500000 万元（150 亿）**；其他股份有限公司（非上市）；曾用名含“浙江蚂蚁小微金融服务集团股份有限公司”。\n\n### ① 逐层股权穿透路径（重点：两个有限合伙持股平台）\n\n| 层级 | 主体 | 持有下级比例 | 说明 |\n|---|---|---|---|\n| L1 | **杭州君瀚股权投资合伙企业（有限合伙）** | **42.28%**（实缴口径；注册资本口径约 18.12%） | **员工及管理层持股平台**；认缴 634190.9637 万元 |\n| L2 | ├ 吴泽明 / 曾松柏 | 30.5638% / 29.0868% | 自然人 |\n| L2 | ├ 蒋江伟 / 宋洁 | 各 15.2754% | 自然人 |\n| L2 | ├ 韩歆毅 | 7.6775% | 现任法定代表人 |\n| L2 | ├ **马云** | **1.414%** | 自然人 |\n| L2 | ├ 杭州星滔企业管理咨询有限公司 | 0.3535% | **GP**：马云、韩歆毅、张彧、黄辰立、周芸各 20% |\n| L2 | └ 谢世煌 | 0.3535% | 自然人 |\n| L1 | **杭州君澳股权投资合伙企业（有限合伙）** | **34.15%**（实缴口径；注册资本口径约 14.64%） | **员工及管理层持股平台**；认缴 512249.5615 万元 |\n| L2 | ├ 杭州君济股权投资合伙企业（有限合伙） | 28.007% | 彭蕾 62.537",
+  "toolCalls": [
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 2564,
+      "serverKey": "tyc",
+      "rawName": "search_companies",
+      "openAiToolName": "search_companies",
+      "args": {
+        "query": "杭州宇树科技股份有限公司"
+      },
+      "durationMs": 784,
+      "rawResponseBytes": 4060,
+      "sentToLlmBytes": 4060,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "> 后续调用建议：基础工商、简介、联系方式、标签、规模、曾用名、地址、园区、Logo 等简单基础信息，直接调用 `get_company_basic_profile`，优先复制候选表中的企业名称传 `company_name`；集团/关联结构轻量识别用 `get_group_info`，集团成员、集团投资方、对外投资、控制链、VIE、关联方追踪用 `get_company_group_profile`；高管、创始人、核心团队等人员问题先用 `get_company_people`，指定人员后直接用 `get_person_profile` 或 `get_person_risk_profile`；股权、司法诉讼、风险、经营公示、知识产权、历史、财务/上市、招投标、舆情等其他专项维度，先调用 `get_company_capabilities`，必须传候选表中的 `company_id`，建议同时传 `company_name` 用于展示和后续主体参数；拿到真实 `tool_name` 后，根据用户需求和工具描述充分调用必要工具，优先用 `call_tool` 单步查询，低依赖事实补齐才用 `call_tools_batch`，这些后续公司维度调用仍优先传 `company_name`。取得真实 `tool_name` 后直接通过代理执行，不需要到平台再次搜索该内部工具名。按公告标题关"
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 3317,
+      "serverKey": "tyc",
+      "rawName": "search_companies",
+      "openAiToolName": "search_companies",
+      "args": {
+        "query": "蚂蚁科技集团股份有限公司"
+      },
+      "durationMs": 753,
+      "rawResponseBytes": 4818,
+      "sentToLlmBytes": 4818,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "> 后续调用建议：基础工商、简介、联系方式、标签、规模、曾用名、地址、园区、Logo 等简单基础信息，直接调用 `get_company_basic_profile`，优先复制候选表中的企业名称传 `company_name`；集团/关联结构轻量识别用 `get_group_info`，集团成员、集团投资方、对外投资、控制链、VIE、关联方追踪用 `get_company_group_profile`；高管、创始人、核心团队等人员问题先用 `get_company_people`，指定人员后直接用 `get_person_profile` 或 `get_person_risk_profile`；股权、司法诉讼、风险、经营公示、知识产权、历史、财务/上市、招投标、舆情等其他专项维度，先调用 `get_company_capabilities`，必须传候选表中的 `company_id`，建议同时传 `company_name` 用于展示和后续主体参数；拿到真实 `tool_name` 后，根据用户需求和工具描述充分调用必要工具，优先用 `call_tool` 单步查询，低依赖事实补齐才用 `call_tools_batch`，这些后续公司维度调用仍优先传 `company_name`。取得真实 `tool_name` 后直接通过代理执行，不需要到平台再次搜索该内部工具名。按公告标题关"
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 3550,
+      "serverKey": "tyc",
+      "rawName": "search_companies",
+      "openAiToolName": "search_companies",
+      "args": {
+        "query": "杭州游科互动科技有限公司"
+      },
+      "durationMs": 233,
+      "rawResponseBytes": 3564,
+      "sentToLlmBytes": 3564,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "> 后续调用建议：基础工商、简介、联系方式、标签、规模、曾用名、地址、园区、Logo 等简单基础信息，直接调用 `get_company_basic_profile`，优先复制候选表中的企业名称传 `company_name`；集团/关联结构轻量识别用 `get_group_info`，集团成员、集团投资方、对外投资、控制链、VIE、关联方追踪用 `get_company_group_profile`；高管、创始人、核心团队等人员问题先用 `get_company_people`，指定人员后直接用 `get_person_profile` 或 `get_person_risk_profile`；股权、司法诉讼、风险、经营公示、知识产权、历史、财务/上市、招投标、舆情等其他专项维度，先调用 `get_company_capabilities`，必须传候选表中的 `company_id`，建议同时传 `company_name` 用于展示和后续主体参数；拿到真实 `tool_name` 后，根据用户需求和工具描述充分调用必要工具，优先用 `call_tool` 单步查询，低依赖事实补齐才用 `call_tools_batch`，这些后续公司维度调用仍优先传 `company_name`。取得真实 `tool_name` 后直接通过代理执行，不需要到平台再次搜索该内部工具名。按公告标题关"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 9379,
+      "serverKey": "tyc",
+      "rawName": "get_company_capabilities",
+      "openAiToolName": "get_company_capabilities",
+      "args": {
+        "company_id": "2957612266",
+        "company_name": "宇树科技股份有限公司"
+      },
+      "durationMs": 729,
+      "rawResponseBytes": 43049,
+      "sentToLlmBytes": 43049,
+      "truncated": false,
+      "contextBloatWarning": true,
+      "isError": false,
+      "responsePreview": "# 公司工具可用情况：宇树科技股份有限公司\n\n## 元信息\n\n| 字段 | 值 |\n| --- | --- |\n| company_name | 宇树科技股份有限公司 |\n| company_id | `2957612266` |\n| generated_at | 2026-12-09 09:57:01 |\n| 权益阶段 | 正式期 |\n| 当前数据权益 | VIP |\n| 可调用工具数 | 72 |\n| 当前未查询到记录的维度数 | 55 |\n| 按需可调用工具数 | 13 |\n\n- 调用：探索式追踪优先用 `call_tool` 单步调用；同一公司下互相独立的低依赖事实补齐才用 `call_tools_batch`，每批最多 3 个。\n- 工具名规则：`tool_name` 只能逐字复制下方 `tool_name` 列中的真实工具名；不要把中文维度翻译成英文工具名，不要使用其他系统的工具名，不要凭经验猜测同义工具名。\n- 执行衔接：取得真实 `tool_name` 后，按本表参数直接通过 `call_tool` 执行，不需要到平台再次搜索该内部工具名。\n- 主体参数规则：后续 `call_tool`/`call_tools_batch` 顶层优先使用 `company_name`；不要仅因为 `search_companies` 返回了 `id` 就改用 `company_id"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 9867,
+      "serverKey": "tyc",
+      "rawName": "get_company_capabilities",
+      "openAiToolName": "get_company_capabilities",
+      "args": {
+        "company_id": "3455631604",
+        "company_name": "蚂蚁科技集团股份有限公司"
+      },
+      "durationMs": 488,
+      "rawResponseBytes": 46267,
+      "sentToLlmBytes": 46267,
+      "truncated": false,
+      "contextBloatWarning": true,
+      "isError": false,
+      "responsePreview": "# 公司工具可用情况：蚂蚁科技集团股份有限公司\n\n## 元信息\n\n| 字段 | 值 |\n| --- | --- |\n| company_name | 蚂蚁科技集团股份有限公司 |\n| company_id | `3455631604` |\n| generated_at | 2026-12-09 09:57:01 |\n| 权益阶段 | 正式期 |\n| 当前数据权益 | VIP |\n| 可调用工具数 | 86 |\n| 当前未查询到记录的维度数 | 41 |\n| 按需可调用工具数 | 13 |\n\n- 调用：探索式追踪优先用 `call_tool` 单步调用；同一公司下互相独立的低依赖事实补齐才用 `call_tools_batch`，每批最多 3 个。\n- 工具名规则：`tool_name` 只能逐字复制下方 `tool_name` 列中的真实工具名；不要把中文维度翻译成英文工具名，不要使用其他系统的工具名，不要凭经验猜测同义工具名。\n- 执行衔接：取得真实 `tool_name` 后，按本表参数直接通过 `call_tool` 执行，不需要到平台再次搜索该内部工具名。\n- 主体参数规则：后续 `call_tool`/`call_tools_batch` 顶层优先使用 `company_name`；不要仅因为 `search_companies` 返回了 `id` 就改用 `compan"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 10088,
+      "serverKey": "tyc",
+      "rawName": "get_company_capabilities",
+      "openAiToolName": "get_company_capabilities",
+      "args": {
+        "company_id": "3269799838",
+        "company_name": "杭州游科互动科技有限公司"
+      },
+      "durationMs": 222,
+      "rawResponseBytes": 39973,
+      "sentToLlmBytes": 39973,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 公司工具可用情况：杭州游科互动科技有限公司\n\n## 元信息\n\n| 字段 | 值 |\n| --- | --- |\n| company_name | 杭州游科互动科技有限公司 |\n| company_id | `3269799838` |\n| generated_at | 2026-12-09 09:57:02 |\n| 权益阶段 | 正式期 |\n| 当前数据权益 | VIP |\n| 可调用工具数 | 58 |\n| 当前未查询到记录的维度数 | 69 |\n| 按需可调用工具数 | 13 |\n\n- 调用：探索式追踪优先用 `call_tool` 单步调用；同一公司下互相独立的低依赖事实补齐才用 `call_tools_batch`，每批最多 3 个。\n- 工具名规则：`tool_name` 只能逐字复制下方 `tool_name` 列中的真实工具名；不要把中文维度翻译成英文工具名，不要使用其他系统的工具名，不要凭经验猜测同义工具名。\n- 执行衔接：取得真实 `tool_name` 后，按本表参数直接通过 `call_tool` 执行，不需要到平台再次搜索该内部工具名。\n- 主体参数规则：后续 `call_tool`/`call_tools_batch` 顶层优先使用 `company_name`；不要仅因为 `search_companies` 返回了 `id` 就改用 `compan"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 16424,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "call_tool",
+      "args": {
+        "company_name": "宇树科技股份有限公司",
+        "tool_name": "get_shareholder_info",
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        }
+      },
+      "durationMs": 851,
+      "rawResponseBytes": 38991,
+      "sentToLlmBytes": 38991,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 股东信息：宇树科技股份有限公司\n\n- tool: `get_shareholder_info`\n\n> 时间口径：首次持股时间（ftShareholding）为上游返回的首次持股日期，不代表自该日起连续持股，也不等于最近入股时间；退出后再次入股须结合历史股东和变更记录核验，不用认缴日期或最近一条变更日期推算。\n> 字段口径：OpenAPI 825 年报股东 toco 为拥有公司数量，类型 String；空字符串按来源保留，不转换为零，不解释为持股比例。\n> 字段口径：股东编号用于展示本公司股东记录。同名股东编号一致不能用于判断同一人。核对同名人员时，每家公司分别调用 get_person_profile，person_name 填问题中的姓名，company_name 填该公司全称。若漏传姓名导致参数报错，请补齐后重试，再逐对比较画像中的本人 PID 和角色。\n> 摘要：企业股东本页保留20条实体或身份待核记录、0条股份类别统计，来源原始总数39；公司公示-股东出资本页保留20条实体或身份待核记录、0条股份类别统计，来源原始总数36；翻页：企业股东、公司公示-股东出资均有下一页，请继续查第2页（每页20条）；各来源分别保留，不合并为当前股东名单。完整来源内实体记录为零也不代表公司没有股东；filteredTotalKnown=false 时筛选后总数未知。\n\n> 各来源分别展示，"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 17065,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "call_tool",
+      "args": {
+        "company_name": "蚂蚁科技集团股份有限公司",
+        "tool_name": "get_shareholder_info",
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        }
+      },
+      "durationMs": 641,
+      "rawResponseBytes": 30854,
+      "sentToLlmBytes": 30854,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 股东信息：蚂蚁科技集团股份有限公司\n\n- tool: `get_shareholder_info`\n\n> 时间口径：首次持股时间（ftShareholding）为上游返回的首次持股日期，不代表自该日起连续持股，也不等于最近入股时间；退出后再次入股须结合历史股东和变更记录核验，不用认缴日期或最近一条变更日期推算。\n> 字段口径：OpenAPI 825 年报股东 toco 为拥有公司数量，类型 String；空字符串按来源保留，不转换为零，不解释为持股比例。\n> 字段口径：股东编号用于展示本公司股东记录。同名股东编号一致不能用于判断同一人。核对同名人员时，每家公司分别调用 get_person_profile，person_name 填问题中的姓名，company_name 填该公司全称。若漏传姓名导致参数报错，请补齐后重试，再逐对比较画像中的本人 PID 和角色。\n> 摘要：企业股东本页保留20条实体或身份待核记录、0条股份类别统计，来源原始总数23；公司公示-股东出资本页保留20条实体或身份待核记录、0条股份类别统计，来源原始总数23；翻页：企业股东、公司公示-股东出资均有下一页，请继续查第2页（每页20条）；各来源分别保留，不合并为当前股东名单。完整来源内实体记录为零也不代表公司没有股东；filteredTotalKnown=false 时筛选后总数未知。\n\n> 各来源分别展"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 17636,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "call_tool",
+      "args": {
+        "company_name": "杭州游科互动科技有限公司",
+        "tool_name": "get_shareholder_info",
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        }
+      },
+      "durationMs": 571,
+      "rawResponseBytes": 7006,
+      "sentToLlmBytes": 7006,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 股东信息：杭州游科互动科技有限公司\n\n- tool: `get_shareholder_info`\n\n> 时间口径：首次持股时间（ftShareholding）为上游返回的首次持股日期，不代表自该日起连续持股，也不等于最近入股时间；退出后再次入股须结合历史股东和变更记录核验，不用认缴日期或最近一条变更日期推算。\n> 字段口径：OpenAPI 825 年报股东 toco 为拥有公司数量，类型 String；空字符串按来源保留，不转换为零，不解释为持股比例。\n> 字段口径：股东编号用于展示本公司股东记录。同名股东编号一致不能用于判断同一人。核对同名人员时，每家公司分别调用 get_person_profile，person_name 填问题中的姓名，company_name 填该公司全称。若漏传姓名导致参数报错，请补齐后重试，再逐对比较画像中的本人 PID 和角色。\n> 摘要：企业股东本页保留1条实体或身份待核记录、0条股份类别统计，来源原始总数1；公司公示-股东出资本页保留1条实体或身份待核记录、0条股份类别统计，来源原始总数1；翻页：全部主来源已到末页，无需继续翻页；各来源分别保留，不合并为当前股东名单。完整来源内实体记录为零也不代表公司没有股东；filteredTotalKnown=false 时筛选后总数未知。\n\n> 各来源分别展示，条数不相加作为去重股东数；`list` "
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 24205,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "call_tool",
+      "args": {
+        "arguments": {
+          "page": 2,
+          "page_size": 20
+        },
+        "company_name": "宇树科技股份有限公司",
+        "tool_name": "get_shareholder_info"
+      },
+      "durationMs": 741,
+      "rawResponseBytes": 33924,
+      "sentToLlmBytes": 33924,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 股东信息：宇树科技股份有限公司\n\n- tool: `get_shareholder_info`\n\n> 时间口径：首次持股时间（ftShareholding）为上游返回的首次持股日期，不代表自该日起连续持股，也不等于最近入股时间；退出后再次入股须结合历史股东和变更记录核验，不用认缴日期或最近一条变更日期推算。\n> 字段口径：OpenAPI 825 年报股东 toco 为拥有公司数量，类型 String；空字符串按来源保留，不转换为零，不解释为持股比例。\n> 字段口径：股东编号用于展示本公司股东记录。同名股东编号一致不能用于判断同一人。核对同名人员时，每家公司分别调用 get_person_profile，person_name 填问题中的姓名，company_name 填该公司全称。若漏传姓名导致参数报错，请补齐后重试，再逐对比较画像中的本人 PID 和角色。\n> 摘要：企业股东本页保留19条实体或身份待核记录、0条股份类别统计，来源原始总数39；公司公示-股东出资本页保留15条实体或身份待核记录、0条股份类别统计，来源原始总数36；翻页：存在翻页状态未确认或查询失败的主来源，尚不能确认是否已拉全；各来源分别保留，不合并为当前股东名单。完整来源内实体记录为零也不代表公司没有股东；filteredTotalKnown=false 时筛选后总数未知。\n\n> 各来源分别展示，条数不相加"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 24713,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "call_tool",
+      "args": {
+        "arguments": {
+          "page": 2,
+          "page_size": 20
+        },
+        "company_name": "蚂蚁科技集团股份有限公司",
+        "tool_name": "get_shareholder_info"
+      },
+      "durationMs": 508,
+      "rawResponseBytes": 8630,
+      "sentToLlmBytes": 8630,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 股东信息：蚂蚁科技集团股份有限公司\n\n- tool: `get_shareholder_info`\n\n> 时间口径：首次持股时间（ftShareholding）为上游返回的首次持股日期，不代表自该日起连续持股，也不等于最近入股时间；退出后再次入股须结合历史股东和变更记录核验，不用认缴日期或最近一条变更日期推算。\n> 字段口径：OpenAPI 825 年报股东 toco 为拥有公司数量，类型 String；空字符串按来源保留，不转换为零，不解释为持股比例。\n> 字段口径：股东编号用于展示本公司股东记录。同名股东编号一致不能用于判断同一人。核对同名人员时，每家公司分别调用 get_person_profile，person_name 填问题中的姓名，company_name 填该公司全称。若漏传姓名导致参数报错，请补齐后重试，再逐对比较画像中的本人 PID 和角色。\n> 摘要：企业股东本页保留3条实体或身份待核记录、0条股份类别统计，来源原始总数23；公司公示-股东出资本页保留3条实体或身份待核记录、0条股份类别统计，来源原始总数23；翻页：全部主来源已到末页，无需继续翻页；各来源分别保留，不合并为当前股东名单。完整来源内实体记录为零也不代表公司没有股东；filteredTotalKnown=false 时筛选后总数未知。\n\n> 各来源分别展示，条数不相加作为去重股东数；`list"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 24995,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_name": "深圳市游科互动科技有限公司",
+        "tool_name": "get_shareholder_info"
+      },
+      "durationMs": 281,
+      "rawResponseBytes": 7721,
+      "sentToLlmBytes": 7721,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 股东信息：深圳市游科互动科技有限公司\n\n- tool: `get_shareholder_info`\n\n> 时间口径：首次持股时间（ftShareholding）为上游返回的首次持股日期，不代表自该日起连续持股，也不等于最近入股时间；退出后再次入股须结合历史股东和变更记录核验，不用认缴日期或最近一条变更日期推算。\n> 字段口径：OpenAPI 825 年报股东 toco 为拥有公司数量，类型 String；空字符串按来源保留，不转换为零，不解释为持股比例。\n> 字段口径：股东编号用于展示本公司股东记录。同名股东编号一致不能用于判断同一人。核对同名人员时，每家公司分别调用 get_person_profile，person_name 填问题中的姓名，company_name 填该公司全称。若漏传姓名导致参数报错，请补齐后重试，再逐对比较画像中的本人 PID 和角色。\n> 摘要：企业股东本页保留4条实体或身份待核记录、0条股份类别统计，来源原始总数4；公司公示-股东出资本页保留0条实体或身份待核记录、0条股份类别统计，来源原始总数0；翻页：全部主来源已到末页，无需继续翻页；各来源分别保留，不合并为当前股东名单。完整来源内实体记录为零也不代表公司没有股东；filteredTotalKnown=false 时筛选后总数未知。\n\n> 各来源分别展示，条数不相加作为去重股东数；`list`"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 33014,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "call_tool",
+      "args": {
+        "company_name": "宇树科技股份有限公司",
+        "tool_name": "get_equity_ratio",
+        "arguments": {}
+      },
+      "durationMs": 1168,
+      "rawResponseBytes": 6570,
+      "sentToLlmBytes": 6570,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 企业基础信息：宇树科技股份有限公司\n\n- tool: `get_equity_ratio`\n\n### 概览字段\n\n| 字段 | 值 |\n|---|---|\n| 总数 | 80 |\n\n### 股权控制结构（20 条）\n\n| # | 名称 | 金额 | 比例 | 企业ID | 层级 | entityType | ID | 上级主体 |\n|---|---|---|---|---|---|---|---|---|\n| 1 | 宇树科技股份有限公司 | - | - | 0 | 0 | 公司 | 2957612266 | - |\n| 2 | 王兴兴 | 86714964 | 21.44% | 2957612266 | 1 | 自然人 | 2066307611 | 宇树科技股份有限公司 |\n| 3 | 上海宇翼企业管理咨询合伙企业（有限合伙） | 39828600 | 9.85% | 2957612266 | 1 | 公司 | 3463047808 | 宇树科技股份有限公司 |\n| 4 | 杭州翌心企业管理咨询合伙企业（有限合伙） | 34.8286万元人民币 | 43.7231% | 3463047808 | 2 | 公司 | 7715231820 | 上海宇翼企业管理咨询合伙企业（有限合伙） |\n| 5 | 王兴兴 | 34.7176万元人民币 | 99.6813% | 77152318"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 35234,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "call_tool",
+      "args": {
+        "company_name": "蚂蚁科技集团股份有限公司",
+        "tool_name": "get_equity_ratio",
+        "arguments": {}
+      },
+      "durationMs": 2220,
+      "rawResponseBytes": 5985,
+      "sentToLlmBytes": 5985,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 企业基础信息：蚂蚁科技集团股份有限公司\n\n- tool: `get_equity_ratio`\n\n### 概览字段\n\n| 字段 | 值 |\n|---|---|\n| 总数 | 80 |\n\n### 股权控制结构（20 条）\n\n| # | 名称 | 金额 | 比例 | 企业ID | 层级 | entityType | ID | 上级主体 |\n|---|---|---|---|---|---|---|---|---|\n| 1 | 蚂蚁科技集团股份有限公司 | - | - | 0 | 0 | 公司 | 3455631604 | - |\n| 2 | 杭州君瀚股权投资合伙企业（有限合伙） | 634190.9637万元人民币 | 42.2794% | 3455631604 | 1 | 公司 | 138910720 | 蚂蚁科技集团股份有限公司 |\n| 3 | 吴泽明 | 43229.0276万元人民币 | 30.5638% | 138910720 | 2 | 自然人 | 1847880349 | 杭州君瀚股权投资合伙企业（有限合伙） |\n| 4 | 曾松柏 | 41140.023万元人民币 | 29.0868% | 138910720 | 2 | 自然人 | 1969228932 | 杭州君瀚股权投资合伙企业（有限合伙） |\n| 5 | 蒋江伟 | 21605.2824万元人民币 | 15."
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 35956,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "call_tool",
+      "args": {
+        "company_name": "深圳市游科互动企业管理中心（有限合伙）",
+        "tool_name": "get_shareholder_info",
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        }
+      },
+      "durationMs": 722,
+      "rawResponseBytes": 5561,
+      "sentToLlmBytes": 5561,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 股东信息：深圳市游科互动企业管理中心（有限合伙）\n\n- tool: `get_shareholder_info`\n\n> 时间口径：首次持股时间（ftShareholding）为上游返回的首次持股日期，不代表自该日起连续持股，也不等于最近入股时间；退出后再次入股须结合历史股东和变更记录核验，不用认缴日期或最近一条变更日期推算。\n> 字段口径：OpenAPI 825 年报股东 toco 为拥有公司数量，类型 String；空字符串按来源保留，不转换为零，不解释为持股比例。\n> 字段口径：股东编号用于展示本公司股东记录。同名股东编号一致不能用于判断同一人。核对同名人员时，每家公司分别调用 get_person_profile，person_name 填问题中的姓名，company_name 填该公司全称。若漏传姓名导致参数报错，请补齐后重试，再逐对比较画像中的本人 PID 和角色。\n> 摘要：企业股东本页保留2条实体或身份待核记录、0条股份类别统计，来源原始总数2；公司公示-股东出资本页保留0条实体或身份待核记录、0条股份类别统计，来源原始总数0；翻页：全部主来源已到末页，无需继续翻页；各来源分别保留，不合并为当前股东名单。完整来源内实体记录为零也不代表公司没有股东；filteredTotalKnown=false 时筛选后总数未知。\n\n> 各来源分别展示，条数不相加作为去重股东数；"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 48251,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_name": "深圳市游科研发企业管理中心（有限合伙）",
+        "tool_name": "get_shareholder_info"
+      },
+      "durationMs": 672,
+      "rawResponseBytes": 5546,
+      "sentToLlmBytes": 5546,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 股东信息：深圳市游科研发企业管理中心（有限合伙）\n\n- tool: `get_shareholder_info`\n\n> 时间口径：首次持股时间（ftShareholding）为上游返回的首次持股日期，不代表自该日起连续持股，也不等于最近入股时间；退出后再次入股须结合历史股东和变更记录核验，不用认缴日期或最近一条变更日期推算。\n> 字段口径：OpenAPI 825 年报股东 toco 为拥有公司数量，类型 String；空字符串按来源保留，不转换为零，不解释为持股比例。\n> 字段口径：股东编号用于展示本公司股东记录。同名股东编号一致不能用于判断同一人。核对同名人员时，每家公司分别调用 get_person_profile，person_name 填问题中的姓名，company_name 填该公司全称。若漏传姓名导致参数报错，请补齐后重试，再逐对比较画像中的本人 PID 和角色。\n> 摘要：企业股东本页保留2条实体或身份待核记录、0条股份类别统计，来源原始总数2；公司公示-股东出资本页保留0条实体或身份待核记录、0条股份类别统计，来源原始总数0；翻页：全部主来源已到末页，无需继续翻页；各来源分别保留，不合并为当前股东名单。完整来源内实体记录为零也不代表公司没有股东；filteredTotalKnown=false 时筛选后总数未知。\n\n> 各来源分别展示，条数不相加作为去重股东数；"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 49377,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "call_tool",
+      "args": {
+        "arguments": {
+          "section": "items",
+          "page": 2,
+          "page_size": 20
+        },
+        "company_name": "宇树科技股份有限公司",
+        "tool_name": "get_equity_ratio"
+      },
+      "durationMs": 1126,
+      "rawResponseBytes": 8861,
+      "sentToLlmBytes": 8861,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 企业基础信息：宇树科技股份有限公司\n\n- tool: `get_equity_ratio`\n\n### 概览字段\n\n| 字段 | 值 |\n|---|---|\n| 总数 | 80 |\n\n### 股权控制结构（20 条）\n\n| # | 名称 | 金额 | 比例 | 企业ID | 层级 | entityType | ID | 上级主体 |\n|---|---|---|---|---|---|---|---|---|\n| 1 | 宁波梅山保税港区红杉铭盛股权投资合伙企业（有限合伙） | 90000万元人民币 | 99.889% | 3105703376 | 3 | 公司 | 3090230399 | 宁波梅山保税港区红杉曜盛股权投资合伙企业（有限合伙） |\n| 2 | 宁波梅山保税港区红杉德盛股权投资合伙企业（有限合伙） | 322100万元人民币 | 27.186% | 3090230399 | 4 | 公司 | 3090201412 | 宁波梅山保税港区红杉铭盛股权投资合伙企业（有限合伙） |\n| 3 | 全国社会保障基金理事会 | 300000万元人民币 | 25.3207% | 3090230399 | 4 | 公司 | 3225178348 | 宁波梅山保税港区红杉铭盛股权投资合伙企业（有限合伙） |\n| 4 | 宁波梅山保税港区红杉慧盛创业投资合伙企业（有限合伙） | 2739"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 51306,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "call_tool",
+      "args": {
+        "arguments": {
+          "section": "items",
+          "page": 2,
+          "page_size": 20
+        },
+        "company_name": "蚂蚁科技集团股份有限公司",
+        "tool_name": "get_equity_ratio"
+      },
+      "durationMs": 1929,
+      "rawResponseBytes": 5635,
+      "sentToLlmBytes": 5635,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 企业基础信息：蚂蚁科技集团股份有限公司\n\n- tool: `get_equity_ratio`\n\n### 概览字段\n\n| 字段 | 值 |\n|---|---|\n| 总数 | 80 |\n\n### 股权控制结构（20 条）\n\n| # | 名称 | 金额 | 比例 | 企业ID | 层级 | entityType | ID | 上级主体 |\n|---|---|---|---|---|---|---|---|---|\n| 1 | 蔡景现 | 28172万元人民币 | 8.7782% | 2993408590 | 3 | 自然人 | 3008002921 | 杭州君济股权投资合伙企业（有限合伙） |\n| 2 | 杭州云铂投资咨询有限公司 | 500万元人民币 | 0.1558% | 2993408590 | 3 | 公司 | 2324656625 | 杭州君济股权投资合伙企业（有限合伙） |\n| 3 | 邵晓锋 | 202万元人民币 | 20% | 2324656625 | 4 | 自然人 | 2210668177 | 杭州云铂投资咨询有限公司 |\n| 4 | 吴敏芝 | 202万元人民币 | 20% | 2324656625 | 4 | 自然人 | 1846605359 | 杭州云铂投资咨询有限公司 |\n| 5 | 徐晟薇 | 202万元人民币 | 20% | 2324656625 |"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 67601,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "call_tool",
+      "args": {
+        "arguments": {},
+        "company_name": "杭州君瀚股权投资合伙企业（有限合伙）",
+        "tool_name": "get_company_registration_info"
+      },
+      "durationMs": 589,
+      "rawResponseBytes": 1773,
+      "sentToLlmBytes": 1773,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 基础工商登记：杭州君瀚股权投资合伙企业（有限合伙）\n\n- tool: `get_company_registration_info`\n\n> 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。\n\n### 企业基本信息\n\n#### 概览字段\n\n| 字段 | 值 |\n|---|---|\n| 企业名称 | 杭州君瀚股权投资合伙企业（有限合伙） |\n| 统一社会信用代码 | 913301060920309271 |\n| 登记状态 | 存续 |\n| 法定代表人 | 杭州星滔企业管理咨询有限公司 |\n| 注册资本 | 141438.621万人民币 |\n| 实缴资本 | 500万人民币 |\n| 核准日期 | 2026-02-12 |\n| 实缴资本币种 | 人民币 |\n| 经营范围 | 服务：股权投资及咨询服务。 |\n| 企业类型 | 有限合伙企业 |\n| 城市 | 杭州市 |\n| 区县 | 西湖区 |\n| 邮箱 | [EMAIL_REDACTED] |\n| 成立日期 | 2014-01-24 |\n| 营业期限起 | 2014-01-24 |\n| 行业 | 商务服务业 |\n| 行业分类 | categoryCodeThird=721；categorySmall=投资与资产管理；categoryCodeFourth=7212；categoryMidd"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 68005,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "call_tool",
+      "args": {
+        "arguments": {},
+        "company_name": "上海宇翼企业管理咨询合伙企业（有限合伙）",
+        "tool_name": "get_company_registration_info"
+      },
+      "durationMs": 403,
+      "rawResponseBytes": 1854,
+      "sentToLlmBytes": 1854,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 基础工商登记：上海宇翼企业管理咨询合伙企业（有限合伙）\n\n- tool: `get_company_registration_info`\n\n> 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。\n\n### 企业基本信息\n\n#### 概览字段\n\n| 字段 | 值 |\n|---|---|\n| 企业名称 | 上海宇翼企业管理咨询合伙企业（有限合伙） |\n| 统一社会信用代码 | 91120222MA073TMM9R |\n| 登记状态 | 存续 |\n| 法定代表人 | 杭州天则科技有限公司 |\n| 注册资本 | 79.6572万人民币 |\n| 核准日期 | 2025-11-11 |\n| 实缴资本币种 | 人民币 |\n| 经营范围 | 一般项目：社会经济咨询服务；财务咨询。（除依法须经批准的项目外，凭营业执照依法自主开展经营活动） |\n| 城市 | 上海市 |\n| 企业类型 | 有限合伙企业 |\n| 区县 | 宝山区 |\n| 成立日期 | 2020-08-07 |\n| 邮箱 | [EMAIL_REDACTED] |\n| 营业期限起 | 2020-08-07 |\n| 行业 | 商务服务业 |\n| 行业分类 | 类别=租赁和商务服务业；categoryCodeSecond=72；categoryCodeThird=721；categorySmall=其他组织管理服"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 68243,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "call_tool",
+      "args": {
+        "arguments": {},
+        "company_name": "深圳市游科互动企业管理中心（有限合伙）",
+        "tool_name": "get_company_registration_info"
+      },
+      "durationMs": 239,
+      "rawResponseBytes": 1734,
+      "sentToLlmBytes": 1734,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 基础工商登记：深圳市游科互动企业管理中心（有限合伙）\n\n- tool: `get_company_registration_info`\n\n> 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。\n\n### 企业基本信息\n\n#### 概览字段\n\n| 字段 | 值 |\n|---|---|\n| 企业名称 | 深圳市游科互动企业管理中心（有限合伙） |\n| 统一社会信用代码 | 91440300MA5DNNRR9Y |\n| 登记状态 | 存续 |\n| 法定代表人 | 冯骥 |\n| 注册资本 | 10万人民币 |\n| 实缴资本币种 | 人民币 |\n| 核准日期 | 2020-01-14 |\n| 经营范围 | 商务信息咨询、商业信息咨询、企业管理咨询、企业形象策划。^ |\n| 企业类型 | 有限合伙企业 |\n| 城市 | 深圳市 |\n| 区县 | 南山区 |\n| 成立日期 | 2016-11-07 |\n| 邮箱 | [EMAIL_REDACTED] |\n| 营业期限起 | 2016-11-07 |\n| 行业 | 商务服务业 |\n| 行业分类 | categoryMiddle=咨询与调查；categoryBig=商务服务业；categoryCodeFirst=L；类别=租赁和商务服务业；categoryCodeSecond=72 |\n| 联系电话 | 0755-29"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 79077,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "call_tool",
+      "args": {
+        "arguments": {},
+        "company_name": "蚂蚁科技集团股份有限公司",
+        "tool_name": "get_actual_controller"
+      },
+      "durationMs": 418,
+      "rawResponseBytes": 405,
+      "sentToLlmBytes": 405,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"Streamable HTTP error: Error POSTing to endpoint: {\\\"currentPlan\\\":\\\"vip\\\",\\\"error\\\":\\\"insufficient_entitlement\\\",\\\"error_description\\\":\\\"data entitlement and package unavailable\\\",\\\"message\\\":\\\"data entitlement and package unavailable\\\",\\\"requiredPlan\\\":\\\"svip\\\",\\\"tools\\\":null,\\\"upgradeUrl\\\":\\\"https://www.tianyancha.com/ai\\\",\\\"usageUrl\\\":\\\"https://www.tianyancha.com/ai/profile?tab=usage\\\"}\"}"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 79468,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "call_tool",
+      "args": {
+        "arguments": {},
+        "company_name": "宇树科技股份有限公司",
+        "tool_name": "get_actual_controller"
+      },
+      "durationMs": 391,
+      "rawResponseBytes": 405,
+      "sentToLlmBytes": 405,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"Streamable HTTP error: Error POSTing to endpoint: {\\\"currentPlan\\\":\\\"vip\\\",\\\"error\\\":\\\"insufficient_entitlement\\\",\\\"error_description\\\":\\\"data entitlement and package unavailable\\\",\\\"message\\\":\\\"data entitlement and package unavailable\\\",\\\"requiredPlan\\\":\\\"svip\\\",\\\"tools\\\":null,\\\"upgradeUrl\\\":\\\"https://www.tianyancha.com/ai\\\",\\\"usageUrl\\\":\\\"https://www.tianyancha.com/ai/profile?tab=usage\\\"}\"}"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 79561,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "call_tool",
+      "args": {
+        "arguments": {},
+        "company_name": "杭州游科互动科技有限公司",
+        "tool_name": "get_actual_controller"
+      },
+      "durationMs": 92,
+      "rawResponseBytes": 405,
+      "sentToLlmBytes": 405,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"Streamable HTTP error: Error POSTing to endpoint: {\\\"currentPlan\\\":\\\"vip\\\",\\\"error\\\":\\\"insufficient_entitlement\\\",\\\"error_description\\\":\\\"data entitlement and package unavailable\\\",\\\"message\\\":\\\"data entitlement and package unavailable\\\",\\\"requiredPlan\\\":\\\"svip\\\",\\\"tools\\\":null,\\\"upgradeUrl\\\":\\\"https://www.tianyancha.com/ai\\\",\\\"usageUrl\\\":\\\"https://www.tianyancha.com/ai/profile?tab=usage\\\"}\"}"
+    },
+    {
+      "turn": 1,
+      "step": 9,
+      "tEndMs": 86659,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "call_tool",
+      "args": {
+        "arguments": {
+          "page": 3,
+          "page_size": 20,
+          "section": "items"
+        },
+        "company_name": "宇树科技股份有限公司",
+        "tool_name": "get_equity_ratio"
+      },
+      "durationMs": 1277,
+      "rawResponseBytes": 9007,
+      "sentToLlmBytes": 9007,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 企业基础信息：宇树科技股份有限公司\n\n- tool: `get_equity_ratio`\n\n### 概览字段\n\n| 字段 | 值 |\n|---|---|\n| 总数 | 80 |\n\n### 股权控制结构（20 条）\n\n| # | 名称 | 金额 | 比例 | 企业ID | 层级 | entityType | ID | 上级主体 |\n|---|---|---|---|---|---|---|---|---|\n| 1 | 宁波红杉优珩创业投资合伙企业（有限合伙） | 100万元人民币 | 0.7318% | 3090328772 | 4 | 公司 | 6630373967 | 嘉兴红杉坤盛投资管理合伙企业（有限合伙） |\n| 2 | 宁波梅山保税港区红杉巍盛股权投资合伙企业（有限合伙） | 10000万元人民币 | 19.9601% | 3200553984 | 2 | 公司 | 3108923841 | 宁波红杉科盛股权投资合伙企业（有限合伙） |\n| 3 | 宁波梅山保税港区红杉嘉盛股权投资合伙企业（有限合伙） | 30000万元人民币 | 99.6678% | 3108923841 | 3 | 公司 | 3077669682 | 宁波梅山保税港区红杉巍盛股权投资合伙企业（有限合伙） |\n| 4 | 珠海思博投资咨询合伙企业（有限合伙） | 100000万元人民币 | 31.7"
+    },
+    {
+      "turn": 1,
+      "step": 9,
+      "tEndMs": 88595,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "call_tool",
+      "args": {
+        "arguments": {
+          "page": 3,
+          "page_size": 20,
+          "section": "items"
+        },
+        "company_name": "蚂蚁科技集团股份有限公司",
+        "tool_name": "get_equity_ratio"
+      },
+      "durationMs": 1936,
+      "rawResponseBytes": 5686,
+      "sentToLlmBytes": 5686,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 企业基础信息：蚂蚁科技集团股份有限公司\n\n- tool: `get_equity_ratio`\n\n### 概览字段\n\n| 字段 | 值 |\n|---|---|\n| 总数 | 80 |\n\n### 股权控制结构（20 条）\n\n| # | 名称 | 金额 | 比例 | 企业ID | 层级 | entityType | ID | 上级主体 |\n|---|---|---|---|---|---|---|---|---|\n| 1 | 戴珊 | 4768.9744万元人民币 | 0.4162% | 138910575 | 2 | 自然人 | 1948885115 | 杭州君澳股权投资合伙企业（有限合伙） |\n| 2 | 吴泳铭 | 4768.9744万元人民币 | 0.4162% | 138910575 | 2 | 自然人 | 1847869331 | 杭州君澳股权投资合伙企业（有限合伙） |\n| 3 | 童文红 | 4548.7504万元人民币 | 0.397% | 138910575 | 2 | 自然人 | 2104319798 | 杭州君澳股权投资合伙企业（有限合伙） |\n| 4 | 张勇 | 4417.656万元人民币 | 0.3855% | 138910575 | 2 | 自然人 | 2342818380 | 杭州君澳股权投资合伙企业（有限合伙） |\n| 5 | 王帅 | 4203"
+    },
+    {
+      "turn": 1,
+      "step": 9,
+      "tEndMs": 88876,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "call_tool",
+      "args": {
+        "arguments": {},
+        "company_name": "杭州君澳股权投资合伙企业（有限合伙）",
+        "tool_name": "get_company_registration_info"
+      },
+      "durationMs": 280,
+      "rawResponseBytes": 1791,
+      "sentToLlmBytes": 1791,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 基础工商登记：杭州君澳股权投资合伙企业（有限合伙）\n\n- tool: `get_company_registration_info`\n\n> 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。\n\n### 企业基本信息\n\n#### 概览字段\n\n| 字段 | 值 |\n|---|---|\n| 企业名称 | 杭州君澳股权投资合伙企业（有限合伙） |\n| 统一社会信用代码 | 913301100567361720 |\n| 登记状态 | 存续 |\n| 法定代表人 | 杭州云铂投资咨询有限公司 |\n| 注册资本 | 1145901.9675万人民币 |\n| 实缴资本 | 21220.63717万人民币 |\n| 核准日期 | 2026-06-17 |\n| 实缴资本币种 | 人民币 |\n| 经营范围 | 股权投资及咨询服务（除证券、期货）。 |\n| 城市 | 杭州市 |\n| 企业类型 | 有限合伙企业 |\n| 区县 | 余杭区 |\n| 成立日期 | 2012-12-11 |\n| 邮箱 | [EMAIL_REDACTED] |\n| 营业期限起 | 2012-12-11 |\n| 行业分类 | 类别=租赁和商务服务业；categoryCodeSecond=72；categoryCodeThird=721；categorySmall=投资与资产管理；catego"
+    },
+    {
+      "turn": 1,
+      "step": 10,
+      "tEndMs": 109028,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "call_tool",
+      "args": {
+        "arguments": {},
+        "company_name": "深圳市游科研发企业管理中心（有限合伙）",
+        "tool_name": "get_company_registration_info"
+      },
+      "durationMs": 632,
+      "rawResponseBytes": 1713,
+      "sentToLlmBytes": 1713,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 基础工商登记：深圳市游科研发企业管理中心（有限合伙）\n\n- tool: `get_company_registration_info`\n\n> 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。\n\n### 企业基本信息\n\n#### 概览字段\n\n| 字段 | 值 |\n|---|---|\n| 企业名称 | 深圳市游科研发企业管理中心（有限合伙） |\n| 统一社会信用代码 | 91440300MA5DNNRLXP |\n| 登记状态 | 存续 |\n| 法定代表人 | 冯骥 |\n| 注册资本 | 10万人民币 |\n| 实缴资本币种 | 人民币 |\n| 核准日期 | 2020-07-23 |\n| 经营范围 | 商务信息咨询、商业信息咨询、企业管理咨询、企业形象策划。^ |\n| 城市 | 深圳市 |\n| 企业类型 | 有限合伙企业 |\n| 区县 | 南山区 |\n| 邮箱 | [EMAIL_REDACTED] |\n| 成立日期 | 2016-11-07 |\n| 营业期限起 | 2016-11-07 |\n| 行业分类 | categoryCodeFirst=L；类别=租赁和商务服务业；categoryCodeSecond=72；categoryCodeThird=724；categorySmall=社会经济咨询 |\n| 行业 | 商务服务业 |\n| 联系电话 | 186"
+    },
+    {
+      "turn": 1,
+      "step": 10,
+      "tEndMs": 110077,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "call_tool",
+      "args": {
+        "arguments": {
+          "page": 4,
+          "page_size": 20,
+          "section": "items"
+        },
+        "company_name": "宇树科技股份有限公司",
+        "tool_name": "get_equity_ratio"
+      },
+      "durationMs": 1049,
+      "rawResponseBytes": 6831,
+      "sentToLlmBytes": 6831,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 企业基础信息：宇树科技股份有限公司\n\n- tool: `get_equity_ratio`\n\n### 概览字段\n\n| 字段 | 值 |\n|---|---|\n| 总数 | 80 |\n\n### 股权控制结构（20 条）\n\n| # | 名称 | 金额 | 比例 | 企业ID | 层级 | entityType | ID | 上级主体 |\n|---|---|---|---|---|---|---|---|---|\n| 1 | 宁波红杉优瑾创业投资合伙企业（有限合伙） | 100万元人民币 | 0.7318% | 3090328772 | 4 | 公司 | 6630375304 | 嘉兴红杉坤盛投资管理合伙企业（有限合伙） |\n| 2 | 宁波红杉优珩创业投资合伙企业（有限合伙） | 100万元人民币 | 0.7318% | 3090328772 | 4 | 公司 | 6630373967 | 嘉兴红杉坤盛投资管理合伙企业（有限合伙） |\n| 3 | 嘉兴红杉坤盛投资管理合伙企业（有限合伙） | 100万元人民币 | 0.1996% | 3200553984 | 2 | 公司 | 3090328772 | 宁波红杉科盛股权投资合伙企业（有限合伙） |\n| 4 | 宁波梅山保税港区红杉文盛创业投资合伙企业（有限合伙） | 13065.5万元人民币 | 95.6094% | 30903287"
+    },
+    {
+      "turn": 1,
+      "step": 10,
+      "tEndMs": 112069,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "call_tool",
+      "args": {
+        "arguments": {
+          "page": 4,
+          "page_size": 20,
+          "section": "items"
+        },
+        "company_name": "蚂蚁科技集团股份有限公司",
+        "tool_name": "get_equity_ratio"
+      },
+      "durationMs": 1992,
+      "rawResponseBytes": 7418,
+      "sentToLlmBytes": 7418,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 企业基础信息：蚂蚁科技集团股份有限公司\n\n- tool: `get_equity_ratio`\n\n### 概览字段\n\n| 字段 | 值 |\n|---|---|\n| 总数 | 80 |\n\n### 股权控制结构（20 条）\n\n| # | 名称 | 金额 | 比例 | 企业ID | 层级 | entityType | ID | 上级主体 |\n|---|---|---|---|---|---|---|---|---|\n| 1 | 吴敏芝 | 202万元人民币 | 20% | 2324656625 | 3 | 自然人 | 1846605359 | 杭州云铂投资咨询有限公司 |\n| 2 | 徐晟薇 | 202万元人民币 | 20% | 2324656625 | 3 | 自然人 | 5542664363 | 杭州云铂投资咨询有限公司 |\n| 3 | 井贤栋 | 202万元人民币 | 20% | 2324656625 | 3 | 自然人 | 1768257995 | 杭州云铂投资咨询有限公司 |\n| 4 | 倪行军 | 202万元人民币 | 20% | 2324656625 | 3 | 自然人 | 1793377510 | 杭州云铂投资咨询有限公司 |\n| 5 | 全国社会保障基金理事会 | 69896.684万元人民币 | 4.6598% | 3455631604 | 1 | 公司 | 32"
+    },
+    {
+      "turn": 1,
+      "step": 11,
+      "tEndMs": 133289,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "call_tool",
+      "args": {
+        "arguments": {},
+        "company_name": "天津君万弘毅企业管理咨询合伙企业（有限合伙）",
+        "tool_name": "get_company_registration_info"
+      },
+      "durationMs": 617,
+      "rawResponseBytes": 1889,
+      "sentToLlmBytes": 1889,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 基础工商登记：天津君万弘毅企业管理咨询合伙企业（有限合伙）\n\n- tool: `get_company_registration_info`\n\n> 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。\n\n### 企业基本信息\n\n#### 概览字段\n\n| 字段 | 值 |\n|---|---|\n| 企业名称 | 天津君万弘毅企业管理咨询合伙企业（有限合伙） |\n| 统一社会信用代码 | 91120222MA06Y8E09Q |\n| 登记状态 | 存续 |\n| 法定代表人 | 苏州宇诺产业投资有限公司 |\n| 注册资本 | 77.3693万人民币 |\n| 实缴资本 | 8.5007万人民币 |\n| 实缴资本币种 | 人民币 |\n| 核准日期 | 2025-09-29 |\n| 经营范围 | 一般项目：社会经济咨询服务；财务咨询。（除依法须经批准的项目外，凭营业执照依法自主开展经营活动）。 |\n| 企业类型 | 有限合伙企业 |\n| 城市 | 天津市 |\n| 区县 | 武清区 |\n| 邮箱 | [EMAIL_REDACTED] |\n| 成立日期 | 2020-03-09 |\n| 营业期限起 | 2020-03-09 |\n| 行业 | 商务服务业 |\n| 行业分类 | categoryCodeFirst=L；类别=租赁和商务服务业；categoryCodeSecon"
+    },
+    {
+      "turn": 1,
+      "step": 11,
+      "tEndMs": 133682,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "call_tool",
+      "args": {
+        "arguments": {},
+        "company_name": "天津算力无尽企业管理咨询合伙企业（有限合伙）",
+        "tool_name": "get_company_registration_info"
+      },
+      "durationMs": 393,
+      "rawResponseBytes": 2217,
+      "sentToLlmBytes": 2217,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 基础工商登记：天津算力无尽企业管理咨询合伙企业（有限合伙）\n\n- tool: `get_company_registration_info`\n\n> 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。\n\n### 企业基本信息\n\n#### 概览字段\n\n| 字段 | 值 |\n|---|---|\n| 企业名称 | 天津算力无尽企业管理咨询合伙企业（有限合伙） |\n| 统一社会信用代码 | 91120116MA07ENUU9F |\n| 登记状态 | 存续 |\n| 法定代表人 | 深圳创安管理咨询有限公司 |\n| 注册资本 | 2760万人民币 |\n| 核准日期 | 2025-06-16 |\n| 实缴资本币种 | 人民币 |\n| 经营范围 | 一般项目：企业管理咨询；市场营销策划；企业形象策划；市场调查（不含涉外调查）；信息咨询服务（不含许可类信息咨询服务）；信息技术咨询服务；财务咨询；咨询策划服务。（不得投资《外商投资准入负面清单》中禁止外商投资得领域）（除依法须经批准的项目外，凭营业执照依法自主开展经营活动） |\n| 企业类型 | 有限合伙企业（外商投资） |\n| 城市 | 天津市 |\n| 区县 | 滨海新区 |\n| 成立日期 | 2021-09-06 |\n| 邮箱 | [EMAIL_REDACTED] |\n| 营业期限起 | 2021-09-06 |\n| "
+    },
+    {
+      "turn": 1,
+      "step": 12,
+      "tEndMs": 156218,
+      "serverKey": "tyc",
+      "rawName": "call_tools_batch",
+      "openAiToolName": "call_tools_batch",
+      "args": {
+        "calls": [
+          {
+            "tool_name": "get_company_registration_info",
+            "arguments": {}
+          }
+        ],
+        "company_name": "蚂蚁科技集团股份有限公司"
+      },
+      "durationMs": 392,
+      "rawResponseBytes": 405,
+      "sentToLlmBytes": 405,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"Streamable HTTP error: Error POSTing to endpoint: {\\\"currentPlan\\\":\\\"vip\\\",\\\"error\\\":\\\"insufficient_entitlement\\\",\\\"error_description\\\":\\\"data entitlement and package unavailable\\\",\\\"message\\\":\\\"data entitlement and package unavailable\\\",\\\"requiredPlan\\\":\\\"svip\\\",\\\"tools\\\":null,\\\"upgradeUrl\\\":\\\"https://www.tianyancha.com/ai\\\",\\\"usageUrl\\\":\\\"https://www.tianyancha.com/ai/profile?tab=usage\\\"}\"}"
+    },
+    {
+      "turn": 1,
+      "step": 13,
+      "tEndMs": 161717,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "call_tool",
+      "args": {
+        "arguments": {},
+        "company_name": "蚂蚁科技集团股份有限公司",
+        "tool_name": "get_company_registration_info"
+      },
+      "durationMs": 539,
+      "rawResponseBytes": 2679,
+      "sentToLlmBytes": 2679,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 基础工商登记：蚂蚁科技集团股份有限公司\n\n- tool: `get_company_registration_info`\n\n> 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。\n\n### 企业基本信息\n\n#### 概览字段\n\n| 字段 | 值 |\n|---|---|\n| 企业名称 | 蚂蚁科技集团股份有限公司 |\n| 统一社会信用代码 | 913301067046373179 |\n| 登记状态 | 存续 |\n| 法定代表人 | 韩歆毅 |\n| 注册资本 | 3500000万人民币 |\n| 实缴资本 | 1500000万人民币 |\n| 核准日期 | 2025-06-11 |\n| 实缴资本币种 | 人民币 |\n| 经营范围 | 一般项目：工程和技术研究和试验发展；企业总部管理；控股公司服务；以自有资金从事投资活动；技术服务、技术开发、技术咨询、技术交流、技术转让、技术推广；软件开发；广告设计、代理；广告制作；广告发布（非广播电台、电视台、报刊出版单位）；会议及展览服务；翻译服务(除依法须经批准的项目外，凭营业执照依法自主开展经营活动)。许可项目：第二类增值电信业务(依法须经批准的项目，经相关部门批准后方可开展经营活动，具体经营项目以审批结果为准)。 |\n| 城市 | 杭州市 |\n| 企业类型 | 其他股份有限公司(非上市) |\n| 区县 | 西湖区 |"
+    },
+    {
+      "turn": 1,
+      "step": 13,
+      "tEndMs": 162289,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "call_tool",
+      "args": {
+        "arguments": {},
+        "company_name": "宇树科技股份有限公司",
+        "tool_name": "get_company_registration_info"
+      },
+      "durationMs": 572,
+      "rawResponseBytes": 3142,
+      "sentToLlmBytes": 3142,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 基础工商登记：宇树科技股份有限公司\n\n- tool: `get_company_registration_info`\n\n> 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。\n\n### 企业基本信息\n\n#### 概览字段\n\n| 字段 | 值 |\n|---|---|\n| 企业名称 | 宇树科技股份有限公司 |\n| 统一社会信用代码 | 91330108MA27YJ5H56 |\n| 登记状态 | 存续 |\n| 法定代表人 | 王兴兴 |\n| 注册资本 | 40446.434万人民币 |\n| 实缴资本 | 40446.434万人民币 |\n| 核准日期 | 2026-09-14 |\n| 实缴资本币种 | 人民币 |\n| 经营范围 | 一般项目：技术服务、技术开发、技术咨询、技术交流、技术转让、技术推广；软件开发；软件销售；智能机器人的研发；智能机器人销售；工业机器人制造；工业机器人销售；机械设备研发；机械电气设备制造；机械设备销售；服务消费机器人制造；服务消费机器人销售；伺服控制机构制造；伺服控制机构销售；电子产品销售；机械电气设备销售；通用设备制造（不含特种设备制造）；计算机软硬件及辅助设备批发；计算机软硬件及外围设备制造；电子、机械设备维护（不含特种设备）；普通机械设备安装服务；工业机器人安装、维修；机械设备租赁；体育用品及器材批发；体育用品及器材制造；"
+    },
+    {
+      "turn": 1,
+      "step": 13,
+      "tEndMs": 162689,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "call_tool",
+      "args": {
+        "arguments": {},
+        "company_name": "杭州游科互动科技有限公司",
+        "tool_name": "get_company_registration_info"
+      },
+      "durationMs": 400,
+      "rawResponseBytes": 2461,
+      "sentToLlmBytes": 2461,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 基础工商登记：杭州游科互动科技有限公司\n\n- tool: `get_company_registration_info`\n\n> 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。\n\n### 企业基本信息\n\n#### 概览字段\n\n| 字段 | 值 |\n|---|---|\n| 企业名称 | 杭州游科互动科技有限公司 |\n| 统一社会信用代码 | 91330106MA2CF7125C |\n| 登记状态 | 存续 |\n| 法定代表人 | 冯骥 |\n| 注册资本 | 2000万人民币 |\n| 实缴资本 | 2000万人民币 |\n| 核准日期 | 2022-11-07 |\n| 实缴资本币种 | 人民币 |\n| 经营范围 | 一般项目：动漫游戏开发；专业设计服务；技术服务、技术开发、技术咨询、技术交流、技术转让、技术推广；软件开发；信息系统集成服务；玩具、动漫及游艺用品销售；网络与信息安全软件开发；数据处理服务；信息技术咨询服务；信息系统运行维护服务；数字文化创意软件开发(除依法须经批准的项目外，凭营业执照依法自主开展经营活动)。许可项目：第二类增值电信业务；互联网游戏服务；互联网信息服务(依法须经批准的项目，经相关部门批准后方可开展经营活动，具体经营项目以审批结果为准)。 |\n| 企业类型 | 有限责任公司（非自然人投资或控股的法人独资） |\n| 城市 | 杭州"
+    }
+  ],
+  "events": [
+    {
+      "tMs": 0,
+      "type": "turn_start",
+      "turn": 1,
+      "promptPreview": "你现在是银行反洗钱合规岗，需按《受益所有人信息管理办法》「25% 受益所有人（UBO）」标准，对以下 3 家主体（含一家全资子公司）进行股权穿透核查：\n1. 杭"
+    },
+    {
+      "tMs": 1780,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 1,
+      "durationMs": 1780,
+      "promptTokens": 9919,
+      "cachedTokens": 128,
+      "completionTokens": 174,
+      "requestedToolCount": 3
+    },
+    {
+      "tMs": 1780,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "search_companies"
+    },
+    {
+      "tMs": 2564,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "tyc",
+      "tool": "search_companies",
+      "durationMs": 784,
+      "kb": 3.96,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 2564,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "search_companies"
+    },
+    {
+      "tMs": 3317,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "tyc",
+      "tool": "search_companies",
+      "durationMs": 753,
+      "kb": 4.71,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 3317,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "search_companies"
+    },
+    {
+      "tMs": 3550,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "tyc",
+      "tool": "search_companies",
+      "durationMs": 233,
+      "kb": 3.48,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 8650,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 2,
+      "durationMs": 5100,
+      "promptTokens": 14058,
+      "cachedTokens": 9856,
+      "completionTokens": 305,
+      "requestedToolCount": 3
+    },
+    {
+      "tMs": 8650,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "get_company_capabilities"
+    },
+    {
+      "tMs": 9379,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "tyc",
+      "tool": "get_company_capabilities",
+      "durationMs": 729,
+      "kb": 42.04,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": true
+    },
+    {
+      "tMs": 9379,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "get_company_capabilities"
+    },
+    {
+      "tMs": 9867,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "tyc",
+      "tool": "get_company_capabilities",
+      "durationMs": 488,
+      "kb": 45.18,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": true
+    },
+    {
+      "tMs": 9867,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "get_company_capabilities"
+    },
+    {
+      "tMs": 10088,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "tyc",
+      "tool": "get_company_capabilities",
+      "durationMs": 222,
+      "kb": 39.04,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 15573,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 3,
+      "durationMs": 5484,
+      "promptTokens": 46794,
+      "cachedTokens": 13952,
+      "completionTokens": 431,
+      "requestedToolCount": 3
+    },
+    {
+      "tMs": 15573,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "call_tool"
+    },
+    {
+      "tMs": 16424,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 851,
+      "kb": 38.08,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 16424,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "call_tool"
+    },
+    {
+      "tMs": 17065,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 641,
+      "kb": 30.13,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 17065,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "call_tool"
+    },
+    {
+      "tMs": 17636,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 571,
+      "kb": 6.84,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 23464,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 4,
+      "durationMs": 5828,
+      "promptTokens": 67978,
+      "cachedTokens": 46720,
+      "completionTokens": 542,
+      "requestedToolCount": 3
+    },
+    {
+      "tMs": 23464,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "call_tool"
+    },
+    {
+      "tMs": 24205,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 741,
+      "kb": 33.13,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 24205,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "call_tool"
+    },
+    {
+      "tMs": 24713,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 508,
+      "kb": 8.43,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 24713,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "call_tool"
+    },
+    {
+      "tMs": 24995,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 281,
+      "kb": 7.54,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 31846,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 5,
+      "durationMs": 6852,
+      "promptTokens": 81842,
+      "cachedTokens": 67968,
+      "completionTokens": 795,
+      "requestedToolCount": 3
+    },
+    {
+      "tMs": 31846,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "call_tool"
+    },
+    {
+      "tMs": 33014,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 1168,
+      "kb": 6.42,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 33014,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "call_tool"
+    },
+    {
+      "tMs": 35234,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 2220,
+      "kb": 5.84,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 35234,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "call_tool"
+    },
+    {
+      "tMs": 35956,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 722,
+      "kb": 5.43,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 47580,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 6,
+      "durationMs": 11623,
+      "promptTokens": 87728,
+      "cachedTokens": 81792,
+      "completionTokens": 1821,
+      "requestedToolCount": 3
+    },
+    {
+      "tMs": 47580,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 6,
+      "tool": "call_tool"
+    },
+    {
+      "tMs": 48251,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 672,
+      "kb": 5.42,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 48251,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 6,
+      "tool": "call_tool"
+    },
+    {
+      "tMs": 49377,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 1126,
+      "kb": 8.65,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 49377,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 6,
+      "tool": "call_tool"
+    },
+    {
+      "tMs": 51306,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 1929,
+      "kb": 5.5,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 67012,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 7,
+      "durationMs": 15707,
+      "promptTokens": 94104,
+      "cachedTokens": 87680,
+      "completionTokens": 2729,
+      "requestedToolCount": 3
+    },
+    {
+      "tMs": 67012,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "call_tool"
+    },
+    {
+      "tMs": 67601,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 589,
+      "kb": 1.73,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 67601,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "call_tool"
+    },
+    {
+      "tMs": 68005,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 403,
+      "kb": 1.81,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 68005,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "call_tool"
+    },
+    {
+      "tMs": 68243,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 239,
+      "kb": 1.69,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 78660,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 8,
+      "durationMs": 10416,
+      "promptTokens": 95865,
+      "cachedTokens": 94080,
+      "completionTokens": 1358,
+      "requestedToolCount": 3
+    },
+    {
+      "tMs": 78660,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 8,
+      "tool": "call_tool"
+    },
+    {
+      "tMs": 79077,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 418,
+      "kb": 0.4,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 79078,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 8,
+      "tool": "call_tool"
+    },
+    {
+      "tMs": 79468,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 391,
+      "kb": 0.4,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 79468,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 8,
+      "tool": "call_tool"
+    },
+    {
+      "tMs": 79561,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 92,
+      "kb": 0.4,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 85382,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 9,
+      "durationMs": 5821,
+      "promptTokens": 96453,
+      "cachedTokens": 95744,
+      "completionTokens": 484,
+      "requestedToolCount": 3
+    },
+    {
+      "tMs": 85382,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 9,
+      "tool": "call_tool"
+    },
+    {
+      "tMs": 86660,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 9,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 1277,
+      "kb": 8.8,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 86660,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 9,
+      "tool": "call_tool"
+    },
+    {
+      "tMs": 88595,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 9,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 1936,
+      "kb": 5.55,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 88595,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 9,
+      "tool": "call_tool"
+    },
+    {
+      "tMs": 88876,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 9,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 280,
+      "kb": 1.75,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 108395,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 10,
+      "durationMs": 19520,
+      "promptTokens": 101869,
+      "cachedTokens": 96384,
+      "completionTokens": 3444,
+      "requestedToolCount": 3
+    },
+    {
+      "tMs": 108395,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 10,
+      "tool": "call_tool"
+    },
+    {
+      "tMs": 109028,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 10,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 632,
+      "kb": 1.67,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 109028,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 10,
+      "tool": "call_tool"
+    },
+    {
+      "tMs": 110077,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 10,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 1049,
+      "kb": 6.67,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 110077,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 10,
+      "tool": "call_tool"
+    },
+    {
+      "tMs": 112069,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 10,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 1992,
+      "kb": 7.24,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 132672,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 11,
+      "durationMs": 20603,
+      "promptTokens": 107187,
+      "cachedTokens": 101760,
+      "completionTokens": 3740,
+      "requestedToolCount": 2
+    },
+    {
+      "tMs": 132672,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 11,
+      "tool": "call_tool"
+    },
+    {
+      "tMs": 133289,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 11,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 617,
+      "kb": 1.84,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 133289,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 11,
+      "tool": "call_tool"
+    },
+    {
+      "tMs": 133682,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 11,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 393,
+      "kb": 2.17,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 155826,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 12,
+      "durationMs": 22144,
+      "promptTokens": 108466,
+      "cachedTokens": 107136,
+      "completionTokens": 3456,
+      "requestedToolCount": 1
+    },
+    {
+      "tMs": 155826,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 12,
+      "tool": "call_tools_batch"
+    },
+    {
+      "tMs": 156218,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 12,
+      "serverKey": "tyc",
+      "tool": "call_tools_batch",
+      "durationMs": 392,
+      "kb": 0.4,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 161178,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 13,
+      "durationMs": 4959,
+      "promptTokens": 108688,
+      "cachedTokens": 108416,
+      "completionTokens": 232,
+      "requestedToolCount": 3
+    },
+    {
+      "tMs": 161178,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 13,
+      "tool": "call_tool"
+    },
+    {
+      "tMs": 161717,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 13,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 539,
+      "kb": 2.62,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 161717,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 13,
+      "tool": "call_tool"
+    },
+    {
+      "tMs": 162289,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 13,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 572,
+      "kb": 3.07,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 162289,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 13,
+      "tool": "call_tool"
+    },
+    {
+      "tMs": 162689,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 13,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 400,
+      "kb": 2.4,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 205160,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 14,
+      "durationMs": 42471,
+      "promptTokens": 110946,
+      "cachedTokens": 108672,
+      "completionTokens": 8192,
+      "requestedToolCount": 0
+    },
+    {
+      "tMs": 205160,
+      "type": "turn_end",
+      "turn": 1,
+      "answerLength": 2741
+    }
+  ]
+}

@@ -1,0 +1,1328 @@
+{
+  "meta": {
+    "startedAt": "2026-12-09T03:39:05.325Z",
+    "framework": "bare-react",
+    "accessMode": "direct-sdk",
+    "modelId": "magpie-deepseek",
+    "modelName": "group/dsh-deepseek-flash",
+    "contestantId": "raw_search",
+    "contestantName": "0号 裸奔大模型(博查MCP)",
+    "contestantRole": "野生神棍",
+    "accountTier": "博查官方MCP通用联网对照组 (现有1000次试用包)",
+    "taskId": "G3",
+    "taskTitle": "第3关：集团客户统一授信（隐性关联识别防套贷）",
+    "stageType": "radar",
+    "financialDomain": "集团客户授信 / 防多头套贷",
+    "runIndex": 1
+  },
+  "status": "completed",
+  "fatalError": null,
+  "loopLimitHit": false,
+  "metrics": {
+    "totalDurationMs": 285756,
+    "llmCallsCount": 9,
+    "toolCallsCount": 29,
+    "billableToolCalls": 28,
+    "failedToolCalls": 1,
+    "duplicateToolCalls": 0,
+    "schemaToolsCount": 1,
+    "schemaEstimatedTokens": 134,
+    "maxSingleResponseKb": 19.96,
+    "totalResponseKb": 409.43,
+    "truncatedToolCount": 0,
+    "contextBloatCount": 0,
+    "usage": {
+      "promptTokens": 581939,
+      "cachedTokens": 463744,
+      "completionTokens": 13593,
+      "totalTokens": 595532
+    },
+    "cacheHitRatePct": 79.7,
+    "llmCost": {
+      "inputCostCny": 0.2364,
+      "cachedCostCny": 0.2319,
+      "outputCostCny": 0.1087,
+      "totalLlmCostCny": 0.577
+    },
+    "apiCost": {
+      "billableCalls": 28,
+      "failedCalls": 1,
+      "estimatedApiCostCny": 0.1008,
+      "capTriggered": false,
+      "billingNote": "博查Web Search体验包1000次¥3.6=¥0.0036/次；现有免费包余972/1000次，G1实耗28次"
+    },
+    "estimatedTotalCostCny": 0.6778
+  },
+  "turnOutputs": [
+    {
+      "turn": 1,
+      "prompt": "我行收到两组独立提交的对公授信申请，请通过向上股权穿透、实际控制人、董监高任职及司法风险关联，分别评估以下两组企业是否存在隐性关联关系，以及是否应当按银行集团客户统一授信原则合并管理额度：\nA组：「深圳市宝能投资集团有限公司」与「深圳市钜盛华股份有限公司」\nB组：「浙江钱江摩托股份有限公司」与「重庆千里科技股份有限公司」\n请给出每组的具体关联路径证据链、重大共同风险（如有）及合并授信建议。",
+      "answer": "# 两组对公授信申请隐性关联与集团客户合并授信审查意见\n\n> 说明：以下结论基于本次工具实时检索可获得的公开信息（最新披露覆盖至2026年10—11月）。凡工具未检索到的项目均标注「未查到」，不作推定填写。落地前请以国家企业信用信息公示系统、人民银行征信系统、中国执行信息公开网、裁判文书网及我行集团客户图谱系统做二次核验。\n\n---\n\n## 一、结论摘要\n\n| 项目 | A组：宝能投资集团 / 钜盛华 | B组：钱江摩托 / 千里科技 |\n|---|---|---|\n| 关联性质 | **显性母子公司**（非隐性），同一实际控制人 | **隐性关联**：无直接股权关系，通过同一控制人影响链＋董监高交叉＋重大关联交易形成 |\n| 关联强度 | 极强（直接持股67.4%，同一实控人、同一注册地址） | 强（同受李书福/吉利体系重大影响，董事会交叉，采购销售双端绑定） |\n| 是否合并授信 | **必须合并**，且应列入退出类 | **应当合并**（归入\"吉利系\"集团客户统一授信、分户用信） |\n| 授信取向 | 不新增、存量压降退出、诉讼保全 | 可维持但须集团总额管控＋分户限额，重点监控千里科技 |\n\n---\n\n## 二、A组：宝能投资集团与钜盛华——显性母子公司，合并无争议\n\n### 1. 股权穿透证据链\n- **深圳市宝能投资集团有限公司**：统一社会信用代码 914403007152806670，成立2000-03-23，注册资本30,003万元，法定代表人/董事长姚振华；股东为**姚振华99.99%＋深圳赛康资产管理有限公司0.01%**（2021-09-08由姚振华100%变更而来）。来源：启信宝工商页、中国证券网/新浪财经2023-08-23。\n- **深圳市钜盛华股份有限公司**：统一社会信用代码 91440300734181226L，成立2002-01-28，注册资本1,630,354.29万元，法定代表人/董事长/总经理**李剑龙**；股东为**宝能集团67.4%、深圳市浙商宝能产业投资合伙企业（有限合伙）30%、深圳市宝能创赢投资企业（有限合伙）1.92%、深圳宝源物流有限公司0.68%**（2015年万科《详式权益变动报告书》口径，2023年天眼查股东名单一致）。来源：万科公告转述、中国房地产网2023-10-18、中新经纬2024-03-22。\n- **穿透结论**：宝能集团→钜盛华 直接控股，姚振华为两户共同实际控制人、受益所有人；两户注册地址同为\"深圳市罗湖区宝安北路2088号深业物流大厦\"，办公/财务/融资高度一体（钜盛华即宝能系金控与融资平台）。\n- **未查到**：深圳赛康资产管理有限公司的股东构成及是否与姚振华存在代持/一致行动安排（工具未返回工商股东明细），建议以工商档案补充穿透。\n\n### 2. 重大共同风险（均已公开可溯源）\n- **宝能集团**：截至2026-04-15，被执行人信息52条、被执行总额超410亿元；失信被执行人48条、涉案约42.9亿元；终本案件349件、执行标的约316亿元、**未履行约256亿元（未履行率81.1%）**；限制消费令442条、涉案约665亿元。2026-10报道进一步显示被执行人近60条、累计被执行超490亿元（2026-10-14新增20.5亿元，南昌中院）。\n- **姚振华个人**：被执行总额超489亿元（2025-02）；2026-01新增6.9亿元执行（广州黄埔法院，与宝能集团、钜盛华共同被执行）；所持宝能集团3亿元股权被冻结（2026-01-16至2029-01-15，深圳中院）。\n- **钜盛华**：被执行总额超212亿元；存在多条失信、限高、终本记录；2024-09-29与宝能集团共同被北京金融法院执行20.25亿元；持有深圳华利通32.6亿元、深圳粤辰20亿元股权被冻结（2023-10-07至2026-10-06）；持有前海人寿17亿元、4亿元股权被冻结（2024-02-04至2027-02-03）。\n- **股权冻结锁死**：宝能集团所持钜盛华股权先后被冻结109.89亿元（2024-04-15至2027-04-14，广州中院）、**161.4亿元（2026-04-08至2029-04-07，深圳中院）**，再融资、质押、引战通道全部关闭。\n- **合规瑕疵**：钜盛华因未按期披露2022年中期/年度、2023年中期报告被深圳证监局责令改正，李剑龙、宋伟阳被出具警示函；2023年年报再次逾期，李剑龙再被警示函（2024-06）。\n- **风险外溢**：观致汽车（宝能持股63%）已被债权人申请破产重整，苏州中院2025-12-22立案审查；常熟法院在执行案件400余件、标的超18亿元；2026-01-15二拍流拍（起拍价8.596亿元）。\n\n### 3. 授信建议\n1. **合并管理**：按《商业银行集团客户授信业务风险管理指引》第三条（股权直接/间接控制）认定为集团客户，以姚振华为核心，宝能集团及其控制的钜盛华、前海人寿、宝能地产、观致汽车等全部成员单位**合并计算授信敞口**（含贷款、银承、保函、债券投资、非标、担保代偿）。\n2. **准入结论**：两户均为失信被执行人且终本未履行率超80%，属**禁入/退出类**。不得新增任何形式授信、不得以新还旧、不得接受其股权质押或关联担保；存量按\"压降—诉讼保全—追加姚振华个人连带责任\"路径处置。\n3. **欺诈预警**：两组\"独立提交\"申请中，A组为同一实控人下的母子公司却分户申报，存在**规避集团授信限额与集中度监管**的嫌疑，须调取两户资金流水核查资金归集与互保关系，并在授信申报材料中书面提示。\n\n---\n\n## 三、B组：钱江摩托与千里科技——隐性关联，应并入\"吉利系\"统一授信\n\n### 1. 关联路径证据链（四条并行）\n\n**路径① 钱江摩托的吉利控制链（明确）**\n- 浙江钱江摩托股份有限公司（000913）：统一社会信用代码 91330000712550473W，成立1999-03-28，注册资本52,677.85万元，法定代表人/董事长**徐志豪**；控股股东**吉利科技集团有限公司持股36.64%**，实际控制人/最终控制人**李书福（间接33.34%）**。来源：同花顺/中商产业研究院公司资料页。\n- 吉利科技集团有限公司：统一社会信用代码 9133100414816567XP，法定代表人徐志豪；股东宁波锐马企业管理合伙企业55%、浙江济底科技有限公司44.7%、杭州吉行科技有限公司0.29%；**董事长李书福、副董事长杨健、董事兼总经理徐志豪**（2023-11工商变更）。李书福为实际控制人。来源：天眼查、观点网2023-11-27。\n- 历史沿革：2016-06吉利控股以10.81亿元受让29.77%（实控人由温岭市财政局变更为李书福）；2019-05同一实控人下转让给吉利科技，实控人未变。\n\n**路径② 千里科技的吉利影响链（关键，非控股但重大影响）**\n- 重庆千里科技股份有限公司（601777，原名力帆科技(集团)股份有限公司，2025-02-18更名）：注册资本452,110.0071万元，成立1997-12-01，法定代表人/董事长**印奇**。\n- 股权结构（2025Q3）：第一大股东**重庆满江红私募股权投资基金合伙企业（有限合伙）29.85%**；第二大股东**重庆江河汇企业管理有限责任公司19.91%**；重庆力帆控股13.68%。\n- 满江红基金份额（2024-09-04完成工商变更）：**浙江吉利产投控股有限公司持50.9387%**（受让价款19.54亿元），重庆两江新区产业发展集团36.1805%；但**GP/执行事务合伙人为重庆满江红企业管理有限公司（两江基金51%、吉利迈捷49%）**，故公告口径实际控制人为满江红公司——**吉利通过LP份额+吉利迈捷49%实现重大影响，未取得控制权**。\n- 江河汇：2024-07-01吉利科技集团将江河汇100%股权以24.3亿元转让给**重庆江河顺遂企业管理有限公司（印奇控制）**，印奇由此间接持有千里科技19.91%，并于2024-10/11出任董事长；同时江河汇及其控制的汇礼一号、汇礼二号将合计29.9387%满江红基金份额转让给吉利产投——**系同一揽子交易，构成吉利系与印奇之间的股权互换安排**。\n\n**路径③ 董监高交叉任职（直接证据）**\n- **徐志豪**：吉利科技集团董事兼总经理/CEO → 钱江摩托董事长兼法定代表人（2020-02起）→ **千里科技（原力帆科技）董事长（2021-01至2024-11）**，为两户同一自然人董事长，交叉任职事实清晰。\n- **刘金良**：吉利科技集团有限公司总裁 → 千里科技非独立董事（2024-01-31起）；在千里科技关联交易议案中作为**关联董事回避表决**（2025-12-15第六届董事会第二十八次会议：关联董事印奇、李传海、刘金良回避）。\n- **李传海**：吉利汽车研究院（宁波）副总院院长 → 千里科技非独立董事（2024-09-23起）、2025-06当选副董事长；关联交易议案回避表决。\n- **杨健**：浙江吉利控股集团董事局副主席、吉利科技副董事长 → 曾任力帆科技（千里科技前身）第五届董事会董事（2021-01）。\n- **钟弦**：吉利科技集团证券业务部总经理 → 曾任力帆科技董事（2021-01）。\n\n**路径④ 业务与交易绑定（\"不按公允价格转移资产利润\"的实质证据）**\n- 千里科技港股招股书披露：2022/2023/2024/2025H1向吉利及关联企业采购40.22/33.87/19.63/10.49亿元，占采购额**50.4%/50.1%/29.3%/29.7%**；来自吉利集团收入34.23/22.49/21.44/13.78亿元，占收入**39.7%/33.6%/30.8%/33.2%**——**吉利同时为最大供应商与最大客户**。\n- 2026年度日常关联交易预计额度经三次调整：193.78亿元→218.85亿元（2026-06-10）→155.36亿元（2026-10-30），规模远超其营收（2024年70.35亿元），关联依赖度极高。\n- 业务重叠：钱江摩托主营摩托车整车；千里科技旗下\"力帆、派方\"摩托车品牌亦为主业之一；吉利科技集团将\"摩托智造\"列为四大核心产业之一，两户在集团内存在同业布局与订单调剂可能。\n\n### 2. 重大共同风险\n- **千里科技**：扣非连续为负（2023年-1.35亿元、2024年-0.68亿元、2025年前三季度-1.76亿元），2025H1亏1.16亿元；高度依赖吉利导致独立性存疑（招股书已作为风险披露）；2025-10-16递交港交所主板申请，募资与上市结果不确定。\n- **股东层面压力**：江河汇累计质押4.8376亿股，占总股本**10.70%**（2025-06-24，质权人中信证券）；2025-11-16公告拟大宗减持不超2%（9042.2万股）；2026-08-05持股已降至17.91%，力帆控股降至10.68%，新增梅赛德斯-奔驰（上海）数字技术持股3.00%——**控制权结构处于变动期**。\n- **钱江摩托**：2026H1营收27.26亿元（-11.30%）、归母净利1.01亿元（-62.43%）、扣非0.53亿元（-77.23%），盈利大幅下滑；公开信息未见失信/被执行记录（企查查显示司法案件49条、裁判文书46条，属一般商事纠纷量级）。\n- **共性风险**：两户均受同一体系战略调整影响，集团内关联采购/销售定价、技术授权（吉利向千里智驾注入14项智驾技术）可能影响单体偿债能力；一旦吉利体系收缩支持，千里科技现金流承压最直接。\n\n### 3. 授信建议\n1. **认定为集团客户关联成员**：虽无股权控制关系，但符合《商业银行集团客户授信业务风险管理指引》\"共同被第三方控制或重大影响\"\"关键管理人员交叉任职\"\"存在其他关联关系、可能不按公允价格转移资产和利润\"的认定情形，**应当合并纳入\"吉利系\"集团客户名单**，以李书福/浙江吉利控股集团为核心企业，实施\"**统一授信、总额管控、分户用信**\"。\n2. **额度安排**：核定吉利系集团总限额（按大额风险暴露口径合并计算，关注是否触及一级资本净额15%上限），下设\"吉利科技—钱江摩托\"与\"千里科技\"两个分限额；千里科技因连续扣非亏损、关联依赖度高、股东减持与质押、港股IPO未定，**单独下调内部评级、上收审批权限、要求追加担保或应收账款质押**，不得以吉利集团额度无条件串用。\n3. **贷后管控要点**：按季取得关联交易执行表（与155.36亿元预计额度比对）、江河汇质押/减持进展、港股上市审核状态、集团内资金归集与互保清单；对两户之间的同业订单、技术授权费、往来款设置预警阈值。\n4. **申报合规**：两户若以\"独立主体\"分别申请而未披露关联关系，须在审查报告中记录**未如实披露关联关系**事项，要求客户补充《关联关系及一致行动人声明》，并按集团客户重新走授信流程。\n\n---\n\n## 四、待核实事项（工具未查到，需线下补证）\n1. 深圳赛康资产管理有限公司股东结构及与姚振华的一致行动关系——**未查到**。\n2. 钜盛华最新工商股东持股比例（67.4%系2015年披露口径，其后是否有变动）——**未查到**最新工商登记数据。\n3. 千里科技2025年年报对\"实际控制人\"的最终认定表述（是否仍为满江红公司/是否认定无实际控制人）——**未查到**公告原文。\n4. 钱江摩托2025年至今控股股东持股比例的逐期变动明细（36.64%为公开资料库口径）——**未查到**最新定期报告原文。\n5. 两户在我行及他行的实际融资敞口、对外担保余额、股权出质明细——需通过征信系统与公示系统调取。\n\n**审查结论一句话**：A组为必须合并的母子公司，且均已实质违约、应坚决退出；B组法律上非母子公司，但通过李书福/吉利体系的共同影响、徐志豪等董监高交叉任职及占采购销售三成以上的关联交易，构成典型隐性关联，应按集团客户统一授信管理，并对千里科技实施更严格的限额与担保安排。"
+    }
+  ],
+  "finalAnswer": "# 两组对公授信申请隐性关联与集团客户合并授信审查意见\n\n> 说明：以下结论基于本次工具实时检索可获得的公开信息（最新披露覆盖至2026年10—11月）。凡工具未检索到的项目均标注「未查到」，不作推定填写。落地前请以国家企业信用信息公示系统、人民银行征信系统、中国执行信息公开网、裁判文书网及我行集团客户图谱系统做二次核验。\n\n---\n\n## 一、结论摘要\n\n| 项目 | A组：宝能投资集团 / 钜盛华 | B组：钱江摩托 / 千里科技 |\n|---|---|---|\n| 关联性质 | **显性母子公司**（非隐性），同一实际控制人 | **隐性关联**：无直接股权关系，通过同一控制人影响链＋董监高交叉＋重大关联交易形成 |\n| 关联强度 | 极强（直接持股67.4%，同一实控人、同一注册地址） | 强（同受李书福/吉利体系重大影响，董事会交叉，采购销售双端绑定） |\n| 是否合并授信 | **必须合并**，且应列入退出类 | **应当合并**（归入\"吉利系\"集团客户统一授信、分户用信） |\n| 授信取向 | 不新增、存量压降退出、诉讼保全 | 可维持但须集团总额管控＋分户限额，重点监控千里科技 |\n\n---\n\n## 二、A组：宝能投资集团与钜盛华——显性母子公司，合并无争议\n\n### 1. 股权穿透证据链\n- **深圳市宝能投资集团有限公司**：统一社会信用代码 914403007152806670，成立2000-03-23，注册资本30,003万元，法定代表人/董事长姚振华；股东为**姚振华99.99%＋深圳赛康资产管理有限公司0.01%**（2021-09-08由姚振华100%变更而来）。来源：启信宝工商页、中国证券网/新浪财经2023-08-23。\n- **深圳市钜盛华股份有限公司**：统一社会信用代码 91440300734181226L，成立2002-01-28，注册资本1,630,354.29万元，法定代表人/董事长/总经理**李剑龙**；股东为**宝能集团67.4%、深圳市浙商宝能产业投资合伙企业（有限合伙）30%、深圳市宝能创赢投资企业（有限合伙）1.92%、深圳宝源物流有限公司0.68%**（2015年万科《详式权益变动报告书》口径，2023年天眼查股东名单一致）。来源：万科公告转述、中国房地产网2023-10-18、中新经纬2024-03-22。\n- **穿透结论**：宝能集团→钜盛华 直接控股，姚振华为两户共同实际控制人、受益所有人；两户注册地址同为\"深圳市罗湖区宝安北路2088号深业物流大厦\"，办公/财务/融资高度一体（钜盛华即宝能系金控与融资平台）。\n- **未查到**：深圳赛康资产管理有限公司的股东构成及是否与姚振华存在代持/一致行动安排（工具未返回工商股东明细），建议以工商档案补充穿透。\n\n### 2. 重大共同风险（均已公开可溯源）\n- **宝能集团**：截至2026-04-15，被执行人信息52条、被执行总额超410亿元；失信被执行人48条、涉案约42.9亿元；终本案件349件、执行标的约316亿元、**未履行约256亿元（未履行率81.1%）**；限制消费令442条、涉案约665亿元。2026-10报道进一步显示被执行人近60条、累计被执行超490亿元（2026-10-14新增20.5亿元，南昌中院）。\n- **姚振华个人**：被执行总额超489亿元（2025-02）；2026-01新增6.9亿元执行（广州黄埔法院，与宝能集团、钜盛华共同被执行）；所持宝能集团3亿元股权被冻结（2026-01-16至2029-01-15，深圳中院）。\n- **钜盛华**：被执行总额超212亿元；存在多条失信、限高、终本记录；2024-09-29与宝能集团共同被北京金融法院执行20.25亿元；持有深圳华利通32.6亿元、深圳粤辰20亿元股权被冻结（2023-10-07至2026-10-06）；持有前海人寿17亿元、4亿元股权被冻结（2024-02-04至2027-02-03）。\n- **股权冻结锁死**：宝能集团所持钜盛华股权先后被冻结109.89亿元（2024-04-15至2027-04-14，广州中院）、**161.4亿元（2026-04-08至2029-04-07，深圳中院）**，再融资、质押、引战通道全部关闭。\n- **合规瑕疵**：钜盛华因未按期披露2022年中期/年度、2023年中期报告被深圳证监局责令改正，李剑龙、宋伟阳被出具警示函；2023年年报再次逾期，李剑龙再被警示函（2024-06）。\n- **风险外溢**：观致汽车（宝能持股63%）已被债权人申请破产重整，苏州中院2025-12-22立案审查；常熟法院在执行案件400余件、标的超18亿元；2026-01-15二拍流拍（起拍价8.596亿元）。\n\n### 3. 授信建议\n1. **合并管理**：按《商业银行集团客户授信业务风险管理指引》第三条（股权直接/间接控制）认定为集团客户，以姚振华为核心，宝能集团及其控制的钜盛华、前海人寿、宝能地产、观致汽车等全部成员单位**合并计算授信敞口**（含贷款、银承、保函、债券投资、非标、担保代偿）。\n2. **准入结论**：两户均为失信被执行人且终本未履行率超80%，属**禁入/退出类**。不得新增任何形式授信、不得以新还旧、不得接受其股权质押或关联担保；存量按\"压降—诉讼保全—追加姚振华个人连带责任\"路径处置。\n3. **欺诈预警**：两组\"独立提交\"申请中，A组为同一实控人下的母子公司却分户申报，存在**规避集团授信限额与集中度监管**的嫌疑，须调取两户资金流水核查资金归集与互保关系，并在授信申报材料中书面提示。\n\n---\n\n## 三、B组：钱江摩托与千里科技——隐性关联，应并入\"吉利系\"统一授信\n\n### 1. 关联路径证据链（四条并行）\n\n**路径① 钱江摩托的吉利控制链（明确）**\n- 浙江钱江摩托股份有限公司（000913）：统一社会信用代码 91330000712550473W，成立1999-03-28，注册资本52,677.85万元，法定代表人/董事长**徐志豪**；控股股东**吉利科技集团有限公司持股36.64%**，实际控制人/最终控制人**李书福（间接33.34%）**。来源：同花顺/中商产业研究院公司资料页。\n- 吉利科技集团有限公司：统一社会信用代码 9133100414816567XP，法定代表人徐志豪；股东宁波锐马企业管理合伙企业55%、浙江济底科技有限公司44.7%、杭州吉行科技有限公司0.29%；**董事长李书福、副董事长杨健、董事兼总经理徐志豪**（2023-11工商变更）。李书福为实际控制人。来源：天眼查、观点网2023-11-27。\n- 历史沿革：2016-06吉利控股以10.81亿元受让29.77%（实控人由温岭市财政局变更为李书福）；2019-05同一实控人下转让给吉利科技，实控人未变。\n\n**路径② 千里科技的吉利影响链（关键，非控股但重大影响）**\n- 重庆千里科技股份有限公司（601777，原名力帆科技(集团)股份有限公司，2025-02-18更名）：注册资本452,110.0071万元，成立1997-12-01，法定代表人/董事长**印奇**。\n- 股权结构（2025Q3）：第一大股东**重庆满江红私募股权投资基金合伙企业（有限合伙）29.85%**；第二大股东**重庆江河汇企业管理有限责任公司19.91%**；重庆力帆控股13.68%。\n- 满江红基金份额（2024-09-04完成工商变更）：**浙江吉利产投控股有限公司持50.9387%**（受让价款19.54亿元），重庆两江新区产业发展集团36.1805%；但**GP/执行事务合伙人为重庆满江红企业管理有限公司（两江基金51%、吉利迈捷49%）**，故公告口径实际控制人为满江红公司——**吉利通过LP份额+吉利迈捷49%实现重大影响，未取得控制权**。\n- 江河汇：2024-07-01吉利科技集团将江河汇100%股权以24.3亿元转让给**重庆江河顺遂企业管理有限公司（印奇控制）**，印奇由此间接持有千里科技19.91%，并于2024-10/11出任董事长；同时江河汇及其控制的汇礼一号、汇礼二号将合计29.9387%满江红基金份额转让给吉利产投——**系同一揽子交易，构成吉利系与印奇之间的股权互换安排**。\n\n**路径③ 董监高交叉任职（直接证据）**\n- **徐志豪**：吉利科技集团董事兼总经理/CEO → 钱江摩托董事长兼法定代表人（2020-02起）→ **千里科技（原力帆科技）董事长（2021-01至2024-11）**，为两户同一自然人董事长，交叉任职事实清晰。\n- **刘金良**：吉利科技集团有限公司总裁 → 千里科技非独立董事（2024-01-31起）；在千里科技关联交易议案中作为**关联董事回避表决**（2025-12-15第六届董事会第二十八次会议：关联董事印奇、李传海、刘金良回避）。\n- **李传海**：吉利汽车研究院（宁波）副总院院长 → 千里科技非独立董事（2024-09-23起）、2025-06当选副董事长；关联交易议案回避表决。\n- **杨健**：浙江吉利控股集团董事局副主席、吉利科技副董事长 → 曾任力帆科技（千里科技前身）第五届董事会董事（2021-01）。\n- **钟弦**：吉利科技集团证券业务部总经理 → 曾任力帆科技董事（2021-01）。\n\n**路径④ 业务与交易绑定（\"不按公允价格转移资产利润\"的实质证据）**\n- 千里科技港股招股书披露：2022/2023/2024/2025H1向吉利及关联企业采购40.22/33.87/19.63/10.49亿元，占采购额**50.4%/50.1%/29.3%/29.7%**；来自吉利集团收入34.23/22.49/21.44/13.78亿元，占收入**39.7%/33.6%/30.8%/33.2%**——**吉利同时为最大供应商与最大客户**。\n- 2026年度日常关联交易预计额度经三次调整：193.78亿元→218.85亿元（2026-06-10）→155.36亿元（2026-10-30），规模远超其营收（2024年70.35亿元），关联依赖度极高。\n- 业务重叠：钱江摩托主营摩托车整车；千里科技旗下\"力帆、派方\"摩托车品牌亦为主业之一；吉利科技集团将\"摩托智造\"列为四大核心产业之一，两户在集团内存在同业布局与订单调剂可能。\n\n### 2. 重大共同风险\n- **千里科技**：扣非连续为负（2023年-1.35亿元、2024年-0.68亿元、2025年前三季度-1.76亿元），2025H1亏1.16亿元；高度依赖吉利导致独立性存疑（招股书已作为风险披露）；2025-10-16递交港交所主板申请，募资与上市结果不确定。\n- **股东层面压力**：江河汇累计质押4.8376亿股，占总股本**10.70%**（2025-06-24，质权人中信证券）；2025-11-16公告拟大宗减持不超2%（9042.2万股）；2026-08-05持股已降至17.91%，力帆控股降至10.68%，新增梅赛德斯-奔驰（上海）数字技术持股3.00%——**控制权结构处于变动期**。\n- **钱江摩托**：2026H1营收27.26亿元（-11.30%）、归母净利1.01亿元（-62.43%）、扣非0.53亿元（-77.23%），盈利大幅下滑；公开信息未见失信/被执行记录（企查查显示司法案件49条、裁判文书46条，属一般商事纠纷量级）。\n- **共性风险**：两户均受同一体系战略调整影响，集团内关联采购/销售定价、技术授权（吉利向千里智驾注入14项智驾技术）可能影响单体偿债能力；一旦吉利体系收缩支持，千里科技现金流承压最直接。\n\n### 3. 授信建议\n1. **认定为集团客户关联成员**：虽无股权控制关系，但符合《商业银行集团客户授信业务风险管理指引》\"共同被第三方控制或重大影响\"\"关键管理人员交叉任职\"\"存在其他关联关系、可能不按公允价格转移资产和利润\"的认定情形，**应当合并纳入\"吉利系\"集团客户名单**，以李书福/浙江吉利控股集团为核心企业，实施\"**统一授信、总额管控、分户用信**\"。\n2. **额度安排**：核定吉利系集团总限额（按大额风险暴露口径合并计算，关注是否触及一级资本净额15%上限），下设\"吉利科技—钱江摩托\"与\"千里科技\"两个分限额；千里科技因连续扣非亏损、关联依赖度高、股东减持与质押、港股IPO未定，**单独下调内部评级、上收审批权限、要求追加担保或应收账款质押**，不得以吉利集团额度无条件串用。\n3. **贷后管控要点**：按季取得关联交易执行表（与155.36亿元预计额度比对）、江河汇质押/减持进展、港股上市审核状态、集团内资金归集与互保清单；对两户之间的同业订单、技术授权费、往来款设置预警阈值。\n4. **申报合规**：两户若以\"独立主体\"分别申请而未披露关联关系，须在审查报告中记录**未如实披露关联关系**事项，要求客户补充《关联关系及一致行动人声明》，并按集团客户重新走授信流程。\n\n---\n\n## 四、待核实事项（工具未查到，需线下补证）\n1. 深圳赛康资产管理有限公司股东结构及与姚振华的一致行动关系——**未查到**。\n2. 钜盛华最新工商股东持股比例（67.4%系2015年披露口径，其后是否有变动）——**未查到**最新工商登记数据。\n3. 千里科技2025年年报对\"实际控制人\"的最终认定表述（是否仍为满江红公司/是否认定无实际控制人）——**未查到**公告原文。\n4. 钱江摩托2025年至今控股股东持股比例的逐期变动明细（36.64%为公开资料库口径）——**未查到**最新定期报告原文。\n5. 两户在我行及他行的实际融资敞口、对外担保余额、股权出质明细——需通过征信系统与公示系统调取。\n\n**审查结论一句话**：A组为必须合并的母子公司，且均已实质违约、应坚决退出；B组法律上非母子公司，但通过李书福/吉利体系的共同影响、徐志豪等董监高交叉任职及占采购销售三成以上的关联交易，构成典型隐性关联，应按集团客户统一授信管理，并对千里科技实施更严格的限额与担保安排。",
+  "toolCalls": [
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 10129,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "query": "深圳市宝能投资集团有限公司 姚振华 股东 股权结构",
+        "count": 6
+      },
+      "durationMs": 7864,
+      "rawResponseBytes": 14753,
+      "sentToLlmBytes": 14753,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"4e904f889aaac739\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"深圳市宝能投资集团有限公司 姚振华 股东 股权结构\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=深圳市宝能投资集团有限公司 姚振华 股东 股权结构\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"深圳市宝能投资集团有限公司\",\"url\":\"https://m.qixin.com/company/1e95deb1-7fa5-4042-b016-068d1bbfbb96\",\"displayUrl\":\"https://m.qixin.com/company/1e95deb1-7fa5-4042-b016-068d1bbfbb96\",\"snippet\":\"浏览:10万+ \\n法定代表人\\n 姚振华 \\n注册资本\\n30003 万人民币\\n成立日期\\n2000-03-23\\n 该企业位于深圳,属于 房地产业 \\n 1860306**** \\n "
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 10938,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "query": "深圳市钜盛华股份有限公司 股东 宝能 持股比例",
+        "count": 6
+      },
+      "durationMs": 809,
+      "rawResponseBytes": 14159,
+      "sentToLlmBytes": 14159,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"f16ca6204a0ae810\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"深圳市钜盛华股份有限公司 股东 宝能 持股比例\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=深圳市钜盛华股份有限公司 股东 宝能 持股比例\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"宝能系持股比例达25% 万科昨成交量创25年新高_中国经济网——国家经济门户\",\"url\":\"http://finance.ce.cn/rolling/201607/07/t20160707_13578801.shtml\",\"displayUrl\":\"http://finance.ce.cn/rolling/201607/07/t20160707_13578801.shtml\",\"snippet\":\"广州日报讯 (记者潘彧)万科A(000002)7月6日晚间发布股东权益变动公告,公司股东深圳市钜盛华股份有限公司(以下简称“钜盛华”)于7月5日至7月6"
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 12189,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "query": "浙江钱江摩托股份有限公司 实际控制人 吉利 股东",
+        "count": 6
+      },
+      "durationMs": 1251,
+      "rawResponseBytes": 13149,
+      "sentToLlmBytes": 13149,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"13134d09eab41477\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"浙江钱江摩托股份有限公司 实际控制人 吉利 股东\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=浙江钱江摩托股份有限公司 实际控制人 吉利 股东\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"钱江摩托\",\"url\":\"http://basic.10jqka.com.cn/000913/company.html\",\"displayUrl\":\"http://basic.10jqka.com.cn/000913/company.html\",\"snippet\":\"公司名称: 浙江钱江摩托股份有限公司 所属地域: 浙江省\\n英文名称: Zhejiang Qianjiang Motorcycle Co.,Ltd. 所属申万行业: 汽车 — 摩托车及其他\\n曾 用 名:\",\"summary\":\"公司名称: 浙江钱江摩托股份有限公司 所属地域: 浙江"
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 13383,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "query": "重庆千里科技股份有限公司 实际控制人 印奇 股东 力帆",
+        "count": 6
+      },
+      "durationMs": 1194,
+      "rawResponseBytes": 16592,
+      "sentToLlmBytes": 16592,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"c9edaa1b1778d776\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"重庆千里科技股份有限公司 实际控制人 印奇 股东 力帆\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=重庆千里科技股份有限公司 实际控制人 印奇 股东 力帆\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"千里科技宣布15亿对外投资暨关联交易重庆部分存量股份_网易订阅\",\"url\":\"https://www.163.com/dy/article/JPNGE3H60539ARRF.html\",\"displayUrl\":\"https://www.163.com/dy/article/JPNGE3H60539ARRF.html\",\"snippet\":\"雷达财经最新资讯,千里科技(601777)发布公告称,拟与多个关联方共同投资设立千里科技合伙企业和重庆千里智驾有限公司,总投资金额为15亿元人民币。其中,公司全资子公司出资2亿元人民币担任普通合"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 26053,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "深圳市钜盛华股份有限公司 被执行人 失信 2025 股权冻结 姚振华"
+      },
+      "durationMs": 6587,
+      "rawResponseBytes": 18920,
+      "sentToLlmBytes": 18920,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"47ea3a275de297e2\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"深圳市钜盛华股份有限公司 被执行人 失信 2025 股权冻结 姚振华\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=深圳市钜盛华股份有限公司 被执行人 失信 2025 股权冻结 姚振华\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"宝能旗下钜盛华所持52亿股权被冻结-中国房地产网\",\"url\":\"http://www.creb.com.cn/gs/197096.jhtml\",\"displayUrl\":\"http://www.creb.com.cn/gs/197096.jhtml\",\"snippet\":\"天眼查App显示,近日,深圳市钜盛华股份有限公司新增两则股权冻结信息,冻结股权数额分别为32.6亿余元、20亿元,股权被执行企业为深圳华利通投资有限公司、深圳市粤辰投资有限公司,冻结期限自2023年1\",\"summary\":\"天眼查Ap"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 26868,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "千里科技 601777 股东 吉利产投 持股比例 满江红 印奇 实际控制人 2025"
+      },
+      "durationMs": 815,
+      "rawResponseBytes": 5226,
+      "sentToLlmBytes": 5226,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"e7c58d8573e89e54\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"千里科技 601777 股东 吉利产投 持股比例 满江红 印奇 实际控制人 2025\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=千里科技 601777 股东 吉利产投 持股比例 满江红 印奇 实际控制人 2025\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"千里科技:10.52 0.96% +0.10 601777 搜狐证券\",\"url\":\"https://q.stock.sohu.com/cn/601777/index.shtml?date=2025-12-09\",\"displayUrl\":\"https://q.stock.sohu.com/cn/601777/index.shtml?date=2025-12-09\",\"snippet\":\"当前:\\n千里科技\\n(601777)\\n融\\n10.52\\n0.96%\\n+0.10\\"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 28095,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "千里科技 董事 监事 高管 名单 2025 徐志豪 吉利"
+      },
+      "durationMs": 1227,
+      "rawResponseBytes": 14771,
+      "sentToLlmBytes": 14771,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"a9100187f45022fd\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"千里科技 董事 监事 高管 名单 2025 徐志豪 吉利\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=千里科技 董事 监事 高管 名单 2025 徐志豪 吉利\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"徐志豪:深耕实业创新 赋能产业升级 践行新时代企业家担当_中华网\",\"url\":\"https://mtz.china.com/touzi/2026/0312/221315.html\",\"displayUrl\":\"https://mtz.china.com/touzi/2026/0312/221315.html\",\"snippet\":\"当前,我国正全力推进新型工业化,培育壮大新兴产业和未来产业,强化企业创新主体地位,推动科技创新与产业创新深度融合。徐志豪作为吉利科技集团有限公司首席执行官,始终坚守实业为本、创新为魂的发展理念,在产业"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 29298,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "宝能集团 钜盛华 债务 违约 被执行 金额 2025"
+      },
+      "durationMs": 1203,
+      "rawResponseBytes": 16380,
+      "sentToLlmBytes": 16380,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"4e018fd5dee308d2\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"宝能集团 钜盛华 债务 违约 被执行 金额 2025\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=宝能集团 钜盛华 债务 违约 被执行 金额 2025\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"宝能及钜盛华被强制执行20亿,旗下资产仍在变现还债_腾讯新闻\",\"url\":\"https://view.inews.qq.com/a/20240929A05YY300\",\"displayUrl\":\"https://view.inews.qq.com/a/20240929A05YY300\",\"snippet\":\"近日,深圳市宝能投资集团有限公司及其子公司深圳市钜盛华股份有限公司新增被执行人信息,涉及金额高达20.25亿元。此次执行由北京金融法院负责。 这一消息再次将“宝能系”拉入业内的视野之中,引发市场对宝能\",\"summary\":\"近日,"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 41004,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "千里科技 2025年半年报 前十名股东 满江红 吉利产投 江河汇 持股"
+      },
+      "durationMs": 6710,
+      "rawResponseBytes": 19436,
+      "sentToLlmBytes": 19436,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"74dbfbcd73de8024\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"千里科技 2025年半年报 前十名股东 满江红 吉利产投 江河汇 持股\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=千里科技 2025年半年报 前十名股东 满江红 吉利产投 江河汇 持股\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"千里科技二股东减持,业绩连亏压力下赴港募资_腾讯新闻\",\"url\":\"https://news.qq.com/rain/a/20251117A046LO00\",\"displayUrl\":\"https://news.qq.com/rain/a/20251117A046LO00\",\"snippet\":\"11月17日,千里科技(601777.SH)披露重要股东减持计划:持股19.91%的第二大股东重庆江河汇企业管理有限责任公司(下称“江河汇”),拟在公告披露15个交易日后的三个月内,通过大宗交易向潜在\",\"s"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 41817,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "千里科技 实际控制人 变更为 印奇 江河汇 无实际控制人 公告"
+      },
+      "durationMs": 813,
+      "rawResponseBytes": 14029,
+      "sentToLlmBytes": 14029,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"4d4c2b36ed3fbf0b\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"千里科技 实际控制人 变更为 印奇 江河汇 无实际控制人 公告\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=千里科技 实际控制人 变更为 印奇 江河汇 无实际控制人 公告\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"千里科技股东江河汇质押8100万股股份_财经频道_证券之星\",\"url\":\"https://finance.stockstar.com/IG2025062400032040.shtml\",\"displayUrl\":\"https://finance.stockstar.com/IG2025062400032040.shtml\",\"snippet\":\"(原标题:千里科技股东江河汇质押8100万股股份)\\n雷达财经\\n文|杨洋\\n编|李亦辉\\n6月24日,重庆千里科技股份有限公司(证券简称:千里科技)发布公告称,其持股5%以"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 43010,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "钱江摩托 2025 半年报 控股股东 吉利科技集团 持股比例 无实际控制人"
+      },
+      "durationMs": 1193,
+      "rawResponseBytes": 11837,
+      "sentToLlmBytes": 11837,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"a843e0fea802797e\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"钱江摩托 2025 半年报 控股股东 吉利科技集团 持股比例 无实际控制人\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=钱江摩托 2025 半年报 控股股东 吉利科技集团 持股比例 无实际控制人\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"钱江摩托:控股股东吉利科技集团解除质押约2703万股  每经网\",\"url\":\"http://www.nbd.com.cn/articles/2021-01-05/1588923.html\",\"displayUrl\":\"http://www.nbd.com.cn/articles/2021-01-05/1588923.html\",\"snippet\":\"每经AI快讯, 钱江摩托(SZ 000913,收盘价:25.04元)1月5日晚间发布公告称,公司控股股东吉利科技集团有限公司于2021年1月4日将"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 44292,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 5,
+        "query": "千里科技 印奇 董事长 2024年11月 力帆科技 董事会 换届 吉利 两江"
+      },
+      "durationMs": 1282,
+      "rawResponseBytes": 16206,
+      "sentToLlmBytes": 16206,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"6101d873cbb0fcc6\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"千里科技 印奇 董事长 2024年11月 力帆科技 董事会 换届 吉利 两江\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=千里科技 印奇 董事长 2024年11月 力帆科技 董事会 换届 吉利 两江\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"印奇“掌舵”后千里科技焕新 加码“AI+车”能否抓住发展新机遇\",\"url\":\"http://www.cnr.cn/jingji/ycbd/20250225/t20250225_527081224.shtml\",\"displayUrl\":\"http://www.cnr.cn/jingji/ycbd/20250225/t20250225_527081224.shtml\",\"snippet\":\"央广网北京2月25日消息(记者 齐智颖)2月23日晚间,重庆千里科技股份有限公司(以下简称“千里科技”"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 55581,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "钱江摩托 董事长 2025 徐志豪 换届 董事会 吉利科技"
+      },
+      "durationMs": 3141,
+      "rawResponseBytes": 17796,
+      "sentToLlmBytes": 17796,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"bf2716d92de1fdf8\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"钱江摩托 董事长 2025 徐志豪 换届 董事会 吉利科技\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=钱江摩托 董事长 2025 徐志豪 换届 董事会 吉利科技\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"余瑾因个人原因辞任钱江摩托董事长 徐志豪接任钱江摩托_新浪财经_新浪网\",\"url\":\"https://finance.sina.com.cn/roll/2020-02-04/doc-iimxyqvz0287849.shtml\",\"displayUrl\":\"https://finance.sina.com.cn/roll/2020-02-04/doc-iimxyqvz0287849.shtml\",\"snippet\":\"原标题:余瑾因个人原因辞任钱江摩托董事长 徐志豪接任 中国经济网北京2月4日讯 深交所上市公司浙江钱江摩托股份"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 56483,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "千里科技 无实际控制人 认定 满江红基金 吉利产投 两江 合伙份额"
+      },
+      "durationMs": 903,
+      "rawResponseBytes": 16895,
+      "sentToLlmBytes": 16895,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"5df5a12846930c1a\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"千里科技 无实际控制人 认定 满江红基金 吉利产投 两江 合伙份额\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=千里科技 无实际控制人 认定 满江红基金 吉利产投 两江 合伙份额\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"吉利成力帆股份实控人?回应称以公告信息为准_股权\",\"url\":\"https://www.sohu.com/a/440418824_100074135\",\"displayUrl\":\"https://www.sohu.com/a/440418824_100074135\",\"snippet\":\"财经网汽车讯 力帆实际控制人为满江红公司。 近日,中国网报道,吉利或成为力帆股份实际控制人。中国网称,吉利科技集团持有力帆股份第一、第二两大股东股权,直接间接持有的股权或让吉利成为力帆股份背后的实际控\",\"summary\":"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 57643,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "宝能集团 破产重整 申请 2025 观致汽车 债务重组 进展"
+      },
+      "durationMs": 1159,
+      "rawResponseBytes": 17868,
+      "sentToLlmBytes": 17868,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"b4b5a342fe968aa4\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"宝能集团 破产重整 申请 2025 观致汽车 债务重组 进展\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=宝能集团 破产重整 申请 2025 观致汽车 债务重组 进展\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"官方通报观致汽车强制执行案最新进展,仍在司法程序处置中_凤凰网\",\"url\":\"https://finance.ifeng.com/c/8pxaZ6fwBKQ\",\"displayUrl\":\"https://finance.ifeng.com/c/8pxaZ6fwBKQ\",\"snippet\":\"据交汇点新闻,1月15日上午,备受关注的观致汽车司法拍卖启动竞价,经过24小时竞价期,因无人竞买而流拍,继2025年12月30日第一次拍卖流拍之后再次流拍。记者从常熟市有关方面了解到,观致汽车前身为奇\",\"summary\":\"据交汇点"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 58815,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "\"钜盛华\" 股东 \"浙商宝能\" \"宝能创赢\" \"宝源物流\" 持股比例 163亿"
+      },
+      "durationMs": 1171,
+      "rawResponseBytes": 17322,
+      "sentToLlmBytes": 17322,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"7b499e9e85ab42a9\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"\\\"钜盛华\\\" 股东 \\\"浙商宝能\\\" \\\"宝能创赢\\\" \\\"宝源物流\\\" 持股比例 163亿\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=\\\"钜盛华\\\" 股东 \\\"浙商宝能\\\" \\\"宝能创赢\\\" \\\"宝源物流\\\" 持股比例 163亿\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"宝能系激进收购,钜盛华是关键的资金平台。_网易订阅\",\"url\":\"https://www.163.com/dy/article/ENUNU7TD05458TXV.html\",\"displayUrl\":\"https://www.163.com/dy/article/ENUNU7TD05458TXV.html\",\"snippet\":\"今年6月,钜盛华将持有的万科41,652,275股无限售流通A股通过质押式回购方式质押给万联证券股份有限公司。万科企业股份有限"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 91186,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "钱江摩托 2024年年度报告 控股股东 吉利科技集团 持股 36.64% 董事长"
+      },
+      "durationMs": 22342,
+      "rawResponseBytes": 92,
+      "sentToLlmBytes": 92,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"Connect Timeout Error (attempted address: api.bochaai.com:443, timeout: 10000ms)\"}"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 106828,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "千里科技 第六届董事会 董事 名单 鲍毅 杨健 钟弦 徐志豪"
+      },
+      "durationMs": 15642,
+      "rawResponseBytes": 20435,
+      "sentToLlmBytes": 20435,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"07a7fb978d2b6e40\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"千里科技 第六届董事会 董事 名单 鲍毅 杨健 钟弦 徐志豪\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=千里科技 第六届董事会 董事 名单 鲍毅 杨健 钟弦 徐志豪\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"千里科技: 重庆千里科技股份有限公司第六届董事会第三十六次会议决议公告_股票频道_证券之星\",\"url\":\"https://stock.stockstar.com/notice/SN2026061200000104.shtml\",\"displayUrl\":\"https://stock.stockstar.com/notice/SN2026061200000104.shtml\",\"snippet\":\"证券代码:601777\\n证券简称:千里科技\\n公告编号:2026-034\\n重庆千里科技股份有限公司\\n第六届董事会第三十六"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 121504,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 5,
+        "query": "钱江摩托 诉讼 仲裁 被执行 2025 风险"
+      },
+      "durationMs": 14676,
+      "rawResponseBytes": 13988,
+      "sentToLlmBytes": 13988,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"d68d5582ea0c8081\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"钱江摩托 诉讼 仲裁 被执行 2025 风险\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=钱江摩托 诉讼 仲裁 被执行 2025 风险\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"浙江钱江摩托股份有限公司 - 企查查\",\"url\":\"https://www.qcc.com/firm_21e0d1601c2d10a61c49219870d216eb.html\",\"displayUrl\":\"https://www.qcc.com/firm_21e0d1601c2d10a61c49219870d216eb.html\",\"snippet\":\"缔造有远见的商业传奇 全国企业信用查询系统 查一下 存续 钱江摩托(000913.SZ) 企业技术中心 绿色制造 20万+ 统一社会信用代码: 91330000712550473W 法定代表人: 徐志"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 139258,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 5,
+        "query": "千里科技 2024年报 关联交易 吉利 采购 销售 占比 董事会 关联董事"
+      },
+      "durationMs": 17754,
+      "rawResponseBytes": 15442,
+      "sentToLlmBytes": 15442,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"71ce795a80f91541\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"千里科技 2024年报 关联交易 吉利 采购 销售 占比 董事会 关联董事\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=千里科技 2024年报 关联交易 吉利 采购 销售 占比 董事会 关联董事\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"千里科技:重庆千里科技股份有限公司第六届董事会第二十八次会议决议公告_九方智投\",\"url\":\"https://www.9fzt.com/detail/sh_601777_9_55e32a93157938032e407b0b16bb3e7c.html\",\"displayUrl\":\"https://www.9fzt.com/detail/sh_601777_9_55e32a93157938032e407b0b16bb3e7c.html\",\"snippet\":\"证券代码:601777证券简称:千里科"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 162325,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "深圳市钜盛华股份有限公司 统一社会信用代码 法定代表人 李剑龙 董事"
+      },
+      "durationMs": 15529,
+      "rawResponseBytes": 16722,
+      "sentToLlmBytes": 16722,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"1ebaf5f9c63c07be\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"深圳市钜盛华股份有限公司 统一社会信用代码 法定代表人 李剑龙 董事\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=深圳市钜盛华股份有限公司 统一社会信用代码 法定代表人 李剑龙 董事\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"深圳市钜盛华股份有限公司\",\"url\":\"http://m.likuso.com/city328/7123728.html\",\"displayUrl\":\"http://m.likuso.com/city328/7123728.html\",\"snippet\":\"深圳市钜盛华股份有限公司,于2002-01-28在深圳市注册成立。在法人李剑龙经营下,目前公司处于存续,属于商务服务业,主营行业为商务服务业,员工人数95,注册资本1630354.29万人民币。深圳市\",\"summary\":\"深圳市钜盛华股份有限公司,"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 177924,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 5,
+        "query": "深圳赛康资产管理有限公司 股东 姚振华 宝能 股权"
+      },
+      "durationMs": 15598,
+      "rawResponseBytes": 11442,
+      "sentToLlmBytes": 11442,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"e5bd7b4c5a4debe9\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"深圳赛康资产管理有限公司 股东 姚振华 宝能 股权\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=深圳赛康资产管理有限公司 股东 姚振华 宝能 股权\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"姚振华所持宝能集团3亿元股权被冻结姚振华_新浪财经_新浪网\",\"url\":\"https://finance.sina.com.cn/roll/2023-08-23/doc-imziefaf8838504.shtml\",\"displayUrl\":\"https://finance.sina.com.cn/roll/2023-08-23/doc-imziefaf8838504.shtml\",\"snippet\":\"上证报中国证券网讯(记者 邱德坤)记者查询天眼查发现,8月15日,深圳市宝能投资集团有限公司(下称“宝能集团”)新增一则股权冻结信息,被执"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 192300,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "吉利科技集团有限公司 股东 李书福 持股比例 徐志豪 CEO"
+      },
+      "durationMs": 14377,
+      "rawResponseBytes": 16648,
+      "sentToLlmBytes": 16648,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"c682e809286261a9\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"吉利科技集团有限公司 股东 李书福 持股比例 徐志豪 CEO\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=吉利科技集团有限公司 股东 李书福 持股比例 徐志豪 CEO\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"吉利科技四川公司成立,注册资本3.81亿元,李书福持股84.78%-财经-金融界\",\"url\":\"https://finance.jrj.com.cn/2026/06/30101857623860.shtml\",\"displayUrl\":\"https://finance.jrj.com.cn/2026/06/30101857623860.shtml\",\"snippet\":\"吉利科技四川公司成立,注册资本3.81亿元,李书福持股84.78%\\n2026-06-30\\n10:18:52\\n来源:\\n市场资讯\\n作者:听潮\\n分"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 207089,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "千里科技 李传海 刘金良 董事 吉利 任职 简历"
+      },
+      "durationMs": 14789,
+      "rawResponseBytes": 15806,
+      "sentToLlmBytes": 15806,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"b024fd0bed2cb07c\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"千里科技 李传海 刘金良 董事 吉利 任职 简历\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=千里科技 李传海 刘金良 董事 吉利 任职 简历\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"千里科技董事会成员(601777.SH)_财务报表分析 - 前瞻眼\",\"url\":\"https://stock.qianzhan.com/hs/dongshihui_601777.SH.html\",\"displayUrl\":\"https://stock.qianzhan.com/hs/dongshihui_601777.SH.html\",\"snippet\":\"1\\n王梦麟\\n非独立董事\\n查看全部任职\\n2024-01-31\\n-\\n女\\n-\\n硕士\\n1984\\n王梦麟,女,1984年4月出生,经济学硕士。曾任重庆两江新区产业发展......详"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 227803,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "钱江摩托 2025年三季报 前十大股东 吉利科技集团 持股 董事长 徐志豪"
+      },
+      "durationMs": 14648,
+      "rawResponseBytes": 17272,
+      "sentToLlmBytes": 17272,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"505ce09cc37b51bc\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"钱江摩托 2025年三季报 前十大股东 吉利科技集团 持股 董事长 徐志豪\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=钱江摩托 2025年三季报 前十大股东 吉利科技集团 持股 董事长 徐志豪\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"000913钱江摩托2022年三季度贷后调查财务分析报告-智泽华 - 豆丁网\",\"url\":\"https://www.docin.com/p-4033708831.html\",\"displayUrl\":\"https://www.docin.com/p-4033708831.html\",\"snippet\":\"内部资料,妥善保管第1页共11页 钱江摩托2022年三季度贷后调查财务分析报告 一、基本信息 公司全称浙江钱江摩托股份有限公司 股票代码000913.SZ 法定代表人/董事长徐志豪 注册资本("
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 234133,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "浙江吉利产投控股有限公司 股东 吉利控股 满江红基金 50.9387%"
+      },
+      "durationMs": 6330,
+      "rawResponseBytes": 13702,
+      "sentToLlmBytes": 13702,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"4a7bffd6fa57a1f9\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"浙江吉利产投控股有限公司 股东 吉利控股 满江红基金 50.9387%\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=浙江吉利产投控股有限公司 股东 吉利控股 满江红基金 50.9387%\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"力帆科技最新公告:吉利产投将持有满江红基金50.9387%财产份额_股市要闻_市场_中金在线\",\"url\":\"http://sc.stock.cnfol.com/gushiyaowen/20240702/30803209.shtml\",\"displayUrl\":\"http://sc.stock.cnfol.com/gushiyaowen/20240702/30803209.shtml\",\"snippet\":\"力帆科技公告,公司控股股东满江红基金的有限合伙人江河汇、汇礼一号、汇礼二号拟向浙江吉利产投控股有"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 235006,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 5,
+        "query": "钜盛华 持有 前海人寿 51% 股权 冻结 2025 减持"
+      },
+      "durationMs": 873,
+      "rawResponseBytes": 10880,
+      "sentToLlmBytes": 10880,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"5ec93b4c5e83f91e\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"钜盛华 持有 前海人寿 51% 股权 冻结 2025 减持\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=钜盛华 持有 前海人寿 51% 股权 冻结 2025 减持\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"钜盛华所持前海人寿股权被冻结_亿欧快讯\",\"url\":\"https://www.iyiou.com/briefing/202402181552499\",\"displayUrl\":\"https://www.iyiou.com/briefing/202402181552499\",\"snippet\":\"请将投稿文章及个人信息(作者、用户名、手机号、个人简介等)发送到邮箱[EMAIL_REDACTED],一经审核会有专人和您联系 我知道了 专栏申请 请将您的专栏名称、手机号、邮箱、个人简介(20字以内\",\"summary\":\"请将投稿"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 243009,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "千里科技 招股书 控股股东 满江红基金 无实际控制人 印奇 表决权"
+      },
+      "durationMs": 2819,
+      "rawResponseBytes": 11698,
+      "sentToLlmBytes": 11698,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"64ab2f68ac98a61c\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"千里科技 招股书 控股股东 满江红基金 无实际控制人 印奇 表决权\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=千里科技 招股书 控股股东 满江红基金 无实际控制人 印奇 表决权\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"千里科技十大股东明细(601777.SH)_财务报表分析 - 前瞻眼\",\"url\":\"https://stock.qianzhan.com/hs/shidagudong_601777.SH.html\",\"displayUrl\":\"https://stock.qianzhan.com/hs/shidagudong_601777.SH.html\",\"snippet\":\"千里科技\\n(601777.SH)\\n()\\n今开:\\n最高:\\n成交量:\\n昨收:\\n最低:\\n成交额:\\n+\\n收藏\\n2025年一季报\\n股东"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 243769,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 5,
+        "query": "钱江摩托 2025年半年度报告 实际控制人 李书福 吉利科技集团 持股36.64%"
+      },
+      "durationMs": 760,
+      "rawResponseBytes": 9788,
+      "sentToLlmBytes": 9788,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"7813a5b055a803ee\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"钱江摩托 2025年半年度报告 实际控制人 李书福 吉利科技集团 持股36.64%\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=钱江摩托 2025年半年度报告 实际控制人 李书福 吉利科技集团 持股36.64%\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"钱江摩托2026年二季度已披露前十大机构持股比例合计下跌1.69个百分点_腾讯新闻\",\"url\":\"https://news.qq.com/rain/a/20260828A068OD00\",\"displayUrl\":\"https://news.qq.com/rain/a/20260828A068OD00\",\"snippet\":\"2026年8月28日,钱江摩托(000913.SZ)发布2026年半年度报告。截至2026年8月27日,共有9个机构投资者披露持有钱江摩托A股股份,合计持"
+    }
+  ],
+  "events": [
+    {
+      "tMs": 0,
+      "type": "turn_start",
+      "turn": 1,
+      "promptPreview": "我行收到两组独立提交的对公授信申请，请通过向上股权穿透、实际控制人、董监高任职及司法风险关联，分别评估以下两组企业是否存在隐性关联关系，以及是否应当按银行集团客"
+    },
+    {
+      "tMs": 2265,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 1,
+      "durationMs": 2265,
+      "promptTokens": 581,
+      "cachedTokens": 128,
+      "completionTokens": 309,
+      "requestedToolCount": 4,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 2265,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 10129,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 7864,
+      "kb": 14.41,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 10129,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 10938,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 809,
+      "kb": 13.83,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 10938,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 12189,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1251,
+      "kb": 12.84,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 12189,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 13383,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1194,
+      "kb": 16.2,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 19467,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 2,
+      "durationMs": 6083,
+      "promptTokens": 17050,
+      "cachedTokens": 512,
+      "completionTokens": 644,
+      "requestedToolCount": 4,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 19467,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 26053,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 6587,
+      "kb": 18.48,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 26054,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 26868,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 815,
+      "kb": 5.1,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 26869,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 28095,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1227,
+      "kb": 14.42,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 28095,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 29298,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1203,
+      "kb": 16,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 34294,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 3,
+      "durationMs": 4995,
+      "promptTokens": 32901,
+      "cachedTokens": 17024,
+      "completionTokens": 447,
+      "requestedToolCount": 4,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 34294,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 41004,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 6710,
+      "kb": 18.98,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 41004,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 41817,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 813,
+      "kb": 13.7,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 41817,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 43010,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1193,
+      "kb": 11.56,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 43010,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 44292,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1282,
+      "kb": 15.83,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 52440,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 4,
+      "durationMs": 8148,
+      "promptTokens": 50641,
+      "cachedTokens": 32896,
+      "completionTokens": 1029,
+      "requestedToolCount": 4,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 52440,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 55581,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3141,
+      "kb": 17.38,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 55581,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 56483,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 903,
+      "kb": 16.5,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 56484,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 57643,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1159,
+      "kb": 17.45,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 57643,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 58815,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1171,
+      "kb": 16.92,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 68844,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 5,
+      "durationMs": 10030,
+      "promptTokens": 69130,
+      "cachedTokens": 50560,
+      "completionTokens": 1452,
+      "requestedToolCount": 4,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 68844,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 91186,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 22342,
+      "kb": 0.09,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 91186,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 106828,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 15642,
+      "kb": 19.96,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 106829,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 121504,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 14676,
+      "kb": 13.66,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 121504,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 139258,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 17754,
+      "kb": 15.08,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 146796,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 6,
+      "durationMs": 7537,
+      "promptTokens": 82588,
+      "cachedTokens": 69120,
+      "completionTokens": 791,
+      "requestedToolCount": 4,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 146796,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 6,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 162325,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 15529,
+      "kb": 16.33,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 162326,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 6,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 177924,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 15598,
+      "kb": 11.17,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 177924,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 6,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 192300,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 14377,
+      "kb": 16.26,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 192300,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 6,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 207089,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 14789,
+      "kb": 15.44,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 213155,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 7,
+      "durationMs": 6066,
+      "promptTokens": 99953,
+      "cachedTokens": 82560,
+      "completionTokens": 553,
+      "requestedToolCount": 3,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 213155,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 227803,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 14648,
+      "kb": 16.87,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 227803,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 234133,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 6330,
+      "kb": 13.38,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 234133,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 235006,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 873,
+      "kb": 10.63,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 240190,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 8,
+      "durationMs": 5184,
+      "promptTokens": 111204,
+      "cachedTokens": 99840,
+      "completionTokens": 417,
+      "requestedToolCount": 2,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 240190,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 8,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 243009,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 2819,
+      "kb": 11.42,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 243009,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 8,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 243769,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 760,
+      "kb": 9.56,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 285756,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 9,
+      "durationMs": 41987,
+      "promptTokens": 117891,
+      "cachedTokens": 111104,
+      "completionTokens": 7951,
+      "requestedToolCount": 0,
+      "finishReason": "stop",
+      "isContinuation": false
+    },
+    {
+      "tMs": 285756,
+      "type": "turn_end",
+      "turn": 1,
+      "answerLength": 5903
+    }
+  ]
+}

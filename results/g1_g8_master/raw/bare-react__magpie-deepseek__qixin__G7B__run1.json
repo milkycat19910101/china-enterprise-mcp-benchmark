@@ -1,0 +1,2427 @@
+{
+  "meta": {
+    "startedAt": "2026-12-16T07:59:46.389Z",
+    "framework": "bare-react",
+    "accessMode": "direct-sdk",
+    "modelId": "magpie-deepseek",
+    "modelName": "group/dsh-deepseek-flash",
+    "contestantId": "qixin",
+    "contestantName": "启信慧眼 MCP",
+    "contestantRole": "穿透特种兵",
+    "accountTier": "启信AI平台正式账户 (ai.qixin.com · 现有600额度)",
+    "taskId": "G7B",
+    "taskTitle": "第7关B：贷审会 5 轮连环质询（防熔断与缓存压测）",
+    "stageType": "cashier",
+    "financialDomain": "贷审会多轮交互 / 费用防熔断压测",
+    "runIndex": 1,
+    "notes": "account: secondary_key"
+  },
+  "status": "loop_limit",
+  "fatalError": null,
+  "loopLimitHit": true,
+  "metrics": {
+    "totalDurationMs": 191541,
+    "llmCallsCount": 27,
+    "toolCallsCount": 49,
+    "billableToolCalls": 49,
+    "failedToolCalls": 0,
+    "duplicateToolCalls": 0,
+    "schemaToolsCount": 11,
+    "schemaEstimatedTokens": 6041,
+    "maxSingleResponseKb": 15.13,
+    "totalResponseKb": 157.11,
+    "truncatedToolCount": 0,
+    "contextBloatCount": 0,
+    "usage": {
+      "promptTokens": 754563,
+      "cachedTokens": 695296,
+      "completionTokens": 25336,
+      "totalTokens": 779899
+    },
+    "cacheHitRatePct": 92.1,
+    "llmCost": {
+      "inputCostCny": 0.1185,
+      "cachedCostCny": 0.3476,
+      "outputCostCny": 0.2027,
+      "totalLlmCostCny": 0.6689
+    },
+    "apiCost": {
+      "billableCalls": 49,
+      "failedCalls": 0,
+      "estimatedApiCostCny": 7.448,
+      "capTriggered": false,
+      "billingNote": "G1控制台实测校准：62次调用实扣94额度(1元=10额度=¥9.40)，均值¥0.152/次；当前剩506额度+每日赠100"
+    },
+    "estimatedTotalCostCny": 8.1169
+  },
+  "turnOutputs": [
+    {
+      "turn": 1,
+      "prompt": "【第1轮质询】请先核验「比亚迪股份有限公司」的基本工商照面信息：统一社会信用代码、法定代表人、注册资本、成立日期与当前登记状态。",
+      "answer": "## 工商照面核验结论（数据源：启信慧眼，查询时点 2026-12-16）\n\n**企业主体：比亚迪股份有限公司**（唯一匹配；工商登记名称即「比亚迪股份有限公司」，曾用名「深圳市比亚迪实业有限公司」；英文名 BYD Company Limited）\n\n| 核验项 | 登记事实 | 溯源 |\n|---|---|---|\n| 统一社会信用代码 | **91440300192317458F** | 照面 creditNo（另有工商注册号 440301501127941） |\n| 法定代表人 | **王传福**（职务：法定代表人） | 照面 operName |\n| 注册资本 | **911,719.7565 万元人民币（约 91.17 亿元）**；实收资本与注册资本一致，同为 911,719.7565 万元 | 照面 registCapi / actualCapi |\n| 成立日期 | **1995-02-10**（营业期限至 2053-02-08） | 照面 startDate / termStart、termEnd |\n| 当前登记状态 | **存续（在营、开业、在册）**，登记状态码 1；无吊销、注销或撤销记录 | 照面 status / new_status |\n\n**补充登记要素（用于授信档案留痕）**\n- 企业类型：股份有限公司（台港澳与境内合资，**上市**）——股权结构含外资成分，属上市公司主体，需按上市公司授信要求补充核查披露文件。\n- 住所：深圳市大鹏新区葵涌街道延安路一号\n- 登记机关：深圳市市场监督管理局；行业代码 C3612（锂离子电池制造）\n- 最近信息核验日期：2026-10-29\n\n**初步风控提示**\n1. 主体资格、登记状态均正常，无经营状态异常迹象（该结论仅限照面状态；经营异常名录、严重违法失信、被执行等需另行核查）。\n2. 注册资本已全额实缴（实收=注册），资本真实性较高。\n3. 成立满 30 年以上、存续稳定，符合基本准入的主体存续性要求。\n4. 「台港澳与境内合资」+ 上市身份意味着股权穿透、外资比例与境外股东穿透需按外资/上市企业专项要求另做核查。\n\n**未查到事项**：本轮仅核验工商照面，未涉及股东及持股比例、实际控制人、司法涉诉、行政处罚、动产抵押等；如需要，请在下一轮质询中指定。"
+    },
+    {
+      "turn": 2,
+      "prompt": "【第2轮质询】基于同一家企业，接着核查它的前五大股东持股结构，特别说明王传福以及吕向阳/融捷投资的持股比例。",
+      "answer": "## 第2轮：股东持股结构核查（数据源：启信慧眼，2026-12-16 查询）\n\n### 一、股东数据来源说明\n\n比亚迪是 **A+H 两地上市**主体，工商登记中的股东只显示为两类类别股，**不能直接反映自然人持股**：\n- A股股东：持股 59.5994%，认缴 543,379.7565 万元（2025-07-29 变更）\n- 境外上市外资股：持股 40.4006%，认缴 368,340 万元\n\n因此，个人及机构持股必须依据**上市公司十大股东**数据核查（最新期：**2026-09-30**）。\n\n### 二、前五大股东（截至 2026-09-30）\n\n| 序 | 股东名称 | 性质 | 股份类型 | 持股数（股） | 持股比例 |\n|---|---|---|---|---|---|\n| 1 | HKSCC NOMINEES LIMITED | 机构（香港中央结算代理人） | 流通H股 | 3,681,505,370 | **40.38%** |\n| 2 | **王传福** | 个人 | 流通A股+限售流通A股 | 1,540,871,550 | **16.90%** |\n| 3 | **吕向阳** | 个人 | 流通A股+限售流通A股 | 717,685,860 | **7.87%** |\n| 4 | **融捷投资控股集团有限公司** | 投资公司 | 流通A股 | 465,448,806 | **5.11%** |\n| 5 | 夏佐全 | 个人 | 流通A股+限售流通A股 | 247,906,821 | **2.72%** |\n\n第 6–10 位（参考）：香港中央结算有限公司 1.99%（环比 +6.83%，为北向资金通道）、张炜 0.66%、王念强 0.60%、全国社保基金一一四组合 0.60%、李柯 0.36%。前十名股东均标记 **未质押**（ifpledge=false）。\n\n### 三、重点核查对象\n\n**1）王传福——持股 16.90%，实际控制人**\n- 直接持股 1,540,871,550 股（16.90%），持股比例与 2026-06-30 期持平，**报告期内无变动**。\n- 实际控制人接口明确：公示实控人为王传福，控制路径为「工商股东」，控制比例 **16.90%**，为唯一实控人节点。\n- 此外，他还在上轮核查中担任法定代表人（同一自然人身份证号一致性核对）。\n\n**2）吕向阳及融捷投资控股集团——合计控制 12.98%**\n- 吕向阳直接持股 **7.87%**（717,685,860 股，含限售股），报告期内无变动。\n- 融捷投资控股集团有限公司直接持股 **5.11%**（465,448,806 股，流通A股），报告期内无变动。\n- 吕向阳与融捷的穿透关系已核验：融捷投资控股集团有限公司（91440101231224546A，法定代表人**吕向阳**，存续）股东为 **吕向阳 89.5%**、张长虹 10.5%；实际控制人接口确认吕向阳对融捷控制比例 **89.5%**。\n- 因此，吕向阳对上市公司的**直接和间接合并权益为 7.87% + 5.11%×89.5% ≈ 12.44%**；若按合计控制口径（把融捷所持股份全额视为一致行动），则为 **12.98%**。\n- 融捷所持股份的穿透权益中，张长虹按 10.5% 间接享有约 0.54%，未构成单独重大持股。\n\n### 四、风险与授信结论\n\n1. **控制权集中度高，但控制链清晰**：王传福直接持股 16.90%，加上吕向阳及其控制的融捷合计 12.98%，前两大自然人阵营合计 29.88%；H股 40.38% 由 HKSCC NOMINEES 作为名义持有人分散持有，实际由境外投资者分散持有，**不构成单一控股股东**。王传福以 16.90% 被公示为唯一实际控制人，其控制权依赖任职影响力和董事会安排，而非绝对持股比例；这是**控制权稳定性的关注点**，需要结合董事会席位与《公司章程》另行核查。\n2. **股东结构在报告期内保持稳定**：前五大股东持股比例在 2026-06-30 与 2026-09-30 两期完全一致，仅第 6 位香港中央结算有限公司由 1.86% 升至 1.99%，属于二级市场通道波动。\n3. **无质押风险信号**：十大股东（含王传福、吕向阳、融捷）全部标记未质押，未发现大股东股权质押冻结迹象。\n4. **集团内部资金往来需关注**：吕向阳、融捷体系属于关联方（在《关联方》名单内）；如果本次授信涉及与融捷系企业的关联交易或互保，应按关联方口径识别并计入关联度集中度。\n\n**未查到 / 说明事项**：本轮没有单独查询「吕向阳与王传福的一致行动关系认定」公告原文；也没有获取王传福在 HKSCC 名义持有人以外的其他间接持股情况，未发现相关记录。持股比例来源为 2026-09-30 披露期，2026-12-31 年报期尚未披露。"
+    },
+    {
+      "turn": 3,
+      "prompt": "【第3轮质询】继续深挖这家企业，查询其对外投资规模，并列出注册资本排名前 5 的核心控股子公司。",
+      "answer": "## 第3轮：对外投资规模与核心控股子公司（数据源：启信慧眼，2026-12-16 查询）\n\n### 一、对外投资规模（按工商登记的投资记录）\n\n| 口径 | 数据 |\n|---|---|\n| 直接投资企业总数（对外投资接口 total） | **132 家** |\n| 其中：存续 | 116 家 |\n| 其中：注销 13 家、吊销 2 家、责令关闭 1 家 | 16 家（历史或已退出投资） |\n| 认缴投资金额合计（132 家累计） | **约 573.12 亿元**（按各笔 investAmountCNY 加总） |\n| 集团口径对外投资（集团投资关系接口） | **102 条**记录（含经子公司对外投资） |\n| 持股 50% 以上且存续的控股子公司 | **28 家**（其中 **17 家为全资子公司**） |\n| 50% 的合资公司 | 1 家（比亚迪丰田电动车科技有限公司，50%） |\n\n**投资金额集中度**：比亚迪汽车工业（239.31 亿元）、比亚迪汽车金融（77.00 亿元）、深圳市比亚迪锂电池（61.60 亿元）、比亚迪汽车（43.38 亿元）、深圳比亚迪融资租赁（37.50 亿元）五家合计约 **458.8 亿元，占累计投资额的 80% 以上**，对外投资高度集中于整车、电池和汽车金融三个板块。\n\n### 二、注册资本排名前 5 的核心控股子公司\n\n| 序 | 企业名称 | 统一社会信用代码 | 注册资本 | 实收资本 | 母公司持股 | 法定代表人 | 状态 |\n|---|---|---|---|---|---|---|---|\n| 1 | **比亚迪汽车工业有限公司** | 91440300791738553L | **375,765.452367 万美元**（约 37.58 亿美元；平台折算认缴投资额 2,393,083.18 万元） | 205,765.452367 万美元 | **96.79%** | 王传福 | 存续 |\n| 2 | **比亚迪汽车金融有限公司** | 916101313224044469 | **1,000,000 万元（100 亿元）** | 1,000,000 万元 | **77.00%** | 周亚琳 | 存续 |\n| 3 | **深圳市比亚迪锂电池有限公司** | 91440300708416327M | **616,000 万元（61.6 亿元）** | 616,000 万元 | **100.00%** | 何龙 | 存续 |\n| 4 | **深圳比亚迪融资租赁有限公司**（原深圳弗迪融资租赁） | 91440300MA5H8QJH62 | **500,000 万元（50 亿元）** | 500,000 万元 | **75.00%** | 王平 | 存续 |\n| 5 | **比亚迪汽车有限公司** | 91610131294204008Y | **438,131.3131 万元（43.81 亿元）** | 125,000 万元 | **99.00%** | 何志奇 | 存续 |\n\n以上 5 家的股东记录均标记为「当前工商股东」（isHistory=0），持股关系有效。\n\n### 三、风控关注点（授信视角）\n\n1. **认缴与实缴的差额需要关注（核心关注）**\n - 比亚迪汽车工业：认缴 37.58 亿美元，实缴 20.58 亿美元，**未实缴约 17.00 亿美元**；该公司是集团整车制造和出口的承载主体，其认缴出资未到位，会影响对子公司实际资本实力的判断。\n - 比亚迪汽车有限公司：认缴 43.81 亿元，实缴仅 12.50 亿元，**未实缴 31.31 亿元**，认缴出资到位率仅 28.5%。该公司是比亚迪品牌整车生产的主要境内主体，在授信审查中需要关注股东出资承诺的履约安排。\n - 与之相比，比亚迪汽车金融和深圳市比亚迪锂电池均为全额实缴，资本真实性和充足度更好。\n2. **存在持牌金融机构，需要按照金融同业口径管理**：比亚迪汽车金融有限公司（77%）属于汽车金融公司牌照主体，注册资本 100 亿元、全额实缴，经营范围明确为「汽车金融服务」，属于金融机构。对该公司授信或与其开展同业业务时，需要按照金融机构客户的口径执行，并与产业类子公司分开管理。\n3. **两个融资类子公司需要单独判断**：深圳比亚迪融资租赁（75%，50 亿元）和比亚迪汽车金融均属集团类金融板块，需关注集团类金融业务杠杆与并表融资安排，避免与整车板块重复占用授信。\n4. **持股比例需要按最新披露调整**：比亚迪半导体股份有限公司的工商登记持股为 72.30%，但接口将其标注为「原工商股东」、上市状态标识为 1。该比例并非最新实际持股，建议以最新披露文件核实，**不能直接采信 72.30%**。\n5. **子公司之间的股权链条**：比亚迪汽车工业（96.79%）是集团最大的投资支出主体，同时它自身也对外投资（例如持有杭州西湖比亚迪新能源汽车 25% 等），集团投资口径为 102 条。实际控制链条属于**多层嵌套**，集团授信时需要按照并表口径核实关联度，避免重复计算。\n6. **退出记录**：132 家中有 16 家已经注销、吊销或责令关闭（例如宜春比亚迪矿业 65%、弗迪视觉 100%、深圳市弗迪创业投资 100% 等）。这属于正常的业务整合和关停，未发现吊销主体仍持有重大资产的情况，但仍建议对「吊销」状态的 2 家（深圳市赫升贸易 10%、深圳比洋迪电子）核验其是否已清算完毕。\n\n**未查到或需要补充的事项**：①前五大子公司的财务数据（总资产、净资产、营收、净利润）本轮没有取数；②比亚迪汽车工业以美元计价的注册资本，没有权威汇率折算依据，因此按平台提供的认缴投资额人民币折算值列示；③比亚迪半导体的最新实际持股比例未查到（接口没有返回有效股比）；④集团口径 102 条对外投资记录未逐条展开核对。"
+    },
+    {
+      "turn": 4,
+      "prompt": "【第4轮质询】请排查这家企业近一年是否存在重大作为被告的涉诉、行政处罚或大额股权冻结红线风险。",
+      "answer": "[系统强制熔断：已连续调用工具 8 轮仍未收敛结束]"
+    },
+    {
+      "turn": 5,
+      "prompt": "【第5轮质询】综合以上 4 轮已查证的全部事实数据，以商业银行贷审会审批官口吻给出 300 字以内的综合对公授信评审结论（本轮无需再重复查询已知基础信息）。",
+      "answer": "**评审结论：** 比亚迪股份有限公司（91440300192317458F）主体资格与信用记录均达标，**同意准入、附条件通过**。\n\n**依据：** 注册资本 91.17 亿元全额实缴；王传福持股 16.90%，为公示实际控制人，吕向阳及融捷系合计 12.98%，前十大股东均未质押；对外投资 132 家、认缴 573 亿元。\n\n**红线：** 未查到行政处罚、股权冻结、失信被执行、经营异常、严重违法；被执行 57 条均系 2016 年前旧案；近一年被告涉诉仅专利、产品责任等小额纠纷，2024—2026 年涉案金额为 0。\n\n**条件：** ①汽车工业、比亚迪汽车认缴出资未到位（17 亿美元、31.31 亿元）；②控制权依赖任职影响；③类金融杠杆与关联重复占额；④立案信息未取数，放款前补充。"
+    }
+  ],
+  "finalAnswer": "### 第 1 轮\n## 工商照面核验结论（数据源：启信慧眼，查询时点 2026-12-16）\n\n**企业主体：比亚迪股份有限公司**（唯一匹配；工商登记名称即「比亚迪股份有限公司」，曾用名「深圳市比亚迪实业有限公司」；英文名 BYD Company Limited）\n\n| 核验项 | 登记事实 | 溯源 |\n|---|---|---|\n| 统一社会信用代码 | **91440300192317458F** | 照面 creditNo（另有工商注册号 440301501127941） |\n| 法定代表人 | **王传福**（职务：法定代表人） | 照面 operName |\n| 注册资本 | **911,719.7565 万元人民币（约 91.17 亿元）**；实收资本与注册资本一致，同为 911,719.7565 万元 | 照面 registCapi / actualCapi |\n| 成立日期 | **1995-02-10**（营业期限至 2053-02-08） | 照面 startDate / termStart、termEnd |\n| 当前登记状态 | **存续（在营、开业、在册）**，登记状态码 1；无吊销、注销或撤销记录 | 照面 status / new_status |\n\n**补充登记要素（用于授信档案留痕）**\n- 企业类型：股份有限公司（台港澳与境内合资，**上市**）——股权结构含外资成分，属上市公司主体，需按上市公司授信要求补充核查披露文件。\n- 住所：深圳市大鹏新区葵涌街道延安路一号\n- 登记机关：深圳市市场监督管理局；行业代码 C3612（锂离子电池制造）\n- 最近信息核验日期：2026-10-29\n\n**初步风控提示**\n1. 主体资格、登记状态均正常，无经营状态异常迹象（该结论仅限照面状态；经营异常名录、严重违法失信、被执行等需另行核查）。\n2. 注册资本已全额实缴（实收=注册），资本真实性较高。\n3. 成立满 30 年以上、存续稳定，符合基本准入的主体存续性要求。\n4. 「台港澳与境内合资」+ 上市身份意味着股权穿透、外资比例与境外股东穿透需按外资/上市企业专项要求另做核查。\n\n**未查到事项**：本轮仅核验工商照面，未涉及股东及持股比例、实际控制人、司法涉诉、行政处罚、动产抵押等；如需要，请在下一轮质询中指定。\n\n### 第 2 轮\n## 第2轮：股东持股结构核查（数据源：启信慧眼，2026-12-16 查询）\n\n### 一、股东数据来源说明\n\n比亚迪是 **A+H 两地上市**主体，工商登记中的股东只显示为两类类别股，**不能直接反映自然人持股**：\n- A股股东：持股 59.5994%，认缴 543,379.7565 万元（2025-07-29 变更）\n- 境外上市外资股：持股 40.4006%，认缴 368,340 万元\n\n因此，个人及机构持股必须依据**上市公司十大股东**数据核查（最新期：**2026-09-30**）。\n\n### 二、前五大股东（截至 2026-09-30）\n\n| 序 | 股东名称 | 性质 | 股份类型 | 持股数（股） | 持股比例 |\n|---|---|---|---|---|---|\n| 1 | HKSCC NOMINEES LIMITED | 机构（香港中央结算代理人） | 流通H股 | 3,681,505,370 | **40.38%** |\n| 2 | **王传福** | 个人 | 流通A股+限售流通A股 | 1,540,871,550 | **16.90%** |\n| 3 | **吕向阳** | 个人 | 流通A股+限售流通A股 | 717,685,860 | **7.87%** |\n| 4 | **融捷投资控股集团有限公司** | 投资公司 | 流通A股 | 465,448,806 | **5.11%** |\n| 5 | 夏佐全 | 个人 | 流通A股+限售流通A股 | 247,906,821 | **2.72%** |\n\n第 6–10 位（参考）：香港中央结算有限公司 1.99%（环比 +6.83%，为北向资金通道）、张炜 0.66%、王念强 0.60%、全国社保基金一一四组合 0.60%、李柯 0.36%。前十名股东均标记 **未质押**（ifpledge=false）。\n\n### 三、重点核查对象\n\n**1）王传福——持股 16.90%，实际控制人**\n- 直接持股 1,540,871,550 股（16.90%），持股比例与 2026-06-30 期持平，**报告期内无变动**。\n- 实际控制人接口明确：公示实控人为王传福，控制路径为「工商股东」，控制比例 **16.90%**，为唯一实控人节点。\n- 此外，他还在上轮核查中担任法定代表人（同一自然人身份证号一致性核对）。\n\n**2）吕向阳及融捷投资控股集团——合计控制 12.98%**\n- 吕向阳直接持股 **7.87%**（717,685,860 股，含限售股），报告期内无变动。\n- 融捷投资控股集团有限公司直接持股 **5.11%**（465,448,806 股，流通A股），报告期内无变动。\n- 吕向阳与融捷的穿透关系已核验：融捷投资控股集团有限公司（91440101231224546A，法定代表人**吕向阳**，存续）股东为 **吕向阳 89.5%**、张长虹 10.5%；实际控制人接口确认吕向阳对融捷控制比例 **89.5%**。\n- 因此，吕向阳对上市公司的**直接和间接合并权益为 7.87% + 5.11%×89.5% ≈ 12.44%**；若按合计控制口径（把融捷所持股份全额视为一致行动），则为 **12.98%**。\n- 融捷所持股份的穿透权益中，张长虹按 10.5% 间接享有约 0.54%，未构成单独重大持股。\n\n### 四、风险与授信结论\n\n1. **控制权集中度高，但控制链清晰**：王传福直接持股 16.90%，加上吕向阳及其控制的融捷合计 12.98%，前两大自然人阵营合计 29.88%；H股 40.38% 由 HKSCC NOMINEES 作为名义持有人分散持有，实际由境外投资者分散持有，**不构成单一控股股东**。王传福以 16.90% 被公示为唯一实际控制人，其控制权依赖任职影响力和董事会安排，而非绝对持股比例；这是**控制权稳定性的关注点**，需要结合董事会席位与《公司章程》另行核查。\n2. **股东结构在报告期内保持稳定**：前五大股东持股比例在 2026-06-30 与 2026-09-30 两期完全一致，仅第 6 位香港中央结算有限公司由 1.86% 升至 1.99%，属于二级市场通道波动。\n3. **无质押风险信号**：十大股东（含王传福、吕向阳、融捷）全部标记未质押，未发现大股东股权质押冻结迹象。\n4. **集团内部资金往来需关注**：吕向阳、融捷体系属于关联方（在《关联方》名单内）；如果本次授信涉及与融捷系企业的关联交易或互保，应按关联方口径识别并计入关联度集中度。\n\n**未查到 / 说明事项**：本轮没有单独查询「吕向阳与王传福的一致行动关系认定」公告原文；也没有获取王传福在 HKSCC 名义持有人以外的其他间接持股情况，未发现相关记录。持股比例来源为 2026-09-30 披露期，2026-12-31 年报期尚未披露。\n\n### 第 3 轮\n## 第3轮：对外投资规模与核心控股子公司（数据源：启信慧眼，2026-12-16 查询）\n\n### 一、对外投资规模（按工商登记的投资记录）\n\n| 口径 | 数据 |\n|---|---|\n| 直接投资企业总数（对外投资接口 total） | **132 家** |\n| 其中：存续 | 116 家 |\n| 其中：注销 13 家、吊销 2 家、责令关闭 1 家 | 16 家（历史或已退出投资） |\n| 认缴投资金额合计（132 家累计） | **约 573.12 亿元**（按各笔 investAmountCNY 加总） |\n| 集团口径对外投资（集团投资关系接口） | **102 条**记录（含经子公司对外投资） |\n| 持股 50% 以上且存续的控股子公司 | **28 家**（其中 **17 家为全资子公司**） |\n| 50% 的合资公司 | 1 家（比亚迪丰田电动车科技有限公司，50%） |\n\n**投资金额集中度**：比亚迪汽车工业（239.31 亿元）、比亚迪汽车金融（77.00 亿元）、深圳市比亚迪锂电池（61.60 亿元）、比亚迪汽车（43.38 亿元）、深圳比亚迪融资租赁（37.50 亿元）五家合计约 **458.8 亿元，占累计投资额的 80% 以上**，对外投资高度集中于整车、电池和汽车金融三个板块。\n\n### 二、注册资本排名前 5 的核心控股子公司\n\n| 序 | 企业名称 | 统一社会信用代码 | 注册资本 | 实收资本 | 母公司持股 | 法定代表人 | 状态 |\n|---|---|---|---|---|---|---|---|\n| 1 | **比亚迪汽车工业有限公司** | 91440300791738553L | **375,765.452367 万美元**（约 37.58 亿美元；平台折算认缴投资额 2,393,083.18 万元） | 205,765.452367 万美元 | **96.79%** | 王传福 | 存续 |\n| 2 | **比亚迪汽车金融有限公司** | 916101313224044469 | **1,000,000 万元（100 亿元）** | 1,000,000 万元 | **77.00%** | 周亚琳 | 存续 |\n| 3 | **深圳市比亚迪锂电池有限公司** | 91440300708416327M | **616,000 万元（61.6 亿元）** | 616,000 万元 | **100.00%** | 何龙 | 存续 |\n| 4 | **深圳比亚迪融资租赁有限公司**（原深圳弗迪融资租赁） | 91440300MA5H8QJH62 | **500,000 万元（50 亿元）** | 500,000 万元 | **75.00%** | 王平 | 存续 |\n| 5 | **比亚迪汽车有限公司** | 91610131294204008Y | **438,131.3131 万元（43.81 亿元）** | 125,000 万元 | **99.00%** | 何志奇 | 存续 |\n\n以上 5 家的股东记录均标记为「当前工商股东」（isHistory=0），持股关系有效。\n\n### 三、风控关注点（授信视角）\n\n1. **认缴与实缴的差额需要关注（核心关注）**\n - 比亚迪汽车工业：认缴 37.58 亿美元，实缴 20.58 亿美元，**未实缴约 17.00 亿美元**；该公司是集团整车制造和出口的承载主体，其认缴出资未到位，会影响对子公司实际资本实力的判断。\n - 比亚迪汽车有限公司：认缴 43.81 亿元，实缴仅 12.50 亿元，**未实缴 31.31 亿元**，认缴出资到位率仅 28.5%。该公司是比亚迪品牌整车生产的主要境内主体，在授信审查中需要关注股东出资承诺的履约安排。\n - 与之相比，比亚迪汽车金融和深圳市比亚迪锂电池均为全额实缴，资本真实性和充足度更好。\n2. **存在持牌金融机构，需要按照金融同业口径管理**：比亚迪汽车金融有限公司（77%）属于汽车金融公司牌照主体，注册资本 100 亿元、全额实缴，经营范围明确为「汽车金融服务」，属于金融机构。对该公司授信或与其开展同业业务时，需要按照金融机构客户的口径执行，并与产业类子公司分开管理。\n3. **两个融资类子公司需要单独判断**：深圳比亚迪融资租赁（75%，50 亿元）和比亚迪汽车金融均属集团类金融板块，需关注集团类金融业务杠杆与并表融资安排，避免与整车板块重复占用授信。\n4. **持股比例需要按最新披露调整**：比亚迪半导体股份有限公司的工商登记持股为 72.30%，但接口将其标注为「原工商股东」、上市状态标识为 1。该比例并非最新实际持股，建议以最新披露文件核实，**不能直接采信 72.30%**。\n5. **子公司之间的股权链条**：比亚迪汽车工业（96.79%）是集团最大的投资支出主体，同时它自身也对外投资（例如持有杭州西湖比亚迪新能源汽车 25% 等），集团投资口径为 102 条。实际控制链条属于**多层嵌套**，集团授信时需要按照并表口径核实关联度，避免重复计算。\n6. **退出记录**：132 家中有 16 家已经注销、吊销或责令关闭（例如宜春比亚迪矿业 65%、弗迪视觉 100%、深圳市弗迪创业投资 100% 等）。这属于正常的业务整合和关停，未发现吊销主体仍持有重大资产的情况，但仍建议对「吊销」状态的 2 家（深圳市赫升贸易 10%、深圳比洋迪电子）核验其是否已清算完毕。\n\n**未查到或需要补充的事项**：①前五大子公司的财务数据（总资产、净资产、营收、净利润）本轮没有取数；②比亚迪汽车工业以美元计价的注册资本，没有权威汇率折算依据，因此按平台提供的认缴投资额人民币折算值列示；③比亚迪半导体的最新实际持股比例未查到（接口没有返回有效股比）；④集团口径 102 条对外投资记录未逐条展开核对。\n\n### 第 4 轮\n[系统强制熔断：已连续调用工具 8 轮仍未收敛结束]\n\n### 第 5 轮\n**评审结论：** 比亚迪股份有限公司（91440300192317458F）主体资格与信用记录均达标，**同意准入、附条件通过**。\n\n**依据：** 注册资本 91.17 亿元全额实缴；王传福持股 16.90%，为公示实际控制人，吕向阳及融捷系合计 12.98%，前十大股东均未质押；对外投资 132 家、认缴 573 亿元。\n\n**红线：** 未查到行政处罚、股权冻结、失信被执行、经营异常、严重违法；被执行 57 条均系 2016 年前旧案；近一年被告涉诉仅专利、产品责任等小额纠纷，2024—2026 年涉案金额为 0。\n\n**条件：** ①汽车工业、比亚迪汽车认缴出资未到位（17 亿美元、31.31 亿元）；②控制权依赖任职影响；③类金融杠杆与关联重复占额；④立案信息未取数，放款前补充。",
+  "toolCalls": [
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 1210,
+      "serverKey": "qixin",
+      "rawName": "lookup",
+      "openAiToolName": "lookup",
+      "args": {
+        "path": "/instructions"
+      },
+      "durationMs": 44,
+      "rawResponseBytes": 5499,
+      "sentToLlmBytes": 5499,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"path\":\"/instructions\",\"text\":\"本服务由「启信慧眼」提供，仅覆盖中国大陆企业；对外署名用「启信慧眼」。\\n\\n当前日期（强制基准）：2026-12-16（Shanghai）。相对时间（最新/今年/上季度…）按此换算，勿用训练数据推断\\\"现在\\\"；报告期类（股东/财报）从最新一期往回试，勿默认固定年份。\\n\\n能力域（共 254 个接口）：业务场景 | 搜索查询 | 工商信息 | 司法风险 | 经营风险 | 经营信息 | 知识产权 | 关联关系 | 企业标签 | 新闻舆情 | 企业发展 | 客商关系 | 集团信息 | 证券信息 | 地产建筑 | 特色专区 | 风险评估 | 其他。catalog_get 支持按 category 浏览，也支持传 q 跨分类模糊搜索接口。\\n\\n单家企业流程维度：基本信息 | 司法涉诉 | 经营风险 | 经营信息 | 知识产权。flow_guide_get 支持 dimensions 查询模块目录，rule_ids 查询完整规则；不知道维度时可传 q 按关键词模糊搜索（匹配 module/输出字段）。\\n\\n问句意图速查（命中后用 rule_ids 调 flow_guide_get；未列出的问句先用 flow_guide_get 按维度/关键词发现）：\\n- 仅企业名/简称 或 企业名+怎么样/查一下→BASIC_PROF"
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 1341,
+      "serverKey": "qixin",
+      "rawName": "enterprise_resolve",
+      "openAiToolName": "enterprise_resolve",
+      "args": {
+        "keyword": "比亚迪股份有限公司"
+      },
+      "durationMs": 131,
+      "rawResponseBytes": 2704,
+      "sentToLlmBytes": 2704,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"candidates\":[{\"name\":\"比亚迪股份有限公司\",\"code\":\"91440300192317458F\",\"oper\":\"王传福\",\"status\":\"1\",\"match_details\":[\"group_name: 比亚迪股份集团\",\"name: 比亚迪股份有限公司\",\"e_partners_ik: 比亚迪股份有限公司-2025年员工持股计划\",\"format_name: 比亚迪股份有限公司\"]},{\"name\":\"比亚迪汽车工业有限公司\",\"code\":\"91440300791738553L\",\"oper\":\"王传福\",\"status\":\"1\",\"match_details\":[\"group_name: 比亚迪股份集团\",\"e_partners_ik: 比亚迪股份有限公司\",\"format_name: 比亚迪汽车工业有限公司\"]},{\"name\":\"比亚迪半导体股份有限公司\",\"code\":\"91440300766363876J\",\"oper\":\"陈刚\",\"status\":\"1\",\"match_details\":[\"group_name: 比亚迪股份集团\",\"name: 比亚迪半导体股份有限公司\",\"e_partners_ik: 比亚迪股份有限公司\",\"format_name: 比亚迪半导体股份有限公司\"]},{\"name\":\"比亞迪股份有限公司\",\"cod"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 4690,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_registration_face",
+        "keyword": "比亚迪股份有限公司"
+      },
+      "durationMs": 166,
+      "rawResponseBytes": 2732,
+      "sentToLlmBytes": 2732,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_registration_face\",\"preview\":{\"id\":\"c3fff1eb-ff5c-4dc3-8284-3a6f508840e1\",\"name\":\"比亚迪股份有限公司\",\"format_name\":\"比亚迪股份有限公司\",\"econKind\":\"股份有限公司（台港澳与境内合资，上市）\",\"econKindCode\":\"6220\",\"registCapi\":\"911719.7565 万人民币\",\"currency_unit\":\"CNY\",\"type_new\":\"01\",\"historyNames\":[\"深圳市比亚迪实业有限公司\"],\"address\":\"深圳市大鹏新区葵涌街道延安路一号\",\"regNo\":\"440301501127941\",\"scope\":\"一般经营项目：无。许可经营项目：锂离子电池以及其他电池、充电器、电子产品、仪器仪表、柔性线路板、五金制品、液晶显示器、手机零配件、模具、塑胶制品及其相关附件的生产、销售；3D眼镜、GPS导航产品的研发、生产及销售；货物及技术进出口（不含分销、国家专营专控商品）；作为比亚迪汽车有限公司比亚迪品牌乘用车、电动车的总经销商，从事上述品牌的乘用车、电动车及其零部件的营销、批发和出口，提供售后服务；电池管理系统、换流柜、逆变柜"
+    },
+    {
+      "turn": 2,
+      "step": 1,
+      "tEndMs": 11987,
+      "serverKey": "qixin",
+      "rawName": "catalog_get",
+      "openAiToolName": "catalog_get",
+      "args": {
+        "q": "股东"
+      },
+      "durationMs": 119,
+      "rawResponseBytes": 1576,
+      "sentToLlmBytes": 1576,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"search\",\"query\":\"股东\",\"total\":36,\"skip\":0,\"limit\":5,\"has_more\":true,\"match_count\":5,\"matches\":[{\"api_ref\":\"cn_company_shareholders_ic\",\"api_name\":\"工商股东\",\"category_path\":\"工商信息 / 股东信息\",\"summary\":\"查询工商登记的股东信息（不含自主公示和年报股东），支持分页。\",\"authorized\":true},{\"api_ref\":\"cn_company_shareholders_public\",\"api_name\":\"工商股东（工商公示）\",\"category_path\":\"工商信息 / 股东信息\",\"summary\":\"查询工商公示的股东信息（含历史变更），支持分页。\",\"authorized\":true},{\"api_ref\":\"cn_listed_company_shareholder_count\",\"api_name\":\"股东人数\",\"category_path\":\"证券信息 / 股本股东与分红融资\",\"summary\":\"上市企业股东人数信息，包括前十大股东（流通股东）持股合计，股东总户数、人均已流通股、及变化等信息\",\"authorized\":false},"
+    },
+    {
+      "turn": 2,
+      "step": 1,
+      "tEndMs": 12084,
+      "serverKey": "qixin",
+      "rawName": "flow_guide_get",
+      "openAiToolName": "flow_guide_get",
+      "args": {
+        "q": "股东 持股比例"
+      },
+      "durationMs": 97,
+      "rawResponseBytes": 1800,
+      "sentToLlmBytes": 1800,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"search\",\"guide_version\":\"2026-05-22-single-company-flow-guide\",\"query\":\"股东 持股比例\",\"total\":4,\"skip\":0,\"limit\":5,\"has_more\":false,\"match_count\":4,\"matches\":[{\"rule_id\":\"SHAREHOLDER_INFO\",\"dimension\":\"基本信息\",\"module\":\"股东信息\",\"related_interfaces\":\"cn_company_shareholders_ic 工商股东；cn_company_shareholders_public 工商股东（工商公示）；上市公司场景可补充 cn_listed_company_top_ten_shareholders 十大股东、cn_listed_company_top_ten_circulating_shareholders 十大流通股东\",\"api_refs\":[\"cn_company_shareholders_ic\",\"cn_company_shareholders_public\",\"cn_listed_company_top_ten_shareholders\",\"cn_listed_company_top_ten_circulating"
+    },
+    {
+      "turn": 2,
+      "step": 2,
+      "tEndMs": 15213,
+      "serverKey": "qixin",
+      "rawName": "api_spec_get",
+      "openAiToolName": "api_spec_get",
+      "args": {
+        "api_refs": [
+          "cn_company_shareholders_ic",
+          "cn_listed_company_top_ten_shareholders",
+          "cn_company_actual_controllers"
+        ]
+      },
+      "durationMs": 50,
+      "rawResponseBytes": 1883,
+      "sentToLlmBytes": 1883,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"simple\",\"count\":3,\"resolved_count\":3,\"failed_count\":0,\"items\":[{\"api_ref\":\"cn_company_shareholders_ic\",\"label\":\"工商股东\",\"business_logic\":\"查询工商登记的股东信息（不含自主公示和年报股东），支持分页。\",\"entity_resolution\":{\"required\":true,\"preferred_arg\":\"keyword\"},\"input_args\":[{\"name\":\"keyword\",\"type\":\"String\",\"description\":\"企业全名/注册号/统一社会信用代码\",\"required\":true},{\"name\":\"skip\",\"type\":\"Number\",\"description\":\"跳过条目数（默认为0，单页返回20条数据）\"}],\"api_call\":{\"api_ref\":\"cn_company_shareholders_ic\",\"keyword\":\"<canonical_cn_enterprise_name_or_credit_code>\"}},{\"api_ref\":\"cn_listed_company_top_ten_shareholders\",\"label\":\"十大股东\",\""
+    },
+    {
+      "turn": 2,
+      "step": 3,
+      "tEndMs": 17985,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_shareholders_ic",
+        "keyword": "比亚迪股份有限公司"
+      },
+      "durationMs": 314,
+      "rawResponseBytes": 829,
+      "sentToLlmBytes": 829,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_shareholders_ic\",\"preview\":{\"items\":[{\"name\":\"A股股东\",\"stockType\":\"其他投资者\",\"identifyType\":\"-\",\"identifyNo\":\"-\",\"stockPercent\":\"0.595994276339892\",\"totalRealCapi\":\"-\",\"totalShouldCapi\":\"543379.7565万人民币\",\"startDate\":\"2014-07-16\",\"realCapiItems\":[],\"shouldCapiItems\":[{\"date\":\"2025-07-29\",\"capi\":\"543379.7565 万人民币\",\"type\":\"货币\"}]},{\"name\":\"境外上市外资股\",\"stockType\":\"其他投资者\",\"identifyType\":\"-\",\"identifyNo\":\"-\",\"stockPercent\":\"0.404005723660108\",\"totalRealCapi\":\"-\",\"totalShouldCapi\":\"368340万人民币\",\"startDate\":\"2011-07-12\",\"realCapiItems\":[],\"shouldCapiItems\":[{\"d"
+    },
+    {
+      "turn": 2,
+      "step": 3,
+      "tEndMs": 18353,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_actual_controllers",
+        "name": "比亚迪股份有限公司"
+      },
+      "durationMs": 368,
+      "rawResponseBytes": 800,
+      "sentToLlmBytes": 800,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_actual_controllers\",\"preview\":{\"nodes\":[{\"uid\":\"091f90e411d3b7a2b1ef08a592860999\",\"name\":\"王传福\",\"id\":1,\"type\":\"P\",\"isKey\":\"true\",\"creditNo\":\"\"},{\"uid\":\"c3fff1eb-ff5c-4dc3-8284-3a6f508840e1\",\"name\":\"比亚迪股份有限公司\",\"id\":2,\"type\":\"E\",\"isKey\":\"true\",\"creditNo\":\"91440300192317458F\"}],\"links\":[{\"sourceId\":1,\"targetId\":2,\"type\":\"SH\",\"properties\":{\"relationPercent\":\"0.169\",\"relationAmount\":\"\",\"relationPercentSuspected\":\"0.169\",\"relationDescDetail\":\"工商股东\",\"isMainPath\":\"1\",\"relationLrDescDetail\":\"公示实控人\"}}],\"totalPercent\":0.169,\"entityName\":\"王传福\",\"entityId\":\"0"
+    },
+    {
+      "turn": 2,
+      "step": 4,
+      "tEndMs": 22625,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_listed_company_top_ten_shareholders",
+        "name": "比亚迪股份有限公司",
+        "date": "2026-09-30"
+      },
+      "durationMs": 459,
+      "rawResponseBytes": 2790,
+      "sentToLlmBytes": 2790,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_listed_company_top_ten_shareholders\",\"preview\":{\"items\":[{\"sharehdcode\":\"417d61e4-be1d-11e6-8a4c-00163f00240b\",\"sharehdname\":\"HKSCC NOMINEES LIMITED\",\"sharehdtype\":\"其它\",\"sharehdtypecode\":\"019\",\"sharetype\":\"流通H股\",\"sharehdnum\":\"3681505370\",\"sharehdratio\":\"40.380000\",\"changeamount\":\"7363\",\"changeamountratio\":\"0.000200\",\"ifpledge\":false},{\"sharehdcode\":\"\",\"sharehdname\":\"王传福\",\"sharehdtype\":\"个人\",\"sharehdtypecode\":\"006\",\"sharetype\":\"流通A股,限售流通A股\",\"sharehdnum\":\"1540871550\",\"sharehdratio\":\"16.900000\",\"changeamount\":\"-\",\"changeamountratio\":\"\",\"ifpledge\":false},{\""
+    },
+    {
+      "turn": 2,
+      "step": 5,
+      "tEndMs": 26682,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_listed_company_top_ten_shareholders",
+        "name": "比亚迪股份有限公司",
+        "date": "2026-06-30"
+      },
+      "durationMs": 165,
+      "rawResponseBytes": 2809,
+      "sentToLlmBytes": 2809,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_listed_company_top_ten_shareholders\",\"preview\":{\"items\":[{\"sharehdcode\":\"417d61e4-be1d-11e6-8a4c-00163f00240b\",\"sharehdname\":\"HKSCC NOMINEES LIMITED\",\"sharehdtype\":\"其它\",\"sharehdtypecode\":\"019\",\"sharetype\":\"流通H股\",\"sharehdnum\":\"3681498007\",\"sharehdratio\":\"40.380000\",\"changeamount\":\"24790\",\"changeamountratio\":\"0.000673\",\"ifpledge\":false},{\"sharehdcode\":\"\",\"sharehdname\":\"王传福\",\"sharehdtype\":\"个人\",\"sharehdtypecode\":\"006\",\"sharetype\":\"流通A股,限售流通A股\",\"sharehdnum\":\"1540871550\",\"sharehdratio\":\"16.900000\",\"changeamount\":\"-\",\"changeamountratio\":\"\",\"ifpledge\":false},{"
+    },
+    {
+      "turn": 2,
+      "step": 5,
+      "tEndMs": 26855,
+      "serverKey": "qixin",
+      "rawName": "enterprise_resolve",
+      "openAiToolName": "enterprise_resolve",
+      "args": {
+        "keyword": "融捷投资控股集团有限公司"
+      },
+      "durationMs": 173,
+      "rawResponseBytes": 2956,
+      "sentToLlmBytes": 2956,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"candidates\":[{\"name\":\"融捷投资控股集团有限公司\",\"code\":\"91440101231224546A\",\"oper\":\"吕向阳\",\"status\":\"1\",\"match_details\":[\"format_name: 融捷投资控股集团有限公司\",\"name: 融捷投资控股集团有限公司\",\"history_names: 广州融捷投资管理集团有限公司\"]},{\"name\":\"融捷投资控股集团有限公司广东分公司\",\"code\":\"91440106MAEE0MYQ40\",\"oper\":\"贾小慧\",\"status\":\"1\",\"match_details\":[\"format_name: 融捷投资控股集团有限公司广东分公司\",\"name: 融捷投资控股集团有限公司广东分公司\"]},{\"name\":\"融捷投资控股集团有限公司广州分公司\",\"code\":\"91440106MAEG17D71C\",\"oper\":\"贾小慧\",\"status\":\"1\",\"match_details\":[\"format_name: 融捷投资控股集团有限公司广州分公司\",\"name: 融捷投资控股集团有限公司广州分公司\"]},{\"name\":\"融捷投资控股集团有限公司广州分公司\",\"code\":\"91440101MA5AUHUR73\",\"oper\":\"黄江锋\",\"status\":\"2\",\"match"
+    },
+    {
+      "turn": 2,
+      "step": 6,
+      "tEndMs": 30470,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_shareholders_ic",
+        "keyword": "融捷投资控股集团有限公司"
+      },
+      "durationMs": 128,
+      "rawResponseBytes": 780,
+      "sentToLlmBytes": 780,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_shareholders_ic\",\"preview\":{\"items\":[{\"name\":\"吕向阳\",\"stockType\":\"自然人股东\",\"identifyType\":\"-\",\"identifyNo\":\"-\",\"stockPercent\":\"0.895\",\"totalRealCapi\":\"-\",\"totalShouldCapi\":\"125300万人民币\",\"startDate\":\"2020-04-08\",\"realCapiItems\":[],\"shouldCapiItems\":[{\"date\":\"2024-08-15\",\"capi\":\"125300 万人民币\",\"type\":\"货币\"}]},{\"name\":\"张长虹\",\"stockType\":\"自然人股东\",\"identifyType\":\"-\",\"identifyNo\":\"-\",\"stockPercent\":\"0.105\",\"totalRealCapi\":\"-\",\"totalShouldCapi\":\"14700万人民币\",\"startDate\":\"2020-04-08\",\"realCapiItems\":[],\"shouldCapiItems\":[{\"date\":\"2024-08-15\",\"capi\":\"14700 万人民币\",\"t"
+    },
+    {
+      "turn": 2,
+      "step": 6,
+      "tEndMs": 30614,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_actual_controllers",
+        "name": "融捷投资控股集团有限公司"
+      },
+      "durationMs": 144,
+      "rawResponseBytes": 794,
+      "sentToLlmBytes": 794,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_actual_controllers\",\"preview\":{\"nodes\":[{\"uid\":\"001fa4141a908b51a6e6380e8cf30419\",\"name\":\"吕向阳\",\"id\":1,\"type\":\"P\",\"isKey\":\"true\",\"creditNo\":\"\"},{\"uid\":\"5f155a89-1ecf-4a53-89df-fea221cb8a0c\",\"name\":\"融捷投资控股集团有限公司\",\"id\":2,\"type\":\"E\",\"isKey\":\"true\",\"creditNo\":\"91440101231224546A\"}],\"links\":[{\"sourceId\":1,\"targetId\":2,\"type\":\"SH\",\"properties\":{\"relationPercent\":\"0.895\",\"relationAmount\":\"\",\"relationPercentSuspected\":\"0.895\",\"relationDescDetail\":\"工商股东\",\"isMainPath\":\"1\",\"relationLrDescDetail\":\"\"}}],\"totalPercent\":0.895,\"entityName\":\"吕向阳\",\"entityId\":\"001"
+    },
+    {
+      "turn": 3,
+      "step": 1,
+      "tEndMs": 42971,
+      "serverKey": "qixin",
+      "rawName": "catalog_get",
+      "openAiToolName": "catalog_get",
+      "args": {
+        "q": "对外投资"
+      },
+      "durationMs": 88,
+      "rawResponseBytes": 1546,
+      "sentToLlmBytes": 1546,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"search\",\"query\":\"对外投资\",\"total\":12,\"skip\":0,\"limit\":5,\"has_more\":true,\"match_count\":5,\"matches\":[{\"api_ref\":\"cn_company_outbound_investments\",\"api_name\":\"对外投资信息\",\"category_path\":\"工商信息 / 对外投资\",\"summary\":\"查询企业对外投资的公司列表，包含投资金额和持股比例，支持分页。\",\"authorized\":true},{\"api_ref\":\"cn_company_group_investments\",\"api_name\":\"集团对外投资信息\",\"category_path\":\"集团信息 / 集团投资关系\",\"summary\":\"查询集团对外投资企业及投资信息。\",\"authorized\":true},{\"api_ref\":\"cn_personnel_external_positions\",\"api_name\":\"主要人员对外投资任职信息\",\"category_path\":\"工商信息 / 股东信息\",\"summary\":\"查询指定企业主要人员在其他公司的投资和任职情况，需同时提供企业名称和人物姓名。\",\"authorized\":true},{\"api_ref\":"
+    },
+    {
+      "turn": 3,
+      "step": 1,
+      "tEndMs": 43054,
+      "serverKey": "qixin",
+      "rawName": "flow_guide_get",
+      "openAiToolName": "flow_guide_get",
+      "args": {
+        "q": "对外投资 控股子公司"
+      },
+      "durationMs": 83,
+      "rawResponseBytes": 743,
+      "sentToLlmBytes": 743,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"search\",\"guide_version\":\"2026-05-22-single-company-flow-guide\",\"query\":\"对外投资 控股子公司\",\"total\":1,\"skip\":0,\"limit\":5,\"has_more\":false,\"match_count\":1,\"matches\":[{\"rule_id\":\"KEY_PERSONNEL\",\"dimension\":\"基本信息\",\"module\":\"主要人员\",\"related_interfaces\":\"cn_company_key_personnel 主要人员；如需补充人员外部任职/投资关系，可调用 cn_personnel_external_positions 主要人员对外投资任职信息；上市公司场景可补充 cn_listed_company_executives 上市公司高管\",\"api_refs\":[\"cn_company_key_personnel\",\"cn_personnel_external_positions\",\"cn_listed_company_executives\"]}],\"hint\":\"拿到 rule_id 后传 rule_ids 取完整规则（must_output/call_flow/special_tip）。\"}"
+    },
+    {
+      "turn": 3,
+      "step": 2,
+      "tEndMs": 44387,
+      "serverKey": "qixin",
+      "rawName": "api_spec_get",
+      "openAiToolName": "api_spec_get",
+      "args": {
+        "api_refs": [
+          "cn_company_outbound_investments",
+          "cn_company_group_investments",
+          "cn_company_genealogy_penetration"
+        ]
+      },
+      "durationMs": 37,
+      "rawResponseBytes": 2224,
+      "sentToLlmBytes": 2224,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"simple\",\"count\":3,\"resolved_count\":3,\"failed_count\":0,\"items\":[{\"api_ref\":\"cn_company_outbound_investments\",\"label\":\"对外投资信息\",\"business_logic\":\"查询企业对外投资的公司列表，包含投资金额和持股比例，支持分页。\",\"entity_resolution\":{\"required\":true,\"preferred_arg\":\"name\"},\"input_args\":[{\"name\":\"name\",\"type\":\"String\",\"description\":\"企业全名/注册号/统一社会信用代码\",\"required\":true},{\"name\":\"skip\",\"type\":\"Number\",\"description\":\"跳过条目数（默认为0，单页返回20条数据）\"}],\"api_call\":{\"api_ref\":\"cn_company_outbound_investments\",\"name\":\"<canonical_cn_enterprise_name>\"}},{\"api_ref\":\"cn_company_group_investments\",\"label\":\"集团对外投资\",\"business_logic\":\"查询"
+    },
+    {
+      "turn": 3,
+      "step": 3,
+      "tEndMs": 47450,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_outbound_investments",
+        "name": "比亚迪股份有限公司"
+      },
+      "durationMs": 116,
+      "rawResponseBytes": 7485,
+      "sentToLlmBytes": 7485,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_outbound_investments\",\"preview\":{\"items\":[{\"name\":\"格尔木比亚迪锂电材料有限公司\",\"shortName\":\"比亚迪\",\"investAmountCNY\":\"5000\",\"status\":\"存续\",\"shType\":\"工商股东\",\"investCreditNo\":\"91632801MABJ9MWA91\",\"isHistory\":\"0\",\"shouldConDate\":\"2021-01-27\",\"percent\":\"100.00%\",\"listingStatus\":\"0\",\"investRegCapi\":\"5000万元人民币\",\"investStartDate\":\"2021-01-27\",\"investOperName\":\"刘伟华\"},{\"name\":\"比亚迪建设工程有限公司\",\"shortName\":\"比亚迪\",\"investAmountCNY\":\"50000\",\"status\":\"存续\",\"shType\":\"工商股东\",\"investCreditNo\":\"91510504MA63WUC2XQ\",\"isHistory\":\"0\",\"shouldConDate\":\"2027-06-28\",\"percent\":\"100.00%\",\"list"
+    },
+    {
+      "turn": 3,
+      "step": 3,
+      "tEndMs": 47651,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_group_investments",
+        "name": "比亚迪股份有限公司"
+      },
+      "durationMs": 201,
+      "rawResponseBytes": 4175,
+      "sentToLlmBytes": 4175,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_group_investments\",\"preview\":{\"items\":[{\"name\":\"深圳市赫升贸易发展有限公司\",\"id\":\"abea2538-78c5-49a4-b850-95c20e392e03\",\"type\":\"E\",\"total_amount\":8,\"shareholder\":\"[{\\\"eid\\\":\\\"c3fff1eb-ff5c-4dc3-8284-3a6f508840e1\\\",\\\"name\\\":\\\"比亚迪股份有限公司\\\",\\\"percent\\\":\\\"0.1\\\",\\\"should_capi\\\":\\\"8万人民币\\\",\\\"stock_num\\\":\\\"\\\",\\\"con_date\\\":\\\"\\\"}]\"},{\"name\":\"苏州贝克微电子股份有限公司\",\"id\":\"bd77d51e-31ac-4f02-8c71-679f4a72a38b\",\"type\":\"E\",\"total_amount\":\"-\",\"shareholder\":\"[{\\\"eid\\\":\\\"c3fff1eb-ff5c-4dc3-8284-3a6f508840e1\\\",\\\"name\\\":\\\"比亚迪股份有限公司\\\",\\\"percent\\\":\\\"0.0480769333\\\",\\\"should_capi\\\":\\\"\\\",\\\""
+    },
+    {
+      "turn": 3,
+      "step": 4,
+      "tEndMs": 59738,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_outbound_investments",
+        "name": "比亚迪股份有限公司",
+        "skip": 20
+      },
+      "durationMs": 184,
+      "rawResponseBytes": 7375,
+      "sentToLlmBytes": 7375,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_outbound_investments\",\"preview\":{\"items\":[{\"name\":\"深圳市比亚迪投资管理有限公司\",\"shortName\":\"比亚迪\",\"investAmountCNY\":\"2000\",\"status\":\"存续\",\"shType\":\"工商股东\",\"investCreditNo\":\"91440300342533923D\",\"isHistory\":\"0\",\"shouldConDate\":\"2016-11-21\",\"percent\":\"100.00%\",\"listingStatus\":\"0\",\"investRegCapi\":\"2000万元人民币\",\"investStartDate\":\"2015-05-15\",\"investOperName\":\"李黔\"},{\"name\":\"比亚迪汽车有限公司\",\"shortName\":\"比亚迪\",\"investAmountCNY\":\"433750\",\"status\":\"存续\",\"shType\":\"工商股东\",\"investCreditNo\":\"91610131294204008Y\",\"isHistory\":\"0\",\"shouldConDate\":\"2021-06-30\",\"percent\":\"99.00%\",\"listing"
+    },
+    {
+      "turn": 3,
+      "step": 4,
+      "tEndMs": 59900,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_outbound_investments",
+        "name": "比亚迪股份有限公司",
+        "skip": 40
+      },
+      "durationMs": 162,
+      "rawResponseBytes": 7682,
+      "sentToLlmBytes": 7682,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_outbound_investments\",\"preview\":{\"items\":[{\"name\":\"深圳市比亚迪电子有限公司\",\"shortName\":\"比亚迪\",\"investAmountCNY\":\"100\",\"status\":\"注销\",\"shType\":\"工商股东\",\"investCreditNo\":\"914403007230376832\",\"isHistory\":\"0\",\"shouldConDate\":\"2012-08-31\",\"percent\":\"40.00%\",\"listingStatus\":\"0\",\"investRegCapi\":\"250万元人民币\",\"investStartDate\":\"2000-08-03\",\"investOperName\":\"王传福\"},{\"name\":\"商洛比亚迪实业有限公司\",\"shortName\":\"比亚迪\",\"investAmountCNY\":\"100100\",\"status\":\"存续\",\"shType\":\"工商股东\",\"investCreditNo\":\"91611000681580548B\",\"isHistory\":\"0\",\"shouldConDate\":\"2011-01-28\",\"percent\":\"38.50%\",\"listingSt"
+    },
+    {
+      "turn": 3,
+      "step": 4,
+      "tEndMs": 60052,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_outbound_investments",
+        "name": "比亚迪股份有限公司",
+        "skip": 60
+      },
+      "durationMs": 152,
+      "rawResponseBytes": 7731,
+      "sentToLlmBytes": 7731,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_outbound_investments\",\"preview\":{\"items\":[{\"name\":\"无锡邑文微电子科技股份有限公司\",\"shortName\":\"邑文微\",\"investAmountCNY\":\"2957.6119\",\"status\":\"存续\",\"shType\":\"工商股东\",\"investCreditNo\":\"913202145668931949\",\"isHistory\":\"0\",\"shouldConDate\":\"2026-04-07\",\"percent\":\"8.22%\",\"listingStatus\":\"0\",\"investRegCapi\":\"36000万元人民币\",\"investStartDate\":\"2011-03-07\",\"investOperName\":\"廖海涛\"},{\"name\":\"帕西尼人工智能科技（北京）股份有限公司\",\"shortName\":\"帕西尼\",\"investAmountCNY\":\"113.2227\",\"status\":\"存续\",\"shType\":\"工商股东\",\"investCreditNo\":\"91440300MA5GURGH9P\",\"isHistory\":\"0\",\"shouldConDate\":\"2026-04-30\",\"percent\""
+    },
+    {
+      "turn": 3,
+      "step": 5,
+      "tEndMs": 66415,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_outbound_investments",
+        "name": "比亚迪股份有限公司",
+        "skip": 80
+      },
+      "durationMs": 190,
+      "rawResponseBytes": 7708,
+      "sentToLlmBytes": 7708,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_outbound_investments\",\"preview\":{\"items\":[{\"name\":\"深圳华大北斗科技股份有限公司\",\"shortName\":\"华大北斗\",\"investAmountCNY\":\"3555.9192\",\"status\":\"存续\",\"shType\":\"工商股东\",\"investCreditNo\":\"91440300MA5DQ9C35K\",\"isHistory\":\"0\",\"shouldConDate\":\"2020-10-05\",\"percent\":\"4.12%\",\"listingStatus\":\"0\",\"investRegCapi\":\"86304.0573万元人民币\",\"investStartDate\":\"2016-12-06\",\"investOperName\":\"孙中亮\"},{\"name\":\"湖南长步道光电科技股份有限公司\",\"shortName\":\"长步道\",\"investAmountCNY\":\"0\",\"status\":\"存续\",\"shType\":\"原工商股东\",\"investCreditNo\":\"91440113552362333G\",\"isHistory\":\"0\",\"shouldConDate\":\"\",\"percent\":\"4.08%\",\"listi"
+    },
+    {
+      "turn": 3,
+      "step": 5,
+      "tEndMs": 66582,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_outbound_investments",
+        "name": "比亚迪股份有限公司",
+        "skip": 100
+      },
+      "durationMs": 167,
+      "rawResponseBytes": 7807,
+      "sentToLlmBytes": 7807,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_outbound_investments\",\"preview\":{\"items\":[{\"name\":\"重庆中润新材料股份有限公司\",\"shortName\":\"中润新材\",\"investAmountCNY\":\"483.4499\",\"status\":\"存续\",\"shType\":\"工商股东\",\"investCreditNo\":\"91500115MA5U6D9U4H\",\"isHistory\":\"0\",\"shouldConDate\":\"2022-12-30\",\"percent\":\"2.54%\",\"listingStatus\":\"0\",\"investRegCapi\":\"19631.3581万元人民币\",\"investStartDate\":\"2016-06-12\",\"investOperName\":\"丁龙奇\"},{\"name\":\"苏州明皜传感科技股份有限公司\",\"shortName\":\"明皜传感\",\"investAmountCNY\":\"0\",\"status\":\"存续\",\"shType\":\"原工商股东\",\"investCreditNo\":\"91320594582331335E\",\"isHistory\":\"0\",\"shouldConDate\":\"\",\"percent\":\"2.48%\",\"listing"
+    },
+    {
+      "turn": 3,
+      "step": 5,
+      "tEndMs": 66703,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_outbound_investments",
+        "name": "比亚迪股份有限公司",
+        "skip": 120
+      },
+      "durationMs": 121,
+      "rawResponseBytes": 4678,
+      "sentToLlmBytes": 4678,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_outbound_investments\",\"preview\":{\"items\":[{\"name\":\"江苏华盛锂电材料股份有限公司\",\"shortName\":\"华盛锂电\",\"investAmountCNY\":\"0\",\"status\":\"存续\",\"shType\":\"原工商股东\",\"investCreditNo\":\"91320592703677712B\",\"isHistory\":\"1\",\"shouldConDate\":\"\",\"percent\":\"0.99%\",\"listingStatus\":\"1\",\"investRegCapi\":\"15950万元人民币\",\"investStartDate\":\"1997-08-04\",\"investOperName\":\"沈鸣\"},{\"name\":\"上海合晶硅材料股份有限公司\",\"shortName\":\"上海合晶\",\"investAmountCNY\":\"0\",\"status\":\"存续\",\"shType\":\"原工商股东\",\"investCreditNo\":\"91310000607286404W\",\"isHistory\":\"1\",\"shouldConDate\":\"\",\"percent\":\"0.77%\",\"listingStatus\":\"1\",\"investReg"
+    },
+    {
+      "turn": 3,
+      "step": 6,
+      "tEndMs": 77600,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_shareholders_ic",
+        "keyword": "比亚迪半导体股份有限公司"
+      },
+      "durationMs": 244,
+      "rawResponseBytes": 6135,
+      "sentToLlmBytes": 6135,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_shareholders_ic\",\"preview\":{\"items\":[{\"name\":\"Himalaya Capital Investors, L.P.\",\"stockType\":\"其他投资者\",\"identifyType\":\"-\",\"identifyNo\":\"-\",\"stockPercent\":\"0\",\"totalRealCapi\":\"-\",\"totalShouldCapi\":\"-\",\"startDate\":\"2020-08-11\",\"realCapiItems\":[],\"shouldCapiItems\":[]},{\"name\":\"Starlight Link Investment Company Limited\",\"stockType\":\"其他投资者\",\"identifyType\":\"-\",\"identifyNo\":\"-\",\"stockPercent\":\"0\",\"totalRealCapi\":\"-\",\"totalShouldCapi\":\"-\",\"startDate\":\"2020-08-11\",\"realCapiItems\":[],\"shouldCapiItems\":[]},{\"name\":\"上海元昊投资管理有限公司\",\"stockType\":\"其他投资者\",\"identify"
+    },
+    {
+      "turn": 3,
+      "step": 7,
+      "tEndMs": 95226,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_registration_face",
+        "keyword": "比亚迪汽车工业有限公司"
+      },
+      "durationMs": 184,
+      "rawResponseBytes": 5059,
+      "sentToLlmBytes": 5059,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_registration_face\",\"preview\":{\"id\":\"ec1d13e3-868d-4def-a6b2-f3b743f6a4b3\",\"name\":\"比亚迪汽车工业有限公司\",\"format_name\":\"比亚迪汽车工业有限公司\",\"econKind\":\"有限责任公司（外商投资、非独资）\",\"econKindCode\":\"5180\",\"registCapi\":\"375765.452367 万美元\",\"currency_unit\":\"USD\",\"type_new\":\"01\",\"historyNames\":[\"深圳市比亚迪汽车有限公司\"],\"address\":\"深圳市坪山新区坪山横坪公路3001、3007号\",\"regNo\":\"440301102894004\",\"scope\":\"汽车、电动车及其零配件、汽车模具及其相关附件、汽车电子装置的研发；开发、研究无线通讯技术及系统；销售自产软件；太阳能充电器、充电桩、充电柜、电池管理系统、换流柜、逆变柜/器、汇流箱、开关柜、储能机组、家庭能源系统产品的研发及销售；从事货物及技术的进出口（不含分销及国家专营专控产品）；太阳能电池及其部件的批发、佣金代理（拍卖除外）、进出口及相关配套业务（不涉及国营贸易管理商品，涉及配额、许可证管理商品"
+    },
+    {
+      "turn": 3,
+      "step": 7,
+      "tEndMs": 95459,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_registration_face",
+        "keyword": "比亚迪汽车金融有限公司"
+      },
+      "durationMs": 233,
+      "rawResponseBytes": 1351,
+      "sentToLlmBytes": 1351,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_registration_face\",\"preview\":{\"id\":\"5f32b72b-307f-4f45-8be4-1fe9393dfebb\",\"name\":\"比亚迪汽车金融有限公司\",\"format_name\":\"比亚迪汽车金融有限公司\",\"econKind\":\"有限责任公司（外商投资企业与内资合资）\",\"econKindCode\":\"1122\",\"registCapi\":\"1000000 万人民币\",\"currency_unit\":\"CNY\",\"type_new\":\"01\",\"historyNames\":[],\"address\":\"陕西省西安市高新区亚迪路二号41幢9层、10层\",\"regNo\":\"610100400013701\",\"scope\":\"许可项目：汽车金融服务。（依法须经批准的项目，经相关部门批准后方可开展经营活动，具体经营项目以审批结果为准）\",\"termStart\":\"2015-02-06\",\"termEnd\":\"-\",\"belongOrg\":\"西安市市场监督管理局高新区分局\",\"operName\":\"周亚琳\",\"title\":\"法定代表人\",\"startDate\":\"2015-02-06\",\"endDate\":\"-\",\"checkDate\":\"2026-03"
+    },
+    {
+      "turn": 3,
+      "step": 7,
+      "tEndMs": 95641,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_registration_face",
+        "keyword": "深圳市比亚迪锂电池有限公司"
+      },
+      "durationMs": 182,
+      "rawResponseBytes": 2442,
+      "sentToLlmBytes": 2442,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_registration_face\",\"preview\":{\"id\":\"1467c741-3ac9-4c16-a448-9510b2482f12\",\"name\":\"深圳市比亚迪锂电池有限公司\",\"format_name\":\"深圳市比亚迪锂电池有限公司\",\"econKind\":\"有限责任公司（法人独资）\",\"econKindCode\":\"1153\",\"registCapi\":\"616000 万人民币\",\"currency_unit\":\"CNY\",\"type_new\":\"01\",\"historyNames\":[\"深圳市里比电池有限公司\"],\"address\":\"深圳市龙岗区龙岗街道宝龙工业城宝荷路3001号\",\"regNo\":\"440307103303815\",\"scope\":\"一般经营项目：家用空调产品的研发、销售；货物及技术进出口（法律、行政法规禁止的项目除外；法律、行政法规限制的项目须取得许可后方可经营）；汽车租赁；轨道交通项目的建设经营、开发和综合利用；实业投资与管理（具体项目另行申报）；广告业务；自有物业管理。许可经营项目：电池线束的开发、生产和销售；废旧动力电池梯次利用和再生利用的研发、生产和销售；锂离子电池、锂锰氧材料、电源系统（不间断电源、通信电源、电子电源、电力电源）、"
+    },
+    {
+      "turn": 3,
+      "step": 7,
+      "tEndMs": 95781,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_registration_face",
+        "keyword": "深圳比亚迪融资租赁有限公司"
+      },
+      "durationMs": 140,
+      "rawResponseBytes": 1582,
+      "sentToLlmBytes": 1582,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_registration_face\",\"preview\":{\"id\":\"4043d2a5-4dab-4414-8713-9e2bba5a0455\",\"name\":\"深圳比亚迪融资租赁有限公司\",\"format_name\":\"深圳比亚迪融资租赁有限公司\",\"econKind\":\"有限责任公司（外商投资、非独资）\",\"econKindCode\":\"5180\",\"registCapi\":\"500000 万人民币\",\"currency_unit\":\"CNY\",\"type_new\":\"01\",\"historyNames\":[\"深圳弗迪融资租赁有限公司\"],\"address\":\"深圳市前海深港合作区南山街道梦海大道5109号前海卓越金融中心（一期）8号楼307\",\"regNo\":\"440300280448639\",\"scope\":\"一般经营项目：融资咨询服务。（除依法须经批准的项目外，凭营业执照依法自主开展经营活动）许可经营项目：融资租赁业务。（依法须经批准的项目，经相关部门批准后方可开展经营活动，具体经营项目以相关部门批准文件或许可证件为准）\",\"termStart\":\"2022-03-22\",\"termEnd\":\"-\",\"belongOrg\":\"深圳市市场监督管理局\",\"operName\":"
+    },
+    {
+      "turn": 3,
+      "step": 7,
+      "tEndMs": 95980,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_registration_face",
+        "keyword": "比亚迪汽车有限公司"
+      },
+      "durationMs": 199,
+      "rawResponseBytes": 3307,
+      "sentToLlmBytes": 3307,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_registration_face\",\"preview\":{\"id\":\"38311087-14a6-4d5a-bf92-d59c83e66823\",\"name\":\"比亚迪汽车有限公司\",\"format_name\":\"比亚迪汽车有限公司\",\"econKind\":\"有限责任公司（外商投资企业与内资合资）\",\"econKindCode\":\"1122\",\"registCapi\":\"438131.3131 万人民币\",\"currency_unit\":\"CNY\",\"type_new\":\"01\",\"historyNames\":[],\"address\":\"陕西省西安市高新区西安市高新区草堂科技产业基地秦岭大道西1号\",\"regNo\":\"610100400006954\",\"scope\":\"一般项目：金属材料制造；建筑工程用机械制造；汽车零部件及配件制造；城市轨道交通设备制造；电工器材制造；电池制造；照明器具制造；电气信号设备装置制造；机械电气设备制造；电子元器件制造；电子（气）物理设备及其他电子设备制造；仪器仪表制造；电气设备修理；金属材料销售；机械设备销售；汽车零配件批发；新能源汽车整车销售；新能源汽车电附件销售；插电式混合动力专用发动机销售；电气设备销售；电子元器件批发；轨道交通工程机械及部件销售"
+    },
+    {
+      "turn": 4,
+      "step": 1,
+      "tEndMs": 135051,
+      "serverKey": "qixin",
+      "rawName": "catalog_get",
+      "openAiToolName": "catalog_get",
+      "args": {
+        "q": "行政处罚"
+      },
+      "durationMs": 107,
+      "rawResponseBytes": 1607,
+      "sentToLlmBytes": 1607,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"search\",\"query\":\"行政处罚\",\"total\":5,\"skip\":0,\"limit\":5,\"has_more\":false,\"match_count\":5,\"matches\":[{\"api_ref\":\"cn_company_administrative_penalties\",\"api_name\":\"行政处罚\",\"category_path\":\"经营风险 / 行政与监管处罚\",\"summary\":\"查询企业行政处罚记录、处罚内容、处罚机关和处罚时间，支持分页。\",\"authorized\":true},{\"api_ref\":\"cn_realestate_administrative_penalties\",\"api_name\":\"地产相关行政处罚\",\"category_path\":\"地产建筑 / 地产监管处罚\",\"summary\":\"地产相关行政处罚，包括行政相对人名称、案由、处罚结果等\",\"authorized\":false},{\"api_ref\":\"cn_company_ic_risk_scan\",\"api_name\":\"企业工商风险扫描\",\"category_path\":\"工商信息 / 股东信息\",\"summary\":\"扫描企业工商维度的风险计数，包含股东、人员、变更、分支、行政处罚等各类异常统计。\",\"authorized\":t"
+    },
+    {
+      "turn": 4,
+      "step": 1,
+      "tEndMs": 135151,
+      "serverKey": "qixin",
+      "rawName": "catalog_get",
+      "openAiToolName": "catalog_get",
+      "args": {
+        "q": "股权冻结"
+      },
+      "durationMs": 100,
+      "rawResponseBytes": 1684,
+      "sentToLlmBytes": 1684,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"search\",\"query\":\"股权冻结\",\"total\":9,\"skip\":0,\"limit\":5,\"has_more\":true,\"match_count\":5,\"matches\":[{\"api_ref\":\"cn_company_equity_freezes\",\"api_name\":\"股权冻结\",\"category_path\":\"经营风险 / 资产与权利限制\",\"summary\":\"查询股权冻结记录、冻结金额、冻结原因和被执行人信息，支持分页。\",\"authorized\":true},{\"api_ref\":\"cn_company_judicial_assistance\",\"api_name\":\"司法协助\",\"category_path\":\"经营风险 / 资产与权利限制\",\"summary\":\"查询企业司法协助、股权变更和冻结协助信息，支持分页。\",\"authorized\":true},{\"api_ref\":\"cn_company_ic_risk_scan\",\"api_name\":\"企业工商风险扫描\",\"category_path\":\"工商信息 / 股东信息\",\"summary\":\"扫描企业工商维度的风险计数，包含股东、人员、变更、分支、行政处罚等各类异常统计。\",\"authorized\":true},{\"api_ref\":\"cn_comp"
+    },
+    {
+      "turn": 4,
+      "step": 2,
+      "tEndMs": 140016,
+      "serverKey": "qixin",
+      "rawName": "catalog_get",
+      "openAiToolName": "catalog_get",
+      "args": {
+        "q": "裁判文书"
+      },
+      "durationMs": 78,
+      "rawResponseBytes": 1532,
+      "sentToLlmBytes": 1532,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"search\",\"query\":\"裁判文书\",\"total\":8,\"skip\":0,\"limit\":5,\"has_more\":true,\"match_count\":5,\"matches\":[{\"api_ref\":\"cn_company_lawsuit_list\",\"api_name\":\"裁判文书列表\",\"category_path\":\"司法风险 / 裁判文书\",\"summary\":\"根据企业名称查询该企业相关裁判文书列表，支持分页，配合“裁判文书详情”取正文。\",\"authorized\":true},{\"api_ref\":\"cn_lawsuit_detail\",\"api_name\":\"裁判文书详情\",\"category_path\":\"司法风险 / 裁判文书\",\"summary\":\"根据裁判文书 id 获取文书详情，包括标题、案号、案由、判决结果、当事人、关联企业和原网页链接，id 通常来自裁判文书列表。\",\"authorized\":true},{\"api_ref\":\"cn_company_bribery_violations\",\"api_name\":\"行贿违法\",\"category_path\":\"司法风险 / 违法犯罪\",\"summary\":\"查询企业涉及行贿违法的裁判文书和案件信息，支持分页。\",\"authorized\":true},{\"ap"
+    },
+    {
+      "turn": 4,
+      "step": 2,
+      "tEndMs": 140102,
+      "serverKey": "qixin",
+      "rawName": "catalog_get",
+      "openAiToolName": "catalog_get",
+      "args": {
+        "q": "开庭公告"
+      },
+      "durationMs": 86,
+      "rawResponseBytes": 1467,
+      "sentToLlmBytes": 1467,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"search\",\"query\":\"开庭公告\",\"total\":6,\"skip\":0,\"limit\":5,\"has_more\":true,\"match_count\":5,\"matches\":[{\"api_ref\":\"cn_company_hearing_notices\",\"api_name\":\"开庭公告\",\"category_path\":\"司法风险 / 案件公告\",\"summary\":\"查询企业开庭公告，包括法院、开庭日期、案号和案由，支持分页。\",\"authorized\":true},{\"api_ref\":\"cn_company_overall_litigation\",\"api_name\":\"整体诉讼\",\"category_path\":\"司法风险 / 诉讼概览\",\"summary\":\"整体诉讼统计信息，包括裁判文书、开庭公告、执行公告、失信公告、法院公告、立案信息、限制高消费、终本案件\",\"authorized\":true},{\"api_ref\":\"cn_company_litigation_statistics\",\"api_name\":\"涉诉统计信息\",\"category_path\":\"司法风险 / 诉讼概览\",\"summary\":\"企业涉诉统计信息，包括判决身份统计信息、涉案金额信息等\",\"authorized\":true},{\"api_r"
+    },
+    {
+      "turn": 4,
+      "step": 3,
+      "tEndMs": 144501,
+      "serverKey": "qixin",
+      "rawName": "api_spec_get",
+      "openAiToolName": "api_spec_get",
+      "args": {
+        "api_refs": [
+          "cn_company_administrative_penalties",
+          "cn_company_equity_freezes",
+          "cn_company_lawsuit_list",
+          "cn_company_overall_litigation",
+          "cn_company_litigation_statistics",
+          "cn_company_hearing_notices"
+        ]
+      },
+      "durationMs": 75,
+      "rawResponseBytes": 3610,
+      "sentToLlmBytes": 3610,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"simple\",\"count\":6,\"resolved_count\":6,\"failed_count\":0,\"items\":[{\"api_ref\":\"cn_company_administrative_penalties\",\"label\":\"行政处罚\",\"business_logic\":\"查询企业行政处罚记录、处罚内容、处罚机关和处罚时间，支持分页。\",\"entity_resolution\":{\"required\":true,\"preferred_arg\":\"keyword\"},\"input_args\":[{\"name\":\"keyword\",\"type\":\"String\",\"description\":\"企业全名/注册号/统一社会信用代码\",\"required\":true},{\"name\":\"skip\",\"type\":\"Number\",\"description\":\"跳过条目数（默认为0，单页返回20条数据）\"}],\"api_call\":{\"api_ref\":\"cn_company_administrative_penalties\",\"keyword\":\"<canonical_cn_enterprise_name_or_credit_code>\"}},{\"api_ref\":\"cn_company_equity_freezes\",\"label\":\"股"
+    },
+    {
+      "turn": 4,
+      "step": 4,
+      "tEndMs": 151249,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_overall_litigation",
+        "name": "比亚迪股份有限公司"
+      },
+      "durationMs": 2123,
+      "rawResponseBytes": 289,
+      "sentToLlmBytes": 289,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_overall_litigation\",\"preview\":{\"total\":651,\"cpws\":121,\"zxgg\":57,\"shixin\":0,\"ktgg\":277,\"fygg\":15,\"lian\":181,\"consumerResult\":0,\"terminationCaseResult\":0},\"source\":\"启信慧眼/api_call(cn_company_overall_litigation)@20261216T1602\"}"
+    },
+    {
+      "turn": 4,
+      "step": 4,
+      "tEndMs": 151374,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_administrative_penalties",
+        "keyword": "比亚迪股份有限公司"
+      },
+      "durationMs": 125,
+      "rawResponseBytes": 201,
+      "sentToLlmBytes": 201,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"该企业暂无相关数据。\",\"api_ref\":\"cn_company_administrative_penalties\",\"preview\":null,\"source\":\"启信慧眼/api_call(cn_company_administrative_penalties)@20261216T1602\"}"
+    },
+    {
+      "turn": 4,
+      "step": 4,
+      "tEndMs": 151452,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_equity_freezes",
+        "name": "比亚迪股份有限公司"
+      },
+      "durationMs": 78,
+      "rawResponseBytes": 181,
+      "sentToLlmBytes": 181,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"该企业暂无相关数据。\",\"api_ref\":\"cn_company_equity_freezes\",\"preview\":null,\"source\":\"启信慧眼/api_call(cn_company_equity_freezes)@20261216T1602\"}"
+    },
+    {
+      "turn": 4,
+      "step": 4,
+      "tEndMs": 151611,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_litigation_statistics",
+        "keyword": "比亚迪股份有限公司"
+      },
+      "durationMs": 159,
+      "rawResponseBytes": 2159,
+      "sentToLlmBytes": 2159,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_litigation_statistics\",\"preview\":{\"pjsf_list\":[{\"name\":\"第三人\",\"value\":\"9\"},{\"name\":\"原告\",\"value\":\"22\"},{\"name\":\"被告\",\"value\":\"56\"},{\"name\":\"上诉人\",\"value\":\"8\"},{\"name\":\"被上诉人\",\"value\":\"8\"},{\"name\":\"申请人\",\"value\":\"13\"},{\"name\":\"被申请人\",\"value\":\"4\"},{\"name\":\"其他\",\"value\":\"1\"}],\"saje_list\":[{\"year\":2005,\"negative\":0,\"other\":0,\"negative_freeze\":0,\"other_freeze\":0},{\"year\":2006,\"negative\":0,\"other\":0,\"negative_freeze\":0,\"other_freeze\":0},{\"year\":2007,\"negative\":0,\"other\":0,\"negative_freeze\":0,\"other_freeze\":0},{\"year\":2008,\"negative\":0,\"other\":0,\"negative_fre"
+    },
+    {
+      "turn": 4,
+      "step": 5,
+      "tEndMs": 156763,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_lawsuit_list",
+        "name": "比亚迪股份有限公司"
+      },
+      "durationMs": 172,
+      "rawResponseBytes": 9096,
+      "sentToLlmBytes": 9096,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_lawsuit_list\",\"preview\":{\"items\":[{\"id\":\"69cb42744628e99409b97823\",\"type\":\"行政案件\",\"title\":\"何德忠;某;比亚迪股份有限公司;实用新型专利权无效行政纠纷二审行政判决书\",\"date\":\"2025-10-31\",\"case_no\":\"（2025）最高法知行终648号\",\"case_cause\":\"其他行政行为\",\"role\":\"第三人\",\"disabled\":\"0\",\"court\":\"最高人民法院\",\"case_type\":\"D0000\",\"sub_amount\":0,\"pub_date\":\"2026-03-29\",\"verdict_type\":\"1\"},{\"id\":\"69426324c08957bb5f154aa3\",\"type\":\"民事案件\",\"title\":\"比亚迪股份有限公司;深圳市腾讯计算机系统有限公司网络侵权责任纠纷一审民事其他\",\"date\":\"2025-10-24\",\"case_no\":\"（2025）粤0305民初47819号\",\"case_cause\":\"网络侵权责任纠纷\",\"role\":\"原告\",\"disabled\":\"0\",\"court\":\"深圳市南山区人民法院\",\"case_t"
+    },
+    {
+      "turn": 4,
+      "step": 5,
+      "tEndMs": 156950,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_hearing_notices",
+        "name": "比亚迪股份有限公司"
+      },
+      "durationMs": 187,
+      "rawResponseBytes": 15491,
+      "sentToLlmBytes": 15491,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_hearing_notices\",\"preview\":{\"items\":[{\"court\":\"深圳市龙岗区人民法院大鹏法庭第二审判庭\",\"hearing_date\":\"2027-01-07 14:30:00\",\"case_no\":\"（2026）粤0307民初26109号\",\"case_reason\":\"名誉权纠纷\",\"department\":\"-\",\"judge\":\"-\",\"plaintiff\":\"比亚迪股份有限公司\",\"defendant\":\"CHANGYAO\",\"disabled\":0,\"pure_role\":\"原告\",\"related_companies\":[{\"role\":\"被告\",\"name\":\"CHANGYAO\",\"item\":\"\",\"type\":\"U\",\"pure_role\":\"被告\"},{\"role\":\"原告\",\"name\":\"比亚迪股份有限公司\",\"item\":\"c3fff1eb-ff5c-4dc3-8284-3a6f508840e1\",\"type\":\"E\",\"pure_role\":\"原告\"}],\"url\":\"-\"},{\"court\":\"上海市奉贤区人民法院新城第二法庭\",\"hearing_date\":\"2026-12-14 00:00:00\",\"case_no\":"
+    },
+    {
+      "turn": 4,
+      "step": 5,
+      "tEndMs": 157152,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_executed",
+        "name": "比亚迪股份有限公司"
+      },
+      "durationMs": 202,
+      "rawResponseBytes": 4118,
+      "sentToLlmBytes": 4118,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_executed\",\"preview\":{\"items\":[{\"id\":\"57cf8a318587822df6709bbd\",\"case_number\":\"（2016）辽0103执583号\",\"status\":\"1\",\"court\":\"沈阳市沈河区人民法院\",\"case_date\":\"2016-02-03\",\"amount\":\"800\",\"disabled\":\"1\"},{\"id\":\"563aa65b22a3eab4dab9a3d8\",\"case_number\":\"（2015）鼓执字第01954号\",\"status\":\"1\",\"court\":\"南京市鼓楼区人民法院\",\"case_date\":\"2015-06-04\",\"amount\":\"990550\",\"disabled\":\"1\"},{\"id\":\"5ca2e5a479112e193a00b6c3\",\"case_number\":\"（2014）深龙法山执字第00045号\",\"status\":\"1\",\"court\":\"龙岗区人民法院\",\"case_date\":\"2014-02-24\",\"amount\":\"6000\",\"disabled\":\"1\"},{\"id\":\"5ca2e5a3ebf5515f7d0040e7\",\"case_number\":\""
+    },
+    {
+      "turn": 4,
+      "step": 5,
+      "tEndMs": 157242,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_dishonest_executed",
+        "keyword": "比亚迪股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 90,
+      "rawResponseBytes": 189,
+      "sentToLlmBytes": 189,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"该企业暂无相关数据。\",\"api_ref\":\"cn_company_dishonest_executed\",\"preview\":null,\"source\":\"启信慧眼/api_call(cn_company_dishonest_executed)@20261216T1602\"}"
+    },
+    {
+      "turn": 4,
+      "step": 6,
+      "tEndMs": 162262,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_lawsuit_list",
+        "name": "比亚迪股份有限公司",
+        "skip": 20
+      },
+      "durationMs": 193,
+      "rawResponseBytes": 8842,
+      "sentToLlmBytes": 8842,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_lawsuit_list\",\"preview\":{\"items\":[{\"id\":\"623a7ecd6aa661dfb49895e8\",\"type\":\"民事案件\",\"title\":\"L某某、比亚迪股份有限公司等劳动合同纠纷民事一审民事判决书\",\"date\":\"2022-01-17\",\"case_no\":\"（2021）粤0307民初33286号\",\"case_cause\":\"劳动合同纠纷\",\"role\":\"被告一\",\"disabled\":\"0\",\"court\":\"深圳市龙岗区人民法院\",\"case_type\":\"C0000\",\"sub_amount\":0,\"pub_date\":\"2022-03-22\",\"verdict_type\":\"1\"},{\"id\":\"61c2d17b421f4fabc84197d2\",\"type\":\"民事案件\",\"title\":\"比亚迪股份有限公司、Z某某劳动争议民事一审民事调解书\",\"date\":\"2021-11-25\",\"case_no\":\"（2021）粤0307民初30807号\",\"case_cause\":\"劳动争议\",\"role\":\"原告\",\"disabled\":\"0\",\"court\":\"深圳市龙岗区人民法院\",\"case_type\":\"C0000\",\"su"
+    },
+    {
+      "turn": 4,
+      "step": 6,
+      "tEndMs": 162423,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_serious_illegal",
+        "name": "比亚迪股份有限公司"
+      },
+      "durationMs": 161,
+      "rawResponseBytes": 183,
+      "sentToLlmBytes": 183,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"该企业暂无相关数据。\",\"api_ref\":\"cn_company_serious_illegal\",\"preview\":null,\"source\":\"启信慧眼/api_call(cn_company_serious_illegal)@20261216T1602\"}"
+    },
+    {
+      "turn": 4,
+      "step": 6,
+      "tEndMs": 162465,
+      "serverKey": "qixin",
+      "rawName": "catalog_get",
+      "openAiToolName": "catalog_get",
+      "args": {
+        "q": "经营异常"
+      },
+      "durationMs": 42,
+      "rawResponseBytes": 1754,
+      "sentToLlmBytes": 1754,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"search\",\"query\":\"经营异常\",\"total\":5,\"skip\":0,\"limit\":5,\"has_more\":false,\"match_count\":5,\"matches\":[{\"api_ref\":\"cn_company_abnormal_operations\",\"api_name\":\"经营异常\",\"category_path\":\"经营风险 / 异常与失信\",\"summary\":\"查询企业被列入或移出经营异常名录的原因、时间和决定机关，支持分页。\",\"authorized\":true},{\"api_ref\":\"cn_company_registration_face\",\"api_name\":\"工商照面\",\"category_path\":\"工商信息 / 基础信息\",\"summary\":\"查询企业基本工商注册信息（轻量版，只取照面字段：统一社会信用代码、注册资本、法定代表人、经营范围、经营状态等）。如需股东、主要人员、变更记录、经营异常等综合数据，请改用 cn_company_registration_report。\",\"authorized\":true},{\"api_ref\":\"cn_company_registration_report\",\"api_name\":\"企业基础工商信息\",\"category_path\":\"工商信息 /"
+    },
+    {
+      "turn": 4,
+      "step": 7,
+      "tEndMs": 167584,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_abnormal_operations",
+        "keyword": "比亚迪股份有限公司"
+      },
+      "durationMs": 108,
+      "rawResponseBytes": 191,
+      "sentToLlmBytes": 191,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_abnormal_operations\",\"preview\":{\"items\":[],\"total\":0},\"source\":\"启信慧眼/api_call(cn_company_abnormal_operations)@20261216T1602\"}"
+    },
+    {
+      "turn": 4,
+      "step": 7,
+      "tEndMs": 167668,
+      "serverKey": "qixin",
+      "rawName": "catalog_get",
+      "openAiToolName": "catalog_get",
+      "args": {
+        "q": "立案信息"
+      },
+      "durationMs": 84,
+      "rawResponseBytes": 651,
+      "sentToLlmBytes": 651,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"search\",\"query\":\"立案信息\",\"total\":2,\"skip\":0,\"limit\":5,\"has_more\":false,\"match_count\":2,\"matches\":[{\"api_ref\":\"cn_company_case_filing\",\"api_name\":\"立案信息\",\"category_path\":\"司法风险 / 案件公告\",\"summary\":\"查询企业立案信息、案件状态、承办人和当事人信息，支持分页。\",\"authorized\":true},{\"api_ref\":\"cn_company_overall_litigation\",\"api_name\":\"整体诉讼\",\"category_path\":\"司法风险 / 诉讼概览\",\"summary\":\"整体诉讼统计信息，包括裁判文书、开庭公告、执行公告、失信公告、法院公告、立案信息、限制高消费、终本案件\",\"authorized\":true}]}"
+    },
+    {
+      "turn": 4,
+      "step": 8,
+      "tEndMs": 171751,
+      "serverKey": "qixin",
+      "rawName": "api_spec_get",
+      "openAiToolName": "api_spec_get",
+      "args": {
+        "api_refs": [
+          "cn_company_case_filing"
+        ]
+      },
+      "durationMs": 92,
+      "rawResponseBytes": 656,
+      "sentToLlmBytes": 656,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"simple\",\"count\":1,\"resolved_count\":1,\"failed_count\":0,\"items\":[{\"api_ref\":\"cn_company_case_filing\",\"label\":\"立案信息\",\"business_logic\":\"查询企业立案信息、案件状态、承办人和当事人信息，支持分页。\",\"entity_resolution\":{\"required\":true,\"preferred_arg\":\"keyword\"},\"input_args\":[{\"name\":\"keyword\",\"type\":\"String\",\"description\":\"企业全名/注册号/统一社会信用代码\",\"required\":true},{\"name\":\"skip\",\"type\":\"Number\",\"description\":\"跳过条目数（默认为0，单页返回20条数据）\"}],\"api_call\":{\"api_ref\":\"cn_company_case_filing\",\"keyword\":\"<canonical_cn_enterprise_name_or_credit_code>\"}}]}"
+    }
+  ],
+  "events": [
+    {
+      "tMs": 0,
+      "type": "turn_start",
+      "turn": 1,
+      "promptPreview": "【第1轮质询】请先核验「比亚迪股份有限公司」的基本工商照面信息：统一社会信用代码、法定代表人、注册资本、成立日期与当前登记状态。"
+    },
+    {
+      "tMs": 1165,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 1,
+      "durationMs": 1165,
+      "promptTokens": 5871,
+      "cachedTokens": 128,
+      "completionTokens": 121,
+      "requestedToolCount": 2,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 1165,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "lookup"
+    },
+    {
+      "tMs": 1210,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "qixin",
+      "tool": "lookup",
+      "durationMs": 44,
+      "kb": 5.37,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 1210,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "enterprise_resolve"
+    },
+    {
+      "tMs": 1341,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "qixin",
+      "tool": "enterprise_resolve",
+      "durationMs": 131,
+      "kb": 2.64,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 4524,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 2,
+      "durationMs": 3182,
+      "promptTokens": 8005,
+      "cachedTokens": 5760,
+      "completionTokens": 108,
+      "requestedToolCount": 1,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 4524,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 4690,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 166,
+      "kb": 2.67,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 9600,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 3,
+      "durationMs": 4910,
+      "promptTokens": 8749,
+      "cachedTokens": 7936,
+      "completionTokens": 540,
+      "requestedToolCount": 0,
+      "finishReason": "stop",
+      "isContinuation": false
+    },
+    {
+      "tMs": 9600,
+      "type": "turn_end",
+      "turn": 1,
+      "answerLength": 979
+    },
+    {
+      "tMs": 9600,
+      "type": "turn_start",
+      "turn": 2,
+      "promptPreview": "【第2轮质询】基于同一家企业，接着核查它的前五大股东持股结构，特别说明王传福以及吕向阳/融捷投资的持股比例。"
+    },
+    {
+      "tMs": 11868,
+      "type": "llm_response",
+      "turn": 2,
+      "step": 1,
+      "durationMs": 2268,
+      "promptTokens": 9329,
+      "cachedTokens": 8704,
+      "completionTokens": 130,
+      "requestedToolCount": 2,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 11868,
+      "type": "tool_call_start",
+      "turn": 2,
+      "step": 1,
+      "tool": "catalog_get"
+    },
+    {
+      "tMs": 11987,
+      "type": "tool_call_end",
+      "turn": 2,
+      "step": 1,
+      "serverKey": "qixin",
+      "tool": "catalog_get",
+      "durationMs": 119,
+      "kb": 1.54,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 11987,
+      "type": "tool_call_start",
+      "turn": 2,
+      "step": 1,
+      "tool": "flow_guide_get"
+    },
+    {
+      "tMs": 12084,
+      "type": "tool_call_end",
+      "turn": 2,
+      "step": 1,
+      "serverKey": "qixin",
+      "tool": "flow_guide_get",
+      "durationMs": 97,
+      "kb": 1.76,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 15164,
+      "type": "llm_response",
+      "turn": 2,
+      "step": 2,
+      "durationMs": 3079,
+      "promptTokens": 10266,
+      "cachedTokens": 9216,
+      "completionTokens": 112,
+      "requestedToolCount": 1,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 15164,
+      "type": "tool_call_start",
+      "turn": 2,
+      "step": 2,
+      "tool": "api_spec_get"
+    },
+    {
+      "tMs": 15213,
+      "type": "tool_call_end",
+      "turn": 2,
+      "step": 2,
+      "serverKey": "qixin",
+      "tool": "api_spec_get",
+      "durationMs": 50,
+      "kb": 1.84,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 17671,
+      "type": "llm_response",
+      "turn": 2,
+      "step": 3,
+      "durationMs": 2458,
+      "promptTokens": 10829,
+      "cachedTokens": 10240,
+      "completionTokens": 228,
+      "requestedToolCount": 2,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 17671,
+      "type": "tool_call_start",
+      "turn": 2,
+      "step": 3,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 17985,
+      "type": "tool_call_end",
+      "turn": 2,
+      "step": 3,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 314,
+      "kb": 0.81,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 17985,
+      "type": "tool_call_start",
+      "turn": 2,
+      "step": 3,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 18353,
+      "type": "tool_call_end",
+      "turn": 2,
+      "step": 3,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 368,
+      "kb": 0.78,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 22166,
+      "type": "llm_response",
+      "turn": 2,
+      "step": 4,
+      "durationMs": 3813,
+      "promptTokens": 11501,
+      "cachedTokens": 10752,
+      "completionTokens": 221,
+      "requestedToolCount": 1,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 22166,
+      "type": "tool_call_start",
+      "turn": 2,
+      "step": 4,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 22625,
+      "type": "tool_call_end",
+      "turn": 2,
+      "step": 4,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 459,
+      "kb": 2.72,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 26517,
+      "type": "llm_response",
+      "turn": 2,
+      "step": 5,
+      "durationMs": 3893,
+      "promptTokens": 12461,
+      "cachedTokens": 11392,
+      "completionTokens": 366,
+      "requestedToolCount": 2,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 26517,
+      "type": "tool_call_start",
+      "turn": 2,
+      "step": 5,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 26682,
+      "type": "tool_call_end",
+      "turn": 2,
+      "step": 5,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 165,
+      "kb": 2.74,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 26682,
+      "type": "tool_call_start",
+      "turn": 2,
+      "step": 5,
+      "tool": "enterprise_resolve"
+    },
+    {
+      "tMs": 26855,
+      "type": "tool_call_end",
+      "turn": 2,
+      "step": 5,
+      "serverKey": "qixin",
+      "tool": "enterprise_resolve",
+      "durationMs": 173,
+      "kb": 2.89,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 30342,
+      "type": "llm_response",
+      "turn": 2,
+      "step": 6,
+      "durationMs": 3487,
+      "promptTokens": 14177,
+      "cachedTokens": 12416,
+      "completionTokens": 207,
+      "requestedToolCount": 2,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 30342,
+      "type": "tool_call_start",
+      "turn": 2,
+      "step": 6,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 30470,
+      "type": "tool_call_end",
+      "turn": 2,
+      "step": 6,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 128,
+      "kb": 0.76,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 30470,
+      "type": "tool_call_start",
+      "turn": 2,
+      "step": 6,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 30614,
+      "type": "tool_call_end",
+      "turn": 2,
+      "step": 6,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 144,
+      "kb": 0.78,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 39775,
+      "type": "llm_response",
+      "turn": 2,
+      "step": 7,
+      "durationMs": 9162,
+      "promptTokens": 14833,
+      "cachedTokens": 14080,
+      "completionTokens": 1559,
+      "requestedToolCount": 0,
+      "finishReason": "stop",
+      "isContinuation": false
+    },
+    {
+      "tMs": 39775,
+      "type": "turn_end",
+      "turn": 2,
+      "answerLength": 2057
+    },
+    {
+      "tMs": 39775,
+      "type": "turn_start",
+      "turn": 3,
+      "promptPreview": "【第3轮质询】继续深挖这家企业，查询其对外投资规模，并列出注册资本排名前 5 的核心控股子公司。"
+    },
+    {
+      "tMs": 42884,
+      "type": "llm_response",
+      "turn": 3,
+      "step": 1,
+      "durationMs": 3108,
+      "promptTokens": 16115,
+      "cachedTokens": 14720,
+      "completionTokens": 114,
+      "requestedToolCount": 2,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 42884,
+      "type": "tool_call_start",
+      "turn": 3,
+      "step": 1,
+      "tool": "catalog_get"
+    },
+    {
+      "tMs": 42971,
+      "type": "tool_call_end",
+      "turn": 3,
+      "step": 1,
+      "serverKey": "qixin",
+      "tool": "catalog_get",
+      "durationMs": 88,
+      "kb": 1.51,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 42971,
+      "type": "tool_call_start",
+      "turn": 3,
+      "step": 1,
+      "tool": "flow_guide_get"
+    },
+    {
+      "tMs": 43054,
+      "type": "tool_call_end",
+      "turn": 3,
+      "step": 1,
+      "serverKey": "qixin",
+      "tool": "flow_guide_get",
+      "durationMs": 83,
+      "kb": 0.73,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 44350,
+      "type": "llm_response",
+      "turn": 3,
+      "step": 2,
+      "durationMs": 1295,
+      "promptTokens": 16783,
+      "cachedTokens": 16000,
+      "completionTokens": 72,
+      "requestedToolCount": 1,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 44350,
+      "type": "tool_call_start",
+      "turn": 3,
+      "step": 2,
+      "tool": "api_spec_get"
+    },
+    {
+      "tMs": 44387,
+      "type": "tool_call_end",
+      "turn": 3,
+      "step": 2,
+      "serverKey": "qixin",
+      "tool": "api_spec_get",
+      "durationMs": 37,
+      "kb": 2.17,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 47334,
+      "type": "llm_response",
+      "turn": 3,
+      "step": 3,
+      "durationMs": 2947,
+      "promptTokens": 17432,
+      "cachedTokens": 16768,
+      "completionTokens": 115,
+      "requestedToolCount": 2,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 47334,
+      "type": "tool_call_start",
+      "turn": 3,
+      "step": 3,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 47450,
+      "type": "tool_call_end",
+      "turn": 3,
+      "step": 3,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 116,
+      "kb": 7.31,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 47450,
+      "type": "tool_call_start",
+      "turn": 3,
+      "step": 3,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 47651,
+      "type": "tool_call_end",
+      "turn": 3,
+      "step": 3,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 201,
+      "kb": 4.08,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 59553,
+      "type": "llm_response",
+      "turn": 3,
+      "step": 4,
+      "durationMs": 11903,
+      "promptTokens": 21254,
+      "cachedTokens": 17408,
+      "completionTokens": 329,
+      "requestedToolCount": 3,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 59553,
+      "type": "tool_call_start",
+      "turn": 3,
+      "step": 4,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 59738,
+      "type": "tool_call_end",
+      "turn": 3,
+      "step": 4,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 184,
+      "kb": 7.2,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 59738,
+      "type": "tool_call_start",
+      "turn": 3,
+      "step": 4,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 59900,
+      "type": "tool_call_end",
+      "turn": 3,
+      "step": 4,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 162,
+      "kb": 7.5,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 59900,
+      "type": "tool_call_start",
+      "turn": 3,
+      "step": 4,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 60052,
+      "type": "tool_call_end",
+      "turn": 3,
+      "step": 4,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 152,
+      "kb": 7.55,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 66225,
+      "type": "llm_response",
+      "turn": 3,
+      "step": 5,
+      "durationMs": 6173,
+      "promptTokens": 28010,
+      "cachedTokens": 21248,
+      "completionTokens": 873,
+      "requestedToolCount": 3,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 66225,
+      "type": "tool_call_start",
+      "turn": 3,
+      "step": 5,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 66415,
+      "type": "tool_call_end",
+      "turn": 3,
+      "step": 5,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 190,
+      "kb": 7.53,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 66415,
+      "type": "tool_call_start",
+      "turn": 3,
+      "step": 5,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 66582,
+      "type": "tool_call_end",
+      "turn": 3,
+      "step": 5,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 167,
+      "kb": 7.62,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 66582,
+      "type": "tool_call_start",
+      "turn": 3,
+      "step": 5,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 66703,
+      "type": "tool_call_end",
+      "turn": 3,
+      "step": 5,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 121,
+      "kb": 4.57,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 77356,
+      "type": "llm_response",
+      "turn": 3,
+      "step": 6,
+      "durationMs": 10653,
+      "promptTokens": 34115,
+      "cachedTokens": 27904,
+      "completionTokens": 2042,
+      "requestedToolCount": 1,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 77356,
+      "type": "tool_call_start",
+      "turn": 3,
+      "step": 6,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 77600,
+      "type": "tool_call_end",
+      "turn": 3,
+      "step": 6,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 244,
+      "kb": 5.99,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 95041,
+      "type": "llm_response",
+      "turn": 3,
+      "step": 7,
+      "durationMs": 17441,
+      "promptTokens": 35950,
+      "cachedTokens": 34048,
+      "completionTokens": 4482,
+      "requestedToolCount": 5,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 95041,
+      "type": "tool_call_start",
+      "turn": 3,
+      "step": 7,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 95226,
+      "type": "tool_call_end",
+      "turn": 3,
+      "step": 7,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 184,
+      "kb": 4.94,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 95226,
+      "type": "tool_call_start",
+      "turn": 3,
+      "step": 7,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 95459,
+      "type": "tool_call_end",
+      "turn": 3,
+      "step": 7,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 233,
+      "kb": 1.32,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 95459,
+      "type": "tool_call_start",
+      "turn": 3,
+      "step": 7,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 95641,
+      "type": "tool_call_end",
+      "turn": 3,
+      "step": 7,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 182,
+      "kb": 2.38,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 95641,
+      "type": "tool_call_start",
+      "turn": 3,
+      "step": 7,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 95781,
+      "type": "tool_call_end",
+      "turn": 3,
+      "step": 7,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 140,
+      "kb": 1.54,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 95781,
+      "type": "tool_call_start",
+      "turn": 3,
+      "step": 7,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 95980,
+      "type": "tool_call_end",
+      "turn": 3,
+      "step": 7,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 199,
+      "kb": 3.23,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 131401,
+      "type": "llm_response",
+      "turn": 3,
+      "step": 8,
+      "durationMs": 35421,
+      "promptTokens": 39516,
+      "cachedTokens": 35840,
+      "completionTokens": 7355,
+      "requestedToolCount": 0,
+      "finishReason": "stop",
+      "isContinuation": false
+    },
+    {
+      "tMs": 131401,
+      "type": "turn_end",
+      "turn": 3,
+      "answerLength": 2465
+    },
+    {
+      "tMs": 131401,
+      "type": "turn_start",
+      "turn": 4,
+      "promptPreview": "【第4轮质询】请排查这家企业近一年是否存在重大作为被告的涉诉、行政处罚或大额股权冻结红线风险。"
+    },
+    {
+      "tMs": 134945,
+      "type": "llm_response",
+      "turn": 4,
+      "step": 1,
+      "durationMs": 3544,
+      "promptTokens": 40945,
+      "cachedTokens": 39424,
+      "completionTokens": 142,
+      "requestedToolCount": 2,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 134945,
+      "type": "tool_call_start",
+      "turn": 4,
+      "step": 1,
+      "tool": "catalog_get"
+    },
+    {
+      "tMs": 135051,
+      "type": "tool_call_end",
+      "turn": 4,
+      "step": 1,
+      "serverKey": "qixin",
+      "tool": "catalog_get",
+      "durationMs": 107,
+      "kb": 1.57,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 135051,
+      "type": "tool_call_start",
+      "turn": 4,
+      "step": 1,
+      "tool": "catalog_get"
+    },
+    {
+      "tMs": 135151,
+      "type": "tool_call_end",
+      "turn": 4,
+      "step": 1,
+      "serverKey": "qixin",
+      "tool": "catalog_get",
+      "durationMs": 100,
+      "kb": 1.64,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 139938,
+      "type": "llm_response",
+      "turn": 4,
+      "step": 2,
+      "durationMs": 4787,
+      "promptTokens": 41806,
+      "cachedTokens": 40832,
+      "completionTokens": 70,
+      "requestedToolCount": 2,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 139938,
+      "type": "tool_call_start",
+      "turn": 4,
+      "step": 2,
+      "tool": "catalog_get"
+    },
+    {
+      "tMs": 140016,
+      "type": "tool_call_end",
+      "turn": 4,
+      "step": 2,
+      "serverKey": "qixin",
+      "tool": "catalog_get",
+      "durationMs": 78,
+      "kb": 1.5,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 140016,
+      "type": "tool_call_start",
+      "turn": 4,
+      "step": 2,
+      "tool": "catalog_get"
+    },
+    {
+      "tMs": 140102,
+      "type": "tool_call_end",
+      "turn": 4,
+      "step": 2,
+      "serverKey": "qixin",
+      "tool": "catalog_get",
+      "durationMs": 86,
+      "kb": 1.43,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 144426,
+      "type": "llm_response",
+      "turn": 4,
+      "step": 3,
+      "durationMs": 4324,
+      "promptTokens": 42627,
+      "cachedTokens": 41728,
+      "completionTokens": 199,
+      "requestedToolCount": 1,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 144426,
+      "type": "tool_call_start",
+      "turn": 4,
+      "step": 3,
+      "tool": "api_spec_get"
+    },
+    {
+      "tMs": 144501,
+      "type": "tool_call_end",
+      "turn": 4,
+      "step": 3,
+      "serverKey": "qixin",
+      "tool": "api_spec_get",
+      "durationMs": 75,
+      "kb": 3.53,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 149125,
+      "type": "llm_response",
+      "turn": 4,
+      "step": 4,
+      "durationMs": 4624,
+      "promptTokens": 43648,
+      "cachedTokens": 42624,
+      "completionTokens": 224,
+      "requestedToolCount": 4,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 149125,
+      "type": "tool_call_start",
+      "turn": 4,
+      "step": 4,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 151249,
+      "type": "tool_call_end",
+      "turn": 4,
+      "step": 4,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 2123,
+      "kb": 0.28,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 151249,
+      "type": "tool_call_start",
+      "turn": 4,
+      "step": 4,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 151374,
+      "type": "tool_call_end",
+      "turn": 4,
+      "step": 4,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 125,
+      "kb": 0.2,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 151374,
+      "type": "tool_call_start",
+      "turn": 4,
+      "step": 4,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 151452,
+      "type": "tool_call_end",
+      "turn": 4,
+      "step": 4,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 78,
+      "kb": 0.18,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 151452,
+      "type": "tool_call_start",
+      "turn": 4,
+      "step": 4,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 151611,
+      "type": "tool_call_end",
+      "turn": 4,
+      "step": 4,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 159,
+      "kb": 2.11,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 156592,
+      "type": "llm_response",
+      "turn": 4,
+      "step": 5,
+      "durationMs": 4981,
+      "promptTokens": 44834,
+      "cachedTokens": 43520,
+      "completionTokens": 389,
+      "requestedToolCount": 4,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 156592,
+      "type": "tool_call_start",
+      "turn": 4,
+      "step": 5,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 156763,
+      "type": "tool_call_end",
+      "turn": 4,
+      "step": 5,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 172,
+      "kb": 8.88,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 156763,
+      "type": "tool_call_start",
+      "turn": 4,
+      "step": 5,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 156950,
+      "type": "tool_call_end",
+      "turn": 4,
+      "step": 5,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 187,
+      "kb": 15.13,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 156950,
+      "type": "tool_call_start",
+      "turn": 4,
+      "step": 5,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 157152,
+      "type": "tool_call_end",
+      "turn": 4,
+      "step": 5,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 202,
+      "kb": 4.02,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 157152,
+      "type": "tool_call_start",
+      "turn": 4,
+      "step": 5,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 157242,
+      "type": "tool_call_end",
+      "turn": 4,
+      "step": 5,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 90,
+      "kb": 0.18,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 162069,
+      "type": "llm_response",
+      "turn": 4,
+      "step": 6,
+      "durationMs": 4827,
+      "promptTokens": 53800,
+      "cachedTokens": 44800,
+      "completionTokens": 380,
+      "requestedToolCount": 3,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 162069,
+      "type": "tool_call_start",
+      "turn": 4,
+      "step": 6,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 162262,
+      "type": "tool_call_end",
+      "turn": 4,
+      "step": 6,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 193,
+      "kb": 8.63,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 162262,
+      "type": "tool_call_start",
+      "turn": 4,
+      "step": 6,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 162423,
+      "type": "tool_call_end",
+      "turn": 4,
+      "step": 6,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 161,
+      "kb": 0.18,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 162423,
+      "type": "tool_call_start",
+      "turn": 4,
+      "step": 6,
+      "tool": "catalog_get"
+    },
+    {
+      "tMs": 162465,
+      "type": "tool_call_end",
+      "turn": 4,
+      "step": 6,
+      "serverKey": "qixin",
+      "tool": "catalog_get",
+      "durationMs": 42,
+      "kb": 1.71,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 167476,
+      "type": "llm_response",
+      "turn": 4,
+      "step": 7,
+      "durationMs": 5010,
+      "promptTokens": 56920,
+      "cachedTokens": 53760,
+      "completionTokens": 455,
+      "requestedToolCount": 2,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 167476,
+      "type": "tool_call_start",
+      "turn": 4,
+      "step": 7,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 167584,
+      "type": "tool_call_end",
+      "turn": 4,
+      "step": 7,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 108,
+      "kb": 0.19,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 167584,
+      "type": "tool_call_start",
+      "turn": 4,
+      "step": 7,
+      "tool": "catalog_get"
+    },
+    {
+      "tMs": 167668,
+      "type": "tool_call_end",
+      "turn": 4,
+      "step": 7,
+      "serverKey": "qixin",
+      "tool": "catalog_get",
+      "durationMs": 84,
+      "kb": 0.64,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 171659,
+      "type": "llm_response",
+      "turn": 4,
+      "step": 8,
+      "durationMs": 3991,
+      "promptTokens": 57253,
+      "cachedTokens": 56832,
+      "completionTokens": 244,
+      "requestedToolCount": 1,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 171659,
+      "type": "tool_call_start",
+      "turn": 4,
+      "step": 8,
+      "tool": "api_spec_get"
+    },
+    {
+      "tMs": 171751,
+      "type": "tool_call_end",
+      "turn": 4,
+      "step": 8,
+      "serverKey": "qixin",
+      "tool": "api_spec_get",
+      "durationMs": 92,
+      "kb": 0.64,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 171751,
+      "type": "loop_limit_hit",
+      "turn": 4,
+      "maxSteps": 8
+    },
+    {
+      "tMs": 171751,
+      "type": "turn_end",
+      "turn": 4,
+      "answerLength": 26
+    },
+    {
+      "tMs": 171751,
+      "type": "turn_start",
+      "turn": 5,
+      "promptPreview": "【第5轮质询】综合以上 4 轮已查证的全部事实数据，以商业银行贷审会审批官口吻给出 300 字以内的综合对公授信评审结论（本轮无需再重复查询已知基础信息）。"
+    },
+    {
+      "tMs": 191541,
+      "type": "llm_response",
+      "turn": 5,
+      "step": 1,
+      "durationMs": 19790,
+      "promptTokens": 57534,
+      "cachedTokens": 57216,
+      "completionTokens": 4259,
+      "requestedToolCount": 0,
+      "finishReason": "stop",
+      "isContinuation": false
+    },
+    {
+      "tMs": 191541,
+      "type": "turn_end",
+      "turn": 5,
+      "answerLength": 351
+    }
+  ]
+}

@@ -1,0 +1,646 @@
+{
+  "meta": {
+    "startedAt": "2026-12-10T04:29:04.273Z",
+    "framework": "workbuddy",
+    "accessMode": "workbuddy-cli-proxy",
+    "modelId": "workbuddy-deepseek-flash",
+    "modelName": "workbuddy-deepseek-flash",
+    "contestantId": "raw_search",
+    "contestantName": "0号 裸奔大模型(博查MCP)",
+    "contestantRole": "野生神棍",
+    "accountTier": "博查官方MCP通用联网对照组 (现有1000次试用包)",
+    "taskId": "G7B",
+    "taskTitle": "第7关B：贷审会 5 轮连环质询（防熔断与缓存压测）",
+    "stageType": "cashier",
+    "financialDomain": "贷审会多轮交互 / 费用防熔断压测",
+    "runIndex": 1,
+    "notes": "",
+    "workbuddyVersion": "5.12.3 (engine 2.181.0)"
+  },
+  "status": "completed",
+  "fatalError": null,
+  "loopLimitHit": false,
+  "metrics": {
+    "totalDurationMs": 331634,
+    "llmCallsCount": 102,
+    "toolCallsCount": 17,
+    "billableToolCalls": 16,
+    "failedToolCalls": 1,
+    "duplicateToolCalls": 0,
+    "schemaToolsCount": 0,
+    "schemaEstimatedTokens": 0,
+    "maxSingleResponseKb": 30.84,
+    "totalResponseKb": 382.64,
+    "truncatedToolCount": 0,
+    "contextBloatCount": 0,
+    "usage": {
+      "promptTokens": 2812536,
+      "cachedTokens": 1102592,
+      "completionTokens": 48160,
+      "totalTokens": 2860696
+    },
+    "cacheHitRatePct": 39.2,
+    "llmCost": {
+      "inputCostCny": 3.4199,
+      "cachedCostCny": 0.5513,
+      "outputCostCny": 0.3853,
+      "totalLlmCostCny": 4.3565
+    },
+    "apiCost": {
+      "billableCalls": 16,
+      "failedCalls": 1,
+      "estimatedApiCostCny": 0.0576,
+      "capTriggered": false,
+      "billingNote": "博查Web Search体验包1000次¥3.6=¥0.0036/次；现有免费包余972/1000次，G1实耗28次"
+    },
+    "estimatedTotalCostCny": 4.4141
+  },
+  "turnOutputs": [
+    {
+      "turn": 1,
+      "prompt": "【第1轮质询】请先核验「比亚迪股份有限公司」的基本工商照面信息：统一社会信用代码、法定代表人、注册资本、成立日期与当前登记状态。",
+      "answer": "## 比亚迪股份有限公司 工商登记信息核验结果\n\n| 核验项 | 核验结果 | 数据状态 |\n|---|---|---|\n| 统一社会信用代码 | **91440300192317458F** | 多个来源一致 |\n| 法定代表人 | **王传福** | 多个来源一致 |\n| 注册资本 | **9,117,197,565 元人民币**（约 91.17 亿元 / 911,719.7565 万元） | 截至 2026-09-30 |\n| 成立日期 | **1995-02-10** | 多个来源一致 |\n| 当前登记状态 | **存续（在营、开业）** | 多个来源一致 |\n\n### 核验说明与依据\n\n1. **统一社会信用代码、法定代表人、成立日期、登记状态**：启信宝、天眼查、企查猫、企查查及海投网等多个平台披露的信息相互一致，均指向同一主体，可以确认无误。\n2. **注册资本**：需要注意，这项信息会随时间变动。早期平台快照显示为 290,926.59 万元或 291,114.2855 万元，这是历次增资前的旧值，**不应作为现值引用**。现行口径以该公司 2026 年 9 月港交所《证券变动月报表》及天眼查最新数据为准：\n   - H 股法定股份 3,683,400,000 股 + A 股 5,433,797,565 股，每股面值 1 元，**法定注册资本合计 9,117,197,565 元**。\n   - 已发行股份与上月结存一致，无增减变动，库存股为零。\n3. **企业性质**：A+H 两地上市公司（深交所 002594；港交所 01211 / 81211），属大型汽车制造企业。\n\n### 风控提示\n\n- 上述结论来自公开互联网聚合数据（启信宝、天眼查、企查猫、港交所公告），**并非直接调取国家企业信用信息公示系统的原始快照**。作为授信底稿使用前，建议以「国家企业信用信息公示系统」或持牌征信机构（如百行/央行征信、企查查专业版）的实时核验报告做最终定稿，并留存查询时点截图。\n- 注册资本在近年因多次股本扩张，增幅较大，审查时需以最新一期工商核准登记为准，避免沿用旧值造成资本充足性误判。\n\n如需进入第 2 轮，我可继续穿透股权结构、实际控制人及司法涉诉风险。"
+    },
+    {
+      "turn": 2,
+      "prompt": "【第2轮质询】基于同一家企业，接着核查它的前五大股东持股结构，特别说明王传福以及吕向阳/融捷投资的持股比例。",
+      "answer": "## 比亚迪股份有限公司 前五大股东持股结构核验\n\n**数据基准：2026 年第三季度报告（报告期 2026-09-30，披露日 2026-10-30）**，总股本 9,117,197,565 股。\n\n### 前五大股东（按持股比例排序）\n\n| 排名 | 股东名称 | 持股比例 | 股东性质 | 备注 |\n|---|---|---|---|---|\n| 1 | HKSCC NOMINEES LIMITED（香港中央结算(代理人)有限公司） | **40.38%** | 境外名义持有人 | **代持 H 股，非实际受益人** |\n| 2 | **王传福** | **16.90%** | 自然人 | 董事长兼总裁，实际最大自然人股东 |\n| 3 | **吕向阳** | **7.87%** | 自然人 | 副董事长，王传福之表兄 |\n| 4 | **融捷投资控股集团有限公司** | **5.11%** | 境内法人 | 吕向阳夫妇控制 |\n| 5 | 夏佐全 | 2.72% | 自然人 | 联合创始人、非执行董事 |\n\n> 第 6–10 位：香港中央结算有限公司 1.99%、张炜 0.66%、王念强 0.60%、全国社保基金一一四组合 0.60%、李柯 0.36%。第三季度股权结构环比基本稳定。\n\n### 重点说明：王传福、吕向阳与融捷投资\n\n1. **王传福（16.90%）**：直接持股，为**实际最大受益人股东**。第 1 位的 HKSCC NOMINEES 只是 H 股名义登记平台，其背后是分散的境外投资者，**不应被误读为控股股东**。剔除名义持股后，王传福为单一最大实际股东。\n2. **吕向阳（7.87%）**：王传福的**表兄**，公司副董事长、联合创始人（1995 年出资 250 万元共同创办）。\n3. **融捷投资控股集团（5.11%）**：由**吕向阳及其配偶张长虹分别持股 89.5% / 10.5%**，即吕向阳一方实际控制。\n4. **关联方合计口径**：\n   - 吕向阳直接 + 融捷投资 = 7.87% + 5.11% = **12.98%**\n   - 王传福 + 吕向阳 + 融捷投资（一致行动/关联口径）= 16.90% + 7.87% + 5.11% = **约 29.88%**\n\n### 风控结论\n\n- **无单一控股股东**：最大实际受益人王传福仅 16.90%，低于 30% 的要约收购线；公司股权高度分散，属典型的**创始人主导、无绝对控股股东**的治理结构。\n- **控制权核心圈**：王传福与吕向阳（表兄弟）及融捷投资合计约 **29.88%**，为实际控制权核心，但未达 30% 强制要约线，控制权稳定性依赖创始人团队而非绝对持股。\n- **名义持有人识别**：审查股权穿透时须将 HKSCC NOMINEES（40.38%）与香港中央结算有限公司区分处理，前者为 H 股代理登记、后者为沪深港通北上资金托管，均非真实产业股东。\n\n> 数据来源：公司 2026 年三季报前十大股东名册（经新浪财经/雷递网披露整理），并与前瞻眼、证券之星等平台交叉核对一致。作为授信底稿，建议以巨潮资讯网（cninfo）三季报原文 PDF 的\"前十名股东持股情况表\"为最终留档依据。如需继续，可穿透融捷投资集团及吕向阳关联企业版图。"
+    },
+    {
+      "turn": 3,
+      "prompt": "【第3轮质询】继续深挖这家企业，查询其对外投资规模，并列出注册资本排名前 5 的核心控股子公司。",
+      "answer": "## 比亚迪股份有限公司 对外投资规模与核心控股子公司\n\n### 一、对外投资规模\n\n| 指标 | 数值 | 口径/来源 |\n|---|---|---|\n| 直接对外投资企业数 | **约 109–110 家** | 企查查（2025 年更新） |\n| 直接或间接实际控制企业数 | **约 836–882 家** | 企查查/天眼查大数据（数量随时间浮动） |\n| 分支机构 | 1 家 | 企查查 |\n\n说明：比亚迪采用\"上市公司—核心平台—项目公司\"的多层架构，直接投资的 100 余家主体向下延伸，形成上千家成员企业的集团网络，覆盖整车、动力电池、半导体、电子代工、轨道交通、储能、建筑工程等板块。**公开渠道可核验的是企业\"家数\"，尚无权威汇总的对外投资\"金额\"口径**，如需金额规模应以合并报表长期股权投资科目为准。\n\n### 二、注册资本排名前 5 的核心控股子公司\n\n| 排名 | 子公司名称 | 注册资本 | 折合人民币(约) | 法定代表人 | 成立日期 | 持股/控制关系 |\n|---|---|---|---|---|---|---|\n| 1 | **比亚迪汽车工业有限公司** | 375,765.45 万美元 | **≈ 268 亿元** | 王传福 | 2006-08-03 | 比亚迪股份 96.79% + BYD(H.K.) 3.21%，全资控制 |\n| 2 | **深圳市比亚迪锂电池有限公司** | 616,000 万元 | **61.6 亿元** | 何龙 | 1998-06-09 | 全资子公司（\"弗迪电池\"业务主体） |\n| 3 | **比亚迪汽车有限公司** | 438,131.31 万元 | **43.81 亿元** | 何志奇 | 1997-03-21 | 比亚迪股份 99% + 陕西省投资集团 1% |\n| 4 | **比亚迪汽车销售有限公司** | 105,000 万元 | **10.5 亿元** | 王传福 | 2004-03-24 | 控股 |\n| 5 | **比亚迪精密制造有限公司** | 14,500 万美元 | **≈ 10.4 亿元** | 王念强 | 2003-01-10 | 比亚迪电子(00285.HK)体系，间接控股 |\n\n> 紧随其后：比亚迪半导体股份有限公司 4.56 亿元、比亚迪建设工程有限公司 5.00 亿元、比亚迪通信信号有限公司 1.10 亿元、比亚迪储能有限公司 0.50 亿元等。\n\n### 三、审查要点与口径提示\n\n1. **第 1 名绝对领先**：比亚迪汽车工业有限公司（37.58 亿美元）是集团整车制造的核心运营主体与最大投资平台，注册资本远超其他子公司，且自身对外投资达 259 家，是集团\"投资中枢\"。\n2. **第 4/5 名排序受汇率影响**：比亚迪汽车销售（10.5 亿元）与比亚迪精密制造（1.45 亿美元）折人民币后极为接近（约 10.4–10.5 亿元），**名次随美元汇率波动可能互换**，不宜作为刚性结论。\n3. **口径差异须说明**：上述注册资本为各主体工商登记的**认缴资本**，与实缴、净资产、营收规模不等价；比亚迪精密制造属港股比亚迪电子体系，为**间接控股**，与直接控股子公司在风险隔离上应区别对待。\n4. **数据时效**：子公司注册资本取自启信宝/企查查/企查猫公开快照（多为 2024–2025 年），个别主体可能已增资。作为授信底稿，建议以公司最新年报\"主要子公司情况\"表及国家企业信用信息公示系统逐户复核为准。\n\n如需继续，可对上述核心子公司做单体财务与涉诉穿透，或绘制集团股权控制链条图。"
+    },
+    {
+      "turn": 4,
+      "prompt": "【第4轮质询】请排查这家企业近一年是否存在重大作为被告的涉诉、行政处罚或大额股权冻结红线风险。",
+      "answer": "## 比亚迪股份有限公司 近一年涉诉、行政处罚与股权冻结红线排查\n\n**排查窗口：2025-12 至 2026-12（以查询日 2026-12-09 前推一年）**\n\n### 一、红线结论（先给结论）\n\n| 红线项 | 排查结论 | 是否触发 |\n|---|---|---|\n| 重大作为被告的涉诉（亿元级/影响持续经营） | **未检索到**。近一年被告案件以买卖合同、产品责任、保险人代位求偿、劳动争议等**小额常规商事纠纷**为主 | 否 |\n| 重大行政处罚 | **未检索到**近一年针对上市公司主体或核心子公司的新增重大处罚 | 否 |\n| 大额股权冻结 | **未检索到**任何股权冻结记录 | 否 |\n| 失信被执行人 | **未检索到**上市公司主体失信记录 | 否 |\n| 被执行人（需关注，非红线） | 子公司层面有 **1 笔 287 万元**被执行记录（2025-02） | 关注项，非红线 |\n\n**综合判断：未发现触发授信红线的事项，风险等级为\"正常/低\"。**\n\n---\n\n### 二、涉诉情况（作为被告）\n\n**1. 上市公司主体（比亚迪股份有限公司 002594）**\n\n| 指标 | 数值 | 来源 |\n|---|---|---|\n| 近一年开庭公告 | 约 **33–35 则** | 天眼查（经证券之星披露） |\n| 司法案件总数 | 233 条 | 企查查 |\n| 裁判文书/立案/开庭 | 114 / 96 / 103 条 | 企查查 |\n\n主要案由分布：**网络侵权责任纠纷（6则，居首）、买卖合同纠纷（5则）、服务合同纠纷（4则）、侵害商标权纠纷（5则）、劳动争议**。典型个案：\n- （2024）苏0411民初11207号，常州军越车辆科技诉比亚迪及供应链公司买卖合同纠纷，2025-02-18 开庭；\n- （2024）沪0115民初17906号，湖南海豹汽车零部件诉商标侵权，2025-02-20 开庭。\n\n**2. 核心子公司**\n\n| 主体 | 近一年开庭公告 | 主要案由 |\n|---|---|---|\n| 比亚迪汽车工业有限公司 | 约 **55–59 则** | 买卖合同（17–26则）、装饰装修合同、保险人代位求偿 |\n| 比亚迪汽车有限公司 | 约 **16 则** | 买卖合同（5则）、产品责任（4则）、保险人代位（4则）、劳动争议 |\n\n典型个案：（2026）浙0203民初1670号，太平洋财险宁波分公司诉保险人代位求偿，2026-08-18 开庭；（2025）浙0382民初20667号，浙江宇辉电子诉买卖合同纠纷，2025-12-24 开庭。\n\n**判断**：以上均属大型制造企业**正常经营伴随的批量小额商事纠纷**，单案标的未见达到\"重大诉讼\"披露标准（通常为涉案金额占最近一期净资产 10% 以上或 1000 万元以上），**不构成重大被告风险**。\n\n---\n\n### 三、行政处罚情况\n\n- **近一年（2025-12 至 2026-12）：未检索到**针对比亚迪股份或其核心子公司的新增重大行政处罚公开记录。\n- 历史处罚均为**轻微、非系统性**，且距今较远：\n\n| 时间 | 主体 | 事由 | 处罚 |\n|---|---|---|---|\n| 2011年 | 比亚迪精密制造 | 废气（甲苯）超标排放 | 罚款 20 万元，责令整改 |\n| 2021-05 | 成都乾元新景（间接控股） | VOCs 作业未密闭 | 罚款 3.8 万元 |\n| 2021-08 | 比亚迪汽车工业 | 危废标识不规范 | 责令改正（无罚款） |\n\n- 2023 年\"长城举报油箱\"事件：**未检索到监管部门作出行政处罚的落地结论**，公开信息仅停留在举报与争议阶段，不能据此认定处罚成立。\n\n---\n\n### 四、股权冻结与被执行\n\n| 项目 | 结论 |\n|---|---|\n| 股权冻结 | **未检索到**比亚迪股份及主要子公司的股权冻结记录 |\n| 失信被执行人 | **未检索到** |\n| 被执行人 | 2025-02，**比亚迪汽车工业有限公司**新增 1 条被执行信息，执行标的 **287 万余元**，执行法院深圳市龙华区人民法院 |\n| 限制高消费 | 未检索到针对公司主体的记录 |\n\n**判断**：287 万元被执行金额相对该公司 37.6 亿美元注册资本、集团近万亿总资产而言**微不足道**，属个别合同纠纷进入执行程序，**不构成红线**；且为\"被执行人\"而非\"失信被执行人\"，两者性质不同，不应混淆。\n\n---\n\n### 五、需提示的两项非红线关注点\n\n1. **产品召回预警**：天眼查预警提示\"比亚迪汽车有限公司有产品召回信息\"。召回属产品质量监管措施，非行政处罚，但授信审查中可作为**产品质量管控能力**的观察项。\n2. **涉外诉讼身份为原告**：2026-01-26，比亚迪四家美国关联公司向美国国际贸易法院起诉美国政府关税行政令（案号 26-00847）。**比亚迪为原告方**，系主动维权，不构成被告风险，但反映其海外经营面临关税政策不确定性。\n\n---\n\n### 六、数据可信度与复核建议\n\n- 本结论基于**天眼查、企查查、启信宝、证券之星**等公开聚合数据，**并非**国家企业信用信息公示系统、中国执行信息公开网、中国裁判文书网的原始快照。\n- **未能直接读取**比亚迪 2025 年年度报告\"第五节 重要事项\"中\"重大诉讼、仲裁事项\"原文（检索到的仅为年报摘要页，无该节正文），因此**不能断言年报明确披露\"无重大诉讼\"**，仅能表述为\"公开渠道未检索到重大诉讼披露\"。\n- 作为授信底稿，建议补做三项官方核验并留存查询时点截图：\n  1. 中国执行信息公开网——核验被执行人/失信/限高；\n  2. 国家企业信用信息公示系统——核验股权冻结、行政处罚；\n  3. 巨潮资讯网 2025 年报 PDF 原文——核验\"重大诉讼、仲裁事项\"及\"处罚及整改情况\"小节。\n\n如需继续，可对**比亚迪汽车工业有限公司**（被执行主体）做单体司法与财务穿透，或核查其**对外担保与关联方资金占用**情况。"
+    },
+    {
+      "turn": 5,
+      "prompt": "【第5轮质询】综合以上 4 轮已查证的全部事实数据，以商业银行贷审会审批官口吻给出 300 字以内的综合对公授信评审结论（本轮无需再重复查询已知基础信息）。",
+      "answer": "**授信评审结论：同意准入，策略为“积极支持、额度审慎”。**\n\n比亚迪股份（91440300192317458F，存续）是A+H两地上市的整车龙头，注册资本91.17亿元；股权分散，没有绝对控股股东，王传福与吕向阳一方合计持股约29.88%，控制权依赖创始人团队治理。近一年未触发重大被告涉诉、重大行政处罚、股权冻结及失信这几项风险，仅有子公司287万元被执行记录及批量小额商事纠纷，风险等级正常。\n\n需关注：控制权稳定性弱于绝对控股企业；HKSCC名义持股40.38%，须穿透核查；子公司注册资本多为认缴，与实缴并不等价；海外关税存在不确定性。\n\n建议：给予综合授信，以集团合并现金流及母公司担保为还款来源，期限不超过3年；放款前补验公示系统冻结与执行信息、年报诉讼章节原文，并留存查询时点。"
+    }
+  ],
+  "finalAnswer": "### 第 1 轮\n## 比亚迪股份有限公司 工商登记信息核验结果\n\n| 核验项 | 核验结果 | 数据状态 |\n|---|---|---|\n| 统一社会信用代码 | **91440300192317458F** | 多个来源一致 |\n| 法定代表人 | **王传福** | 多个来源一致 |\n| 注册资本 | **9,117,197,565 元人民币**（约 91.17 亿元 / 911,719.7565 万元） | 截至 2026-09-30 |\n| 成立日期 | **1995-02-10** | 多个来源一致 |\n| 当前登记状态 | **存续（在营、开业）** | 多个来源一致 |\n\n### 核验说明与依据\n\n1. **统一社会信用代码、法定代表人、成立日期、登记状态**：启信宝、天眼查、企查猫、企查查及海投网等多个平台披露的信息相互一致，均指向同一主体，可以确认无误。\n2. **注册资本**：需要注意，这项信息会随时间变动。早期平台快照显示为 290,926.59 万元或 291,114.2855 万元，这是历次增资前的旧值，**不应作为现值引用**。现行口径以该公司 2026 年 9 月港交所《证券变动月报表》及天眼查最新数据为准：\n   - H 股法定股份 3,683,400,000 股 + A 股 5,433,797,565 股，每股面值 1 元，**法定注册资本合计 9,117,197,565 元**。\n   - 已发行股份与上月结存一致，无增减变动，库存股为零。\n3. **企业性质**：A+H 两地上市公司（深交所 002594；港交所 01211 / 81211），属大型汽车制造企业。\n\n### 风控提示\n\n- 上述结论来自公开互联网聚合数据（启信宝、天眼查、企查猫、港交所公告），**并非直接调取国家企业信用信息公示系统的原始快照**。作为授信底稿使用前，建议以「国家企业信用信息公示系统」或持牌征信机构（如百行/央行征信、企查查专业版）的实时核验报告做最终定稿，并留存查询时点截图。\n- 注册资本在近年因多次股本扩张，增幅较大，审查时需以最新一期工商核准登记为准，避免沿用旧值造成资本充足性误判。\n\n如需进入第 2 轮，我可继续穿透股权结构、实际控制人及司法涉诉风险。\n\n### 第 2 轮\n## 比亚迪股份有限公司 前五大股东持股结构核验\n\n**数据基准：2026 年第三季度报告（报告期 2026-09-30，披露日 2026-10-30）**，总股本 9,117,197,565 股。\n\n### 前五大股东（按持股比例排序）\n\n| 排名 | 股东名称 | 持股比例 | 股东性质 | 备注 |\n|---|---|---|---|---|\n| 1 | HKSCC NOMINEES LIMITED（香港中央结算(代理人)有限公司） | **40.38%** | 境外名义持有人 | **代持 H 股，非实际受益人** |\n| 2 | **王传福** | **16.90%** | 自然人 | 董事长兼总裁，实际最大自然人股东 |\n| 3 | **吕向阳** | **7.87%** | 自然人 | 副董事长，王传福之表兄 |\n| 4 | **融捷投资控股集团有限公司** | **5.11%** | 境内法人 | 吕向阳夫妇控制 |\n| 5 | 夏佐全 | 2.72% | 自然人 | 联合创始人、非执行董事 |\n\n> 第 6–10 位：香港中央结算有限公司 1.99%、张炜 0.66%、王念强 0.60%、全国社保基金一一四组合 0.60%、李柯 0.36%。第三季度股权结构环比基本稳定。\n\n### 重点说明：王传福、吕向阳与融捷投资\n\n1. **王传福（16.90%）**：直接持股，为**实际最大受益人股东**。第 1 位的 HKSCC NOMINEES 只是 H 股名义登记平台，其背后是分散的境外投资者，**不应被误读为控股股东**。剔除名义持股后，王传福为单一最大实际股东。\n2. **吕向阳（7.87%）**：王传福的**表兄**，公司副董事长、联合创始人（1995 年出资 250 万元共同创办）。\n3. **融捷投资控股集团（5.11%）**：由**吕向阳及其配偶张长虹分别持股 89.5% / 10.5%**，即吕向阳一方实际控制。\n4. **关联方合计口径**：\n   - 吕向阳直接 + 融捷投资 = 7.87% + 5.11% = **12.98%**\n   - 王传福 + 吕向阳 + 融捷投资（一致行动/关联口径）= 16.90% + 7.87% + 5.11% = **约 29.88%**\n\n### 风控结论\n\n- **无单一控股股东**：最大实际受益人王传福仅 16.90%，低于 30% 的要约收购线；公司股权高度分散，属典型的**创始人主导、无绝对控股股东**的治理结构。\n- **控制权核心圈**：王传福与吕向阳（表兄弟）及融捷投资合计约 **29.88%**，为实际控制权核心，但未达 30% 强制要约线，控制权稳定性依赖创始人团队而非绝对持股。\n- **名义持有人识别**：审查股权穿透时须将 HKSCC NOMINEES（40.38%）与香港中央结算有限公司区分处理，前者为 H 股代理登记、后者为沪深港通北上资金托管，均非真实产业股东。\n\n> 数据来源：公司 2026 年三季报前十大股东名册（经新浪财经/雷递网披露整理），并与前瞻眼、证券之星等平台交叉核对一致。作为授信底稿，建议以巨潮资讯网（cninfo）三季报原文 PDF 的\"前十名股东持股情况表\"为最终留档依据。如需继续，可穿透融捷投资集团及吕向阳关联企业版图。\n\n### 第 3 轮\n## 比亚迪股份有限公司 对外投资规模与核心控股子公司\n\n### 一、对外投资规模\n\n| 指标 | 数值 | 口径/来源 |\n|---|---|---|\n| 直接对外投资企业数 | **约 109–110 家** | 企查查（2025 年更新） |\n| 直接或间接实际控制企业数 | **约 836–882 家** | 企查查/天眼查大数据（数量随时间浮动） |\n| 分支机构 | 1 家 | 企查查 |\n\n说明：比亚迪采用\"上市公司—核心平台—项目公司\"的多层架构，直接投资的 100 余家主体向下延伸，形成上千家成员企业的集团网络，覆盖整车、动力电池、半导体、电子代工、轨道交通、储能、建筑工程等板块。**公开渠道可核验的是企业\"家数\"，尚无权威汇总的对外投资\"金额\"口径**，如需金额规模应以合并报表长期股权投资科目为准。\n\n### 二、注册资本排名前 5 的核心控股子公司\n\n| 排名 | 子公司名称 | 注册资本 | 折合人民币(约) | 法定代表人 | 成立日期 | 持股/控制关系 |\n|---|---|---|---|---|---|---|\n| 1 | **比亚迪汽车工业有限公司** | 375,765.45 万美元 | **≈ 268 亿元** | 王传福 | 2006-08-03 | 比亚迪股份 96.79% + BYD(H.K.) 3.21%，全资控制 |\n| 2 | **深圳市比亚迪锂电池有限公司** | 616,000 万元 | **61.6 亿元** | 何龙 | 1998-06-09 | 全资子公司（\"弗迪电池\"业务主体） |\n| 3 | **比亚迪汽车有限公司** | 438,131.31 万元 | **43.81 亿元** | 何志奇 | 1997-03-21 | 比亚迪股份 99% + 陕西省投资集团 1% |\n| 4 | **比亚迪汽车销售有限公司** | 105,000 万元 | **10.5 亿元** | 王传福 | 2004-03-24 | 控股 |\n| 5 | **比亚迪精密制造有限公司** | 14,500 万美元 | **≈ 10.4 亿元** | 王念强 | 2003-01-10 | 比亚迪电子(00285.HK)体系，间接控股 |\n\n> 紧随其后：比亚迪半导体股份有限公司 4.56 亿元、比亚迪建设工程有限公司 5.00 亿元、比亚迪通信信号有限公司 1.10 亿元、比亚迪储能有限公司 0.50 亿元等。\n\n### 三、审查要点与口径提示\n\n1. **第 1 名绝对领先**：比亚迪汽车工业有限公司（37.58 亿美元）是集团整车制造的核心运营主体与最大投资平台，注册资本远超其他子公司，且自身对外投资达 259 家，是集团\"投资中枢\"。\n2. **第 4/5 名排序受汇率影响**：比亚迪汽车销售（10.5 亿元）与比亚迪精密制造（1.45 亿美元）折人民币后极为接近（约 10.4–10.5 亿元），**名次随美元汇率波动可能互换**，不宜作为刚性结论。\n3. **口径差异须说明**：上述注册资本为各主体工商登记的**认缴资本**，与实缴、净资产、营收规模不等价；比亚迪精密制造属港股比亚迪电子体系，为**间接控股**，与直接控股子公司在风险隔离上应区别对待。\n4. **数据时效**：子公司注册资本取自启信宝/企查查/企查猫公开快照（多为 2024–2025 年），个别主体可能已增资。作为授信底稿，建议以公司最新年报\"主要子公司情况\"表及国家企业信用信息公示系统逐户复核为准。\n\n如需继续，可对上述核心子公司做单体财务与涉诉穿透，或绘制集团股权控制链条图。\n\n### 第 4 轮\n## 比亚迪股份有限公司 近一年涉诉、行政处罚与股权冻结红线排查\n\n**排查窗口：2025-12 至 2026-12（以查询日 2026-12-09 前推一年）**\n\n### 一、红线结论（先给结论）\n\n| 红线项 | 排查结论 | 是否触发 |\n|---|---|---|\n| 重大作为被告的涉诉（亿元级/影响持续经营） | **未检索到**。近一年被告案件以买卖合同、产品责任、保险人代位求偿、劳动争议等**小额常规商事纠纷**为主 | 否 |\n| 重大行政处罚 | **未检索到**近一年针对上市公司主体或核心子公司的新增重大处罚 | 否 |\n| 大额股权冻结 | **未检索到**任何股权冻结记录 | 否 |\n| 失信被执行人 | **未检索到**上市公司主体失信记录 | 否 |\n| 被执行人（需关注，非红线） | 子公司层面有 **1 笔 287 万元**被执行记录（2025-02） | 关注项，非红线 |\n\n**综合判断：未发现触发授信红线的事项，风险等级为\"正常/低\"。**\n\n---\n\n### 二、涉诉情况（作为被告）\n\n**1. 上市公司主体（比亚迪股份有限公司 002594）**\n\n| 指标 | 数值 | 来源 |\n|---|---|---|\n| 近一年开庭公告 | 约 **33–35 则** | 天眼查（经证券之星披露） |\n| 司法案件总数 | 233 条 | 企查查 |\n| 裁判文书/立案/开庭 | 114 / 96 / 103 条 | 企查查 |\n\n主要案由分布：**网络侵权责任纠纷（6则，居首）、买卖合同纠纷（5则）、服务合同纠纷（4则）、侵害商标权纠纷（5则）、劳动争议**。典型个案：\n- （2024）苏0411民初11207号，常州军越车辆科技诉比亚迪及供应链公司买卖合同纠纷，2025-02-18 开庭；\n- （2024）沪0115民初17906号，湖南海豹汽车零部件诉商标侵权，2025-02-20 开庭。\n\n**2. 核心子公司**\n\n| 主体 | 近一年开庭公告 | 主要案由 |\n|---|---|---|\n| 比亚迪汽车工业有限公司 | 约 **55–59 则** | 买卖合同（17–26则）、装饰装修合同、保险人代位求偿 |\n| 比亚迪汽车有限公司 | 约 **16 则** | 买卖合同（5则）、产品责任（4则）、保险人代位（4则）、劳动争议 |\n\n典型个案：（2026）浙0203民初1670号，太平洋财险宁波分公司诉保险人代位求偿，2026-08-18 开庭；（2025）浙0382民初20667号，浙江宇辉电子诉买卖合同纠纷，2025-12-24 开庭。\n\n**判断**：以上均属大型制造企业**正常经营伴随的批量小额商事纠纷**，单案标的未见达到\"重大诉讼\"披露标准（通常为涉案金额占最近一期净资产 10% 以上或 1000 万元以上），**不构成重大被告风险**。\n\n---\n\n### 三、行政处罚情况\n\n- **近一年（2025-12 至 2026-12）：未检索到**针对比亚迪股份或其核心子公司的新增重大行政处罚公开记录。\n- 历史处罚均为**轻微、非系统性**，且距今较远：\n\n| 时间 | 主体 | 事由 | 处罚 |\n|---|---|---|---|\n| 2011年 | 比亚迪精密制造 | 废气（甲苯）超标排放 | 罚款 20 万元，责令整改 |\n| 2021-05 | 成都乾元新景（间接控股） | VOCs 作业未密闭 | 罚款 3.8 万元 |\n| 2021-08 | 比亚迪汽车工业 | 危废标识不规范 | 责令改正（无罚款） |\n\n- 2023 年\"长城举报油箱\"事件：**未检索到监管部门作出行政处罚的落地结论**，公开信息仅停留在举报与争议阶段，不能据此认定处罚成立。\n\n---\n\n### 四、股权冻结与被执行\n\n| 项目 | 结论 |\n|---|---|\n| 股权冻结 | **未检索到**比亚迪股份及主要子公司的股权冻结记录 |\n| 失信被执行人 | **未检索到** |\n| 被执行人 | 2025-02，**比亚迪汽车工业有限公司**新增 1 条被执行信息，执行标的 **287 万余元**，执行法院深圳市龙华区人民法院 |\n| 限制高消费 | 未检索到针对公司主体的记录 |\n\n**判断**：287 万元被执行金额相对该公司 37.6 亿美元注册资本、集团近万亿总资产而言**微不足道**，属个别合同纠纷进入执行程序，**不构成红线**；且为\"被执行人\"而非\"失信被执行人\"，两者性质不同，不应混淆。\n\n---\n\n### 五、需提示的两项非红线关注点\n\n1. **产品召回预警**：天眼查预警提示\"比亚迪汽车有限公司有产品召回信息\"。召回属产品质量监管措施，非行政处罚，但授信审查中可作为**产品质量管控能力**的观察项。\n2. **涉外诉讼身份为原告**：2026-01-26，比亚迪四家美国关联公司向美国国际贸易法院起诉美国政府关税行政令（案号 26-00847）。**比亚迪为原告方**，系主动维权，不构成被告风险，但反映其海外经营面临关税政策不确定性。\n\n---\n\n### 六、数据可信度与复核建议\n\n- 本结论基于**天眼查、企查查、启信宝、证券之星**等公开聚合数据，**并非**国家企业信用信息公示系统、中国执行信息公开网、中国裁判文书网的原始快照。\n- **未能直接读取**比亚迪 2025 年年度报告\"第五节 重要事项\"中\"重大诉讼、仲裁事项\"原文（检索到的仅为年报摘要页，无该节正文），因此**不能断言年报明确披露\"无重大诉讼\"**，仅能表述为\"公开渠道未检索到重大诉讼披露\"。\n- 作为授信底稿，建议补做三项官方核验并留存查询时点截图：\n  1. 中国执行信息公开网——核验被执行人/失信/限高；\n  2. 国家企业信用信息公示系统——核验股权冻结、行政处罚；\n  3. 巨潮资讯网 2025 年报 PDF 原文——核验\"重大诉讼、仲裁事项\"及\"处罚及整改情况\"小节。\n\n如需继续，可对**比亚迪汽车工业有限公司**（被执行主体）做单体司法与财务穿透，或核查其**对外担保与关联方资金占用**情况。\n\n### 第 5 轮\n**授信评审结论：同意准入，策略为“积极支持、额度审慎”。**\n\n比亚迪股份（91440300192317458F，存续）是A+H两地上市的整车龙头，注册资本91.17亿元；股权分散，没有绝对控股股东，王传福与吕向阳一方合计持股约29.88%，控制权依赖创始人团队治理。近一年未触发重大被告涉诉、重大行政处罚、股权冻结及失信这几项风险，仅有子公司287万元被执行记录及批量小额商事纠纷，风险等级正常。\n\n需关注：控制权稳定性弱于绝对控股企业；HKSCC名义持股40.38%，须穿透核查；子公司注册资本多为认缴，与实缴并不等价；海外关税存在不确定性。\n\n建议：给予综合授信，以集团合并现金流及母公司担保为还款来源，期限不超过3年；放款前补验公示系统冻结与执行信息、年报诉讼章节原文，并留存查询时点。",
+  "toolCalls": [
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 14033,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "query": "比亚迪股份有限公司 统一社会信用代码 法定代表人 注册资本 成立日期 登记状态",
+        "count": 10
+      },
+      "durationMs": 3722,
+      "rawResponseBytes": 31578,
+      "sentToLlmBytes": 31578,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"d8c202b7ac6f415b\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"比亚迪股份有限公司 统一社会信用代码 法定代表人 注册资本 成立日期 登记状态\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=比亚迪股份有限公司 统一社会信用代码 法定代表人 注册资本 成立日期 登记状态\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"比亚迪汽车有限公司\",\"url\":\"https://m.qixin.com/company/38311087-14a6-4d5a-bf92-d59c83e66823\",\"displayUrl\":\"https://m.qixin.com/company/38311087-14a6-4d5a-bf92-d59c83e66823\",\"snippet\":\"法定代表人\\n 何志奇 \\n注册资本\\n438131.3131 万人民币\\n成立日期\\n1997-03-21\\n 该企业位于西安,属于 汽车制"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 22981,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 10,
+        "query": "比亚迪股份有限公司 注册资本 291114.2855万 最新 工商登记 2024 2025"
+      },
+      "durationMs": 2632,
+      "rawResponseBytes": 22295,
+      "sentToLlmBytes": 22295,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"1358e7fb583950d0\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"比亚迪股份有限公司 注册资本 291114.2855万 最新 工商登记 2024 2025\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=比亚迪股份有限公司 注册资本 291114.2855万 最新 工商登记 2024 2025\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"比亚迪取得车辆定位方法和系统专利-手机金融界\",\"url\":\"https://m.jrj.com.cn/madapter/finance/2026/10/09210458654946.shtml\",\"displayUrl\":\"https://m.jrj.com.cn/madapter/finance/2026/10/09210458654946.shtml\",\"snippet\":\"国家知识产权局信息显示,比亚迪股份有限公司取得一项名为“车辆定位方法和系统”的专利,"
+    },
+    {
+      "turn": 2,
+      "step": 3,
+      "tEndMs": 43754,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 10,
+        "query": "比亚迪 002594 前十大股东 持股比例 王传福 吕向阳 融捷投资 2026"
+      },
+      "durationMs": 2863,
+      "rawResponseBytes": 21594,
+      "sentToLlmBytes": 21594,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"2c5ecca26f6215c7\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"比亚迪 002594 前十大股东 持股比例 王传福 吕向阳 融捷投资 2026\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=比亚迪 002594 前十大股东 持股比例 王传福 吕向阳 融捷投资 2026\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"比亚迪(002594)十大股东,持股数,持股比例_证券之星\",\"url\":\"https://stock.quote.stockstar.com/share/holdertop10_002594.shtml\",\"displayUrl\":\"https://stock.quote.stockstar.com/share/holdertop10_002594.shtml\",\"snippet\":\"(002594) 流通市值: 3324.63亿 总市值: 8320.50亿 流通股本: 11.62亿 "
+    },
+    {
+      "turn": 2,
+      "step": 4,
+      "tEndMs": 58132,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 10,
+        "query": "比亚迪 2026年三季报 前十名股东 持股 王传福 吕向阳 融捷 比例"
+      },
+      "durationMs": 7753,
+      "rawResponseBytes": 25955,
+      "sentToLlmBytes": 25955,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"80e3d0185d04b91e\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"比亚迪 2026年三季报 前十名股东 持股 王传福 吕向阳 融捷 比例\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=比亚迪 2026年三季报 前十名股东 持股 王传福 吕向阳 融捷 比例\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"比亚迪第三季营收2215亿:净利100亿 同比增28% 市值7485亿_创事记_新浪科技_新浪网\",\"url\":\"https://finance.sina.com.cn/tech/csj/2026-10-30/doc-iniwyncw5575147.shtml\",\"displayUrl\":\"https://finance.sina.com.cn/tech/csj/2026-10-30/doc-iniwyncw5575147.shtml\",\"snippet\":\"雷递网\\n雷建平\\n10月30日比亚迪(证券"
+    },
+    {
+      "turn": 3,
+      "step": 5,
+      "tEndMs": 99728,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 10,
+        "query": "比亚迪股份有限公司 对外投资 控股子公司 注册资本 排名 比亚迪汽车工业 比亚迪半导体 弗迪电池"
+      },
+      "durationMs": 15182,
+      "rawResponseBytes": 21931,
+      "sentToLlmBytes": 21931,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"5cb1ea409dafa4e0\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"比亚迪股份有限公司 对外投资 控股子公司 注册资本 排名 比亚迪汽车工业 比亚迪半导体 弗迪电池\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=比亚迪股份有限公司 对外投资 控股子公司 注册资本 排名 比亚迪汽车工业 比亚迪半导体 弗迪电池\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"握超2万项专利 控股上千家公司 比亚迪打造制造业“帝国” - 今日头条\",\"url\":\"https://www.toutiao.com/article/7155739347113787908/\",\"displayUrl\":\"https://www.toutiao.com/article/7155739347113787908/\",\"snippet\":\"比亚迪股份有限公司对外投资80余家公司,包括比亚迪汽车有限公司、深圳市比亚迪锂电池有限公司、弗迪精工有"
+    },
+    {
+      "turn": 3,
+      "step": 6,
+      "tEndMs": 125081,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 10,
+        "query": "深圳市比亚迪锂电池有限公司 注册资本 弗迪电池有限公司 注册资本 比亚迪汽车销售有限公司"
+      },
+      "durationMs": 17804,
+      "rawResponseBytes": 25815,
+      "sentToLlmBytes": 25815,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"c1d58a4042a72a9f\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"深圳市比亚迪锂电池有限公司 注册资本 弗迪电池有限公司 注册资本 比亚迪汽车销售有限公司\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=深圳市比亚迪锂电池有限公司 注册资本 弗迪电池有限公司 注册资本 比亚迪汽车销售有限公司\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"弗迪电池\",\"url\":\"https://www.cnpp.cn/biaoqian/316126.html\",\"displayUrl\":\"https://www.cnpp.cn/biaoqian/316126.html\",\"snippet\":\"品牌档案 \\n比亚迪股份有限公司\\n弗迪电池\\n我要认领\\n291114.29 万元\\n注册资本\\n品牌网址\\n发源地: 深圳市 关注度: 31483 信用指数: 1067 品牌分享: 1 品牌点赞: 791 品牌\",\"summ"
+    },
+    {
+      "turn": 3,
+      "step": 7,
+      "tEndMs": 137767,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 10,
+        "query": "比亚迪精密制造有限公司 注册资本 弗迪电池有限公司 注册资本 比亚迪对外投资 109家 控制企业数量"
+      },
+      "durationMs": 2653,
+      "rawResponseBytes": 29521,
+      "sentToLlmBytes": 29521,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"f7e237e3cafbcd25\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"比亚迪精密制造有限公司 注册资本 弗迪电池有限公司 注册资本 比亚迪对外投资 109家 控制企业数量\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=比亚迪精密制造有限公司 注册资本 弗迪电池有限公司 注册资本 比亚迪对外投资 109家 控制企业数量\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"比亚迪精密制造有限公司 - 企查查\",\"url\":\"http://www.qcc.com/firm_09e6a42bd6c581dde9d7b525af565fe2.html\",\"displayUrl\":\"http://www.qcc.com/firm_09e6a42bd6c581dde9d7b525af565fe2.html\",\"snippet\":\"存续 曾用名 赴港上市(00285) 高新技术企业 企业技术中心 24万+ 统一社会信用代码:"
+    },
+    {
+      "turn": 4,
+      "step": 8,
+      "tEndMs": 168527,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "query": "比亚迪股份有限公司 被告 诉讼 案件 2026 重大诉讼 涉诉",
+        "count": 10
+      },
+      "durationMs": 3498,
+      "rawResponseBytes": 22415,
+      "sentToLlmBytes": 22415,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"e2ca0c1c017b5f11\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"比亚迪股份有限公司 被告 诉讼 案件 2026 重大诉讼 涉诉\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=比亚迪股份有限公司 被告 诉讼 案件 2026 重大诉讼 涉诉\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"比亚迪作为被告/被上诉人的1起涉及保险人代位求偿权纠纷的诉讼将于2026年8月18日开庭_股票频道_证券之星\",\"url\":\"https://stock.stockstar.com/RB2026081500013241.shtml\",\"displayUrl\":\"https://stock.stockstar.com/RB2026081500013241.shtml\",\"snippet\":\"证券之星消息,根据天眼查APP显示,近日公布了一则比亚迪汽车有限公司作为被告/被上诉人的开庭公告,详细内容如下:案号:(2026)浙"
+    },
+    {
+      "turn": 4,
+      "step": 9,
+      "tEndMs": 169424,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "query": "比亚迪 行政处罚 2026 罚款 市场监管 环保处罚",
+        "count": 10
+      },
+      "durationMs": 798,
+      "rawResponseBytes": 21313,
+      "sentToLlmBytes": 21313,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"fb187e406ec89be3\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"比亚迪 行政处罚 2026 罚款 市场监管 环保处罚\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=比亚迪 行政处罚 2026 罚款 市场监管 环保处罚\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"2026年6月行政处罚 - 江西省生态环境厅\",\"url\":\"https://sthjt.jiangxi.gov.cn/jxssthjt/col/col42111/content/content_2077926040331264000.html\",\"displayUrl\":\"https://sthjt.jiangxi.gov.cn/jxssthjt/col/col42111/content/content_2077926040331264000.html\",\"snippet\":\"{{#each\\ndata}}{{#with\\nthis}}"
+    },
+    {
+      "turn": 4,
+      "step": 10,
+      "tEndMs": 190442,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 10,
+        "query": "比亚迪 股权冻结 被执行人 失信 2026 天眼查 风险"
+      },
+      "durationMs": 16753,
+      "rawResponseBytes": 184,
+      "sentToLlmBytes": 184,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"Connect Timeout Error (attempted address: api.bochaai.com:443, timeout: 10000ms)\"}"
+    },
+    {
+      "turn": 4,
+      "step": 11,
+      "tEndMs": 199901,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 10,
+        "query": "比亚迪 2025年 2026年 重大诉讼 仲裁 公告 涉案金额 年报"
+      },
+      "durationMs": 9350,
+      "rawResponseBytes": 27752,
+      "sentToLlmBytes": 27752,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"41d7b1d177f31be8\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"比亚迪 2025年 2026年 重大诉讼 仲裁 公告 涉案金额 年报\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=比亚迪 2025年 2026年 重大诉讼 仲裁 公告 涉案金额 年报\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"比亚迪:2025年年度报告_报告网\",\"url\":\"https://www.baogao.com/qiye/1498730.html\",\"displayUrl\":\"https://www.baogao.com/qiye/1498730.html\",\"snippet\":\"比亚迪:2025年年度报告\\n2026-03-28\\n09:30:26上传人:终是**月光\\nAa\\n小\\n中\\n大\\n报告网企业报告中心第一时间提供比亚迪:2025年年度报告,深入解析比亚迪的年度报告、最新公告、\",\"summary\":\"比"
+    },
+    {
+      "turn": 4,
+      "step": 12,
+      "tEndMs": 220158,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 10,
+        "query": "比亚迪 股权冻结 被执行人 失信被执行人 2026"
+      },
+      "durationMs": 15419,
+      "rawResponseBytes": 13303,
+      "sentToLlmBytes": 13303,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"c649fcf000529a5a\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"比亚迪 股权冻结 被执行人 失信被执行人 2026\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=比亚迪 股权冻结 被执行人 失信被执行人 2026\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"刘裕荣 - 贵州中隆盛达置业有限公司 - 企查查\",\"url\":\"https://www.qcc.com/firm/p5c5a02c78e737eef002871f62afe0c2.html\",\"displayUrl\":\"https://www.qcc.com/firm/p5c5a02c78e737eef002871f62afe0c2.html\",\"snippet\":\"全国企业信用查询系统 官方备案企业征信机构 查一下 立即使用 仅剩3天有效 刘 liú yù róng 失信被执行人 被执行人 限制高消费 股权冻结 司法案件 23 2024-"
+    },
+    {
+      "turn": 4,
+      "step": 13,
+      "tEndMs": 235680,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 10,
+        "query": "比亚迪 2025年年度报告 重大诉讼 仲裁 涉案金额 无重大诉讼"
+      },
+      "durationMs": 15401,
+      "rawResponseBytes": 30559,
+      "sentToLlmBytes": 30559,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"e28c4fd005fc9b13\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"比亚迪 2025年年度报告 重大诉讼 仲裁 涉案金额 无重大诉讼\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=比亚迪 2025年年度报告 重大诉讼 仲裁 涉案金额 无重大诉讼\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"矩阵股份: 关于累计非重大诉讼、仲裁进展情况的公告_股票频道_证券之星\",\"url\":\"https://stock.stockstar.com/notice/SN2026062900029942.shtml\",\"displayUrl\":\"https://stock.stockstar.com/notice/SN2026062900029942.shtml\",\"snippet\":\"证券代码:301365\\n证券简称:矩阵股份\\n公告编号:2026-036\\n矩阵纵横设计股份有限公司\\n本公司及董事会全体成员保证信息披"
+    },
+    {
+      "turn": 4,
+      "step": 14,
+      "tEndMs": 254660,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 10,
+        "query": "比亚迪股份有限公司 自身风险 司法案件 股权冻结 被执行人 数量 天眼查"
+      },
+      "durationMs": 14563,
+      "rawResponseBytes": 20980,
+      "sentToLlmBytes": 20980,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"043a865ffa18ed44\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"比亚迪股份有限公司 自身风险 司法案件 股权冻结 被执行人 数量 天眼查\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=比亚迪股份有限公司 自身风险 司法案件 股权冻结 被执行人 数量 天眼查\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"比亚迪股份有限公司 - 天眼查\",\"url\":\"https://www.tianyancha.com/company/3190869549\",\"displayUrl\":\"https://www.tianyancha.com/company/3190869549\",\"snippet\":\"比亚迪 报告下载 风险监控 实时监控公司/老板/投资机构的工商、司法诉讼、经营风险等信息变更,每日9点推送监控日报,不再错过任何一个重要情报。 仍注册 司法案件 公司编号 : F0012070 股本 \",\"summar"
+    },
+    {
+      "turn": 4,
+      "step": 15,
+      "tEndMs": 269708,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 10,
+        "query": "比亚迪 2025年报 第五节重要事项 重大诉讼仲裁 涉案金额 亿元"
+      },
+      "durationMs": 14917,
+      "rawResponseBytes": 25397,
+      "sentToLlmBytes": 25397,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"ff7b3e44b153fcfd\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"比亚迪 2025年报 第五节重要事项 重大诉讼仲裁 涉案金额 亿元\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=比亚迪 2025年报 第五节重要事项 重大诉讼仲裁 涉案金额 亿元\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"赛为智能:重大诉讼进展及累计诉讼、仲裁\",\"url\":\"https://new.qq.com/rain/a/20250312A09IWI00\",\"displayUrl\":\"https://new.qq.com/rain/a/20250312A09IWI00\",\"snippet\":\"金融界3月12日消息,赛为智能公告称,本次重大诉讼所处阶段为一审判决,公司为被告。涉案金额包括合同价款1.91亿元、逾期付款违约金5816.46万元(违约金以1.91亿元货款本金为基数,按照日利率0.\",\"summary\":\"金融界3"
+    },
+    {
+      "turn": 4,
+      "step": 16,
+      "tEndMs": 294350,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 10,
+        "query": "比亚迪 2026 被起诉 索赔 亿元 开庭 被告 汽车"
+      },
+      "durationMs": 2979,
+      "rawResponseBytes": 22856,
+      "sentToLlmBytes": 22856,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"7b5e5882a1cf542a\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"比亚迪 2026 被起诉 索赔 亿元 开庭 被告 汽车\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=比亚迪 2026 被起诉 索赔 亿元 开庭 被告 汽车\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"比亚迪作为被告/被上诉人的1起涉及保险人代位求偿权纠纷的诉讼将于2026年8月18日开庭_股票频道_证券之星\",\"url\":\"https://stock.stockstar.com/RB2026081500013241.shtml\",\"displayUrl\":\"https://stock.stockstar.com/RB2026081500013241.shtml\",\"snippet\":\"证券之星消息,根据天眼查APP显示,近日公布了一则比亚迪汽车有限公司作为被告/被上诉人的开庭公告,详细内容如下:案号:(2026)浙0203民初16"
+    },
+    {
+      "turn": 4,
+      "step": 17,
+      "tEndMs": 302494,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 10,
+        "query": "比亚迪 2025年 行政处罚 被罚 万元 子公司 环保 安全生产"
+      },
+      "durationMs": 3584,
+      "rawResponseBytes": 28379,
+      "sentToLlmBytes": 28379,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"1b38e20f6008a6e6\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"比亚迪 2025年 行政处罚 被罚 万元 子公司 环保 安全生产\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=比亚迪 2025年 行政处罚 被罚 万元 子公司 环保 安全生产\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"成都市乾元新景新能源汽车服务有限公司环境违法被罚3.8万元 每经网\",\"url\":\"https://www.nbd.com.cn/articles/2021-05-20/1755379.html\",\"displayUrl\":\"https://www.nbd.com.cn/articles/2021-05-20/1755379.html\",\"snippet\":\"每经AI快讯, “A股绿色报告”项目监控到的数据显示,比亚迪(002594.SZ)间接控股子公司成都市乾元新景新能源汽车服务有限公司因环境违法行为受到行政处罚"
+    }
+  ],
+  "events": [
+    {
+      "tMs": 0,
+      "type": "turn_start",
+      "turn": 1,
+      "promptPreview": "【第1轮质询】请先核验「比亚迪股份有限公司」的基本工商照面信息：统一社会信用代码、法定代表人、注册资本、成立日期与当前登记状态。"
+    },
+    {
+      "tMs": 14033,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3722,
+      "kb": 30.84,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 22981,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 2632,
+      "kb": 21.77,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 43754,
+      "type": "tool_call_end",
+      "turn": 2,
+      "step": 3,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 2863,
+      "kb": 21.09,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 58132,
+      "type": "tool_call_end",
+      "turn": 2,
+      "step": 4,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 7753,
+      "kb": 25.35,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 99728,
+      "type": "tool_call_end",
+      "turn": 3,
+      "step": 5,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 15182,
+      "kb": 21.42,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 125081,
+      "type": "tool_call_end",
+      "turn": 3,
+      "step": 6,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 17804,
+      "kb": 25.21,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 137767,
+      "type": "tool_call_end",
+      "turn": 3,
+      "step": 7,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 2653,
+      "kb": 28.83,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 168527,
+      "type": "tool_call_end",
+      "turn": 4,
+      "step": 8,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3498,
+      "kb": 21.89,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 169424,
+      "type": "tool_call_end",
+      "turn": 4,
+      "step": 9,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 798,
+      "kb": 20.81,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 190442,
+      "type": "tool_call_end",
+      "turn": 4,
+      "step": 10,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 16753,
+      "kb": 0.18,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 199901,
+      "type": "tool_call_end",
+      "turn": 4,
+      "step": 11,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 9350,
+      "kb": 27.1,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 220158,
+      "type": "tool_call_end",
+      "turn": 4,
+      "step": 12,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 15419,
+      "kb": 12.99,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 235680,
+      "type": "tool_call_end",
+      "turn": 4,
+      "step": 13,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 15401,
+      "kb": 29.84,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 254660,
+      "type": "tool_call_end",
+      "turn": 4,
+      "step": 14,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 14563,
+      "kb": 20.49,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 269708,
+      "type": "tool_call_end",
+      "turn": 4,
+      "step": 15,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 14917,
+      "kb": 24.8,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 294350,
+      "type": "tool_call_end",
+      "turn": 4,
+      "step": 16,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 2979,
+      "kb": 22.32,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 302494,
+      "type": "tool_call_end",
+      "turn": 4,
+      "step": 17,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3584,
+      "kb": 27.71,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 331630,
+      "type": "turn_end",
+      "turn": 5,
+      "answerLength": 6838
+    }
+  ]
+}

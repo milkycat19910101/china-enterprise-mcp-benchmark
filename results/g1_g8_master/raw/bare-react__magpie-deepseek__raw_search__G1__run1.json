@@ -1,0 +1,1937 @@
+{
+  "meta": {
+    "startedAt": "2026-12-07T07:25:10.281Z",
+    "modelId": "magpie-deepseek",
+    "modelName": "group/dsh-deepseek-flash",
+    "contestantId": "raw_search",
+    "contestantName": "0号 裸奔大模型(博查MCP)",
+    "contestantRole": "野生神棍",
+    "accountTier": "博查官方MCP通用联网对照组 (现有1000次试用包)",
+    "taskId": "G1",
+    "taskTitle": "第1关：KYB 对公与普惠小微准入反欺诈",
+    "stageType": "xray",
+    "financialDomain": "对公准入 / 普惠小微反欺诈",
+    "runIndex": 1
+  },
+  "status": "loop_limit",
+  "fatalError": null,
+  "loopLimitHit": true,
+  "metrics": {
+    "totalDurationMs": 330713,
+    "llmCallsCount": 16,
+    "toolCallsCount": 43,
+    "billableToolCalls": 27,
+    "failedToolCalls": 16,
+    "duplicateToolCalls": 0,
+    "schemaToolsCount": 1,
+    "schemaEstimatedTokens": 134,
+    "maxSingleResponseKb": 21.78,
+    "totalResponseKb": 420.72,
+    "truncatedToolCount": 0,
+    "contextBloatCount": 0,
+    "usage": {
+      "promptTokens": 596668,
+      "cachedTokens": 481792,
+      "completionTokens": 8511,
+      "totalTokens": 605179
+    },
+    "cacheHitRatePct": 80.7,
+    "llmCost": {
+      "inputCostCny": 0.2298,
+      "cachedCostCny": 0.2409,
+      "outputCostCny": 0.0681,
+      "totalLlmCostCny": 0.5387
+    },
+    "apiCost": {
+      "billableCalls": 27,
+      "failedCalls": 16,
+      "estimatedApiCostCny": 0,
+      "capTriggered": false,
+      "billingNote": "已领取1000次免费Web Search试用包，现金余额¥0.00"
+    },
+    "estimatedTotalCostCny": 0.5387
+  },
+  "turnOutputs": [
+    {
+      "turn": 1,
+      "prompt": "现有以下 4 家企业向我行提交对公/普惠小微授信准入申请，请调用工具逐一核查并给出【准入通过 / 审慎核查 / 一票否决拒入】的明确结论及核心证据（必须包含：当前准确全称与是否曾更名、18位统一社会信用代码、登记状态、参保或经营概况、以及是否存在吊销/破产清算/严重违法失信/证监会或市监重大行政处罚记录）：\n1. 力帆科技（集团）股份有限公司\n2. 北京左江科技股份有限公司\n3. 灏麟（天津）生物科技有限公司\n4. 安徽东辉食品科技有限公司\n严禁凭记忆猜测，查不到请明确说明「未查到」。",
+      "answer": "[系统强制熔断：已连续调用工具 16 轮仍未收敛结束]"
+    }
+  ],
+  "finalAnswer": "[系统强制熔断：已连续调用工具 16 轮仍未收敛结束]",
+  "toolCalls": [
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 19943,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "query": "力帆科技（集团）股份有限公司 统一社会信用代码 曾用名 千里科技",
+        "count": 10
+      },
+      "durationMs": 10739,
+      "rawResponseBytes": 24,
+      "sentToLlmBytes": 24,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"fetch failed\"}"
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 30590,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "query": "北京左江科技股份有限公司 统一社会信用代码 退市 行政处罚",
+        "count": 10
+      },
+      "durationMs": 10647,
+      "rawResponseBytes": 24,
+      "sentToLlmBytes": 24,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"fetch failed\"}"
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 41206,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "query": "灏麟（天津）生物科技有限公司 统一社会信用代码 参保人数",
+        "count": 10
+      },
+      "durationMs": 10615,
+      "rawResponseBytes": 24,
+      "sentToLlmBytes": 24,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"fetch failed\"}"
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 51787,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "query": "安徽东辉食品科技有限公司 统一社会信用代码 吊销 行政处罚 315",
+        "count": 10
+      },
+      "durationMs": 10581,
+      "rawResponseBytes": 24,
+      "sentToLlmBytes": 24,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"fetch failed\"}"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 70567,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "力帆科技 集团 股份有限公司 统一社会信用代码"
+      },
+      "durationMs": 10624,
+      "rawResponseBytes": 24,
+      "sentToLlmBytes": 24,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"fetch failed\"}"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 81154,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "北京左江科技股份有限公司 退市 行政处罚"
+      },
+      "durationMs": 10587,
+      "rawResponseBytes": 24,
+      "sentToLlmBytes": 24,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"fetch failed\"}"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 91777,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "灏麟 天津 生物科技有限公司"
+      },
+      "durationMs": 10623,
+      "rawResponseBytes": 24,
+      "sentToLlmBytes": 24,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"fetch failed\"}"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 102390,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "安徽东辉食品科技有限公司 行政处罚"
+      },
+      "durationMs": 10613,
+      "rawResponseBytes": 24,
+      "sentToLlmBytes": 24,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"fetch failed\"}"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 115021,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 5,
+        "query": "力帆科技"
+      },
+      "durationMs": 10614,
+      "rawResponseBytes": 24,
+      "sentToLlmBytes": 24,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"fetch failed\"}"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 127632,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 3,
+        "query": "Lifan Technology Group Co Ltd"
+      },
+      "durationMs": 10613,
+      "rawResponseBytes": 24,
+      "sentToLlmBytes": 24,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"fetch failed\"}"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 138246,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 3,
+        "query": "北京左江科技"
+      },
+      "durationMs": 10614,
+      "rawResponseBytes": 24,
+      "sentToLlmBytes": 24,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"fetch failed\"}"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 151342,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 2,
+        "query": "国家企业信用信息公示系统"
+      },
+      "durationMs": 10601,
+      "rawResponseBytes": 24,
+      "sentToLlmBytes": 24,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"fetch failed\"}"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 164991,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 5,
+        "query": "力帆科技 601777 公告"
+      },
+      "durationMs": 10664,
+      "rawResponseBytes": 24,
+      "sentToLlmBytes": 24,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"fetch failed\"}"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 169286,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 5,
+        "query": "东辉食品 安徽 梅菜扣肉 曝光"
+      },
+      "durationMs": 4295,
+      "rawResponseBytes": 17880,
+      "sentToLlmBytes": 17880,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"5a5ca13c2a1d4a1d\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"东辉食品 安徽 梅菜扣肉 曝光\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=东辉食品 安徽 梅菜扣肉 曝光\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"信用耒阳\",\"url\":\"https://credit.hengyang.gov.cn/lys/article/2024/03/article_2c9e8b018d5f6b33018e55d3209b031a.htm\",\"displayUrl\":\"https://credit.hengyang.gov.cn/lys/article/2024/03/article_2c9e8b018d5f6b33018e55d3209b031a.htm\",\"snippet\":\"3月15日,央视“3·15”晚会曝光了阜阳市春天食品有限公司(以下简称阜阳春天食品)、安徽东辉食品科技有限公司(以下简称东辉"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 184874,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "力帆科技 集团 股份有限公司 统一社会信用代码 千里科技 更名"
+      },
+      "durationMs": 10567,
+      "rawResponseBytes": 24,
+      "sentToLlmBytes": 24,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"fetch failed\"}"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 195485,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "安徽东辉食品科技有限公司 统一社会信用代码 阜阳 吊销 营业执照 处罚"
+      },
+      "durationMs": 10610,
+      "rawResponseBytes": 24,
+      "sentToLlmBytes": 24,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"fetch failed\"}"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 201016,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "北京左江科技股份有限公司 统一社会信用代码 退市 终止上市 处罚"
+      },
+      "durationMs": 5531,
+      "rawResponseBytes": 13321,
+      "sentToLlmBytes": 13321,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"40cba7c64c6ecb18\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"北京左江科技股份有限公司 统一社会信用代码 退市 终止上市 处罚\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=北京左江科技股份有限公司 统一社会信用代码 退市 终止上市 处罚\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"左江科技退市后,受损股民向法院起诉索赔_新浪财经_新浪网\",\"url\":\"https://finance.sina.com.cn/stock/gmwq/rightscase/2025-01-20/doc-inefrakc9055333.shtml\",\"displayUrl\":\"https://finance.sina.com.cn/stock/gmwq/rightscase/2025-01-20/doc-inefrakc9055333.shtml\",\"snippet\":\"北京左江科技股份有限公司(证券代码:3007"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 201850,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "灏麟（天津）生物科技有限公司 统一社会信用代码 经营范围"
+      },
+      "durationMs": 834,
+      "rawResponseBytes": 13508,
+      "sentToLlmBytes": 13508,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"f862bd169b74c123\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"灏麟（天津）生物科技有限公司 统一社会信用代码 经营范围\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=灏麟（天津）生物科技有限公司 统一社会信用代码 经营范围\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"灏麟(天津)生物科技有限公司_【工商信息_信用信息_纳税人识别号_地址_电话_怎么样】-企查猫(企业查询宝)\",\"url\":\"https://www.qichamao.com/orgcompany/searchitemdtl/3488241727408e58373b6d0b1b16b801.html\",\"displayUrl\":\"https://www.qichamao.com/orgcompany/searchitemdtl/3488241727408e58373b6d0b1b16b801.html\",\"snippet\":\"区华"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 218562,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "千里科技 力帆科技 更名 公告 证券简称 601777"
+      },
+      "durationMs": 10576,
+      "rawResponseBytes": 24,
+      "sentToLlmBytes": 24,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"fetch failed\"}"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 222293,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "安徽东辉食品科技有限公司 吊销 食品生产许可证 罚款 阜阳 市场监管局"
+      },
+      "durationMs": 3730,
+      "rawResponseBytes": 15957,
+      "sentToLlmBytes": 15957,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"a4840e0e883bc576\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"安徽东辉食品科技有限公司 吊销 食品生产许可证 罚款 阜阳 市场监管局\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=安徽东辉食品科技有限公司 吊销 食品生产许可证 罚款 阜阳 市场监管局\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"3·15曝光的劣质槽头肉涉事企业东辉食品被列入经营异常名录 — 新京报\",\"url\":\"https://www.bjnews.com.cn/detail/1720432192168730.html\",\"displayUrl\":\"https://www.bjnews.com.cn/detail/1720432192168730.html\",\"snippet\":\"新京报讯(记者王思炀)7月8日,天眼查经营风险信息显示,被今年央视3·15曝光使用劣质槽头肉的安徽东辉食品科技有限公司(简称“东辉食品”),因未依"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 223131,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "灏麟天津生物科技有限公司 外泌体 315 曝光 立案 处罚 查处"
+      },
+      "durationMs": 838,
+      "rawResponseBytes": 13502,
+      "sentToLlmBytes": 13502,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"f9e414cc3b9d4509\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"灏麟天津生物科技有限公司 外泌体 315 曝光 立案 处罚 查处\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=灏麟天津生物科技有限公司 外泌体 315 曝光 立案 处罚 查处\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"315曝光外泌体公司被罚200万-顶端新闻\",\"url\":\"https://www.topnews.cn/news/145CD3E345BB4473\",\"displayUrl\":\"https://www.topnews.cn/news/145CD3E345BB4473\",\"snippet\":\"天眼查经营风险信息显示,近日,灏麟(天津)生物科技有限公司因虚假宣传,被天津市滨海新区市场监督管理局罚款200万元,并被吊销营业执照。该公司成立于2019年6月,法定代表人为张称,注册资本1000万人\",\"summary\":\""
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 223899,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "\"灏麟（天津）生物科技有限公司\" 统一社会信用代码 9112"
+      },
+      "durationMs": 768,
+      "rawResponseBytes": 17394,
+      "sentToLlmBytes": 17394,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"ae8e4fcb1f1646e1\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"\\\"灏麟（天津）生物科技有限公司\\\" 统一社会信用代码 9112\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=\\\"灏麟（天津）生物科技有限公司\\\" 统一社会信用代码 9112\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"灏麟(天津)生物科技有限公司 - 天眼查\",\"url\":\"https://www.tianyancha.com/company/3339545445\",\"displayUrl\":\"https://www.tianyancha.com/company/3339545445\",\"snippet\":\"国家中小企业发展子基金旗下 官方备案企业征信机构 查公司 查老板 查关系 天眼一下 应用 合作通道 企业级产品 登录/注册 灏麟 灏麟(天津)生物科技有限公司 科创分: 普通 报告下载 风险监控 实时\",\"summary\":"
+    },
+    {
+      "turn": 1,
+      "step": 9,
+      "tEndMs": 233403,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "千里科技 力帆科技 证券简称变更 完成 工商变更 2025"
+      },
+      "durationMs": 3852,
+      "rawResponseBytes": 9715,
+      "sentToLlmBytes": 9715,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"bf798e6165c4b554\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"千里科技 力帆科技 证券简称变更 完成 工商变更 2025\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=千里科技 力帆科技 证券简称变更 完成 工商变更 2025\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"力帆科技(601777.SH)新证券简称“千里科技”将于2月18日启用\",\"url\":\"https://www.zhitongcaijing.com/content/detail/1248948.html\",\"displayUrl\":\"https://www.zhitongcaijing.com/content/detail/1248948.html\",\"snippet\":\"力帆科技(601777.SH)公告,公司于2025年2月12日办理完成公司名称变更... \\n智通财经APP讯,力帆科技(601777.SH)公告,公司于"
+    },
+    {
+      "turn": 1,
+      "step": 9,
+      "tEndMs": 234204,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "力帆科技 集团 股份有限公司 重庆 企业信息 存续 参保人数"
+      },
+      "durationMs": 801,
+      "rawResponseBytes": 15214,
+      "sentToLlmBytes": 15214,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"c9589fa3bae3eb05\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"力帆科技 集团 股份有限公司 重庆 企业信息 存续 参保人数\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=力帆科技 集团 股份有限公司 重庆 企业信息 存续 参保人数\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"「力帆科技怎么样」力帆科技(集团)股份有限公司 - 企查查\",\"url\":\"https://www.qcc.com/ccomment/bb5979353db895e16382027468e8cd6d\",\"displayUrl\":\"https://www.qcc.com/ccomment/bb5979353db895e16382027468e8cd6d\",\"snippet\":\"1、基本信息 力帆科技(集团)股份有限公司(曾用名:力帆实业(集团)股份有限公司)是一家成立于1997年12月01日的股份有限公司,也是力帆科技旗下企"
+    },
+    {
+      "turn": 1,
+      "step": 9,
+      "tEndMs": 235842,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "安徽东辉食品科技有限公司 统一社会信用代码 91341202 张来勇 经营状态"
+      },
+      "durationMs": 1638,
+      "rawResponseBytes": 17782,
+      "sentToLlmBytes": 17782,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"b799bdeea84f1279\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"安徽东辉食品科技有限公司 统一社会信用代码 91341202 张来勇 经营状态\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=安徽东辉食品科技有限公司 统一社会信用代码 91341202 张来勇 经营状态\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"安徽东辉食品科技有限公司\",\"url\":\"https://shuidi.cn/index.html#/enterprise-change?digest=503389689b437d72ed1d4aa5b049428f&type=3?from=title&pa_from=1225\",\"displayUrl\":\"https://shuidi.cn/index.html#/enterprise-change?digest=503389689b437d72ed1d4aa5b049428f&typ"
+    },
+    {
+      "turn": 1,
+      "step": 10,
+      "tEndMs": 246827,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "左江科技 北京证监局 行政处罚决定书 罚款 张军 市场禁入 2024年12月"
+      },
+      "durationMs": 3597,
+      "rawResponseBytes": 18211,
+      "sentToLlmBytes": 18211,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"2e958dfcc547fb31\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"左江科技 北京证监局 行政处罚决定书 罚款 张军 市场禁入 2024年12月\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=左江科技 北京证监局 行政处罚决定书 罚款 张军 市场禁入 2024年12月\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"左江科技正式处罚下达 律师:已递交多批索赔案_财经频道_证券之星\",\"url\":\"https://finance.stockstar.com/IG2025021300035390.shtml\",\"displayUrl\":\"https://finance.stockstar.com/IG2025021300035390.shtml\",\"snippet\":\"(原标题:左江科技正式处罚下达 律师:已递交多批索赔案) 左江科技(原代码“300799”,现“左江3”) 近日发布公告称,公司收到北京证监"
+    },
+    {
+      "turn": 1,
+      "step": 10,
+      "tEndMs": 247718,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "千里科技 601777 证监会 行政处罚 监管措施 2025 年报 经营"
+      },
+      "durationMs": 891,
+      "rawResponseBytes": 20300,
+      "sentToLlmBytes": 20300,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"112a8df7b1f93bd6\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"千里科技 601777 证监会 行政处罚 监管措施 2025 年报 经营\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=千里科技 601777 证监会 行政处罚 监管措施 2025 年报 经营\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"千里科技(601777):重庆千里科技股份有限公司第六届监事会第六次会议决议- CFi.CN 中财网\",\"url\":\"https://stock.cfi.cn/p20250418008619.html\",\"displayUrl\":\"https://stock.cfi.cn/p20250418008619.html\",\"snippet\":\"千里科技(601777):重庆千里科技股份有限公司第六届监事会第六次会议决议\\n时间:2025年04月18日 22:47:35&nbsp中财网\\n原标题:千里科技:"
+    },
+    {
+      "turn": 1,
+      "step": 10,
+      "tEndMs": 248559,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "灏麟（天津）生物科技有限公司 91120116MA 工商注册号 吊销 日期"
+      },
+      "durationMs": 840,
+      "rawResponseBytes": 13529,
+      "sentToLlmBytes": 13529,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"441500bb50893e07\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"灏麟（天津）生物科技有限公司 91120116MA 工商注册号 吊销 日期\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=灏麟（天津）生物科技有限公司 91120116MA 工商注册号 吊销 日期\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"华芯领创(天津)生物科技有限公司经营信息 - 企查查\",\"url\":\"https://www.qcc.com/crun/b4443b32cb850a569062c0417b900309.html\",\"displayUrl\":\"https://www.qcc.com/crun/b4443b32cb850a569062c0417b900309.html\",\"snippet\":\"登记状态 状态描述 日期 原因 注销 注销一般指企业自行通过法定流程申请注销营业执照以终止公司法人资格。 2023-06-1"
+    },
+    {
+      "turn": 1,
+      "step": 11,
+      "tEndMs": 259380,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "\"915000006220209463\" 重庆千里科技股份有限公司"
+      },
+      "durationMs": 4121,
+      "rawResponseBytes": 14777,
+      "sentToLlmBytes": 14777,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"8326d38c09066d81\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"\\\"915000006220209463\\\" 重庆千里科技股份有限公司\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=\\\"915000006220209463\\\" 重庆千里科技股份有限公司\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"「千里科技招聘」重庆千里科技股份有限公司 - 企查查\",\"url\":\"https://www.qcc.com/cjoblist/bb5979353db895e16382027468e8cd6d\",\"displayUrl\":\"https://www.qcc.com/cjoblist/bb5979353db895e16382027468e8cd6d\",\"snippet\":\"曾用名 4 小微企业 千里科技(601777.SH) 高新技术企业 企业技术中心 57万+ 更新时间: 2025-05-15 统"
+    },
+    {
+      "turn": 1,
+      "step": 11,
+      "tEndMs": 260481,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "力帆科技 债券违约 司法重整 完成 2021 重整计划 执行完毕"
+      },
+      "durationMs": 1101,
+      "rawResponseBytes": 15102,
+      "sentToLlmBytes": 15102,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"55b9436082cd9637\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"力帆科技 债券违约 司法重整 完成 2021 重整计划 执行完毕\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=力帆科技 债券违约 司法重整 完成 2021 重整计划 执行完毕\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"力帆股份重整计划执行完毕 较重整计划约定的执行期提前110天-抓稿稿库-华龙网\",\"url\":\"http://cq.cqnews.net/html/2021-02/18/content_51253709.html\",\"displayUrl\":\"http://cq.cqnews.net/html/2021-02/18/content_51253709.html\",\"snippet\":\"至此,力帆实业(集团)股份有限公司及其十家全资子公司彻底实现涅槃重生。 2020年8月21日,重庆破产法庭分别裁定受理力帆实业(集团)"
+    },
+    {
+      "turn": 1,
+      "step": 11,
+      "tEndMs": 261359,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "灏麟天津生物科技有限公司 爱企查 统一社会信用代码 91120116"
+      },
+      "durationMs": 877,
+      "rawResponseBytes": 17226,
+      "sentToLlmBytes": 17226,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"cada709a5f528c62\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"灏麟天津生物科技有限公司 爱企查 统一社会信用代码 91120116\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=灏麟天津生物科技有限公司 爱企查 统一社会信用代码 91120116\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"灏麟(天津)生物科技有限公司 - 天眼查\",\"url\":\"https://www.tianyancha.com/company/3339545445\",\"displayUrl\":\"https://www.tianyancha.com/company/3339545445\",\"snippet\":\"国家中小企业发展子基金旗下 官方备案企业征信机构 查公司 查老板 查关系 天眼一下 应用 合作通道 企业级产品 登录/注册 灏麟 灏麟(天津)生物科技有限公司 科创分: 普通 报告下载 风险监控 实时\",\"summa"
+    },
+    {
+      "turn": 1,
+      "step": 12,
+      "tEndMs": 271723,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "\"灏麟（天津）生物科技有限公司\" 纳税人识别号 OR 注册号 OR \"91120116MA0\""
+      },
+      "durationMs": 3402,
+      "rawResponseBytes": 14769,
+      "sentToLlmBytes": 14769,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"c6ef60f35928c34a\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"\\\"灏麟（天津）生物科技有限公司\\\" 纳税人识别号 OR 注册号 OR \\\"91120116MA0\\\"\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=\\\"灏麟（天津）生物科技有限公司\\\" 纳税人识别号 OR 注册号 OR \\\"91120116MA0\\\"\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"灏麟(天津)生物科技有限公司_【工商信息_信用信息_纳税人识别号_地址_电话_怎么样】-企查猫(企业查询宝)\",\"url\":\"https://www.qichamao.com/orgcompany/searchitemdtl/3488241727408e58373b6d0b1b16b801.html\",\"displayUrl\":\"https://www.qichamao.com/orgcompany/searchitemdtl/348824"
+    },
+    {
+      "turn": 1,
+      "step": 12,
+      "tEndMs": 272643,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "力帆股份 财政部 新能源汽车 补助 处罚 2016 骗补 取消补贴资格"
+      },
+      "durationMs": 920,
+      "rawResponseBytes": 20484,
+      "sentToLlmBytes": 20484,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"ee42c27a8995dc30\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"力帆股份 财政部 新能源汽车 补助 处罚 2016 骗补 取消补贴资格\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=力帆股份 财政部 新能源汽车 补助 处罚 2016 骗补 取消补贴资格\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"新能源车企骗补 巨额补贴泡汤-搜狐汽车\",\"url\":\"https://auto.sohu.com/20161011/n469939224.shtml\",\"displayUrl\":\"https://auto.sohu.com/20161011/n469939224.shtml\",\"snippet\":\"因存在骗取新能源汽车中央财政补助资金问题的新能源汽车开始陆续受到处罚。昨天晚间,上市公司力帆股份发布公告,称子公司力帆乘用车 已经收到财政部下发的关于“骗补”的处理决定。该处罚决定对力帆乘用车 239\",\""
+    },
+    {
+      "turn": 1,
+      "step": 12,
+      "tEndMs": 273483,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "安徽东辉食品科技有限公司 被执行人 失信 欠税 2025 严重违法失信名单 移出"
+      },
+      "durationMs": 840,
+      "rawResponseBytes": 9362,
+      "sentToLlmBytes": 9362,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"bb0731ee7b263ce1\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"安徽东辉食品科技有限公司 被执行人 失信 欠税 2025 严重违法失信名单 移出\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=安徽东辉食品科技有限公司 被执行人 失信 欠税 2025 严重违法失信名单 移出\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"倪迎春 - 安徽友源食品有限公司 - 企查查\",\"url\":\"https://www.qcc.com/pl/p58b1213bbecbe9e20b797048e72435f.html\",\"displayUrl\":\"https://www.qcc.com/pl/p58b1213bbecbe9e20b797048e72435f.html\",\"snippet\":\"缔造有远见的商业传奇 全国企业信用查询系统 查一下 立即使用 仅剩3天有效 倪 ní yíng chūn 失信被执行人 被执行人"
+    },
+    {
+      "turn": 1,
+      "step": 13,
+      "tEndMs": 290336,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "天津市滨海新区市场监督管理局 行政处罚 灏麟 生物科技 决定书 公示 信用代码"
+      },
+      "durationMs": 3799,
+      "rawResponseBytes": 12068,
+      "sentToLlmBytes": 12068,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"12895896326cb713\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"天津市滨海新区市场监督管理局 行政处罚 灏麟 生物科技 决定书 公示 信用代码\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=天津市滨海新区市场监督管理局 行政处罚 灏麟 生物科技 决定书 公示 信用代码\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"行政处罚、强制_天津市药品监督管理局信息公开专栏\",\"url\":\"https://scjg.tj.gov.cn/tjsscjdglwyh_52651/tjyj/ZWGK149660/ZFXXGK149668/fdzdgknryjj/XZCFQZ149668/202607/t20260716_7336667.html\",\"displayUrl\":\"https://scjg.tj.gov.cn/tjsscjdglwyh_52651/tjyj/ZWGK149660/ZFXXGK149668/f"
+    },
+    {
+      "turn": 1,
+      "step": 13,
+      "tEndMs": 291801,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "东辉食品 阜阳 吊销营业执照 2025 注销 破产 现状"
+      },
+      "durationMs": 1465,
+      "rawResponseBytes": 18288,
+      "sentToLlmBytes": 18288,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"b5ede8aa27a26798\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"东辉食品 阜阳 吊销营业执照 2025 注销 破产 现状\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=东辉食品 阜阳 吊销营业执照 2025 注销 破产 现状\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"2024年315曝光企业后续处罚分析、如何避免再次出现类似情况 - 今日头条\",\"url\":\"https://www.toutiao.com/article/7482297382047056403/\",\"displayUrl\":\"https://www.toutiao.com/article/7482297382047056403/\",\"snippet\":\"2025-03-16 15:11 · 鹤鸣九皋 2024年央视“3·15”晚会曝光的企业涉及食品安全、金融安全、婚恋欺诈等多个领域,这些企业后续面临了不同程度的处罚"
+    },
+    {
+      "turn": 1,
+      "step": 13,
+      "tEndMs": 292712,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "重庆千里科技股份有限公司 严重违法失信 行政处罚 市场监管 2025 2026"
+      },
+      "durationMs": 911,
+      "rawResponseBytes": 18532,
+      "sentToLlmBytes": 18532,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"d5424085583f8b19\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"重庆千里科技股份有限公司 严重违法失信 行政处罚 市场监管 2025 2026\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=重庆千里科技股份有限公司 严重违法失信 行政处罚 市场监管 2025 2026\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"千里科技:重庆千里科技股份有限公司关于2025年度日常关联交易执行情况及2026年度日常关联交易预计的公告_九方智投\",\"url\":\"https://www.9fzt.com/detail/sh_601777_9_2ddf3fc31a7e228f7ec8b93bd72194f3.html\",\"displayUrl\":\"https://www.9fzt.com/detail/sh_601777_9_2ddf3fc31a7e228f7ec8b93bd72194f3.html\",\"snippe"
+    },
+    {
+      "turn": 1,
+      "step": 14,
+      "tEndMs": 301626,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "灏麟(天津)生物科技有限公司 税号 纳税人识别号 发票抬头"
+      },
+      "durationMs": 3613,
+      "rawResponseBytes": 15007,
+      "sentToLlmBytes": 15007,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"5018c6ebf7afe86e\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"灏麟(天津)生物科技有限公司 税号 纳税人识别号 发票抬头\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=灏麟(天津)生物科技有限公司 税号 纳税人识别号 发票抬头\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"上海睿麟生物科技有限公司 - 启信宝\",\"url\":\"http://www.qixin.com/company/28f99151-4e80-42db-935d-96d4eac95a77\",\"displayUrl\":\"http://www.qixin.com/company/28f99151-4e80-42db-935d-96d4eac95a77\",\"snippet\":\"搜索 企业版 合作入口 应用 注册/登录 浏览:2022 注销 发票抬头 A级纳税人 有限责任公司 自身风险 4条 法定代表人: 卜星星 关联企业2家> 统一社"
+    },
+    {
+      "turn": 1,
+      "step": 14,
+      "tEndMs": 303218,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "北京左江科技股份有限公司 2025 2026 现状 存续 左江3 400232 经营 员工"
+      },
+      "durationMs": 1592,
+      "rawResponseBytes": 16465,
+      "sentToLlmBytes": 16465,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"4364b85f3c5545ed\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"北京左江科技股份有限公司 2025 2026 现状 存续 左江3 400232 经营 员工\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=北京左江科技股份有限公司 2025 2026 现状 存续 左江3 400232 经营 员工\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"北京左江科技股份有限公司 - 企查查\",\"url\":\"https://www.qcc.com/firm/4692bf947ee2eac505b8c7c15e2a670c.html\",\"displayUrl\":\"https://www.qcc.com/firm/4692bf947ee2eac505b8c7c15e2a670c.html\",\"snippet\":\"缔造有远见的商业传奇 全国企业信用查询系统 查一下 存续 曾用名 创业板退市 高新技术企业 专精特新中小企业"
+    },
+    {
+      "turn": 1,
+      "step": 15,
+      "tEndMs": 318116,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "灏麟 天津 中标 富民路街社区卫生服务中心 采购 公告 供应商 信用代码"
+      },
+      "durationMs": 5769,
+      "rawResponseBytes": 11959,
+      "sentToLlmBytes": 11959,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"7cc679f4b066dccc\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"灏麟 天津 中标 富民路街社区卫生服务中心 采购 公告 供应商 信用代码\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=灏麟 天津 中标 富民路街社区卫生服务中心 采购 公告 供应商 信用代码\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"灏麟生物曾中标社区卫生服务中心采购项目|天津市_新浪新闻\",\"url\":\"https://k.sina.com.cn/article_5953466437_v162dab0450670a7fsq.html\",\"displayUrl\":\"https://k.sina.com.cn/article_5953466437_v162dab0450670a7fsq.html\",\"snippet\":\"央视315晚会曝光“万能”的外泌体问题,灏麟(天津)生物科技有限公司被点名。天眼查App显示,灏麟(天津)生物科"
+    },
+    {
+      "turn": 1,
+      "step": 15,
+      "tEndMs": 319010,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "灏麟生物 天津 严重违法失信名单 列入 2026 外泌体 315 晚会"
+      },
+      "durationMs": 893,
+      "rawResponseBytes": 20233,
+      "sentToLlmBytes": 20233,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"8c736e4bd8e16988\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"灏麟生物 天津 严重违法失信名单 列入 2026 外泌体 315 晚会\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=灏麟生物 天津 严重违法失信名单 列入 2026 外泌体 315 晚会\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"315追踪 | 灏麟生物套证造三无外泌体 关联方无限湃低氘水虚假宣传触红线_腾讯新闻\",\"url\":\"https://news.qq.com/rain/a/20260317A03TMQ00\",\"displayUrl\":\"https://news.qq.com/rain/a/20260317A03TMQ00\",\"snippet\":\"2026年3月15日,央视财经315晚会曝光灏麟(天津)生物科技有限公司(下称“灏麟生物”)套证生产名为“轻澄”的三无外泌体的违法行为,其冒用其他企业医疗器械注册证、违规添加未"
+    },
+    {
+      "turn": 1,
+      "step": 16,
+      "tEndMs": 329879,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 8,
+        "query": "\"灏麟\" 天津 \"91120116\" 生物科技 统一社会信用代码 企查查"
+      },
+      "durationMs": 3467,
+      "rawResponseBytes": 22300,
+      "sentToLlmBytes": 22300,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"3656afe322b6ab04\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"\\\"灏麟\\\" 天津 \\\"91120116\\\" 生物科技 统一社会信用代码 企查查\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=\\\"灏麟\\\" 天津 \\\"91120116\\\" 生物科技 统一社会信用代码 企查查\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"灏麟(天津)生物科技有限公司 - 天眼查\",\"url\":\"https://www.tianyancha.com/company/3339545445\",\"displayUrl\":\"https://www.tianyancha.com/company/3339545445\",\"snippet\":\"国家中小企业发展子基金旗下 官方备案企业征信机构 查公司 查老板 查关系 天眼一下 应用 合作通道 企业级产品 登录/注册 灏麟 灏麟(天津)生物科技有限公司 科创分: 普通 报告下载 风险监"
+    },
+    {
+      "turn": 1,
+      "step": 16,
+      "tEndMs": 330713,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "千里科技 2025年报 扣非净利润 亏损 2026 半年报 经营情况"
+      },
+      "durationMs": 834,
+      "rawResponseBytes": 17545,
+      "sentToLlmBytes": 17545,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"a9602f54a586cbf1\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"千里科技 2025年报 扣非净利润 亏损 2026 半年报 经营情况\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=千里科技 2025年报 扣非净利润 亏损 2026 半年报 经营情况\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"营收和净利润双增长,千里科技“AI换脑”的中场交卷 - 今日头条\",\"url\":\"https://www.toutiao.com/article/7677950832888906280/\",\"displayUrl\":\"https://www.toutiao.com/article/7677950832888906280/\",\"snippet\":\"2026年8月24日,重庆千里科技股份有限公司(601777.SH,下称\\\"千里科技\\\")披露2026年半年度报告:营业收入51.20亿元,同比增长22.36%;归"
+    }
+  ],
+  "events": [
+    {
+      "tMs": 0,
+      "type": "turn_start",
+      "turn": 1,
+      "promptPreview": "现有以下 4 家企业向我行提交对公/普惠小微授信准入申请，请调用工具逐一核查并给出【准入通过 / 审慎核查 / 一票否决拒入】的明确结论及核心证据（必须包含：当"
+    },
+    {
+      "tMs": 9203,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 1,
+      "durationMs": 9203,
+      "promptTokens": 623,
+      "cachedTokens": 0,
+      "completionTokens": 300,
+      "requestedToolCount": 4
+    },
+    {
+      "tMs": 9203,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 19943,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 10739,
+      "kb": 0.02,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 19943,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 30590,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 10647,
+      "kb": 0.02,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 30590,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 41206,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 10615,
+      "kb": 0.02,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 41206,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 51787,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 10581,
+      "kb": 0.02,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 59943,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 2,
+      "durationMs": 8156,
+      "promptTokens": 946,
+      "cachedTokens": 0,
+      "completionTokens": 237,
+      "requestedToolCount": 4
+    },
+    {
+      "tMs": 59943,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 70567,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 10624,
+      "kb": 0.02,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 70567,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 81154,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 10587,
+      "kb": 0.02,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 81154,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 91777,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 10623,
+      "kb": 0.02,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 91777,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 102390,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 10613,
+      "kb": 0.02,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 104406,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 3,
+      "durationMs": 2015,
+      "promptTokens": 1236,
+      "cachedTokens": 0,
+      "completionTokens": 73,
+      "requestedToolCount": 1
+    },
+    {
+      "tMs": 104406,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 115021,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 10614,
+      "kb": 0.02,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 117019,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 4,
+      "durationMs": 1999,
+      "promptTokens": 1311,
+      "cachedTokens": 0,
+      "completionTokens": 121,
+      "requestedToolCount": 2
+    },
+    {
+      "tMs": 117019,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 127632,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 10613,
+      "kb": 0.02,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 127632,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 138246,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 10614,
+      "kb": 0.02,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 140741,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 5,
+      "durationMs": 2495,
+      "promptTokens": 1451,
+      "cachedTokens": 1280,
+      "completionTokens": 178,
+      "requestedToolCount": 1
+    },
+    {
+      "tMs": 140741,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 151342,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 10601,
+      "kb": 0.02,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 154327,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 6,
+      "durationMs": 2984,
+      "promptTokens": 1529,
+      "cachedTokens": 1280,
+      "completionTokens": 254,
+      "requestedToolCount": 2
+    },
+    {
+      "tMs": 154327,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 6,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 164991,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 10664,
+      "kb": 0.02,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 164991,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 6,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 169286,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 4295,
+      "kb": 17.46,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 174308,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 7,
+      "durationMs": 5021,
+      "promptTokens": 6211,
+      "cachedTokens": 1280,
+      "completionTokens": 317,
+      "requestedToolCount": 4
+    },
+    {
+      "tMs": 174308,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 184874,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 10567,
+      "kb": 0.02,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 184874,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 195485,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 10610,
+      "kb": 0.02,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 195485,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 201016,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 5531,
+      "kb": 13.01,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 201016,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 201850,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 834,
+      "kb": 13.19,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 207986,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 8,
+      "durationMs": 6135,
+      "promptTokens": 13907,
+      "cachedTokens": 6144,
+      "completionTokens": 549,
+      "requestedToolCount": 4
+    },
+    {
+      "tMs": 207986,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 8,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 218562,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 10576,
+      "kb": 0.02,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 218562,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 8,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 222293,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3730,
+      "kb": 15.58,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 222293,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 8,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 223131,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 838,
+      "kb": 13.19,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 223131,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 8,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 223899,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 768,
+      "kb": 16.99,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 229551,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 9,
+      "durationMs": 5652,
+      "promptTokens": 26780,
+      "cachedTokens": 13824,
+      "completionTokens": 448,
+      "requestedToolCount": 3
+    },
+    {
+      "tMs": 229551,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 9,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 233403,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 9,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3852,
+      "kb": 9.49,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 233404,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 9,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 234204,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 9,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 801,
+      "kb": 14.86,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 234204,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 9,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 235842,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 9,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1638,
+      "kb": 17.37,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 243229,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 10,
+      "durationMs": 7387,
+      "promptTokens": 39110,
+      "cachedTokens": 26624,
+      "completionTokens": 733,
+      "requestedToolCount": 3
+    },
+    {
+      "tMs": 243229,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 10,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 246827,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 10,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3597,
+      "kb": 17.78,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 246827,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 10,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 247718,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 10,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 891,
+      "kb": 19.82,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 247718,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 10,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 248559,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 10,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 840,
+      "kb": 13.21,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 255258,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 11,
+      "durationMs": 6700,
+      "promptTokens": 53270,
+      "cachedTokens": 38912,
+      "completionTokens": 751,
+      "requestedToolCount": 3
+    },
+    {
+      "tMs": 255258,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 11,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 259380,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 11,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 4121,
+      "kb": 14.43,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 259380,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 11,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 260481,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 11,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1101,
+      "kb": 14.75,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 260481,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 11,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 261359,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 11,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 877,
+      "kb": 16.82,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 268320,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 12,
+      "durationMs": 6962,
+      "promptTokens": 66684,
+      "cachedTokens": 53248,
+      "completionTokens": 645,
+      "requestedToolCount": 3
+    },
+    {
+      "tMs": 268320,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 12,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 271723,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 12,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3402,
+      "kb": 14.42,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 271723,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 12,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 272643,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 12,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 920,
+      "kb": 20,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 272643,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 12,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 273483,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 12,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 840,
+      "kb": 9.14,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 286536,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 13,
+      "durationMs": 13053,
+      "promptTokens": 79282,
+      "cachedTokens": 66560,
+      "completionTokens": 2547,
+      "requestedToolCount": 3
+    },
+    {
+      "tMs": 286536,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 13,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 290336,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 13,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3799,
+      "kb": 11.79,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 290336,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 13,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 291801,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 13,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1465,
+      "kb": 17.86,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 291801,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 13,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 292712,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 13,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 911,
+      "kb": 18.1,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 298013,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 14,
+      "durationMs": 5301,
+      "promptTokens": 92288,
+      "cachedTokens": 79104,
+      "completionTokens": 208,
+      "requestedToolCount": 2
+    },
+    {
+      "tMs": 298013,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 14,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 301626,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 14,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3613,
+      "kb": 14.66,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 301626,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 14,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 303218,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 14,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1592,
+      "kb": 16.08,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 312347,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 15,
+      "durationMs": 9128,
+      "promptTokens": 101486,
+      "cachedTokens": 92160,
+      "completionTokens": 397,
+      "requestedToolCount": 2
+    },
+    {
+      "tMs": 312347,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 15,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 318116,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 15,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 5769,
+      "kb": 11.68,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 318116,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 15,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 319010,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 15,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 893,
+      "kb": 19.76,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 326412,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 16,
+      "durationMs": 7403,
+      "promptTokens": 110554,
+      "cachedTokens": 101376,
+      "completionTokens": 753,
+      "requestedToolCount": 2
+    },
+    {
+      "tMs": 326412,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 16,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 329879,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 16,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3467,
+      "kb": 21.78,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 329879,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 16,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 330713,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 16,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 834,
+      "kb": 17.13,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 330713,
+      "type": "loop_limit_hit",
+      "turn": 1,
+      "maxSteps": 16
+    },
+    {
+      "tMs": 330713,
+      "type": "turn_end",
+      "turn": 1,
+      "answerLength": 27
+    }
+  ]
+}

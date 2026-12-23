@@ -1,0 +1,691 @@
+{
+  "meta": {
+    "startedAt": "2026-12-10T06:35:59.997Z",
+    "framework": "bare-react",
+    "accessMode": "direct-sdk",
+    "modelId": "magpie-deepseek",
+    "modelName": "group/dsh-deepseek-flash",
+    "contestantId": "raw_search",
+    "contestantName": "0号 裸奔大模型(博查MCP)",
+    "contestantRole": "野生神棍",
+    "accountTier": "博查官方MCP通用联网对照组 (现有1000次试用包)",
+    "taskId": "G6",
+    "taskTitle": "第6关：贷后关联风险传导预警（多米诺骨牌）",
+    "stageType": "domino",
+    "financialDomain": "商业银行贷后风险管理",
+    "runIndex": 1
+  },
+  "status": "completed",
+  "fatalError": null,
+  "loopLimitHit": false,
+  "metrics": {
+    "totalDurationMs": 180636,
+    "llmCallsCount": 5,
+    "toolCallsCount": 14,
+    "billableToolCalls": 14,
+    "failedToolCalls": 0,
+    "duplicateToolCalls": 0,
+    "schemaToolsCount": 1,
+    "schemaEstimatedTokens": 134,
+    "maxSingleResponseKb": 31.72,
+    "totalResponseKb": 362.39,
+    "truncatedToolCount": 0,
+    "contextBloatCount": 0,
+    "usage": {
+      "promptTokens": 270377,
+      "cachedTokens": 168448,
+      "completionTokens": 9178,
+      "totalTokens": 279555
+    },
+    "cacheHitRatePct": 62.3,
+    "llmCost": {
+      "inputCostCny": 0.2039,
+      "cachedCostCny": 0.0842,
+      "outputCostCny": 0.0734,
+      "totalLlmCostCny": 0.3615
+    },
+    "apiCost": {
+      "billableCalls": 14,
+      "failedCalls": 0,
+      "estimatedApiCostCny": 0.0504,
+      "capTriggered": false,
+      "billingNote": "博查Web Search体验包1000次¥3.6=¥0.0036/次；现有免费包余972/1000次，G1实耗28次"
+    },
+    "estimatedTotalCostCny": 0.4119
+  },
+  "turnOutputs": [
+    {
+      "turn": 1,
+      "prompt": "假设我行目前对以下 2 家存续运营主体各存有 2 亿元未到期流动资金贷款，请分别执行一次「贷后关联风险传导排查」：\n1. 大连万达商业管理集团股份有限公司\n2. 宁波杉杉股份有限公司\n请分别输出：① 借款主体自身最新经营与重大诉讼；② 向上穿透其控股股东/原控股股东是否存在大额股权冻结、破产重整或控制权易主；③ 风险传导路径与【红/橙/黄】预警等级及贷后处置建议。",
+      "answer": "# 贷后关联风险传导排查报告（2户，各2亿元流动资金贷款）\n\n**核查时点**：2026年12月中旬\n**取证方式**：仅使用公开网络检索（含上市公司公告、交易所披露、财经媒体报道、企查查页面快照）。**未接入**人行征信、中国执行信息公开网、国家企业信用信息公示系统等专业数据接口，以下事实均须以行内征信查询、执行信息公开网、市场监管总局工商信息二次核验后方可入档。\n**未查到项**：万达商管的统一社会信用代码、股东持股精确比例、2025年度完整审计财务数据，以及皖维集团自身风险记录，均未查到，不作推定。\n\n---\n\n## 一、大连万达商业管理集团股份有限公司（万达商管）\n\n### ① 借款主体自身经营与重大诉讼\n\n| 维度 | 事实（含来源时间） |\n|---|---|\n| 主体状态 | 存续，成立于2002年9月，注册资本约271.64亿元，非上市，由大连万达集团股份有限公司、王健林等共同持股（媒体口径，精确比例未查到） |\n| 治理动荡 | 董事长三年内四度更换（肖广瑞→张春远→陈洪涛→王健林）；**2026年11月5日完成工商变更，董事长由陈洪涛改回王健林**（媒体对法定代表人口径不一，需以工商档案核实） |\n| 流动性 | 惠誉2026年11月4日确认长期外币IDR为**\"CC\"**（2026年1月曾降至\"RD\"限制性违约，后因美元债展期两年回升）；**2026年6月末非受限现金约46亿元，一年内到期债务约330亿元**，现金短债比约0.14 |\n| 再融资 | 2026年2月发3.6亿美元债票息**12.75%**、4月发1.5亿美元票息**12.5%**（2028年到期）；独立信用状况因再融资改善由cc上调至ccc- |\n| 财务（最近公开口径） | 2024年6月末合并有息负债1375.61亿元、一年内到期302.69亿元；2024年三季报营收399.26亿元、净利97.79亿元、总负债2990.30亿元、货币资金151.15亿元。**2025年度年报未查到完整公开数据** |\n| 经营基本面 | 核心租金类现金流依托万达广场，**2023年以来累计出售超80座**（仅2025年5月即打包48座、对价约500亿元；2026年6月再售上海松江、泉州浦西2座，21.98亿元给太盟旗下基金）——租金基本盘持续收缩 |\n| 自身诉讼执行 | 被执行总额约1.39亿元（2025年5月口径）；**2026年7月新增限制消费令**（申请人中建八局，涉1373万余元案款）；2025年7月法定代表人张春远曾被限高；2025年12月、10月分别新增所持南宁青秀、齐齐哈尔万达广场各5000万元股权冻结（成渝金融法院），期限三年 |\n\n### ② 向上穿透：控股股东/原控股股东\n\n- **控股股东大连万达集团股份有限公司**：现存10条被执行人信息，被执行总额口径从52.62亿元（2025年9月）升至**超76亿元**（2025年9月报道，2026年3月报道为\"突破62亿元\"，两口径需以执行信息公开网为准）；**47条股权冻结**，其中**所持万达商管19.79亿元股权被两次冻结**（2025.2.25–2028.2.24 北京海淀法院；2025.8.27–2028.8.26 北京金融法院），另冻结北京万达文化80亿元、上海万达网络金融85.62亿元等。\n- **王健林个人**：所持万达商管超3亿元股权2025年5月8日被冻结至2027年5月7日；2025年9月因1.86亿元案件被限高（两日后撤销）；**永辉超市仲裁胜诉，其个人承担38.6亿元连带担保责任**；苏宁易购一审胜诉，判万达集团支付17.47亿元及违约金。\n- **破产重整**：万达集团本身**未查到**法院受理重整/破产的公开信息，属\"高被执行+高冻结\"而非破产程序。\n- **控制权易主（关键）**：核心轻资产平台**珠海万达商管已实质脱离万达控制**——新达盟由太盟、中信资本、ADIA、穆巴达拉、Ares等持股60%，万达商管降至40%；2024年9月新达盟注册资本由162.1亿增至405.2亿元，太盟黄德炜任法定代表人/董事长，董事会13人中投资方占8席，肖广瑞卸任CEO，2025年8月完成组织架构调整。**借款主体万达商管自身控制权仍属万达集团/王健林，但其最优质现金牛子公司控制权已外移。**\n\n### ③ 风险传导路径与预警\n\n**传导链**：万达集团（被执行76亿+股权冻结+实控人个人38.6亿连带担保）→ **所持万达商管19.79亿股权被冻结（直接指向借款主体股权层）** → 万达商管（评级CC、现金/短债0.14、依赖卖资产偿债）→ 我行2亿元流贷。叠加珠海万达商管控制权外移，集团对借款主体\"输血\"能力与核心现金流同时弱化，且资产处置已侵蚀租金基本盘，形成\"偿债能力下降+再融资高成本+抵押物持续被处置\"三重挤压。\n\n> ### 预警等级：**红色**\n> 定级理由：①借款主体自身已处于评级\"CC\"（距违约一档），现金短债比0.14，属事实性流动性危机；②控股股东层面股权冻结直接覆盖借款主体19.79亿元股权，且存在实控人个人大额连带担保；③核心子公司控制权已易主，集团支持能力不可依赖；④已出现限高、被执行等司法强制记录。\n\n**贷后处置建议（红色户，30日内启动）**\n1. **暂停**新增、续作、展期，将该户调整为\"重点监测/退出类\"。\n2. 制定**6–12个月压降退出计划**（建议首年压降不低于50%），明确还款来源为租金归集而非再融资。\n3. **立即核查我行押品**：是否存在以万达广场项目公司股权/物业抵押、应收账款质押；核实是否已被长城资产（已挂牌处置阜新、鞍山两座广场9.45亿元债权）、其他债权人先行查封，48座广场交易是否涉及我行押品。\n4. 争取**追加有效担保**：在营未处置广场抵押、租金应收账款质押、集团或实控人保证（注意其实控人已背负38.6亿元连带责任，保证增信价值有限，**优先要物权担保**）。\n5. 落实**租金收入归集账户监管**，按月归集、留存还款准备金。\n6. 合同中补入**加速到期、交叉违约、评级下调及股权被冻结触发条款**（若尚未约定），并核查现有合同是否已具备。\n7. 要求提供**月度现金流、资产处置台账、境内债/美元债兑付安排**；关注2028年到期美元债及境内4只债券（存续约22.75亿元，2024年末口径）偿付节点。\n8. 提前准备**诉讼保全预案**，在集团层面出现实质违约前完成对辖内可执行财产的首封。\n\n---\n\n## 二、宁波杉杉股份有限公司（600884，杉杉股份）\n\n### ① 借款主体自身经营与重大诉讼\n\n| 维度 | 事实 |\n|---|---|\n| 主体信息 | 存续，统一社会信用代码**91330200704803055M**，成立1992-12-14，注册资本225,822.3223万元（企查查，2025-04更新）；法定代表人周婷（同上快照）。**2026年7月董事会换届后的法定代表人变更登记未查到**，需以工商档案核实 |\n| 2025年经营 | 营收**215.87亿元（+15.56%）**，归母净利**4.58亿元（扭亏，上年-3.67亿元）**，扣非3.73亿元，经营现金流净额22.59亿元（+21.44%）；负极材料营收101.02亿元（+23.25%，毛利率19.59%）、偏光片113.69亿元（+10.14%，毛利率14.52%），两大主业合计贡献归母净利9.33亿元 |\n| 2026年趋势 | Q1营收53.80亿元（+11.99%）、归母净利3.31亿元（+898.85%）、扣非3.16亿元（+2011%）、资产负债率48.69%；**半年度业绩预增：归母净利7.50–9.00亿元（+262%~334%）** |\n| 流动性结构 | 2025年末货币资金26.20亿元，**短期借款55亿元以上**，财务费用6.25亿元（+19.99%，利息费用5.95亿元）——经营改善但**短债依赖续贷**，存在期限错配 |\n| 合规瑕疵 | 2024年6月宁波证监局警示函：控股股东杉杉控股2022.1–2024.4通过预付款方式**非经营性占用上市公司资金累计17.88亿元**且未披露；多笔关联交易未审议未披露。已引发**证券虚假陈述民事索赔诉讼（宁波中院）** |\n| 担保集中度 | 截至2026年5月31日，公司及控股子公司**对外担保总额178.67亿元，占最近一期经审计净资产81.36%**，其中含对资产负债率超70%单位担保；逾期担保为0 |\n| 自身诉讼 | 与**原子公司衢州杉杉存在未决诉讼，尚未判决**（2025年半年报披露）；具体案号及标的额**未查到**。另有股权转让纠纷开庭记录（2025-04-21，企查查） |\n| 监管关注 | 上交所就2025年年报发出信息披露监管问询函（上证公函【2026】0899号），公司2026年6月回复，问询聚焦负极材料量价、偏光片份额及业绩增长合理性 |\n\n### ② 向上穿透：原控股股东（已出清）与现控股股东\n\n**原控股股东——风险已通过司法重整出清：**\n- 杉杉集团2025年1月被建行宁波分行、鄞州农商行、兴业银行宁波分行申请重整（(2025)浙0212破申8号）；**2025年2月25日鄞州法院裁定受理**；**2025年3月20日裁定杉杉集团与朋泽贸易实质合并重整**（(2025)浙0212破12号）。\n- **股权冻结/质押比例极高**：杉杉集团持股287,012,100股（2026Q1）**全部质押**；2025年3月杉杉控股被冻结1.2937亿股（占其所持179.15%，即超额冻结）、杉杉集团3328.46万股；此前累计被冻结/标记4.62亿股；杉杉控股2024年12月31日新增10亿元股权冻结（至2027.12.30）。\n- **重整结果（控制权已易主）**：2026年2月6日签《重整投资协议》（皖维集团+宁波金资，海螺集团参与联合体）；4月15日债权人会议通过，**4月21日法院裁定批准重整计划并终止重整程序**；5月28日反垄断审查不予禁止；**2026年7月20日临时股东会通过董事会换届，控股股东正式变更为安徽皖维集团，实际控制人变更为安徽省国资委**。方案为皖维以约16.42元/股收购13.50%（49.87亿元）+保留8.38%一致行动，合计控制**21.88%表决权**，投资上限约71.56亿元，锁定36个月，另设破产服务信托。\n\n**现控股股东——皖维集团**：安徽国资平台，正与海螺集团重组（完成后海螺集团为间接控股股东）。**其自身大额股权冻结、破产重整、被执行等负面信息，本次公开检索未查到**（不代表无风险，需专项尽调）。\n\n### ③ 风险传导路径与预警\n\n**传导链（已完成出清）**：杉杉控股/杉杉集团（重整+全股权质押冻结+17.88亿元资金占用）→ 经司法重整+国资入主，**原股东风险敞口与上市公司已实质切割** → 上市公司经营独立、业绩大幅回升 → 我行2亿元流贷。传导方向已由\"向上风险扩散\"转为\"信用修复+股东信用升级（民营→省级国资）\"。\n\n**残余风险**（不足以定红，但需盯防）：\n1. 历史虚假陈述索赔的判决时点与预计负债计提；\n2. 对外担保178.67亿元占净资产81.36%，若子公司（尤其负债率>70%主体）经营逆转将反噬；\n3. 货币资金26.20亿元 < 短期借款55亿元以上，续贷依赖度高，我行份额与再融资安排须锁定；\n4. 衢州杉杉未决诉讼结果及对原子公司应收款回收；\n5. 新股东入主后战略、董事会、财务政策调整的过渡期不确定性（至2027年一季报为观察窗口）。\n\n> ### 预警等级：**橙色（趋势向黄）**\n> 定级理由：控股股东重整已裁定终结、控制权已依法完成交割并升级为省级国资，**破产/冻结风险对借款主体的传导已释放**，主体经营与现金流显著改善；但担保集中度、期限错配、历史合规诉讼与治理过渡期风险尚未消除，未达\"黄色（正常）\"标准。\n\n**贷后处置建议**\n1. **维持存量、不新增**，按季重检（非按年），观察至2027年一季报披露。\n2. 争取**皖维集团或海螺集团出具支持函/差额补足/保证**——股东信用从民营AA类主体升级为省级国资，是最经济的增信抓手，应在新股东治理稳定后立即推动。\n3. 核实并跟踪**对外担保178.67亿元明细**（重点为对资产负债率>70%子公司担保），要求按季提供担保台账及被担保人财务数据。\n4. 锁定**再融资安排**：与客户签署不低于N年的续贷承诺或分年还款计划，避免短债集中到期时被同业挤出。\n5. 关注**证券虚假陈述诉讼**判决进展及预计负债计提，必要时要求披露赔偿上限测算。\n6. 要求提供**衢州杉杉未决诉讼**进展及标的额、裁决影响说明。\n7. 可接受**应收账款/应收票据质押、子公司股权质押**作为补充担保；核实在建产能（云南、福建、上海基地）抵押登记情况，避免他行首封。\n8. 若2026年报及2027年一季报延续增长、国资支持落地且无新增重大诉讼，**可下调为黄色**并恢复正常授信管理。\n\n---\n\n## 三、两户对比结论\n\n| 项目 | 万达商管 | 杉杉股份 |\n|---|---|---|\n| 借款主体经营 | 现金流枯竭，现金/短债≈0.14，评级CC | 主业双增，2025扭亏、2026H1预增262%–334% |\n| 控股股东状态 | 被执行超76亿、47条股权冻结，含所持借款主体19.79亿股权被冻结；实控人个人38.6亿连带担保 | 原股东重整终结、21.88%表决权已交割至皖维集团，实控人变更为安徽省国资委 |\n| 控制权变动 | 核心子公司珠海万达商管控制权已让渡太盟系（借款主体自身未变） | 借款主体控制权已易主（已完成） |\n| 传导方向 | 集团→借款主体，**正在传导且加剧** | 原股东→上市公司，**已切割/出清** |\n| **预警等级** | **红色** | **橙色（向黄）** |\n| 首要动作 | 压降退出+押品核查+保全预案 | 争取国资股东增信+锁定续贷+盯担保与诉讼 |\n\n**共性提示**：两户均需在30日内完成①行内征信与执行信息公开网复核、②我行押品他项权与查封状态核查、③现有合同加速到期/交叉违约条款检视。本报告事实依据均为公开信息，不得直接作为授信档案结论使用，须经上述官方渠道复核后归档。"
+    }
+  ],
+  "finalAnswer": "# 贷后关联风险传导排查报告（2户，各2亿元流动资金贷款）\n\n**核查时点**：2026年12月中旬\n**取证方式**：仅使用公开网络检索（含上市公司公告、交易所披露、财经媒体报道、企查查页面快照）。**未接入**人行征信、中国执行信息公开网、国家企业信用信息公示系统等专业数据接口，以下事实均须以行内征信查询、执行信息公开网、市场监管总局工商信息二次核验后方可入档。\n**未查到项**：万达商管的统一社会信用代码、股东持股精确比例、2025年度完整审计财务数据，以及皖维集团自身风险记录，均未查到，不作推定。\n\n---\n\n## 一、大连万达商业管理集团股份有限公司（万达商管）\n\n### ① 借款主体自身经营与重大诉讼\n\n| 维度 | 事实（含来源时间） |\n|---|---|\n| 主体状态 | 存续，成立于2002年9月，注册资本约271.64亿元，非上市，由大连万达集团股份有限公司、王健林等共同持股（媒体口径，精确比例未查到） |\n| 治理动荡 | 董事长三年内四度更换（肖广瑞→张春远→陈洪涛→王健林）；**2026年11月5日完成工商变更，董事长由陈洪涛改回王健林**（媒体对法定代表人口径不一，需以工商档案核实） |\n| 流动性 | 惠誉2026年11月4日确认长期外币IDR为**\"CC\"**（2026年1月曾降至\"RD\"限制性违约，后因美元债展期两年回升）；**2026年6月末非受限现金约46亿元，一年内到期债务约330亿元**，现金短债比约0.14 |\n| 再融资 | 2026年2月发3.6亿美元债票息**12.75%**、4月发1.5亿美元票息**12.5%**（2028年到期）；独立信用状况因再融资改善由cc上调至ccc- |\n| 财务（最近公开口径） | 2024年6月末合并有息负债1375.61亿元、一年内到期302.69亿元；2024年三季报营收399.26亿元、净利97.79亿元、总负债2990.30亿元、货币资金151.15亿元。**2025年度年报未查到完整公开数据** |\n| 经营基本面 | 核心租金类现金流依托万达广场，**2023年以来累计出售超80座**（仅2025年5月即打包48座、对价约500亿元；2026年6月再售上海松江、泉州浦西2座，21.98亿元给太盟旗下基金）——租金基本盘持续收缩 |\n| 自身诉讼执行 | 被执行总额约1.39亿元（2025年5月口径）；**2026年7月新增限制消费令**（申请人中建八局，涉1373万余元案款）；2025年7月法定代表人张春远曾被限高；2025年12月、10月分别新增所持南宁青秀、齐齐哈尔万达广场各5000万元股权冻结（成渝金融法院），期限三年 |\n\n### ② 向上穿透：控股股东/原控股股东\n\n- **控股股东大连万达集团股份有限公司**：现存10条被执行人信息，被执行总额口径从52.62亿元（2025年9月）升至**超76亿元**（2025年9月报道，2026年3月报道为\"突破62亿元\"，两口径需以执行信息公开网为准）；**47条股权冻结**，其中**所持万达商管19.79亿元股权被两次冻结**（2025.2.25–2028.2.24 北京海淀法院；2025.8.27–2028.8.26 北京金融法院），另冻结北京万达文化80亿元、上海万达网络金融85.62亿元等。\n- **王健林个人**：所持万达商管超3亿元股权2025年5月8日被冻结至2027年5月7日；2025年9月因1.86亿元案件被限高（两日后撤销）；**永辉超市仲裁胜诉，其个人承担38.6亿元连带担保责任**；苏宁易购一审胜诉，判万达集团支付17.47亿元及违约金。\n- **破产重整**：万达集团本身**未查到**法院受理重整/破产的公开信息，属\"高被执行+高冻结\"而非破产程序。\n- **控制权易主（关键）**：核心轻资产平台**珠海万达商管已实质脱离万达控制**——新达盟由太盟、中信资本、ADIA、穆巴达拉、Ares等持股60%，万达商管降至40%；2024年9月新达盟注册资本由162.1亿增至405.2亿元，太盟黄德炜任法定代表人/董事长，董事会13人中投资方占8席，肖广瑞卸任CEO，2025年8月完成组织架构调整。**借款主体万达商管自身控制权仍属万达集团/王健林，但其最优质现金牛子公司控制权已外移。**\n\n### ③ 风险传导路径与预警\n\n**传导链**：万达集团（被执行76亿+股权冻结+实控人个人38.6亿连带担保）→ **所持万达商管19.79亿股权被冻结（直接指向借款主体股权层）** → 万达商管（评级CC、现金/短债0.14、依赖卖资产偿债）→ 我行2亿元流贷。叠加珠海万达商管控制权外移，集团对借款主体\"输血\"能力与核心现金流同时弱化，且资产处置已侵蚀租金基本盘，形成\"偿债能力下降+再融资高成本+抵押物持续被处置\"三重挤压。\n\n> ### 预警等级：**红色**\n> 定级理由：①借款主体自身已处于评级\"CC\"（距违约一档），现金短债比0.14，属事实性流动性危机；②控股股东层面股权冻结直接覆盖借款主体19.79亿元股权，且存在实控人个人大额连带担保；③核心子公司控制权已易主，集团支持能力不可依赖；④已出现限高、被执行等司法强制记录。\n\n**贷后处置建议（红色户，30日内启动）**\n1. **暂停**新增、续作、展期，将该户调整为\"重点监测/退出类\"。\n2. 制定**6–12个月压降退出计划**（建议首年压降不低于50%），明确还款来源为租金归集而非再融资。\n3. **立即核查我行押品**：是否存在以万达广场项目公司股权/物业抵押、应收账款质押；核实是否已被长城资产（已挂牌处置阜新、鞍山两座广场9.45亿元债权）、其他债权人先行查封，48座广场交易是否涉及我行押品。\n4. 争取**追加有效担保**：在营未处置广场抵押、租金应收账款质押、集团或实控人保证（注意其实控人已背负38.6亿元连带责任，保证增信价值有限，**优先要物权担保**）。\n5. 落实**租金收入归集账户监管**，按月归集、留存还款准备金。\n6. 合同中补入**加速到期、交叉违约、评级下调及股权被冻结触发条款**（若尚未约定），并核查现有合同是否已具备。\n7. 要求提供**月度现金流、资产处置台账、境内债/美元债兑付安排**；关注2028年到期美元债及境内4只债券（存续约22.75亿元，2024年末口径）偿付节点。\n8. 提前准备**诉讼保全预案**，在集团层面出现实质违约前完成对辖内可执行财产的首封。\n\n---\n\n## 二、宁波杉杉股份有限公司（600884，杉杉股份）\n\n### ① 借款主体自身经营与重大诉讼\n\n| 维度 | 事实 |\n|---|---|\n| 主体信息 | 存续，统一社会信用代码**91330200704803055M**，成立1992-12-14，注册资本225,822.3223万元（企查查，2025-04更新）；法定代表人周婷（同上快照）。**2026年7月董事会换届后的法定代表人变更登记未查到**，需以工商档案核实 |\n| 2025年经营 | 营收**215.87亿元（+15.56%）**，归母净利**4.58亿元（扭亏，上年-3.67亿元）**，扣非3.73亿元，经营现金流净额22.59亿元（+21.44%）；负极材料营收101.02亿元（+23.25%，毛利率19.59%）、偏光片113.69亿元（+10.14%，毛利率14.52%），两大主业合计贡献归母净利9.33亿元 |\n| 2026年趋势 | Q1营收53.80亿元（+11.99%）、归母净利3.31亿元（+898.85%）、扣非3.16亿元（+2011%）、资产负债率48.69%；**半年度业绩预增：归母净利7.50–9.00亿元（+262%~334%）** |\n| 流动性结构 | 2025年末货币资金26.20亿元，**短期借款55亿元以上**，财务费用6.25亿元（+19.99%，利息费用5.95亿元）——经营改善但**短债依赖续贷**，存在期限错配 |\n| 合规瑕疵 | 2024年6月宁波证监局警示函：控股股东杉杉控股2022.1–2024.4通过预付款方式**非经营性占用上市公司资金累计17.88亿元**且未披露；多笔关联交易未审议未披露。已引发**证券虚假陈述民事索赔诉讼（宁波中院）** |\n| 担保集中度 | 截至2026年5月31日，公司及控股子公司**对外担保总额178.67亿元，占最近一期经审计净资产81.36%**，其中含对资产负债率超70%单位担保；逾期担保为0 |\n| 自身诉讼 | 与**原子公司衢州杉杉存在未决诉讼，尚未判决**（2025年半年报披露）；具体案号及标的额**未查到**。另有股权转让纠纷开庭记录（2025-04-21，企查查） |\n| 监管关注 | 上交所就2025年年报发出信息披露监管问询函（上证公函【2026】0899号），公司2026年6月回复，问询聚焦负极材料量价、偏光片份额及业绩增长合理性 |\n\n### ② 向上穿透：原控股股东（已出清）与现控股股东\n\n**原控股股东——风险已通过司法重整出清：**\n- 杉杉集团2025年1月被建行宁波分行、鄞州农商行、兴业银行宁波分行申请重整（(2025)浙0212破申8号）；**2025年2月25日鄞州法院裁定受理**；**2025年3月20日裁定杉杉集团与朋泽贸易实质合并重整**（(2025)浙0212破12号）。\n- **股权冻结/质押比例极高**：杉杉集团持股287,012,100股（2026Q1）**全部质押**；2025年3月杉杉控股被冻结1.2937亿股（占其所持179.15%，即超额冻结）、杉杉集团3328.46万股；此前累计被冻结/标记4.62亿股；杉杉控股2024年12月31日新增10亿元股权冻结（至2027.12.30）。\n- **重整结果（控制权已易主）**：2026年2月6日签《重整投资协议》（皖维集团+宁波金资，海螺集团参与联合体）；4月15日债权人会议通过，**4月21日法院裁定批准重整计划并终止重整程序**；5月28日反垄断审查不予禁止；**2026年7月20日临时股东会通过董事会换届，控股股东正式变更为安徽皖维集团，实际控制人变更为安徽省国资委**。方案为皖维以约16.42元/股收购13.50%（49.87亿元）+保留8.38%一致行动，合计控制**21.88%表决权**，投资上限约71.56亿元，锁定36个月，另设破产服务信托。\n\n**现控股股东——皖维集团**：安徽国资平台，正与海螺集团重组（完成后海螺集团为间接控股股东）。**其自身大额股权冻结、破产重整、被执行等负面信息，本次公开检索未查到**（不代表无风险，需专项尽调）。\n\n### ③ 风险传导路径与预警\n\n**传导链（已完成出清）**：杉杉控股/杉杉集团（重整+全股权质押冻结+17.88亿元资金占用）→ 经司法重整+国资入主，**原股东风险敞口与上市公司已实质切割** → 上市公司经营独立、业绩大幅回升 → 我行2亿元流贷。传导方向已由\"向上风险扩散\"转为\"信用修复+股东信用升级（民营→省级国资）\"。\n\n**残余风险**（不足以定红，但需盯防）：\n1. 历史虚假陈述索赔的判决时点与预计负债计提；\n2. 对外担保178.67亿元占净资产81.36%，若子公司（尤其负债率>70%主体）经营逆转将反噬；\n3. 货币资金26.20亿元 < 短期借款55亿元以上，续贷依赖度高，我行份额与再融资安排须锁定；\n4. 衢州杉杉未决诉讼结果及对原子公司应收款回收；\n5. 新股东入主后战略、董事会、财务政策调整的过渡期不确定性（至2027年一季报为观察窗口）。\n\n> ### 预警等级：**橙色（趋势向黄）**\n> 定级理由：控股股东重整已裁定终结、控制权已依法完成交割并升级为省级国资，**破产/冻结风险对借款主体的传导已释放**，主体经营与现金流显著改善；但担保集中度、期限错配、历史合规诉讼与治理过渡期风险尚未消除，未达\"黄色（正常）\"标准。\n\n**贷后处置建议**\n1. **维持存量、不新增**，按季重检（非按年），观察至2027年一季报披露。\n2. 争取**皖维集团或海螺集团出具支持函/差额补足/保证**——股东信用从民营AA类主体升级为省级国资，是最经济的增信抓手，应在新股东治理稳定后立即推动。\n3. 核实并跟踪**对外担保178.67亿元明细**（重点为对资产负债率>70%子公司担保），要求按季提供担保台账及被担保人财务数据。\n4. 锁定**再融资安排**：与客户签署不低于N年的续贷承诺或分年还款计划，避免短债集中到期时被同业挤出。\n5. 关注**证券虚假陈述诉讼**判决进展及预计负债计提，必要时要求披露赔偿上限测算。\n6. 要求提供**衢州杉杉未决诉讼**进展及标的额、裁决影响说明。\n7. 可接受**应收账款/应收票据质押、子公司股权质押**作为补充担保；核实在建产能（云南、福建、上海基地）抵押登记情况，避免他行首封。\n8. 若2026年报及2027年一季报延续增长、国资支持落地且无新增重大诉讼，**可下调为黄色**并恢复正常授信管理。\n\n---\n\n## 三、两户对比结论\n\n| 项目 | 万达商管 | 杉杉股份 |\n|---|---|---|\n| 借款主体经营 | 现金流枯竭，现金/短债≈0.14，评级CC | 主业双增，2025扭亏、2026H1预增262%–334% |\n| 控股股东状态 | 被执行超76亿、47条股权冻结，含所持借款主体19.79亿股权被冻结；实控人个人38.6亿连带担保 | 原股东重整终结、21.88%表决权已交割至皖维集团，实控人变更为安徽省国资委 |\n| 控制权变动 | 核心子公司珠海万达商管控制权已让渡太盟系（借款主体自身未变） | 借款主体控制权已易主（已完成） |\n| 传导方向 | 集团→借款主体，**正在传导且加剧** | 原股东→上市公司，**已切割/出清** |\n| **预警等级** | **红色** | **橙色（向黄）** |\n| 首要动作 | 压降退出+押品核查+保全预案 | 争取国资股东增信+锁定续贷+盯担保与诉讼 |\n\n**共性提示**：两户均需在30日内完成①行内征信与执行信息公开网复核、②我行押品他项权与查封状态核查、③现有合同加速到期/交叉违约条款检视。本报告事实依据均为公开信息，不得直接作为授信档案结论使用，须经上述官方渠道复核后归档。",
+  "toolCalls": [
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 9055,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "query": "大连万达商业管理集团股份有限公司 2025 经营 重大诉讼 股权冻结",
+        "count": 10
+      },
+      "durationMs": 2779,
+      "rawResponseBytes": 17499,
+      "sentToLlmBytes": 17499,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"b8d4cda02d77ade3\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"大连万达商业管理集团股份有限公司 2025 经营 重大诉讼 股权冻结\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=大连万达商业管理集团股份有限公司 2025 经营 重大诉讼 股权冻结\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"大连万达商管所持5000万股权被冻结\",\"url\":\"https://fengcx.com/news/detail/57257350.shtml\",\"displayUrl\":\"https://fengcx.com/news/detail/57257350.shtml\",\"snippet\":\"大连万达商管所持5000万股权被冻结\\n中国房地产网\\n2025-12-22\\n17:48\\n天眼查法律诉讼信息显示,近日,大连万达商业管理集团股份有限公司新增一则股权冻结信息,股权所在企业为南宁青秀万达广场\",\"sum"
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 9910,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "query": "万达商管 控股股东 王健林 股权冻结 太盟 控制权",
+        "count": 10
+      },
+      "durationMs": 855,
+      "rawResponseBytes": 29585,
+      "sentToLlmBytes": 29585,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"4d9b45d5b5e2e833\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"万达商管 控股股东 王健林 股权冻结 太盟 控制权\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=万达商管 控股股东 王健林 股权冻结 太盟 控制权\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"突发!万达162亿,全部冻结_手机新浪网\",\"url\":\"https://finance.sina.cn/2024-07-09/detail-inccmzcc7978093.d.html\",\"displayUrl\":\"https://finance.sina.cn/2024-07-09/detail-inccmzcc7978093.d.html\",\"snippet\":\"商 界 导 读 :万达商管债务缠身尚未得到有效解决。 6月28日,大连万达商管所持有的大连新达盟全部162亿股权被全部冻结。 值得注意的是,大连新达盟于今年1月刚刚成立,注册资"
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 11060,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "query": "宁波杉杉股份有限公司 2025 诉讼 经营 业绩",
+        "count": 10
+      },
+      "durationMs": 1150,
+      "rawResponseBytes": 26099,
+      "sentToLlmBytes": 26099,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"b7179016fc98bc55\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"宁波杉杉股份有限公司 2025 诉讼 经营 业绩\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=宁波杉杉股份有限公司 2025 诉讼 经营 业绩\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"杉杉股份:杉杉股份2025年半年度报告 - 杉杉股份股票舆情 - 希财舆情宝\",\"url\":\"https://m.csai.cn/yuqing/600884/2355598.html\",\"displayUrl\":\"https://m.csai.cn/yuqing/600884/2355598.html\",\"snippet\":\"宁波杉杉股份有限公司2025年半年度报告显示,公司控股股东杉杉集团及其全资子公司朋泽贸易已于2025年3月20日被法院裁定进行实质合并重整,目前正公开招募重整投资人,相关事项尚存在不确定性。若重整成功\",\"summary\":"
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 12496,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "query": "杉杉集团 杉杉控股 破产重整 股权冻结 控制权 2025",
+        "count": 10
+      },
+      "durationMs": 1436,
+      "rawResponseBytes": 23830,
+      "sentToLlmBytes": 23830,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"97873b9c0604d001\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"杉杉集团 杉杉控股 破产重整 股权冻结 控制权 2025\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=杉杉集团 杉杉控股 破产重整 股权冻结 控制权 2025\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"杉杉股份控股股东及子公司被裁定实质合并重整 控制权或变动_腾讯新闻\",\"url\":\"https://news.qq.com/rain/a/20250609A08I5F00\",\"displayUrl\":\"https://news.qq.com/rain/a/20250609A08I5F00\",\"snippet\":\"财中社6月9日电\\n杉杉股份(600884)发布公告,控股股东杉杉集团及其全资子公司朋泽贸易于2025年3月20日被法院裁定进行实质合并重整。为推进重整工作,管理人将以公开、公平、公正的方式招募意向重整\",\"summary"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 23110,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "万达商管 太盟 600亿 交割完成 新达盟 股权 2026"
+      },
+      "durationMs": 2917,
+      "rawResponseBytes": 29840,
+      "sentToLlmBytes": 29840,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"af1b0db3665ce0cb\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"万达商管 太盟 600亿 交割完成 新达盟 股权 2026\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=万达商管 太盟 600亿 交割完成 新达盟 股权 2026\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"万达商管600亿投资项目敲定 太盟牵头中东资本入场_中国经济网——国家经济门户\",\"url\":\"http://finance.ce.cn/stock/gsgdbd/202404/01/t20240401_38955142.shtml\",\"displayUrl\":\"http://finance.ce.cn/stock/gsgdbd/202404/01/t20240401_38955142.shtml\",\"snippet\":\"太盟投资集团(PAG)、中信资本、Ares Management旗下基金(Ares)、阿布扎比投资局(AD"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 23931,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "万达商管 2025年 年报 营业收入 有息负债 被执行 债券 展期"
+      },
+      "durationMs": 820,
+      "rawResponseBytes": 29298,
+      "sentToLlmBytes": 29298,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"4322017b80e3345b\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"万达商管 2025年 年报 营业收入 有息负债 被执行 债券 展期\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=万达商管 2025年 年报 营业收入 有息负债 被执行 债券 展期\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"万达商管，宣布展期\",\"url\":\"https://m.sohu.com/a/832145738_121123898/?pvid=000115_3w_a\",\"displayUrl\":\"https://m.sohu.com/a/832145738_121123898/?pvid=000115_3w_a\",\"snippet\":\"近日,万达商管公告称,正在征求债券持有人同意,拟对其2025年1月20日到期的4亿美元债券的条款进行修订,并寻求豁免潜在的违约事件。\\n据悉,  万达商管拟将上述债券到期日从2025年1月2"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 25137,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "杉杉股份 皖维集团 重整投资 控制权变更 2026 进展"
+      },
+      "durationMs": 1206,
+      "rawResponseBytes": 20093,
+      "sentToLlmBytes": 20093,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"71daa39f13745808\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"杉杉股份 皖维集团 重整投资 控制权变更 2026 进展\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=杉杉股份 皖维集团 重整投资 控制权变更 2026 进展\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"杉杉集团重整关键进展,安徽国资拟入主 - 今日头条\",\"url\":\"https://www.toutiao.com/article/7604500371705070080/\",\"displayUrl\":\"https://www.toutiao.com/article/7604500371705070080/\",\"snippet\":\"备受市场关注的杉杉集团第二轮重整迎来关键进展,一家由安徽国资和宁波国资组成的国资联合体最终入局。若重整投资方案顺利实施,杉杉股份(600884.SH)的实际控制权将从民营资本正式转归国有。杉杉股份今日\""
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 26372,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "杉杉股份 2026 一季度 衢州杉杉 诉讼 判决 仲裁"
+      },
+      "durationMs": 1235,
+      "rawResponseBytes": 23186,
+      "sentToLlmBytes": 23186,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"69b728402e537ad9\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"杉杉股份 2026 一季度 衢州杉杉 诉讼 判决 仲裁\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=杉杉股份 2026 一季度 衢州杉杉 诉讼 判决 仲裁\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"杉杉股份:杉杉股份2025年半年度报告 - 杉杉股份股票舆情 - 希财舆情宝\",\"url\":\"https://m.csai.cn/yuqing/600884/2355598.html\",\"displayUrl\":\"https://m.csai.cn/yuqing/600884/2355598.html\",\"snippet\":\"宁波杉杉股份有限公司2025年半年度报告显示,公司控股股东杉杉集团及其全资子公司朋泽贸易已于2025年3月20日被法院裁定进行实质合并重整,目前正公开招募重整投资人,相关事项尚存在不确定性。若重整成功\",\"sum"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 42241,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "万达商管 2026年 债券 兑付 违约 展期 被执行 股权冻结 最新"
+      },
+      "durationMs": 3071,
+      "rawResponseBytes": 31070,
+      "sentToLlmBytes": 31070,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"95287068eee7a8a0\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"万达商管 2026年 债券 兑付 违约 展期 被执行 股权冻结 最新\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=万达商管 2026年 债券 兑付 违约 展期 被执行 股权冻结 最新\",\"totalEstimatedMatches\":5690434,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"72岁王健林,回来收拾残局_万达_广场_债务\",\"url\":\"https://www.sohu.com/a/1100057694_121948396?scm=10001.611_14-200000.0.0-0-0-0-0.\",\"displayUrl\":\"https://www.sohu.com/a/1100057694_121948396?scm=10001.611_14-200000.0.0-0-0-0-0.\",\"snippet\":\"作者|张媛\\n离开14年后,王健林重新坐回了万达商管董事长的位置,是什么让"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 43479,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "大连万达集团 2026 被执行 破产 重整 王健林 出售万达广场"
+      },
+      "durationMs": 1238,
+      "rawResponseBytes": 27286,
+      "sentToLlmBytes": 27286,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"105f6ea9ed26560f\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"大连万达集团 2026 被执行 破产 重整 王健林 出售万达广场\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=大连万达集团 2026 被执行 破产 重整 王健林 出售万达广场\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"又卖两座万达广场!72岁王健林还在硬扛,但这一点确实比许家印强 - 今日头条\",\"url\":\"https://www.toutiao.com/article/7669305937181819394/\",\"displayUrl\":\"https://www.toutiao.com/article/7669305937181819394/\",\"snippet\":\"2026年6月,上海松江万达广场和泉州浦西万达广场完成了工商变更,正式易主。就在苏宁易购官宣一审胜诉的第二天,6月30日,这两座万达广场被太盟投资旗下的苏州安益"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 44350,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "万达商管 2025年年度报告 营业收入 净利润 有息负债 出租率"
+      },
+      "durationMs": 870,
+      "rawResponseBytes": 23994,
+      "sentToLlmBytes": 23994,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"1e46f355f51e63db\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"万达商管 2025年年度报告 营业收入 净利润 有息负债 出租率\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=万达商管 2025年年度报告 营业收入 净利润 有息负债 出租率\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"万达集团的财务报表,万达集团财务报告_私募基金网\",\"url\":\"https://www.xyhndec.cn/kaihu/1318391.html\",\"displayUrl\":\"https://www.xyhndec.cn/kaihu/1318391.html\",\"snippet\":\"万达集团,作为国内商业巨头,其核心业务主要由旗下的上市公司万达信息和大连万达商业管理集团共同支撑。今天,我们将对这两家公司的财务状况进行详尽的解读。聚焦万达信息(股票代码:300168),一家深耕城市\",\"summary\":\"万达集"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 46029,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "太盟 新达盟 交割 完成 万达商管 管理层 2025 2026 董事会"
+      },
+      "durationMs": 1679,
+      "rawResponseBytes": 32479,
+      "sentToLlmBytes": 32479,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"9afccf86e56b8224\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"太盟 新达盟 交割 完成 万达商管 管理层 2025 2026 董事会\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=太盟 新达盟 交割 完成 万达商管 管理层 2025 2026 董事会\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"万达商管引入600亿投资后的整合大幕拉开\",\"url\":\"https://fengcx.com/news/detail/56728269.shtml\",\"displayUrl\":\"https://fengcx.com/news/detail/56728269.shtml\",\"snippet\":\"万达商管 引入600亿投资后的整合或已开启,其商管方面的办公地点将迎来变化。 记者从有关渠道获悉,万达部分涉商管业务的部门及人员,将由北京搬迁至珠海办公,预计将在7月底之前完成搬迁。据悉,珠海万达商管\",\"sum"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 71777,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "杉杉股份 2026 重大诉讼 仲裁 公告 资金占用 违规担保 监管"
+      },
+      "durationMs": 14481,
+      "rawResponseBytes": 30121,
+      "sentToLlmBytes": 30121,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"1df463967540978d\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"杉杉股份 2026 重大诉讼 仲裁 公告 资金占用 违规担保 监管\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=杉杉股份 2026 重大诉讼 仲裁 公告 资金占用 违规担保 监管\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"[担保]杉杉股份(600884):杉杉股份关于2026年6月份提供担保- CFi.CN 中财网\",\"url\":\"https://stock.cfi.cn/p20260702003126.html\",\"displayUrl\":\"https://stock.cfi.cn/p20260702003126.html\",\"snippet\":\"[担保]杉杉股份(600884):杉杉股份关于2026年6月份提供担保\\n时间:2026年07月02日\\n19:05:39\\n中财网\\n原标题:杉杉股份:杉杉股份关于2026年6月份"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 86398,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "万达商管 被执行 限制高消费 2026 短期债务 现金 惠誉 CC"
+      },
+      "durationMs": 14621,
+      "rawResponseBytes": 26704,
+      "sentToLlmBytes": 26704,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"c3281fb84900c9e5\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"万达商管 被执行 限制高消费 2026 短期债务 现金 惠誉 CC\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=万达商管 被执行 限制高消费 2026 短期债务 现金 惠誉 CC\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"王健林被限制高消费,此前万达集团被执行金额已超52亿元 债务压力加剧_新闻频道_中华网\",\"url\":\"https://news.china.com/socialgd/10000169/20250929/48867943_all.html\",\"displayUrl\":\"https://news.china.com/socialgd/10000169/20250929/48867943_all.html\",\"snippet\":\"王健林再次面临困境。据天眼查信息,大连万达集团股份有限公司及其法定代表人王健林被限制高"
+    }
+  ],
+  "events": [
+    {
+      "tMs": 0,
+      "type": "turn_start",
+      "turn": 1,
+      "promptPreview": "假设我行目前对以下 2 家存续运营主体各存有 2 亿元未到期流动资金贷款，请分别执行一次「贷后关联风险传导排查」：\n1. 大连万达商业管理集团股份有限公司\n2."
+    },
+    {
+      "tMs": 6276,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 1,
+      "durationMs": 6276,
+      "promptTokens": 592,
+      "cachedTokens": 0,
+      "completionTokens": 458,
+      "requestedToolCount": 4,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 6276,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 9055,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 2779,
+      "kb": 17.09,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 9055,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 9910,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 855,
+      "kb": 28.89,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 9910,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 11060,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1150,
+      "kb": 25.49,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 11060,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 12496,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1436,
+      "kb": 23.27,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 20193,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 2,
+      "durationMs": 7697,
+      "promptTokens": 27040,
+      "cachedTokens": 512,
+      "completionTokens": 416,
+      "requestedToolCount": 4,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 20193,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 23110,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 2917,
+      "kb": 29.14,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 23110,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 23931,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 820,
+      "kb": 28.61,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 23931,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 25137,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1206,
+      "kb": 19.62,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 25137,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 26372,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1235,
+      "kb": 22.64,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 39169,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 3,
+      "durationMs": 12797,
+      "promptTokens": 54790,
+      "cachedTokens": 26880,
+      "completionTokens": 847,
+      "requestedToolCount": 4,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 39169,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 42241,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3071,
+      "kb": 30.34,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 42241,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 43479,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1238,
+      "kb": 26.65,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 43479,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 44350,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 870,
+      "kb": 23.43,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 44350,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 46029,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1679,
+      "kb": 31.72,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 57297,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 4,
+      "durationMs": 11268,
+      "promptTokens": 86273,
+      "cachedTokens": 54784,
+      "completionTokens": 581,
+      "requestedToolCount": 2,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 57297,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 71777,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 14481,
+      "kb": 29.42,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 71777,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 86398,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 14621,
+      "kb": 26.08,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 180636,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 5,
+      "durationMs": 94238,
+      "promptTokens": 101682,
+      "cachedTokens": 86272,
+      "completionTokens": 6876,
+      "requestedToolCount": 0,
+      "finishReason": "stop",
+      "isContinuation": false
+    },
+    {
+      "tMs": 180636,
+      "type": "turn_end",
+      "turn": 1,
+      "answerLength": 6000
+    }
+  ]
+}

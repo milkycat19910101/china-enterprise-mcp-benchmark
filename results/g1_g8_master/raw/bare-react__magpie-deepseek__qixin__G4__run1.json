@@ -1,0 +1,2522 @@
+{
+  "meta": {
+    "startedAt": "2026-12-17T04:39:51.094Z",
+    "framework": "bare-react",
+    "accessMode": "direct-sdk",
+    "modelId": "magpie-deepseek",
+    "modelName": "group/dsh-deepseek-flash",
+    "contestantId": "qixin",
+    "contestantName": "启信慧眼 MCP",
+    "contestantRole": "穿透特种兵",
+    "accountTier": "启信AI平台正式账户 (ai.qixin.com · 现有600额度)",
+    "taskId": "G4",
+    "taskTitle": "第4关：科技金融与知识产权质押授信打假",
+    "stageType": "court",
+    "financialDomain": "科技金融 / 知识产权质押贷",
+    "runIndex": 1,
+    "notes": "account: secondary_key | Dec17 1100额度波次"
+  },
+  "status": "completed",
+  "fatalError": null,
+  "loopLimitHit": false,
+  "metrics": {
+    "totalDurationMs": 124867,
+    "llmCallsCount": 14,
+    "toolCallsCount": 57,
+    "billableToolCalls": 57,
+    "failedToolCalls": 0,
+    "duplicateToolCalls": 0,
+    "schemaToolsCount": 11,
+    "schemaEstimatedTokens": 6041,
+    "maxSingleResponseKb": 18.42,
+    "totalResponseKb": 281.09,
+    "truncatedToolCount": 0,
+    "contextBloatCount": 0,
+    "usage": {
+      "promptTokens": 629559,
+      "cachedTokens": 470016,
+      "completionTokens": 17052,
+      "totalTokens": 646611
+    },
+    "cacheHitRatePct": 74.7,
+    "llmCost": {
+      "inputCostCny": 0.3191,
+      "cachedCostCny": 0.235,
+      "outputCostCny": 0.1364,
+      "totalLlmCostCny": 0.6905
+    },
+    "apiCost": {
+      "billableCalls": 57,
+      "failedCalls": 0,
+      "estimatedApiCostCny": 8.664,
+      "capTriggered": false,
+      "billingNote": "G1控制台实测校准：62次调用实扣94额度(1元=10额度=¥9.40)，均值¥0.152/次；当前剩506额度+每日赠100"
+    },
+    "estimatedTotalCostCny": 9.3545
+  },
+  "turnOutputs": [
+    {
+      "turn": 1,
+      "prompt": "我行科技金融部正在评估以下 3 家企业（含大型科创龙头、昔日独角兽及小微基因企业）的「知识产权质押贷款与科创信用授信」可行性：\n1. 中微半导体设备（上海）股份有限公司\n2. 深圳市柔宇科技股份有限公司\n3. 郑州源创基因科技有限公司\n请调用工具从【专利总量及发明专利占比、专利当前法律状态（有效 vs 失效/驳回）、企业存续与破产/监管风险、参保或研发人员规模】四个维度输出对比评审报告，明确给出每家可授信/审慎/一票否决结论。",
+      "answer": "# 知识产权质押贷款与科创信用授信可行性评审报告\n\n**评审基准日：2026-12-17 ｜ 数据源：启信慧眼（工商照面、知识产权统计、专利列表、社保年报、经营异常、破产案件、被执行/失信、行政处罚、知识产权出质）**\n\n---\n\n## 一、结论速览\n\n| 企业 | 统一社会信用代码 | 存续/规模 | 专利总量 | 有效维持率(抽样) | 核心否决项 | **评审结论** |\n|---|---|---|---|---|---|---|\n| 中微半导体设备（上海）股份有限公司 | 913101157626272806 | 存续／**大型**（科创板 688012） | 1,683 件 | **87.9%** | 无 | **可授信** |\n| 深圳市柔宇科技股份有限公司 | 914403005956919384 | 存续／小型 | 1,197 件 | **10.0%** | 破产案件已公开、失信5条、经营异常2条、欠薪2072万 | **一票否决** |\n| 郑州源创基因科技有限公司 | 91410100MA3X74Y912 | 存续／小型 | 93 件 | **35.5%** | 有效专利存量薄、多件为共有 | **审慎（小额）** |\n\n---\n\n## 二、维度一：专利总量及发明专利占比\n\n| 指标 | 中微公司 | 柔宇科技 | 源创基因 |\n|---|---|---|---|\n| 专利总量（知识产权统计接口） | **1,683** | **1,197** | **93** |\n| 商标／软著／作品著作权／资质 | 134／13／0／32 | 126／3／24／56 | 58／27／3／36 |\n| 抽样样本量（去重后专利） | 33 件（skip=0/1600/3200/4800） | 40 件（skip=0/1700/3400/5100） | 31 件（skip=0/80/160） |\n| ├ 中国发明专利 | 25 件（**75.8%**） | 31 件（**77.5%**） | 21 件（**67.7%**） |\n| ├ 实用新型 | 7 件 | 9 件 | 10 件 |\n| └ 外观设计 | 1 件 | 0 件 | 0 件 |\n\n**评审解读**：三家发明专利占比均高于 2/3，**“数量与结构”本身不构成障碍**，真正分化点在法律状态与权属清洁度。中微专利池体量为柔宇 1.4 倍、源创 18 倍，且 2026 年仍在持续申请（如 CN202611281266.7、CN202611645180.8 等），技术迭代在延续；源创 2026 年新申请集中于干细胞培养、DC 疫苗、基因工程菌，属细分赛道的高价值发明专利，但**单件质押时需先剔除与郑州大学、郑州贝因生物等的共有专利**（如 CN202611645180.8、CN202611058877.5、CN202311145293.8 均为多方共有）。\n\n---\n\n## 三、维度二：专利当前法律状态（有效 vs 失效/驳回）\n\n| 法律状态 | 中微（33件） | 柔宇（40件） | 源创（31件） |\n|---|---|---|---|\n| **有效类小计** | **29 件／87.9%** | **4 件／10.0%** | **11 件／35.5%** |\n| ├ 授权有效 | 15 | 4（其中 3 件已办质押登记） | 5 |\n| ├ 专利权人名称/地址变更（有效存续） | 8 | 0 | 5 |\n| ├ 实施许可备案（有效） | 0 | 0 | 1 |\n| ├ 实质审查生效（在审） | 6 | 1 | 5 |\n| **失效/流失类小计** | **4 件／12.1%** | **35 件／87.5%** | **15 件／48.4%** |\n| ├ 专利权终止 | 2 | 13 | 0 |\n| ├ 视为撤回／视为放弃 | 1 | 21 | 2 |\n| ├ 驳回 | 1 | 1 | 9 |\n| └ 专利申请权/专利权转移（已非本企业） | 0 | 0 | 4 |\n\n**评审解读**：\n- **中微**：失效仅 12.1%，且 2 件终止为 2016 年前早期实用新型，属正常专利组合淘汰，**作为质押物形成的有效专利组合质量较高**。\n- **柔宇**：**87.5% 抽样专利已失效**——“视为撤回/视为放弃”21 件、“终止”13 件，说明 2019 年后**因资金压力主动放弃专利年费维持**，2018 年后申请件（CN2018800xxxxx 系列）几乎全部视为撤回。质押物清单若仍按 1,197 件宣传口径核定，存在重大**估值虚高**风险。\n- **源创**：48.4% 为驳回/撤回/转出，2020–2023 年间多件申请（如 CN202110926684.8、CN202011275362.3 等 9 件）被驳回，反映**早期撰写质量与审查通过率偏低**；但 2024 年后新申请全部处于实审阶段，状态在改善。\n\n---\n\n## 四、维度三：企业存续与破产／监管风险\n\n| 风险项 | 中微公司 | 柔宇科技 | 源创基因 |\n|---|---|---|---|\n| 经营状态 | 存续（在营） | 存续（在营）※ | 存续（在营） |\n| **破产案件** | **0 条** | **2 条**：①（2024）粤03破申259号（2024-03-29，破产申请审查）；②（2024）粤03破236号（2024-05-21），**广东省深圳市中级人民法院**，申请人为张明 | **0 条** |\n| 经营异常 | 0 条 | **2 条未移出**：2025-12-08、2025-12-25，均因“未按期公示年度报告”，深圳市监局龙岗监管局 | 0 条 |\n| 失信被执行 | 0 条 | **5 条，全部未履行**；失信情形含“**有履行能力而拒不履行**”“违反财产报告制度”“其他规避执行”；最大标的 3,639,187.70 元 | 0 条 |\n| 被执行人 | 0 条 | **76 条**（2024–2025 年集中，单案最高 3,622,190 元） | 0 条 |\n| 行政处罚 | 1 条（2015-08-03，浦东城管执法局，污水 COD 675mg/L 超 500mg/L 限值） | **2 条**；2024-06-17 深龙劳监罚〔2024〕11-007号：拖欠 114 名员工 2022.11–2024.1 工资 **20,722,721.42 元**，罚款 5 万元 | 0 条 |\n| 知识产权出质（现存） | 28 条，全部为 2009-12-03 至 **2017-08-09**（国开行），**已到期解除** | **14 条，无终止日期（现存）**：中信银行深圳分行（2018-05-08 起／2023-01-31 起）；蓝色光标、北京蓝色印象（2023-04-24 起，为广告费抵债性质） | 0 条 |\n| 工商最后核准 | 2026-07-30 | 2022-07-12（与连续未年报异常相互印证） | 2025-10-27 |\n\n※ 柔宇工商登记仍为“存续”，但破产案件已进入司法程序且 2025 年两度被列入经营异常，**登记状态不代表偿债能力**。\n\n**评审解读**：柔宇已同时触发“破产程序启动 + 失信被执行 + 经营异常 + 欠薪行政处罚 + 核心专利被质押给银行且 87.5% 失效”五项否决级信号，其知识产权已不是可自由处置的第一顺位担保物。\n\n---\n\n## 五、维度四：参保／研发人员规模\n\n| 年报年度 | 中微公司（参保人数） | 柔宇科技 | 源创基因 |\n|---|---|---|---|\n| 2025 | **32 人** | — | **54 人** |\n| 2024 | 37 人 | — | 42 人 |\n| 2023 | 48 人 | **73 人** | 32 人 |\n| 2022 | 100 人 | 0 人 | 27 人 |\n| 2021 | 172 人 | 0 人 | 24 人 |\n| 2020 | 612 人 | 0 人 | 20 人 |\n| 2019 | 437 人 | 0 人 | 16 人 |\n| 2018 | 401 人 | 517 人 | 17 人 |\n\n**口径警示（重要）**：\n1. **中微 2025 年报参保 32 人与其“大型企业、1,683 件专利”严重不匹配**，年报口径显示 2020 年 612 人后逐年降至 32 人，判断为**人员下沉至上海/南昌/四川/广州/合肥等子公司**所致。上市公司概况接口的“职工人数”字段返回 `0`（**未查到有效披露**），故**研发人员数量及占比：未查到**。评审不得以 32 人推断其研发规模萎缩。\n2. **柔宇**：2019–2022 连续四年年报公示参保 0 人（或未实际缴纳），2023 年报回升至 73 人，与 2018 年 517 人相比降幅约 86%，叠加欠薪 114 人的处罚记录，**人力已实质塌缩**。\n3. **源创**：参保 16 人（2019）→ 54 人（2025），六年连续增长且无下降年份，是三家唯一人力正向扩张的主体，与小型企业规模相称。\n4. 参保人数为**全员口径**，不等于研发人员；三家的“研发人员数量/占比”指标本次**均未查到**，建议授信前另行采集。\n\n---\n\n## 六、逐家授信结论与条件\n\n### 1. 中微半导体设备（上海）股份有限公司 —— ✅ **可授信（优选）**\n- **理由**：主体存续、大型企业、上交所科创板上市（688012）；专利 1,683 件、发明占比 75.8%、有效维持率 87.9%；破产/经营异常/被执行/失信**四项全部为零**；历史 28 条专利质押已于 2017 年全部到期解除，**当前专利池无权利负担**。\n- **授信建议**：以**科创信用授信为主、知识产权质押为辅**。该客户现金流与资本市场通道充足，IP 质押更适合作为增信或风险缓释，而不是主要放款依据。额度可给予我行科创企业上限，期限匹配其设备交付与研发周期。\n- **需补要件**：① 专利池逐件核验（本次为 33 件抽样，占比结论不可直接作为押品清单）；② 集团口径合并报表及子公司人员/研发投入（弥补参保口径失真）；③ 2015 年环保处罚已完成整改的说明（非实质障碍）。\n\n### 2. 深圳市柔宇科技股份有限公司 —— ❌ **一票否决**\n- **否决依据（任一即足以否决）**：\n  1. **破产程序已公开**：（2024）粤03破申259号、（2024）粤03破236号，深圳市中级人民法院，2024 年 3–5 月立案；\n  2. **失信被执行 5 条全部未履行**，含“有履行能力而拒不履行”“规避执行”，另被执行 76 条；\n  3. **2025 年两度因未公示年报被列入经营异常名录且均未移出**；\n  4. **抽样专利 87.5% 已失效**（视为撤回/放弃 21 件、终止 13 件），专利池作为担保物已大幅贬值；\n  5. **现存 14 条知识产权出质未解除**，中信银行深圳分行自 2018 年起为在先质权人，2023 年 1 月起再次设质；我行若介入将处于**劣后顺位**；\n  6. **2024-06-17 劳动监察处罚**：拖欠 114 名员工工资 20,722,721.42 元，反映持续经营能力已丧失。\n- **处理意见**：**不予受理**知识产权质押贷款及科创信用授信，列入本行禁入/退出名单；如已有存量，立即启动押品重估与保全预案（破产受理后个别清偿及新设担保存在被撤销风险）。\n\n### 3. 郑州源创基因科技有限公司 —— ⚠️ **审慎（可小额、强担保）**\n- **理由**：主体干净（破产、经营异常、被执行、失信、行政处罚、IP 出质**六项全部为 0**）；参保人数连续六年增长（16→54 人），人力与业务同步扩张；2024 年后新增专利全部进入实审，技术管线在延续。但**有效专利仅 11 件（抽样口径 35.5%）**，2019–2023 年驳回 9 件、转出 4 件，专利池薄弱且存在**共有权属**（与郑州大学、郑州贝因生物、聊城大学等共有）。\n- **授信建议**：仅做**小额知识产权质押贷款**（建议以**有效发明专利 + 软件著作权 27 件**组合设押），并附加：\n  1. 押品**逐件权属核验**——共有专利须取得全部共有人书面同意出质，否则剔除；\n  2. 实控人（法定代表人赵燕）及股东**全额连带责任保证**；\n  3. 关注其“干细胞及免疫细胞临床研究与转化应用”属**需凭许可证经营**的许可类业务，须核验许可证有效期；\n  4. 建议以**等额保证金/应收账款质押**搭配，规避小微单点技术风险；\n  5. 首次额度控制在小型企业信用敞口区间内，按半年复审（专利法律状态与年费缴纳为必查项）。\n- **不予通过的情形**：若押品清单核验后**可自由处置的有效发明专利不足 10 件**，或核心专利已与外部单位共有且无法取得出质同意，则本笔转为**不可授信**。\n\n---\n\n## 七、方法与溯源声明\n\n1. 三家企业主体均经 `enterprise_resolve` 按全称精确命中并确认唯一（未做歧义推断）。\n2. **专利类型与法律状态为分页抽样统计**，非全量口径：专利列表接口返回行数为 中微 4,870、柔宇 5,233、源创 211（同一专利按“原始申请人/原始专利权人/专利权人”多角色重复登记），故按 `request_num` 去重后统计。**专利总量以“知识产权统计”接口为准（1,683／1,197／93）**。抽样占比不可直接作为押品清单或估值依据，正式放款前须逐件核验。\n3. 未查到项已明示：中微上市公司“职工人数”字段返回 0（**未查到有效披露**）；三家“研发人员数量及占比”**未查到**（无对应授权接口返回该指标）。\n4. 数据接口：`cn_company_registration_face`、`cn_company_ip_statistics`、`cn_company_patents`、`cn_company_social_insurance`、`cn_company_scale`、`cn_company_abnormal_operations`、`cn_company_bankruptcy_cases`、`cn_company_dishonest_executed`、`cn_company_executed`、`cn_company_administrative_penalties`、`cn_company_ip_pledges`、`cn_listed_company_overview`；均于 2026-12-17 实时调用。\n5. 本报告不含任何凭记忆填写的信用代码、案号、金额或股比。"
+    }
+  ],
+  "finalAnswer": "# 知识产权质押贷款与科创信用授信可行性评审报告\n\n**评审基准日：2026-12-17 ｜ 数据源：启信慧眼（工商照面、知识产权统计、专利列表、社保年报、经营异常、破产案件、被执行/失信、行政处罚、知识产权出质）**\n\n---\n\n## 一、结论速览\n\n| 企业 | 统一社会信用代码 | 存续/规模 | 专利总量 | 有效维持率(抽样) | 核心否决项 | **评审结论** |\n|---|---|---|---|---|---|---|\n| 中微半导体设备（上海）股份有限公司 | 913101157626272806 | 存续／**大型**（科创板 688012） | 1,683 件 | **87.9%** | 无 | **可授信** |\n| 深圳市柔宇科技股份有限公司 | 914403005956919384 | 存续／小型 | 1,197 件 | **10.0%** | 破产案件已公开、失信5条、经营异常2条、欠薪2072万 | **一票否决** |\n| 郑州源创基因科技有限公司 | 91410100MA3X74Y912 | 存续／小型 | 93 件 | **35.5%** | 有效专利存量薄、多件为共有 | **审慎（小额）** |\n\n---\n\n## 二、维度一：专利总量及发明专利占比\n\n| 指标 | 中微公司 | 柔宇科技 | 源创基因 |\n|---|---|---|---|\n| 专利总量（知识产权统计接口） | **1,683** | **1,197** | **93** |\n| 商标／软著／作品著作权／资质 | 134／13／0／32 | 126／3／24／56 | 58／27／3／36 |\n| 抽样样本量（去重后专利） | 33 件（skip=0/1600/3200/4800） | 40 件（skip=0/1700/3400/5100） | 31 件（skip=0/80/160） |\n| ├ 中国发明专利 | 25 件（**75.8%**） | 31 件（**77.5%**） | 21 件（**67.7%**） |\n| ├ 实用新型 | 7 件 | 9 件 | 10 件 |\n| └ 外观设计 | 1 件 | 0 件 | 0 件 |\n\n**评审解读**：三家发明专利占比均高于 2/3，**“数量与结构”本身不构成障碍**，真正分化点在法律状态与权属清洁度。中微专利池体量为柔宇 1.4 倍、源创 18 倍，且 2026 年仍在持续申请（如 CN202611281266.7、CN202611645180.8 等），技术迭代在延续；源创 2026 年新申请集中于干细胞培养、DC 疫苗、基因工程菌，属细分赛道的高价值发明专利，但**单件质押时需先剔除与郑州大学、郑州贝因生物等的共有专利**（如 CN202611645180.8、CN202611058877.5、CN202311145293.8 均为多方共有）。\n\n---\n\n## 三、维度二：专利当前法律状态（有效 vs 失效/驳回）\n\n| 法律状态 | 中微（33件） | 柔宇（40件） | 源创（31件） |\n|---|---|---|---|\n| **有效类小计** | **29 件／87.9%** | **4 件／10.0%** | **11 件／35.5%** |\n| ├ 授权有效 | 15 | 4（其中 3 件已办质押登记） | 5 |\n| ├ 专利权人名称/地址变更（有效存续） | 8 | 0 | 5 |\n| ├ 实施许可备案（有效） | 0 | 0 | 1 |\n| ├ 实质审查生效（在审） | 6 | 1 | 5 |\n| **失效/流失类小计** | **4 件／12.1%** | **35 件／87.5%** | **15 件／48.4%** |\n| ├ 专利权终止 | 2 | 13 | 0 |\n| ├ 视为撤回／视为放弃 | 1 | 21 | 2 |\n| ├ 驳回 | 1 | 1 | 9 |\n| └ 专利申请权/专利权转移（已非本企业） | 0 | 0 | 4 |\n\n**评审解读**：\n- **中微**：失效仅 12.1%，且 2 件终止为 2016 年前早期实用新型，属正常专利组合淘汰，**作为质押物形成的有效专利组合质量较高**。\n- **柔宇**：**87.5% 抽样专利已失效**——“视为撤回/视为放弃”21 件、“终止”13 件，说明 2019 年后**因资金压力主动放弃专利年费维持**，2018 年后申请件（CN2018800xxxxx 系列）几乎全部视为撤回。质押物清单若仍按 1,197 件宣传口径核定，存在重大**估值虚高**风险。\n- **源创**：48.4% 为驳回/撤回/转出，2020–2023 年间多件申请（如 CN202110926684.8、CN202011275362.3 等 9 件）被驳回，反映**早期撰写质量与审查通过率偏低**；但 2024 年后新申请全部处于实审阶段，状态在改善。\n\n---\n\n## 四、维度三：企业存续与破产／监管风险\n\n| 风险项 | 中微公司 | 柔宇科技 | 源创基因 |\n|---|---|---|---|\n| 经营状态 | 存续（在营） | 存续（在营）※ | 存续（在营） |\n| **破产案件** | **0 条** | **2 条**：①（2024）粤03破申259号（2024-03-29，破产申请审查）；②（2024）粤03破236号（2024-05-21），**广东省深圳市中级人民法院**，申请人为张明 | **0 条** |\n| 经营异常 | 0 条 | **2 条未移出**：2025-12-08、2025-12-25，均因“未按期公示年度报告”，深圳市监局龙岗监管局 | 0 条 |\n| 失信被执行 | 0 条 | **5 条，全部未履行**；失信情形含“**有履行能力而拒不履行**”“违反财产报告制度”“其他规避执行”；最大标的 3,639,187.70 元 | 0 条 |\n| 被执行人 | 0 条 | **76 条**（2024–2025 年集中，单案最高 3,622,190 元） | 0 条 |\n| 行政处罚 | 1 条（2015-08-03，浦东城管执法局，污水 COD 675mg/L 超 500mg/L 限值） | **2 条**；2024-06-17 深龙劳监罚〔2024〕11-007号：拖欠 114 名员工 2022.11–2024.1 工资 **20,722,721.42 元**，罚款 5 万元 | 0 条 |\n| 知识产权出质（现存） | 28 条，全部为 2009-12-03 至 **2017-08-09**（国开行），**已到期解除** | **14 条，无终止日期（现存）**：中信银行深圳分行（2018-05-08 起／2023-01-31 起）；蓝色光标、北京蓝色印象（2023-04-24 起，为广告费抵债性质） | 0 条 |\n| 工商最后核准 | 2026-07-30 | 2022-07-12（与连续未年报异常相互印证） | 2025-10-27 |\n\n※ 柔宇工商登记仍为“存续”，但破产案件已进入司法程序且 2025 年两度被列入经营异常，**登记状态不代表偿债能力**。\n\n**评审解读**：柔宇已同时触发“破产程序启动 + 失信被执行 + 经营异常 + 欠薪行政处罚 + 核心专利被质押给银行且 87.5% 失效”五项否决级信号，其知识产权已不是可自由处置的第一顺位担保物。\n\n---\n\n## 五、维度四：参保／研发人员规模\n\n| 年报年度 | 中微公司（参保人数） | 柔宇科技 | 源创基因 |\n|---|---|---|---|\n| 2025 | **32 人** | — | **54 人** |\n| 2024 | 37 人 | — | 42 人 |\n| 2023 | 48 人 | **73 人** | 32 人 |\n| 2022 | 100 人 | 0 人 | 27 人 |\n| 2021 | 172 人 | 0 人 | 24 人 |\n| 2020 | 612 人 | 0 人 | 20 人 |\n| 2019 | 437 人 | 0 人 | 16 人 |\n| 2018 | 401 人 | 517 人 | 17 人 |\n\n**口径警示（重要）**：\n1. **中微 2025 年报参保 32 人与其“大型企业、1,683 件专利”严重不匹配**，年报口径显示 2020 年 612 人后逐年降至 32 人，判断为**人员下沉至上海/南昌/四川/广州/合肥等子公司**所致。上市公司概况接口的“职工人数”字段返回 `0`（**未查到有效披露**），故**研发人员数量及占比：未查到**。评审不得以 32 人推断其研发规模萎缩。\n2. **柔宇**：2019–2022 连续四年年报公示参保 0 人（或未实际缴纳），2023 年报回升至 73 人，与 2018 年 517 人相比降幅约 86%，叠加欠薪 114 人的处罚记录，**人力已实质塌缩**。\n3. **源创**：参保 16 人（2019）→ 54 人（2025），六年连续增长且无下降年份，是三家唯一人力正向扩张的主体，与小型企业规模相称。\n4. 参保人数为**全员口径**，不等于研发人员；三家的“研发人员数量/占比”指标本次**均未查到**，建议授信前另行采集。\n\n---\n\n## 六、逐家授信结论与条件\n\n### 1. 中微半导体设备（上海）股份有限公司 —— ✅ **可授信（优选）**\n- **理由**：主体存续、大型企业、上交所科创板上市（688012）；专利 1,683 件、发明占比 75.8%、有效维持率 87.9%；破产/经营异常/被执行/失信**四项全部为零**；历史 28 条专利质押已于 2017 年全部到期解除，**当前专利池无权利负担**。\n- **授信建议**：以**科创信用授信为主、知识产权质押为辅**。该客户现金流与资本市场通道充足，IP 质押更适合作为增信或风险缓释，而不是主要放款依据。额度可给予我行科创企业上限，期限匹配其设备交付与研发周期。\n- **需补要件**：① 专利池逐件核验（本次为 33 件抽样，占比结论不可直接作为押品清单）；② 集团口径合并报表及子公司人员/研发投入（弥补参保口径失真）；③ 2015 年环保处罚已完成整改的说明（非实质障碍）。\n\n### 2. 深圳市柔宇科技股份有限公司 —— ❌ **一票否决**\n- **否决依据（任一即足以否决）**：\n  1. **破产程序已公开**：（2024）粤03破申259号、（2024）粤03破236号，深圳市中级人民法院，2024 年 3–5 月立案；\n  2. **失信被执行 5 条全部未履行**，含“有履行能力而拒不履行”“规避执行”，另被执行 76 条；\n  3. **2025 年两度因未公示年报被列入经营异常名录且均未移出**；\n  4. **抽样专利 87.5% 已失效**（视为撤回/放弃 21 件、终止 13 件），专利池作为担保物已大幅贬值；\n  5. **现存 14 条知识产权出质未解除**，中信银行深圳分行自 2018 年起为在先质权人，2023 年 1 月起再次设质；我行若介入将处于**劣后顺位**；\n  6. **2024-06-17 劳动监察处罚**：拖欠 114 名员工工资 20,722,721.42 元，反映持续经营能力已丧失。\n- **处理意见**：**不予受理**知识产权质押贷款及科创信用授信，列入本行禁入/退出名单；如已有存量，立即启动押品重估与保全预案（破产受理后个别清偿及新设担保存在被撤销风险）。\n\n### 3. 郑州源创基因科技有限公司 —— ⚠️ **审慎（可小额、强担保）**\n- **理由**：主体干净（破产、经营异常、被执行、失信、行政处罚、IP 出质**六项全部为 0**）；参保人数连续六年增长（16→54 人），人力与业务同步扩张；2024 年后新增专利全部进入实审，技术管线在延续。但**有效专利仅 11 件（抽样口径 35.5%）**，2019–2023 年驳回 9 件、转出 4 件，专利池薄弱且存在**共有权属**（与郑州大学、郑州贝因生物、聊城大学等共有）。\n- **授信建议**：仅做**小额知识产权质押贷款**（建议以**有效发明专利 + 软件著作权 27 件**组合设押），并附加：\n  1. 押品**逐件权属核验**——共有专利须取得全部共有人书面同意出质，否则剔除；\n  2. 实控人（法定代表人赵燕）及股东**全额连带责任保证**；\n  3. 关注其“干细胞及免疫细胞临床研究与转化应用”属**需凭许可证经营**的许可类业务，须核验许可证有效期；\n  4. 建议以**等额保证金/应收账款质押**搭配，规避小微单点技术风险；\n  5. 首次额度控制在小型企业信用敞口区间内，按半年复审（专利法律状态与年费缴纳为必查项）。\n- **不予通过的情形**：若押品清单核验后**可自由处置的有效发明专利不足 10 件**，或核心专利已与外部单位共有且无法取得出质同意，则本笔转为**不可授信**。\n\n---\n\n## 七、方法与溯源声明\n\n1. 三家企业主体均经 `enterprise_resolve` 按全称精确命中并确认唯一（未做歧义推断）。\n2. **专利类型与法律状态为分页抽样统计**，非全量口径：专利列表接口返回行数为 中微 4,870、柔宇 5,233、源创 211（同一专利按“原始申请人/原始专利权人/专利权人”多角色重复登记），故按 `request_num` 去重后统计。**专利总量以“知识产权统计”接口为准（1,683／1,197／93）**。抽样占比不可直接作为押品清单或估值依据，正式放款前须逐件核验。\n3. 未查到项已明示：中微上市公司“职工人数”字段返回 0（**未查到有效披露**）；三家“研发人员数量及占比”**未查到**（无对应授权接口返回该指标）。\n4. 数据接口：`cn_company_registration_face`、`cn_company_ip_statistics`、`cn_company_patents`、`cn_company_social_insurance`、`cn_company_scale`、`cn_company_abnormal_operations`、`cn_company_bankruptcy_cases`、`cn_company_dishonest_executed`、`cn_company_executed`、`cn_company_administrative_penalties`、`cn_company_ip_pledges`、`cn_listed_company_overview`；均于 2026-12-17 实时调用。\n5. 本报告不含任何凭记忆填写的信用代码、案号、金额或股比。",
+  "toolCalls": [
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 1481,
+      "serverKey": "qixin",
+      "rawName": "lookup",
+      "openAiToolName": "lookup",
+      "args": {
+        "path": "/instructions"
+      },
+      "durationMs": 35,
+      "rawResponseBytes": 5499,
+      "sentToLlmBytes": 5499,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"path\":\"/instructions\",\"text\":\"本服务由「启信慧眼」提供，仅覆盖中国大陆企业；对外署名用「启信慧眼」。\\n\\n当前日期（强制基准）：2026-12-17（Shanghai）。相对时间（最新/今年/上季度…）按此换算，勿用训练数据推断\\\"现在\\\"；报告期类（股东/财报）从最新一期往回试，勿默认固定年份。\\n\\n能力域（共 254 个接口）：业务场景 | 搜索查询 | 工商信息 | 司法风险 | 经营风险 | 经营信息 | 知识产权 | 关联关系 | 企业标签 | 新闻舆情 | 企业发展 | 客商关系 | 集团信息 | 证券信息 | 地产建筑 | 特色专区 | 风险评估 | 其他。catalog_get 支持按 category 浏览，也支持传 q 跨分类模糊搜索接口。\\n\\n单家企业流程维度：基本信息 | 司法涉诉 | 经营风险 | 经营信息 | 知识产权。flow_guide_get 支持 dimensions 查询模块目录，rule_ids 查询完整规则；不知道维度时可传 q 按关键词模糊搜索（匹配 module/输出字段）。\\n\\n问句意图速查（命中后用 rule_ids 调 flow_guide_get；未列出的问句先用 flow_guide_get 按维度/关键词发现）：\\n- 仅企业名/简称 或 企业名+怎么样/查一下→BASIC_PROF"
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 1661,
+      "serverKey": "qixin",
+      "rawName": "enterprise_resolve",
+      "openAiToolName": "enterprise_resolve",
+      "args": {
+        "keyword": "中微半导体设备（上海）股份有限公司"
+      },
+      "durationMs": 180,
+      "rawResponseBytes": 3788,
+      "sentToLlmBytes": 3788,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"candidates\":[{\"name\":\"中微半导体设备（上海）股份有限公司\",\"code\":\"913101157626272806\",\"oper\":\"尹志尧\",\"status\":\"1\",\"match_details\":[\"format_name: 中微半导体设备（上海）股份有限公司\",\"history_names: 中微半导体设备（上海）有限公司\",\"e_history_partners_ik: 中国建设银行股份有限公司-华夏国证半导体芯片交易型开放式指数证券投资基金\",\"name: 中微半导体设备（上海）股份有限公司\",\"e_partners_ik: 中国银行股份有限公司-易方达中证半导体材料设备主题交易型开放式指数证券投资基金\"]},{\"name\":\"理想万里晖半导体设备（上海）股份有限公司\",\"code\":\"913100000693217773\",\"oper\":\"孙曦东\",\"status\":\"1\",\"match_details\":[\"format_name: 理想万里晖半导体设备（上海）股份有限公司\",\"name: 理想万里晖半导体设备（上海）股份有限公司\",\"history_names: 上海理想万里晖薄膜设备有限公司\",\"e_history_partners_ik: 理想能源设备（上海）有限公司\"]},{\"name\":\"杭州中欣晶圆半导体股份有限公司\",\"code"
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 1837,
+      "serverKey": "qixin",
+      "rawName": "enterprise_resolve",
+      "openAiToolName": "enterprise_resolve",
+      "args": {
+        "keyword": "深圳市柔宇科技股份有限公司"
+      },
+      "durationMs": 176,
+      "rawResponseBytes": 2781,
+      "sentToLlmBytes": 2781,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"candidates\":[{\"name\":\"深圳市柔宇科技股份有限公司\",\"code\":\"914403005956919384\",\"oper\":\"刘自鸿\",\"status\":\"1\",\"match_details\":[\"format_name: 深圳市柔宇科技股份有限公司\",\"name: 深圳市柔宇科技股份有限公司\",\"history_names: 深圳市柔宇科技有限公司\"]},{\"name\":\"深圳柔宇显示技术有限公司\",\"code\":\"91440300MA5DCJXM5T\",\"oper\":\"刘自鸿\",\"status\":\"1\",\"match_details\":[\"format_name: 深圳柔宇显示技术有限公司\",\"name: 深圳柔宇显示技术有限公司\",\"e_partners_ik: 深圳市柔宇科技股份有限公司\"]},{\"name\":\"深圳柔显系统技术有限公司\",\"code\":\"914403003195193491\",\"oper\":\"YE JIANHAI\",\"status\":\"1\",\"match_details\":[\"format_name: 深圳柔显系统技术有限公司\",\"name: 深圳柔显系统技术有限公司\",\"e_partners_ik: 深圳市柔宇科技股份有限公司\"]},{\"name\":\"深圳柔宇电子技术有限公司\",\"code\":\"91440300MA5DCUJG7E"
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 1971,
+      "serverKey": "qixin",
+      "rawName": "enterprise_resolve",
+      "openAiToolName": "enterprise_resolve",
+      "args": {
+        "keyword": "郑州源创基因科技有限公司"
+      },
+      "durationMs": 134,
+      "rawResponseBytes": 3022,
+      "sentToLlmBytes": 3022,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"candidates\":[{\"name\":\"郑州源创基因科技有限公司\",\"code\":\"91410100MA3X74Y912\",\"oper\":\"赵燕\",\"status\":\"1\",\"match_details\":[\"format_name: 郑州源创基因科技有限公司\",\"name: 郑州源创基因科技有限公司\",\"history_names: 郑州源创吉因实业有限公司\",\"e_partners_ik: 深圳恒泰环境科技有限公司\"]},{\"name\":\"郑州源创基因科技有限公司工会委员会\",\"code\":\"81410100MC8423095R\",\"oper\":\"程艳改\",\"status\":\"1\",\"match_details\":[\"format_name: 郑州源创基因科技有限公司工会委员会\",\"name: 郑州源创基因科技有限公司工会委员会\"]},{\"name\":\"郑州贝因生物科技有限公司\",\"code\":\"91410100MA40RPFK90\",\"oper\":\"蒋玉红\",\"status\":\"1\",\"match_details\":[\"format_name: 郑州贝因生物科技有限公司\",\"name: 郑州贝因生物科技有限公司\",\"e_partners_ik: 郑州源创基因科技有限公司\"]},{\"name\":\"源创基因（上海）实业有限公司\",\"code\":\"91310118MA1JP"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 6287,
+      "serverKey": "qixin",
+      "rawName": "catalog_get",
+      "openAiToolName": "catalog_get",
+      "args": {
+        "limit": 30,
+        "q": "专利"
+      },
+      "durationMs": 85,
+      "rawResponseBytes": 3001,
+      "sentToLlmBytes": 3001,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"search\",\"query\":\"专利\",\"total\":10,\"skip\":0,\"limit\":30,\"has_more\":false,\"match_count\":10,\"matches\":[{\"api_ref\":\"cn_company_international_patents\",\"api_name\":\"国际专利列表\",\"category_path\":\"知识产权 / 专利\",\"summary\":\"查询企业国际专利列表、申请号、公开号和申请人信息，支持分页。\",\"authorized\":true},{\"api_ref\":\"cn_company_patents\",\"api_name\":\"专利列表\",\"category_path\":\"知识产权 / 专利\",\"summary\":\"查询企业专利列表、专利类型和角色信息，支持分页。\",\"authorized\":true},{\"api_ref\":\"cn_patent_detail\",\"api_name\":\"专利详细\",\"category_path\":\"知识产权 / 专利\",\"summary\":\"企业专利详细信息，包括专利ID、名称、类型等基本信息，以及专利详细信息，诸如发明人、申请人等\",\"authorized\":true},{\"api_ref\":\"cn_international_patent_deta"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 6422,
+      "serverKey": "qixin",
+      "rawName": "catalog_get",
+      "openAiToolName": "catalog_get",
+      "args": {
+        "limit": 20,
+        "q": "参保 员工 人员规模"
+      },
+      "durationMs": 135,
+      "rawResponseBytes": 2387,
+      "sentToLlmBytes": 2387,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"search\",\"query\":\"参保 员工 人员规模\",\"total\":8,\"skip\":0,\"limit\":20,\"has_more\":false,\"match_count\":8,\"matches\":[{\"api_ref\":\"cn_company_scale\",\"api_name\":\"企业规模\",\"category_path\":\"工商信息 / 基础信息\",\"summary\":\"查询企业规模分类（大型、中型、小型、微型）。\",\"authorized\":true},{\"api_ref\":\"cn_listed_company_external_guarantees\",\"api_name\":\"对外担保\",\"category_path\":\"证券信息 / 证券风险与担保\",\"summary\":\"上市企业对外担保信息，包括担保方、被担保方基本信息、双方与披露方的关系，担保交易事件说明等\",\"authorized\":true},{\"api_ref\":\"cn_company_social_insurance\",\"api_name\":\"社保信息\",\"category_path\":\"工商信息 / 年报信息\",\"summary\":\"查询企业年报中披露的社保缴纳信息。\",\"authorized\":true},{\"api_ref\":\"cn_fund_associati"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 10593,
+      "serverKey": "qixin",
+      "rawName": "api_spec_get",
+      "openAiToolName": "api_spec_get",
+      "args": {
+        "api_refs": [
+          "cn_company_ip_statistics",
+          "cn_company_patents",
+          "cn_company_registration_face",
+          "cn_company_social_insurance",
+          "cn_company_scale"
+        ]
+      },
+      "durationMs": 81,
+      "rawResponseBytes": 2912,
+      "sentToLlmBytes": 2912,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"simple\",\"count\":5,\"resolved_count\":5,\"failed_count\":0,\"items\":[{\"api_ref\":\"cn_company_ip_statistics\",\"label\":\"知识产权统计\",\"business_logic\":\"查询企业知识产权数量统计信息。\",\"entity_resolution\":{\"required\":true,\"preferred_arg\":\"name\"},\"input_args\":[{\"name\":\"name\",\"type\":\"String\",\"description\":\"企业全名/注册号/统一社会信用代码\",\"required\":true}],\"api_call\":{\"api_ref\":\"cn_company_ip_statistics\",\"name\":\"<canonical_cn_enterprise_name>\"}},{\"api_ref\":\"cn_company_patents\",\"label\":\"专利列表\",\"business_logic\":\"查询企业专利列表、专利类型和角色信息，支持分页。\",\"entity_resolution\":{\"required\":true,\"preferred_arg\":\"name\"},\"input_args\":[{\"name\":\"name"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 10710,
+      "serverKey": "qixin",
+      "rawName": "catalog_get",
+      "openAiToolName": "catalog_get",
+      "args": {
+        "limit": 20,
+        "q": "破产 重整 清算 经营异常"
+      },
+      "durationMs": 117,
+      "rawResponseBytes": 2951,
+      "sentToLlmBytes": 2951,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"search\",\"query\":\"破产 重整 清算 经营异常\",\"total\":10,\"skip\":0,\"limit\":20,\"has_more\":false,\"match_count\":10,\"matches\":[{\"api_ref\":\"cn_company_abnormal_operations\",\"api_name\":\"经营异常\",\"category_path\":\"经营风险 / 异常与失信\",\"summary\":\"查询企业被列入或移出经营异常名录的原因、时间和决定机关，支持分页。\",\"authorized\":true},{\"api_ref\":\"cn_company_liquidation_members\",\"api_name\":\"工商清算组人员\",\"category_path\":\"经营风险 / 注销清算\",\"summary\":\"查询企业工商清算组负责人和成员信息。\",\"authorized\":true},{\"api_ref\":\"cn_company_bankruptcy_cases\",\"api_name\":\"破产案件\",\"category_path\":\"司法风险 / 案件公告\",\"summary\":\"查询企业破产案件列表，包括案号、法院、管理人机构和公开时间，支持分页。\",\"authorized\":true},{\"api_ref\":\"cn"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 18826,
+      "serverKey": "qixin",
+      "rawName": "api_spec_get",
+      "openAiToolName": "api_spec_get",
+      "args": {
+        "api_refs": [
+          "cn_company_bankruptcy_cases",
+          "cn_company_abnormal_operations"
+        ]
+      },
+      "durationMs": 72,
+      "rawResponseBytes": 1331,
+      "sentToLlmBytes": 1331,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"simple\",\"count\":2,\"resolved_count\":2,\"failed_count\":0,\"items\":[{\"api_ref\":\"cn_company_bankruptcy_cases\",\"label\":\"破产案件\",\"business_logic\":\"查询企业破产案件列表，包括案号、法院、管理人机构和公开时间，支持分页。\",\"entity_resolution\":{\"required\":true,\"preferred_arg\":\"name\"},\"input_args\":[{\"name\":\"name\",\"type\":\"String\",\"description\":\"企业全名/注册号/统一社会信用代码\",\"required\":true},{\"name\":\"skip\",\"type\":\"Number\",\"description\":\"跳过条目数（跳过的条数，默认不填返回前20条，取21到40条的数据，skip=20，以此类推进行取数）\"}],\"api_call\":{\"api_ref\":\"cn_company_bankruptcy_cases\",\"name\":\"<canonical_cn_enterprise_name>\"}},{\"api_ref\":\"cn_company_abnormal_operations\",\"label\":\"经营"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 19027,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_registration_face",
+        "keyword": "中微半导体设备（上海）股份有限公司"
+      },
+      "durationMs": 200,
+      "rawResponseBytes": 1704,
+      "sentToLlmBytes": 1704,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_registration_face\",\"preview\":{\"id\":\"eedc94d5-2759-4566-a057-b31a28c38376\",\"name\":\"中微半导体设备（上海）股份有限公司\",\"format_name\":\"中微半导体设备（上海）股份有限公司\",\"econKind\":\"股份有限公司（外商投资、上市）\",\"econKindCode\":\"5260\",\"registCapi\":\"95784.2348 万人民币\",\"currency_unit\":\"CNY\",\"type_new\":\"01\",\"historyNames\":[\"中微半导体设备（上海）有限公司\"],\"address\":\"上海市浦东新区金桥出口加工区（南区）泰华路188号\",\"regNo\":\"310115400151472\",\"scope\":\"研发、组装集成电路设备、泛半导体设备和其他微观加工设备及环保设备，包括配套设备和零配件，销售自产产品。提供技术咨询、技术服务。【不涉及国营贸易管理商品，涉及配额、许可证管理商品的，按照国家有关规定办理申请；依法须经批准的项目，经相关部门批准后方可开展经营活动】。\",\"termStart\":\"2004-05-31\",\"termEnd\":\"-\",\"belongOrg\":\"上海"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 19233,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_registration_face",
+        "keyword": "深圳市柔宇科技股份有限公司"
+      },
+      "durationMs": 206,
+      "rawResponseBytes": 1726,
+      "sentToLlmBytes": 1726,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_registration_face\",\"preview\":{\"id\":\"716d753a-9bc6-4176-8583-b0ab88a5bb29\",\"name\":\"深圳市柔宇科技股份有限公司\",\"format_name\":\"深圳市柔宇科技股份有限公司\",\"econKind\":\"股份有限公司（外商投资、未上市）\",\"econKindCode\":\"5250\",\"registCapi\":\"36000 万人民币\",\"currency_unit\":\"CNY\",\"type_new\":\"01\",\"historyNames\":[\"深圳市柔宇科技有限公司\"],\"address\":\"深圳市龙岗区坪地街道高桥社区丁山河路18号柔宇国际柔性显示基地\",\"regNo\":\"440307106215528\",\"scope\":\"一般经营项目是：新型显示技术的开发；电子产品的技术开发；投资兴办实业（具体项目另行申报）；批发、佣金代理（拍卖除外）；进出口及相关配套业务（不涉及国营贸易管理商品，涉及配额、许可证管理及其它专项规定管理的商品，按国家有关规定办理）。，许可经营项目是：手机的研发、生产和销售；灯具的研发、生产和销售。\",\"termStart\":\"2012-05-08\",\"termEnd\":\"-\",\"belong"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 19439,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_registration_face",
+        "keyword": "郑州源创基因科技有限公司"
+      },
+      "durationMs": 206,
+      "rawResponseBytes": 2132,
+      "sentToLlmBytes": 2132,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_registration_face\",\"preview\":{\"id\":\"f3e43915-34bf-49d7-b4c8-aeaf44bb0ebb\",\"name\":\"郑州源创基因科技有限公司\",\"format_name\":\"郑州源创基因科技有限公司\",\"econKind\":\"有限责任公司（自然人投资或控股）\",\"econKindCode\":\"1130\",\"registCapi\":\"2220 万人民币\",\"currency_unit\":\"CNY\",\"type_new\":\"01\",\"historyNames\":[\"郑州源创吉因实业有限公司\"],\"address\":\"河南省郑州市航空港区黄海路与生物科技二街交叉口东北角郑州临空生物医药园11号楼\",\"regNo\":\"410195000027899\",\"scope\":\"干细胞及免疫细胞采集、储存、制备及技术研发；干细胞及免疫细胞临床研究与转化应用（凭有效许可证经营）；健康咨询服务（诊疗除外）；生物技术、医药技术研究、技术开发、技术服务、技术咨询、技术转让；生物医药检测技术服务；体细胞制备质量检测、鉴定服务；一类、二类医疗器械生产及销售；口罩销售（国家限制类除外）；化妆品、保健食品、卫生材料及敷料的研发、生产及销售；生物制品、医疗器械的技术开发及"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 19583,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_ip_statistics",
+        "name": "中微半导体设备（上海）股份有限公司"
+      },
+      "durationMs": 144,
+      "rawResponseBytes": 246,
+      "sentToLlmBytes": 246,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_ip_statistics\",\"preview\":{\"patent_num\":1683,\"trademark_num\":134,\"copyright_num\":0,\"software_num\":13,\"cert_num\":32},\"source\":\"启信慧眼/api_call(cn_company_ip_statistics)@20261217T1240\"}"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 20013,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_ip_statistics",
+        "name": "深圳市柔宇科技股份有限公司"
+      },
+      "durationMs": 430,
+      "rawResponseBytes": 246,
+      "sentToLlmBytes": 246,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_ip_statistics\",\"preview\":{\"patent_num\":1197,\"trademark_num\":126,\"copyright_num\":24,\"software_num\":3,\"cert_num\":56},\"source\":\"启信慧眼/api_call(cn_company_ip_statistics)@20261217T1240\"}"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 20165,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_ip_statistics",
+        "name": "郑州源创基因科技有限公司"
+      },
+      "durationMs": 151,
+      "rawResponseBytes": 243,
+      "sentToLlmBytes": 243,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_ip_statistics\",\"preview\":{\"patent_num\":93,\"trademark_num\":58,\"copyright_num\":3,\"software_num\":27,\"cert_num\":36},\"source\":\"启信慧眼/api_call(cn_company_ip_statistics)@20261217T1240\"}"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 20392,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_social_insurance",
+        "keyword": "中微半导体设备（上海）股份有限公司"
+      },
+      "durationMs": 227,
+      "rawResponseBytes": 14625,
+      "sentToLlmBytes": 14625,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_social_insurance\",\"preview\":{\"items\":[{\"report_year\":\"2025\",\"report_date\":\"2026-06-12\",\"name\":\"中微半导体设备（上海）股份有限公司\",\"social_security\":{\"unenployment_insurance\":\"企业选择不公示\",\"endownment_insurance_amount\":\"企业选择不公示\",\"actual_lost_amount\":\"企业选择不公示\",\"base_medical_down_balance\":\"企业选择不公示\",\"unenployment_num\":\"32人\",\"endownment_base_amount\":\"企业选择不公示\",\"injury_insurance_amount\":\"企业选择不公示\",\"insurance_num\":\"32人\",\"birth_amount\":\"企业选择不公示\",\"birth_insurance_count\":\"企业选择不公示\",\"actual_medical_amount\":\"企业选择不公示\",\"actual_injury_amount\":\"企业选择不公示\",\"company_injury_down_balance\""
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 20644,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_social_insurance",
+        "keyword": "深圳市柔宇科技股份有限公司"
+      },
+      "durationMs": 252,
+      "rawResponseBytes": 12138,
+      "sentToLlmBytes": 12138,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_social_insurance\",\"preview\":{\"items\":[{\"report_year\":\"2023\",\"report_date\":\"2024-06-24\",\"name\":\"深圳市柔宇科技股份有限公司\",\"social_security\":{\"unenployment_insurance\":\"企业选择不公示\",\"endownment_insurance_amount\":\"企业选择不公示\",\"actual_lost_amount\":\"企业选择不公示\",\"base_medical_down_balance\":\"企业选择不公示\",\"unenployment_num\":\"73人\",\"endownment_base_amount\":\"企业选择不公示\",\"injury_insurance_amount\":\"企业选择不公示\",\"insurance_num\":\"73人\",\"birth_amount\":\"企业选择不公示\",\"birth_insurance_count\":\"企业选择不公示\",\"actual_medical_amount\":\"企业选择不公示\",\"actual_injury_amount\":\"企业选择不公示\",\"company_injury_down_balance\":\"企业"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 20807,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_social_insurance",
+        "keyword": "郑州源创基因科技有限公司"
+      },
+      "durationMs": 163,
+      "rawResponseBytes": 11175,
+      "sentToLlmBytes": 11175,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_social_insurance\",\"preview\":{\"items\":[{\"report_year\":\"2025\",\"report_date\":\"2026-05-14\",\"name\":\"郑州源创基因科技有限公司\",\"social_security\":{\"unenployment_insurance\":\"企业选择不公示\",\"endownment_insurance_amount\":\"企业选择不公示\",\"actual_lost_amount\":\"企业选择不公示\",\"base_medical_down_balance\":\"企业选择不公示\",\"unenployment_num\":\"54人\",\"endownment_base_amount\":\"企业选择不公示\",\"injury_insurance_amount\":\"企业选择不公示\",\"insurance_num\":\"54人\",\"birth_amount\":\"企业选择不公示\",\"birth_insurance_count\":\"企业选择不公示\",\"actual_medical_amount\":\"企业选择不公示\",\"actual_injury_amount\":\"企业选择不公示\",\"company_injury_down_balance\":\"企业选"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 20906,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_scale",
+        "name": "中微半导体设备（上海）股份有限公司"
+      },
+      "durationMs": 99,
+      "rawResponseBytes": 190,
+      "sentToLlmBytes": 190,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_scale\",\"preview\":{\"tag_name\":\"大型企业\",\"tag_code\":\"01008003\"},\"source\":\"启信慧眼/api_call(cn_company_scale)@20261217T1240\"}"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 21052,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_scale",
+        "name": "深圳市柔宇科技股份有限公司"
+      },
+      "durationMs": 145,
+      "rawResponseBytes": 190,
+      "sentToLlmBytes": 190,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_scale\",\"preview\":{\"tag_name\":\"小型企业\",\"tag_code\":\"01008004\"},\"source\":\"启信慧眼/api_call(cn_company_scale)@20261217T1240\"}"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 21172,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_scale",
+        "name": "郑州源创基因科技有限公司"
+      },
+      "durationMs": 120,
+      "rawResponseBytes": 190,
+      "sentToLlmBytes": 190,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_scale\",\"preview\":{\"tag_name\":\"小型企业\",\"tag_code\":\"01008004\"},\"source\":\"启信慧眼/api_call(cn_company_scale)@20261217T1240\"}"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 26082,
+      "serverKey": "qixin",
+      "rawName": "catalog_get",
+      "openAiToolName": "catalog_get",
+      "args": {
+        "limit": 20,
+        "q": "专利 法律状态 有效性"
+      },
+      "durationMs": 176,
+      "rawResponseBytes": 5951,
+      "sentToLlmBytes": 5951,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"search\",\"query\":\"专利 法律状态 有效性\",\"total\":23,\"skip\":0,\"limit\":20,\"has_more\":true,\"match_count\":20,\"matches\":[{\"api_ref\":\"cn_company_international_patents\",\"api_name\":\"国际专利列表\",\"category_path\":\"知识产权 / 专利\",\"summary\":\"查询企业国际专利列表、申请号、公开号和申请人信息，支持分页。\",\"authorized\":true},{\"api_ref\":\"cn_company_patents\",\"api_name\":\"专利列表\",\"category_path\":\"知识产权 / 专利\",\"summary\":\"查询企业专利列表、专利类型和角色信息，支持分页。\",\"authorized\":true},{\"api_ref\":\"cn_patent_detail\",\"api_name\":\"专利详细\",\"category_path\":\"知识产权 / 专利\",\"summary\":\"企业专利详细信息，包括专利ID、名称、类型等基本信息，以及专利详细信息，诸如发明人、申请人等\",\"authorized\":true},{\"api_ref\":\"cn_international_pat"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 26150,
+      "serverKey": "qixin",
+      "rawName": "api_spec_get",
+      "openAiToolName": "api_spec_get",
+      "args": {
+        "api_refs": [
+          "cn_company_patents"
+        ],
+        "mode": "full"
+      },
+      "durationMs": 68,
+      "rawResponseBytes": 2984,
+      "sentToLlmBytes": 2984,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"full\",\"count\":1,\"resolved_count\":1,\"failed_count\":0,\"items\":[{\"api_ref\":\"cn_company_patents\",\"label\":\"专利列表\",\"business_logic\":\"查询企业专利列表、专利类型和角色信息，支持分页。\",\"entity_resolution\":{\"required\":true,\"preferred_arg\":\"name\"},\"input_args\":[{\"name\":\"name\",\"type\":\"String\",\"description\":\"企业全名/注册号/统一社会信用代码\",\"required\":true},{\"name\":\"skip\",\"type\":\"Number\",\"description\":\"跳过条目数（跳过的条数，默认不填返回前20条，取21到40条的数据，skip=20，以此类推进行取数）\"},{\"name\":\"role_code\",\"type\":\"String\",\"description\":\"角色类型（非必填，不填默认全部）1\\t专利权人 2\\t原始申请人 3\\t原始专利权人\"},{\"name\":\"role_history\",\"type\":\"String\",\"description\":\"历史标签（非必填，不填默认全部），0当前信息"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 29741,
+      "serverKey": "qixin",
+      "rawName": "catalog_get",
+      "openAiToolName": "catalog_get",
+      "args": {
+        "category": "知识产权",
+        "limit": 40
+      },
+      "durationMs": 43,
+      "rawResponseBytes": 3939,
+      "sentToLlmBytes": 3939,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"category\",\"detail\":\"expanded\",\"matched_category\":\"知识产权\",\"api_count\":19,\"available_categories\":[\"业务场景\",\"搜索查询\",\"工商信息\",\"司法风险\",\"经营风险\",\"经营信息\",\"知识产权\",\"关联关系\",\"企业标签\",\"新闻舆情\",\"企业发展\",\"客商关系\",\"集团信息\",\"证券信息\",\"地产建筑\",\"特色专区\",\"风险评估\",\"其他\"],\"catalog_outline\":{\"知识产权\":{\"商标\":[{\"api_ref\":\"cn_company_trademarks\",\"label\":\"查询企业商标列表、状态和商标名称，支持分页。\",\"authorized\":true,\"arg\":\"name\"},{\"api_ref\":\"cn_trademark_detail\",\"label\":\"企业商标详细信息，包括商标名称、申请时间、申请人、流程状态等\",\"authorized\":true}],\"专利\":[{\"api_ref\":\"cn_company_international_patents\",\"label\":\"查询企业国际专利列表、申请号、公开号和申请人信息，支持分页。\",\"authorized\":true,\"arg\":\"keyword\"},{\"api_"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 36207,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_patents",
+        "name": "中微半导体设备（上海）股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 207,
+      "rawResponseBytes": 13770,
+      "sentToLlmBytes": 13770,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_patents\",\"preview\":{\"items\":[{\"authorize_date\":\"\",\"last_status\":\"实质审查的生效\",\"role_history\":\"0\",\"patent_name\":\"一种等离子体处理装置中移动部件的加热装置和加热方法\",\"authorize_num\":\"-\",\"outhor_date\":\"2026-10-27\",\"type_name\":\"中国发明专利\",\"request_date\":\"2026-08-21\",\"id\":\"5bf4081ec27e49d1bef1295f8e89007a\",\"request_num\":\"CN202611281266.7\",\"agent\":\"北京正通英泽知识产权代理有限公司\",\"outhor_num\":\"CN122994952A\",\"role\":\"原始申请人\",\"authorize_tag\":\"0\",\"app_person\":\"中微半导体设备(上海)股份有限公司\",\"ipc_name\":\"··除炉子外特殊用途的感应加热设备〔3〕;·充气放电管（放电加热的入H05B）;在晶片、衬底或器件的制造或处理期间，处理或保持晶片、衬底或器件[2026·01]\"},{\"authorize_date\":\"\",\"last_s"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 36319,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_bankruptcy_cases",
+        "name": "中微半导体设备（上海）股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 111,
+      "rawResponseBytes": 185,
+      "sentToLlmBytes": 185,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"该企业暂无相关数据。\",\"api_ref\":\"cn_company_bankruptcy_cases\",\"preview\":null,\"source\":\"启信慧眼/api_call(cn_company_bankruptcy_cases)@20261217T1240\"}"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 36457,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_bankruptcy_cases",
+        "name": "深圳市柔宇科技股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 138,
+      "rawResponseBytes": 1030,
+      "sentToLlmBytes": 1030,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_bankruptcy_cases\",\"preview\":{\"items\":[{\"pub_date\":\"2024-05-21\",\"name\":\"深圳市柔宇科技股份有限公司\",\"case_kind\":\"2\",\"case_no\":\"（2024）粤03破236号\",\"app_name\":\"张明\",\"app_name_eid\":\"[{\\\"name\\\": \\\"Z某某\\\", \\\"eid\\\": \\\"\\\"}]\",\"management_agency\":\"\",\"management_agency_eid\":\"\",\"agency_principal\":\"\",\"court\":\"广东省深圳市中级人民法院\",\"name_eid\":\"716d753a-9bc6-4176-8583-b0ab88a5bb29\",\"disabled\":0,\"id\":\"（2024）粤03破236号\"},{\"pub_date\":\"2024-03-29\",\"name\":\"深圳市柔宇科技股份有限公司\",\"case_kind\":\"1\",\"case_no\":\"（2024）粤03破申259号\",\"app_name\":\"张明\",\"app_name_eid\":\"[{\\\"name\\\": \\\"Z某某\\\", \\\"eid\\\": \\\"\\\"}]\",\"managem"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 36538,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_bankruptcy_cases",
+        "name": "郑州源创基因科技有限公司",
+        "skip": 0
+      },
+      "durationMs": 81,
+      "rawResponseBytes": 185,
+      "sentToLlmBytes": 185,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"该企业暂无相关数据。\",\"api_ref\":\"cn_company_bankruptcy_cases\",\"preview\":null,\"source\":\"启信慧眼/api_call(cn_company_bankruptcy_cases)@20261217T1240\"}"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 36619,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_abnormal_operations",
+        "keyword": "中微半导体设备（上海）股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 81,
+      "rawResponseBytes": 191,
+      "sentToLlmBytes": 191,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_abnormal_operations\",\"preview\":{\"items\":[],\"total\":0},\"source\":\"启信慧眼/api_call(cn_company_abnormal_operations)@20261217T1240\"}"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 36718,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_abnormal_operations",
+        "keyword": "深圳市柔宇科技股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 100,
+      "rawResponseBytes": 914,
+      "sentToLlmBytes": 914,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_abnormal_operations\",\"preview\":{\"items\":[{\"name\":\"深圳市柔宇科技股份有限公司\",\"regNo\":\"440307106215528\",\"inReason\":\"未依照《企业信息公示暂行条例》第八条规定的期限公示年度报告的\",\"inDate\":\"2025-12-25\",\"outReason\":\"-\",\"outDate\":\"-\",\"department\":\"深圳市市场监督管理局龙岗监管局\",\"out_department\":\"-\",\"province\":\"GD\",\"disabled\":\"1\",\"is_cancel\":\"1\"},{\"name\":\"深圳市柔宇科技股份有限公司\",\"regNo\":\"440307106215528\",\"inReason\":\"未依照《企业信息公示暂行条例》第八条规定的期限公示年度报告的\",\"inDate\":\"2025-12-08\",\"outReason\":\"-\",\"outDate\":\"-\",\"department\":\"深圳市市场监督管理局龙岗监管局\",\"out_department\":\"-\",\"province\":\"GD\",\"disabled\":\"0\",\"is_cancel\":\"0\"}],\"total\":2},\"sour"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 36791,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_abnormal_operations",
+        "keyword": "郑州源创基因科技有限公司",
+        "skip": 0
+      },
+      "durationMs": 73,
+      "rawResponseBytes": 191,
+      "sentToLlmBytes": 191,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_abnormal_operations\",\"preview\":{\"items\":[],\"total\":0},\"source\":\"启信慧眼/api_call(cn_company_abnormal_operations)@20261217T1240\"}"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 44877,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_patents",
+        "name": "深圳市柔宇科技股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 154,
+      "rawResponseBytes": 12991,
+      "sentToLlmBytes": 12991,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_patents\",\"preview\":{\"items\":[{\"id\":\"89ca6e8fdc4f4f7f842cd2dbc0720dc7\",\"authorize_tag\":\"2\",\"request_date\":\"2023-05-30\",\"last_status\":\"专利权的终止\",\"type_name\":\"中国实用新型专利\",\"patent_name\":\"汽车遮阳板及汽车\",\"agent\":\"北京品源专利代理有限公司\",\"outhor_num\":\"\",\"request_num\":\"CN202321340912.4\",\"role_history\":\"0\",\"role\":\"原始专利权人\",\"app_person\":\"深圳市柔宇科技股份有限公司\",\"authorize_date\":\"2023-11-14\",\"authorize_num\":\"CN220009404U\",\"outhor_date\":\"\",\"ipc_name\":\"·位置可调的;·用于收音机、电视、电话或类似电器；及其控制机构的配置;·电气的〔3〕\"},{\"id\":\"3c2d339e939542379e65330cd79a4eaa\",\"authorize_tag\":\"2\",\"request_date\":\"2023-05-30\",\""
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 45068,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_patents",
+        "name": "郑州源创基因科技有限公司",
+        "skip": 0
+      },
+      "durationMs": 191,
+      "rawResponseBytes": 18862,
+      "sentToLlmBytes": 18862,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_patents\",\"preview\":{\"items\":[{\"patent_name\":\"一种用于肉牛种质保存的间充质干细胞无血清规模化培养方法及其应用\",\"outhor_num\":\"CN123172413A\",\"role\":\"原始申请人\",\"id\":\"445fc63a1c6648b6968655c876e534fc\",\"authorize_tag\":\"0\",\"request_date\":\"2026-10-23\",\"last_status\":\"实质审查的生效\",\"role_history\":\"0\",\"request_num\":\"CN202611645180.8\",\"app_person\":\"郑州源创基因科技有限公司;郑州贝因生物科技有限公司\",\"authorize_date\":\"\",\"authorize_num\":\"-\",\"outhor_date\":\"2026-11-27\",\"type_name\":\"中国发明专利\",\"agent\":\"郑州政辰知识产权代理事务所（普通合伙）\",\"ipc_name\":\"····间充质干细胞；脂肪组织源性干细胞〔2010.01〕;····冷冻处理剂，例如冷冻保护剂或渗透压调节剂[2025·01];····生理活性剂，例如抗氧化剂或营养剂[2025·01];"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 45163,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_dishonest_executed",
+        "keyword": "中微半导体设备（上海）股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 95,
+      "rawResponseBytes": 189,
+      "sentToLlmBytes": 189,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"该企业暂无相关数据。\",\"api_ref\":\"cn_company_dishonest_executed\",\"preview\":null,\"source\":\"启信慧眼/api_call(cn_company_dishonest_executed)@20261217T1240\"}"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 45261,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_dishonest_executed",
+        "keyword": "深圳市柔宇科技股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 98,
+      "rawResponseBytes": 8662,
+      "sentToLlmBytes": 8662,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_dishonest_executed\",\"preview\":{\"items\":[{\"court\":\"深圳市宝安区人民法院\",\"oper_name\":\"\",\"province\":\"广东\",\"doc_number\":\"（2022）粤0306民初33924号\",\"date\":\"2023-06-05\",\"case_number\":\"（2023）粤0306执14277号\",\"ex_department\":\"深圳市宝安区人民法院\",\"final_duty\":\"主执:509。保全。未立执调\\n网上立案编号【Z10320233616328】。一、被告深圳市柔宇科技股份有限公司应于本判决生效之日起10日内向原告深圳市沃肯达科技有限公司支付货款本金31290元及逾期利息(以货款31290元为基数,自2021年1月28日起按年利率3.65的标准计至款项实际清偿之日止);本判决生效后,如果当事人未按本判决指定的期间履行给付金钱义务,应当按照《中华人民共和国民事诉讼法》第二百五十三条之规定,加倍支付迟延履行期间的债务利息。\",\"execution_status\":\"全部未履行\",\"execution_desc\":\"有履行能力而拒不履行生效法律文书确定义务\",\"publish_date\":\"2023-09-13"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 45358,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_dishonest_executed",
+        "keyword": "郑州源创基因科技有限公司",
+        "skip": 0
+      },
+      "durationMs": 97,
+      "rawResponseBytes": 189,
+      "sentToLlmBytes": 189,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"该企业暂无相关数据。\",\"api_ref\":\"cn_company_dishonest_executed\",\"preview\":null,\"source\":\"启信慧眼/api_call(cn_company_dishonest_executed)@20261217T1240\"}"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 46368,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_executed",
+        "name": "中微半导体设备（上海）股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 1010,
+      "rawResponseBytes": 169,
+      "sentToLlmBytes": 169,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"该企业暂无相关数据。\",\"api_ref\":\"cn_company_executed\",\"preview\":null,\"source\":\"启信慧眼/api_call(cn_company_executed)@20261217T1240\"}"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 47512,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_executed",
+        "name": "深圳市柔宇科技股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 1145,
+      "rawResponseBytes": 4116,
+      "sentToLlmBytes": 4116,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_executed\",\"preview\":{\"items\":[{\"id\":\"6803f6c144119ee2165843d2\",\"case_number\":\"（2025）粤0307执9344号\",\"status\":\"1\",\"court\":\"深圳市龙岗区人民法院\",\"case_date\":\"2025-04-19\",\"amount\":\"80505\",\"disabled\":\"1\"},{\"id\":\"67d1ff33a619d2b6fe6912f8\",\"case_number\":\"（2025）粤0307执5681号\",\"status\":\"1\",\"court\":\"深圳市龙岗区人民法院\",\"case_date\":\"2025-03-12\",\"amount\":\"61350\",\"disabled\":\"1\"},{\"id\":\"6696d3dc98ed23695c2e40b2\",\"case_number\":\"（2024）粤0307执12417号\",\"status\":\"1\",\"court\":\"深圳市龙岗区人民法院\",\"case_date\":\"2024-07-15\",\"amount\":\"993625\",\"disabled\":\"1\"},{\"id\":\"668af650defa8ee1df640d00\",\"case_nu"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 48293,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_executed",
+        "name": "郑州源创基因科技有限公司",
+        "skip": 0
+      },
+      "durationMs": 780,
+      "rawResponseBytes": 169,
+      "sentToLlmBytes": 169,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"该企业暂无相关数据。\",\"api_ref\":\"cn_company_executed\",\"preview\":null,\"source\":\"启信慧眼/api_call(cn_company_executed)@20261217T1240\"}"
+    },
+    {
+      "turn": 1,
+      "step": 9,
+      "tEndMs": 58388,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_patents",
+        "name": "中微半导体设备（上海）股份有限公司",
+        "skip": 1600
+      },
+      "durationMs": 508,
+      "rawResponseBytes": 15517,
+      "sentToLlmBytes": 15517,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_patents\",\"preview\":{\"items\":[{\"outhor_date\":\"2023-07-11\",\"type_name\":\"中国发明专利\",\"authorize_num\":\"CN116411263B\",\"request_num\":\"CN202111661018.2\",\"role\":\"原始专利权人\",\"agent\":\"上海元好知识产权代理有限公司\",\"id\":\"f2f42988d03248228486158ef2e95b3e\",\"last_status\":\"授权\",\"role_history\":\"0\",\"app_person\":\"中微半导体设备（上海）股份有限公司\",\"patent_name\":\"一种边缘环组件，薄膜生长装置、系统及方法\",\"outhor_num\":\"CN116411263A\",\"authorize_date\":\"2025-11-11\",\"authorize_tag\":\"1\",\"request_date\":\"2021-12-31\",\"ipc_name\":\"··在反应室中支承基体的方法〔7〕\"},{\"outhor_date\":\"2023-07-11\",\"type_name\":\"中国发明专利\",\"authorize_num\":\"CN116411262B\",\""
+    },
+    {
+      "turn": 1,
+      "step": 9,
+      "tEndMs": 59110,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_patents",
+        "name": "中微半导体设备（上海）股份有限公司",
+        "skip": 3200
+      },
+      "durationMs": 722,
+      "rawResponseBytes": 12937,
+      "sentToLlmBytes": 12937,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_patents\",\"preview\":{\"items\":[{\"last_status\":\"授权\",\"app_person\":\"中微半导体设备（上海）有限公司\",\"patent_name\":\"一种半导体处理装置及处理基片的方法\",\"request_date\":\"2016-04-25\",\"role_history\":\"0\",\"type_name\":\"中国发明专利\",\"authorize_num\":\"CN107306473B\",\"id\":\"f745d6dacc7a4abbb3a08d16140727c3\",\"role\":\"专利权人\",\"agent\":\"上海信好专利代理事务所（普通合伙）\",\"authorize_tag\":\"1\",\"outhor_num\":\"CN107306473A\",\"request_num\":\"CN201610259760.3\",\"authorize_date\":\"2019-04-30\",\"outhor_date\":\"2017-10-31\",\"ipc_name\":\"··应用外加电磁场的，例如高频能或微波能（H05H1/26优先）〔3〕;·······等离子腐蚀；活性离子腐蚀〔6〕\"},{\"last_status\":\"授权\",\"app_person\":\"中微半导体设备（上海"
+    },
+    {
+      "turn": 1,
+      "step": 9,
+      "tEndMs": 59718,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_patents",
+        "name": "中微半导体设备（上海）股份有限公司",
+        "skip": 4800
+      },
+      "durationMs": 608,
+      "rawResponseBytes": 16886,
+      "sentToLlmBytes": 16886,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_patents\",\"preview\":{\"items\":[{\"outhor_num\":\"CN101465286\",\"authorize_tag\":\"1\",\"request_date\":\"2008-12-31\",\"last_status\":\"专利权人的姓名或者名称、地址的变更\",\"type_name\":\"中国发明专利\",\"patent_name\":\"一种调节晶圆表面刻蚀速率均一性的刻蚀方法\",\"outhor_date\":\"2009-06-24\",\"role\":\"原始申请人\",\"app_person\":\"中微半导体设备（上海）有限公司\",\"authorize_date\":\"2010-09-29\",\"authorize_num\":\"CN101465286B\",\"id\":\"2c5074a4c6d84dd782fce33061b97061\",\"request_num\":\"CN200810205364.8\",\"agent\":\"北京集佳知识产权代理有限公司\",\"role_history\":\"0\",\"ipc_name\":\"专门适用于制造或处理半导体或固体器件或其部件的方法或设备〔2，8〕;·半导体器件或其部件的制造或处理〔2，8〕;·······绝缘层的刻蚀〔5〕;·······等离子腐蚀；活性离子"
+    },
+    {
+      "turn": 1,
+      "step": 9,
+      "tEndMs": 59764,
+      "serverKey": "qixin",
+      "rawName": "catalog_get",
+      "openAiToolName": "catalog_get",
+      "args": {
+        "limit": 10,
+        "q": "行政处罚"
+      },
+      "durationMs": 46,
+      "rawResponseBytes": 1608,
+      "sentToLlmBytes": 1608,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"search\",\"query\":\"行政处罚\",\"total\":5,\"skip\":0,\"limit\":10,\"has_more\":false,\"match_count\":5,\"matches\":[{\"api_ref\":\"cn_company_administrative_penalties\",\"api_name\":\"行政处罚\",\"category_path\":\"经营风险 / 行政与监管处罚\",\"summary\":\"查询企业行政处罚记录、处罚内容、处罚机关和处罚时间，支持分页。\",\"authorized\":true},{\"api_ref\":\"cn_realestate_administrative_penalties\",\"api_name\":\"地产相关行政处罚\",\"category_path\":\"地产建筑 / 地产监管处罚\",\"summary\":\"地产相关行政处罚，包括行政相对人名称、案由、处罚结果等\",\"authorized\":false},{\"api_ref\":\"cn_company_ic_risk_scan\",\"api_name\":\"企业工商风险扫描\",\"category_path\":\"工商信息 / 股东信息\",\"summary\":\"扫描企业工商维度的风险计数，包含股东、人员、变更、分支、行政处罚等各类异常统计。\",\"authorized\":"
+    },
+    {
+      "turn": 1,
+      "step": 10,
+      "tEndMs": 69867,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_patents",
+        "name": "深圳市柔宇科技股份有限公司",
+        "skip": 1700
+      },
+      "durationMs": 542,
+      "rawResponseBytes": 12578,
+      "sentToLlmBytes": 12578,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_patents\",\"preview\":{\"items\":[{\"outhor_date\":\"\",\"type_name\":\"中国实用新型专利\",\"request_num\":\"CN201822176909.9\",\"role\":\"原始申请人\",\"app_person\":\"深圳市柔宇科技有限公司\",\"authorize_date\":\"2019-11-12\",\"last_status\":\"专利权的终止\",\"authorize_num\":\"CN209627903U\",\"patent_name\":\"铰链装置、壳体及电子装置\",\"id\":\"c7ce9a9ab27f4f0cb8165bf1c665751b\",\"outhor_num\":\"\",\"role_history\":\"0\",\"agent\":\"广州三环专利商标代理有限公司\",\"authorize_tag\":\"2\",\"request_date\":\"2018-12-22\",\"ipc_name\":\"·零部件\"},{\"outhor_date\":\"\",\"type_name\":\"中国实用新型专利\",\"request_num\":\"CN201822179003.2\",\"role\":\"原始专利权人\",\"app_person\":\"深圳市柔宇科技有限公司\",\"authori"
+    },
+    {
+      "turn": 1,
+      "step": 10,
+      "tEndMs": 70454,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_patents",
+        "name": "深圳市柔宇科技股份有限公司",
+        "skip": 3400
+      },
+      "durationMs": 588,
+      "rawResponseBytes": 12104,
+      "sentToLlmBytes": 12104,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_patents\",\"preview\":{\"items\":[{\"authorize_num\":\"-\",\"outhor_num\":\"CN111433829A\",\"patent_name\":\"针对写字评分系统的判定方法、系统及装置\",\"id\":\"114167c20c2e4b308ca96b6dc2e00994\",\"authorize_tag\":\"0\",\"request_date\":\"2017-11-02\",\"last_status\":\"发明专利申请公布后的视为撤回\",\"role_history\":\"0\",\"type_name\":\"中国发明专利\",\"app_person\":\"深圳市柔宇科技有限公司\",\"role\":\"专利权人\",\"request_num\":\"CN201780096086.4\",\"agent\":\"-\",\"outhor_date\":\"2020-07-17\",\"authorize_date\":\"\",\"ipc_name\":\"手写、速记、描绘或绘画教具\"},{\"authorize_num\":\"-\",\"outhor_num\":\"CN111344656A\",\"patent_name\":\"触摸屏检测结构及其制作方法、带检测结构的触摸屏\",\"id\":\"60f8dad42080476b9cbcf"
+    },
+    {
+      "turn": 1,
+      "step": 10,
+      "tEndMs": 71169,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_patents",
+        "name": "深圳市柔宇科技股份有限公司",
+        "skip": 5100
+      },
+      "durationMs": 714,
+      "rawResponseBytes": 13297,
+      "sentToLlmBytes": 13297,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_patents\",\"preview\":{\"items\":[{\"id\":\"1993abb539ca44b9bde8e02518ad6010\",\"request_date\":\"2015-01-06\",\"outhor_date\":\"2016-09-28\",\"type_name\":\"中国发明专利\",\"authorize_num\":\"-\",\"authorize_date\":\"\",\"outhor_num\":\"CN105981029A\",\"last_status\":\"发明专利申请公布后的驳回\",\"app_person\":\"深圳市柔宇科技有限公司\",\"agent\":\"-\",\"request_num\":\"CN201580002988.8\",\"patent_name\":\"指纹解锁系统、电子装置及指纹解锁方法\",\"role\":\"原始申请人\",\"authorize_tag\":\"0\",\"role_history\":\"0\",\"ipc_name\":\"···使用生物测定数据，例如指纹、虹膜扫描或声波纹〔2013.01〕\"},{\"id\":\"72f036250b094b65bfd3d5af59a39e02\",\"request_date\":\"2015-01-06\",\"outhor_date\":\"2016-04-20\",\""
+    },
+    {
+      "turn": 1,
+      "step": 10,
+      "tEndMs": 71354,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_patents",
+        "name": "郑州源创基因科技有限公司",
+        "skip": 80
+      },
+      "durationMs": 185,
+      "rawResponseBytes": 15686,
+      "sentToLlmBytes": 15686,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_patents\",\"preview\":{\"items\":[{\"outhor_date\":\"\",\"type_name\":\"中国实用新型专利\",\"authorize_num\":\"CN216777650U\",\"request_num\":\"CN202122399714.2\",\"role\":\"原始专利权人\",\"agent\":\"河南银隆律师事务所\",\"id\":\"4c54f98e6271478088941e21309958e3\",\"last_status\":\"专利权人的姓名或者名称、地址的变更\",\"role_history\":\"0\",\"app_person\":\"郑州源创吉因实业有限公司;源创吉因（重庆）细胞应用技术研究院有限公司;河南源创生命干细胞库科技有限公司;郑州贝因生物科技有限公司\",\"patent_name\":\"一种医疗美容用面部无痛感皮下注射装置\",\"outhor_num\":\"\",\"authorize_date\":\"2022-06-21\",\"authorize_tag\":\"2\",\"request_date\":\"2021-09-30\",\"ipc_name\":\"以皮下注射、静脉注射或肌内注射的方式将介质引入体内的器械；其附件，例如充填或清洁器、靠手（专门适用于医用的联接管、耦合器、阀或分流元"
+    },
+    {
+      "turn": 1,
+      "step": 10,
+      "tEndMs": 71502,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_patents",
+        "name": "郑州源创基因科技有限公司",
+        "skip": 160
+      },
+      "durationMs": 148,
+      "rawResponseBytes": 17015,
+      "sentToLlmBytes": 17015,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_patents\",\"preview\":{\"items\":[{\"last_status\":\"发明专利申请公布后的驳回\",\"app_person\":\"源创吉因（重庆）细胞应用技术研究院有限公司;郑州源创吉因实业有限公司;深圳源创基因科技有限公司\",\"patent_name\":\"一种具有抗菌活性的干细胞面膜及其制备方法\",\"request_date\":\"2020-11-16\",\"role_history\":\"0\",\"type_name\":\"中国发明专利\",\"authorize_num\":\"-\",\"id\":\"4c65f0fdb46b45cc9caa3fad50553848\",\"role\":\"专利权人\",\"agent\":\"重庆智慧之源知识产权代理事务所（普通合伙）\",\"authorize_tag\":\"0\",\"outhor_num\":\"CN112315828A\",\"request_num\":\"CN202011275362.3\",\"authorize_date\":\"\",\"outhor_date\":\"2021-02-05\",\"ipc_name\":\"···锌；其化合物〔８〕;····醇类〔８〕;···蛋白质；肽；其衍生物或降解产品〔８〕;···多糖〔８〕;·····双子叶植物纲 [2017.01];·"
+    },
+    {
+      "turn": 1,
+      "step": 10,
+      "tEndMs": 71537,
+      "serverKey": "qixin",
+      "rawName": "api_spec_get",
+      "openAiToolName": "api_spec_get",
+      "args": {
+        "api_refs": [
+          "cn_company_administrative_penalties"
+        ]
+      },
+      "durationMs": 34,
+      "rawResponseBytes": 688,
+      "sentToLlmBytes": 688,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"simple\",\"count\":1,\"resolved_count\":1,\"failed_count\":0,\"items\":[{\"api_ref\":\"cn_company_administrative_penalties\",\"label\":\"行政处罚\",\"business_logic\":\"查询企业行政处罚记录、处罚内容、处罚机关和处罚时间，支持分页。\",\"entity_resolution\":{\"required\":true,\"preferred_arg\":\"keyword\"},\"input_args\":[{\"name\":\"keyword\",\"type\":\"String\",\"description\":\"企业全名/注册号/统一社会信用代码\",\"required\":true},{\"name\":\"skip\",\"type\":\"Number\",\"description\":\"跳过条目数（默认为0，单页返回20条数据）\"}],\"api_call\":{\"api_ref\":\"cn_company_administrative_penalties\",\"keyword\":\"<canonical_cn_enterprise_name_or_credit_code>\"}}]}"
+    },
+    {
+      "turn": 1,
+      "step": 11,
+      "tEndMs": 85486,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_administrative_penalties",
+        "keyword": "中微半导体设备（上海）股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 148,
+      "rawResponseBytes": 1238,
+      "sentToLlmBytes": 1238,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_administrative_penalties\",\"preview\":{\"items\":[{\"seq_no\":1,\"number\":\"2041562265\",\"illegal_type\":\"排放的污水水质超标\",\"content\":\"-\",\"department\":\"浦东新区城管执法局\",\"date\":\"2015-08-03\",\"publish_date\":\"-\",\"description\":\"-\",\"based_on\":\"《上海市排水管理条例》第四十二条\",\"source\":\"其他\",\"punish_amnt\":\"-\",\"oper_name\":\"-\",\"status\":\"-\",\"push_type_one\":\"罚款\",\"push_type_two\":\"-\",\"reason\":\"2015年6月15日10时50分，上海市浦东新区城市管理行政执法局执法人员宋晖、蒋伟会同上海汇环环境检测有限公司工作人员对该单位位于浦东新区泰华路188号的2#污水排放口采集水样。该检测有限公司检测后出具的编号为汇环检字(2015)第SW0788号检测报告显示该单位排放的污水中化学需氧量指标为675mg/L（排放限值为500mg/L），超过了《污水排入城镇下水道水质标准》（DB31/445-2009）中规定"
+    },
+    {
+      "turn": 1,
+      "step": 11,
+      "tEndMs": 85615,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_administrative_penalties",
+        "keyword": "深圳市柔宇科技股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 128,
+      "rawResponseBytes": 1736,
+      "sentToLlmBytes": 1736,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_administrative_penalties\",\"preview\":{\"items\":[{\"seq_no\":1,\"number\":\"深龙劳监罚（2024）11-007号\",\"illegal_type\":\"《中华人民共和国劳动法》第五十条、《深圳市员工工资支付条例》第五十五条第一款第(二)项\",\"content\":\"对该用人单位拖欠工资的违法行为,经责令限期改正而逾期未改正的,依据《深圳市员工工资支付条例》第五十五条第一款第(二)项和《深圳市劳动监察行政处罚自由裁量标准》(2019年修订版)第二部分细则序号31规定,处以罚款50000元。\",\"department\":\"深圳市龙岗区人力资源局\",\"date\":\"2024-06-17\",\"publish_date\":\"-\",\"description\":\"-\",\"based_on\":\"《深圳市员工工资支付条例》第五十五条第一款第(二)项和《深圳市劳动监察行政处罚自由裁量标准》(2019年修订版)第二部分细则序号31\",\"source\":\"其他\",\"punish_amnt\":5,\"oper_name\":\"刘自鸿\",\"status\":\"-\",\"push_type_one\":\"罚款\",\"push_type_two\":\"-\",\"reason\":"
+    },
+    {
+      "turn": 1,
+      "step": 11,
+      "tEndMs": 85698,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_administrative_penalties",
+        "keyword": "郑州源创基因科技有限公司",
+        "skip": 0
+      },
+      "durationMs": 84,
+      "rawResponseBytes": 201,
+      "sentToLlmBytes": 201,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"该企业暂无相关数据。\",\"api_ref\":\"cn_company_administrative_penalties\",\"preview\":null,\"source\":\"启信慧眼/api_call(cn_company_administrative_penalties)@20261217T1241\"}"
+    },
+    {
+      "turn": 1,
+      "step": 11,
+      "tEndMs": 85732,
+      "serverKey": "qixin",
+      "rawName": "api_spec_get",
+      "openAiToolName": "api_spec_get",
+      "args": {
+        "api_refs": [
+          "cn_company_ip_pledges"
+        ]
+      },
+      "durationMs": 33,
+      "rawResponseBytes": 581,
+      "sentToLlmBytes": 581,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"simple\",\"count\":1,\"resolved_count\":1,\"failed_count\":0,\"items\":[{\"api_ref\":\"cn_company_ip_pledges\",\"label\":\"知识产权出质\",\"business_logic\":\"查询知识产权出质记录、出质人、质权人和登记期限，支持分页。\",\"entity_resolution\":{\"required\":true,\"preferred_arg\":\"name\"},\"input_args\":[{\"name\":\"name\",\"type\":\"String\",\"description\":\"企业全名/统一社会信用代码\",\"required\":true},{\"name\":\"skip\",\"type\":\"Number\",\"description\":\"分页参数\"}],\"api_call\":{\"api_ref\":\"cn_company_ip_pledges\",\"name\":\"<canonical_cn_enterprise_name>\"}}]}"
+    },
+    {
+      "turn": 1,
+      "step": 12,
+      "tEndMs": 90319,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_ip_pledges",
+        "name": "中微半导体设备（上海）股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 209,
+      "rawResponseBytes": 9708,
+      "sentToLlmBytes": 9708,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_ip_pledges\",\"preview\":{\"items\":[{\"pawnee\":\"国家开发银行股份有限公司\",\"period\":\"2009-12-03至2017-08-09\",\"pledgor_eid\":\"eedc94d5-2759-4566-a057-b31a28c38376\",\"pledgor_type\":0,\"pawnee_eid\":\"f1521d1c-7b8c-11f1-8bae-c2129dfa55fa\",\"eid\":\"eedc94d5-2759-4566-a057-b31a28c38376\",\"name\":\"等离子体刻蚀腔体内刻蚀气体调节方法\",\"type\":\"专利\",\"public_date\":\"2013-05-15\",\"number\":\"2009310000663\",\"pawnee_type\":6,\"status\":\"\",\"pledgor\":\"中微半导体设备（上海）有限公司\"},{\"pawnee\":\"国家开发银行股份有限公司\",\"period\":\"2009-12-03至2017-08-09\",\"pledgor_eid\":\"eedc94d5-2759-4566-a057-b31a28c38376\",\"pledgor_type\":0,\"pawnee_eid\":\"f15"
+    },
+    {
+      "turn": 1,
+      "step": 12,
+      "tEndMs": 90445,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_ip_pledges",
+        "name": "深圳市柔宇科技股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 127,
+      "rawResponseBytes": 6435,
+      "sentToLlmBytes": 6435,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_ip_pledges\",\"preview\":{\"items\":[{\"pawnee\":\"中信银行股份有限公司深圳分行\",\"period\":\"2018-05-08至-\",\"pledgor_eid\":\"716d753a-9bc6-4176-8583-b0ab88a5bb29\",\"pledgor_type\":0,\"pawnee_eid\":\"5a116cc2-7f11-4925-948a-be45e33b8169\",\"eid\":\"716d753a-9bc6-4176-8583-b0ab88a5bb29\",\"name\":\"一种OLED拼接显示屏及其制造方法\",\"type\":\"专利\",\"public_date\":\"2017-05-17\",\"number\":\"2018440020028\",\"pawnee_type\":0,\"status\":\"\",\"pledgor\":\"深圳市柔宇科技有限公司\"},{\"pawnee\":\"中信银行股份有限公司深圳分行\",\"period\":\"2018-05-08至-\",\"pledgor_eid\":\"716d753a-9bc6-4176-8583-b0ab88a5bb29\",\"pledgor_type\":0,\"pawnee_eid\":\"5a116cc2-7f11-4925-94"
+    },
+    {
+      "turn": 1,
+      "step": 12,
+      "tEndMs": 90518,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_ip_pledges",
+        "name": "郑州源创基因科技有限公司",
+        "skip": 0
+      },
+      "durationMs": 73,
+      "rawResponseBytes": 173,
+      "sentToLlmBytes": 173,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"该企业暂无相关数据。\",\"api_ref\":\"cn_company_ip_pledges\",\"preview\":null,\"source\":\"启信慧眼/api_call(cn_company_ip_pledges)@20261217T1241\"}"
+    },
+    {
+      "turn": 1,
+      "step": 13,
+      "tEndMs": 97266,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_listed_company_overview",
+        "keyword": "中微半导体设备（上海）股份有限公司"
+      },
+      "durationMs": 164,
+      "rawResponseBytes": 2281,
+      "sentToLlmBytes": 2281,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_listed_company_overview\",\"preview\":{\"eid\":\"eedc94d5-2759-4566-a057-b31a28c38376\",\"companyname\":\"中微半导体设备（上海）股份有限公司\",\"companysname\":\"中微公司\",\"fenname\":\"Advanced Micro-Fabrication Equipment Inc. China\",\"senname\":\"AMEC\",\"employmun\":\"0\",\"accountingfirm\":\"普华永道中天会计师事务所（特殊普通合伙）\",\"accountingfirmeid\":\"8947dccb-c4a0-48ad-9890-b09243bfb0ca\",\"legaladvisor\":\"上海市锦天城律师事务所\",\"legaladvisoreid\":\"42200b18-b780-11e6-91ae-00163f00240b\",\"legrepresent\":\"GERALD ZHEYAO YIN(尹志尧)\",\"chairman\":\"GERALD ZHEYAO YIN(尹志尧)\",\"gmanager\":\"GERALD ZHEYAO YIN(尹志尧)\",\"bsecretary\":\"刘方\",\"secpresent\":"
+    }
+  ],
+  "events": [
+    {
+      "tMs": 0,
+      "type": "turn_start",
+      "turn": 1,
+      "promptPreview": "我行科技金融部正在评估以下 3 家企业（含大型科创龙头、昔日独角兽及小微基因企业）的「知识产权质押贷款与科创信用授信」可行性：\n1. 中微半导体设备（上海）股份"
+    },
+    {
+      "tMs": 1446,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 1,
+      "durationMs": 1445,
+      "promptTokens": 5962,
+      "cachedTokens": 0,
+      "completionTokens": 156,
+      "requestedToolCount": 4,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 1446,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "lookup"
+    },
+    {
+      "tMs": 1481,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "qixin",
+      "tool": "lookup",
+      "durationMs": 35,
+      "kb": 5.37,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 1481,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "enterprise_resolve"
+    },
+    {
+      "tMs": 1661,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "qixin",
+      "tool": "enterprise_resolve",
+      "durationMs": 180,
+      "kb": 3.7,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 1661,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "enterprise_resolve"
+    },
+    {
+      "tMs": 1837,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "qixin",
+      "tool": "enterprise_resolve",
+      "durationMs": 176,
+      "kb": 2.72,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 1837,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "enterprise_resolve"
+    },
+    {
+      "tMs": 1971,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "qixin",
+      "tool": "enterprise_resolve",
+      "durationMs": 134,
+      "kb": 2.95,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 6202,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 2,
+      "durationMs": 4230,
+      "promptTokens": 9922,
+      "cachedTokens": 5888,
+      "completionTokens": 219,
+      "requestedToolCount": 2,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 6202,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "catalog_get"
+    },
+    {
+      "tMs": 6287,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "qixin",
+      "tool": "catalog_get",
+      "durationMs": 85,
+      "kb": 2.93,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 6287,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "catalog_get"
+    },
+    {
+      "tMs": 6422,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "qixin",
+      "tool": "catalog_get",
+      "durationMs": 135,
+      "kb": 2.33,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 10512,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 3,
+      "durationMs": 4090,
+      "promptTokens": 11349,
+      "cachedTokens": 9728,
+      "completionTokens": 276,
+      "requestedToolCount": 2,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 10512,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "api_spec_get"
+    },
+    {
+      "tMs": 10593,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "qixin",
+      "tool": "api_spec_get",
+      "durationMs": 81,
+      "kb": 2.84,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 10593,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "catalog_get"
+    },
+    {
+      "tMs": 10710,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "qixin",
+      "tool": "catalog_get",
+      "durationMs": 117,
+      "kb": 2.88,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 18754,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 4,
+      "durationMs": 8044,
+      "promptTokens": 13042,
+      "cachedTokens": 11264,
+      "completionTokens": 1006,
+      "requestedToolCount": 13,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 18754,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "api_spec_get"
+    },
+    {
+      "tMs": 18826,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "qixin",
+      "tool": "api_spec_get",
+      "durationMs": 72,
+      "kb": 1.3,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 18826,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 19027,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 200,
+      "kb": 1.66,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 19027,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 19233,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 206,
+      "kb": 1.69,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 19233,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 19439,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 206,
+      "kb": 2.08,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 19439,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 19583,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 144,
+      "kb": 0.24,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 19583,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 20013,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 430,
+      "kb": 0.24,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 20013,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 20165,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 151,
+      "kb": 0.24,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 20165,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 20392,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 227,
+      "kb": 14.28,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 20392,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 20644,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 252,
+      "kb": 11.85,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 20644,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 20807,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 163,
+      "kb": 10.91,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 20807,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 20906,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 99,
+      "kb": 0.19,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 20906,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 21052,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 145,
+      "kb": 0.19,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 21052,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 21172,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 120,
+      "kb": 0.19,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 25906,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 5,
+      "durationMs": 4734,
+      "promptTokens": 25327,
+      "cachedTokens": 12800,
+      "completionTokens": 346,
+      "requestedToolCount": 2,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 25906,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "catalog_get"
+    },
+    {
+      "tMs": 26082,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "qixin",
+      "tool": "catalog_get",
+      "durationMs": 176,
+      "kb": 5.81,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 26082,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "api_spec_get"
+    },
+    {
+      "tMs": 26150,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "qixin",
+      "tool": "api_spec_get",
+      "durationMs": 68,
+      "kb": 2.91,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 29698,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 6,
+      "durationMs": 3548,
+      "promptTokens": 27731,
+      "cachedTokens": 25088,
+      "completionTokens": 137,
+      "requestedToolCount": 1,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 29698,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 6,
+      "tool": "catalog_get"
+    },
+    {
+      "tMs": 29741,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "qixin",
+      "tool": "catalog_get",
+      "durationMs": 43,
+      "kb": 3.85,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 36000,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 7,
+      "durationMs": 6258,
+      "promptTokens": 28811,
+      "cachedTokens": 0,
+      "completionTokens": 908,
+      "requestedToolCount": 7,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 36000,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 36207,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 207,
+      "kb": 13.45,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 36207,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 36319,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 111,
+      "kb": 0.18,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 36319,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 36457,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 138,
+      "kb": 1.01,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 36457,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 36538,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 81,
+      "kb": 0.18,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 36538,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 36619,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 81,
+      "kb": 0.19,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 36619,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 36718,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 100,
+      "kb": 0.89,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 36718,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 36791,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 73,
+      "kb": 0.19,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 44723,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 8,
+      "durationMs": 7932,
+      "promptTokens": 34415,
+      "cachedTokens": 28672,
+      "completionTokens": 1248,
+      "requestedToolCount": 8,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 44723,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 8,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 44877,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 154,
+      "kb": 12.69,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 44877,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 8,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 45068,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 191,
+      "kb": 18.42,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 45068,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 8,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 45163,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 95,
+      "kb": 0.18,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 45163,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 8,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 45261,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 98,
+      "kb": 8.46,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 45261,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 8,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 45358,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 97,
+      "kb": 0.18,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 45358,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 8,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 46368,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 1010,
+      "kb": 0.17,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 46368,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 8,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 47512,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 1145,
+      "kb": 4.02,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 47512,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 8,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 48293,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 780,
+      "kb": 0.17,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 57880,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 9,
+      "durationMs": 9588,
+      "promptTokens": 48095,
+      "cachedTokens": 0,
+      "completionTokens": 1599,
+      "requestedToolCount": 4,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 57880,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 9,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 58388,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 9,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 508,
+      "kb": 15.15,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 58388,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 9,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 59110,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 9,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 722,
+      "kb": 12.63,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 59110,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 9,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 59718,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 9,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 608,
+      "kb": 16.49,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 59718,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 9,
+      "tool": "catalog_get"
+    },
+    {
+      "tMs": 59764,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 9,
+      "serverKey": "qixin",
+      "tool": "catalog_get",
+      "durationMs": 46,
+      "kb": 1.57,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 69324,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 10,
+      "durationMs": 9560,
+      "promptTokens": 62608,
+      "cachedTokens": 47872,
+      "completionTokens": 2056,
+      "requestedToolCount": 6,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 69324,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 10,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 69867,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 10,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 542,
+      "kb": 12.28,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 69867,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 10,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 70454,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 10,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 588,
+      "kb": 11.82,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 70454,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 10,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 71169,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 10,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 714,
+      "kb": 12.99,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 71169,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 10,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 71354,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 10,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 185,
+      "kb": 15.32,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 71354,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 10,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 71502,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 10,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 148,
+      "kb": 16.62,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 71502,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 10,
+      "tool": "api_spec_get"
+    },
+    {
+      "tMs": 71537,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 10,
+      "serverKey": "qixin",
+      "tool": "api_spec_get",
+      "durationMs": 34,
+      "kb": 0.67,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 85338,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 11,
+      "durationMs": 13802,
+      "promptTokens": 84159,
+      "cachedTokens": 62464,
+      "completionTokens": 2848,
+      "requestedToolCount": 4,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 85338,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 11,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 85486,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 11,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 148,
+      "kb": 1.21,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 85486,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 11,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 85615,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 11,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 128,
+      "kb": 1.7,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 85615,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 11,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 85698,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 11,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 84,
+      "kb": 0.2,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 85698,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 11,
+      "tool": "api_spec_get"
+    },
+    {
+      "tMs": 85732,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 11,
+      "serverKey": "qixin",
+      "tool": "api_spec_get",
+      "durationMs": 33,
+      "kb": 0.57,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 90110,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 12,
+      "durationMs": 4378,
+      "promptTokens": 88064,
+      "cachedTokens": 83968,
+      "completionTokens": 299,
+      "requestedToolCount": 3,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 90110,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 12,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 90319,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 12,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 209,
+      "kb": 9.48,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 90319,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 12,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 90445,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 12,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 127,
+      "kb": 6.28,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 90445,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 12,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 90518,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 12,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 73,
+      "kb": 0.17,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 97102,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 13,
+      "durationMs": 6583,
+      "promptTokens": 94331,
+      "cachedTokens": 88064,
+      "completionTokens": 831,
+      "requestedToolCount": 1,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 97102,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 13,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 97266,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 13,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 164,
+      "kb": 2.23,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 124867,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 14,
+      "durationMs": 27601,
+      "promptTokens": 95743,
+      "cachedTokens": 94208,
+      "completionTokens": 5123,
+      "requestedToolCount": 0,
+      "finishReason": "stop",
+      "isContinuation": false
+    },
+    {
+      "tMs": 124867,
+      "type": "turn_end",
+      "turn": 1,
+      "answerLength": 6220
+    }
+  ]
+}

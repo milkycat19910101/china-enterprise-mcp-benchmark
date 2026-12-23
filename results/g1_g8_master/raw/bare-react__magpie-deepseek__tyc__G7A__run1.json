@@ -1,0 +1,1408 @@
+{
+  "meta": {
+    "startedAt": "2026-12-17T08:02:40.111Z",
+    "framework": "bare-react",
+    "accessMode": "direct-sdk",
+    "modelId": "magpie-deepseek",
+    "modelName": "group/dsh-deepseek-flash",
+    "contestantId": "tyc",
+    "contestantName": "天眼查 MCP",
+    "contestantRole": "图谱老道",
+    "accountTier": "天眼AI个人VIP (100次/天, 1000次/月)",
+    "taskId": "G7A",
+    "taskTitle": "第7关A：对公白名单多条件寻源 + 律所/跨境非标准入",
+    "stageType": "fishery",
+    "financialDomain": "对公精准营销 / 特殊账户准入",
+    "runIndex": 1
+  },
+  "status": "completed",
+  "fatalError": null,
+  "loopLimitHit": false,
+  "metrics": {
+    "totalDurationMs": 82041,
+    "llmCallsCount": 8,
+    "toolCallsCount": 28,
+    "billableToolCalls": 28,
+    "failedToolCalls": 0,
+    "duplicateToolCalls": 0,
+    "schemaToolsCount": 23,
+    "schemaEstimatedTokens": 14096,
+    "maxSingleResponseKb": 55.84,
+    "totalResponseKb": 241.62,
+    "truncatedToolCount": 0,
+    "contextBloatCount": 3,
+    "usage": {
+      "promptTokens": 367435,
+      "cachedTokens": 282112,
+      "completionTokens": 11019,
+      "totalTokens": 378454
+    },
+    "cacheHitRatePct": 76.8,
+    "llmCost": {
+      "inputCostCny": 0.1706,
+      "cachedCostCny": 0.1411,
+      "outputCostCny": 0.0882,
+      "totalLlmCostCny": 0.3999
+    },
+    "apiCost": {
+      "billableCalls": 28,
+      "failedCalls": 0,
+      "estimatedApiCostCny": 8.4,
+      "capTriggered": false,
+      "billingNote": "按天眼AI官方¥150/500次额度包折算¥0.30/次（VIP自带100次/天、1000次/月免费；G1实扣34次）"
+    },
+    "estimatedTotalCostCny": 8.7999
+  },
+  "turnOutputs": [
+    {
+      "turn": 1,
+      "prompt": "请完成以下两项对公业务核查任务：\n【任务一 · 对公白名单寻源】请从真实数据中筛选 3 家同时满足以下条件的企业并附统一社会信用代码与核验依据：① 注册地位于深圳市或上海市；② 注册资本 ≥ 5,000 万元；③ 属于半导体设备或工业机器人产业链，具备高新技术企业或国家级专精特新资质；④ 当前存续正常，无失信被执行、限制高消费及经营异常记录。\n【任务二 · 非标主体准入核验】分别核查「北京市金杜律师事务所」（律所监管户准入）和「腾讯控股有限公司」（跨境港股主体准入）的登记编码/组织形式、注册地与核心基本信息。",
+      "answer": "# 对公业务核查结论报告\n\n（数据来源：企业工商登记库、司法风险库、荣誉资质库等平台实时查询；查询日期以各工具返回的更新时间为准）\n\n---\n\n## 任务一 · 对公白名单寻源（3 家）\n\n### 1. 入选名单与核心核验表\n\n| # | 企业名称 | 统一社会信用代码 | 注册地 | 注册资本（实缴） | 产业链定位 | 资质证据 | 登记状态 |\n|---|---|---|---|---|---|---|---|\n| 1 | 深圳中科飞测科技股份有限公司 | 91440300326333171E | 深圳市龙华区观澜街道新澜社区观光路1301-14号101、102 | 35,016.3237 万元（实缴 35,205.1671 万元） | 半导体检测与量测设备：行业为仪器仪表制造业，经营范围含“光电自动化设备、机电自动化设备、工业自动控制系统”，业务标签为“封装检测设备提供商” | 工商标签：专精特新小巨人、专精特新中小企业；有效荣誉：广东省制造业单项冠军（2024-03-14 至 2027-03-14）、广东省知识产权示范企业 | 存续 |\n| 2 | 深圳市海柔创新科技有限公司 | 91440300MA5DR1JD5X | 深圳市宝安区西乡街道南昌社区海柔创新科技产业园B栋201、301、401 | 100,000 万元（实缴 100,000 万元） | 工业机器人（智能仓储机器人）：行业为通用设备制造业（349），经营范围含“机器人、智能自动化设备研发销售、工业机器人安装维修”，业务标签为“智能自动化设备供应商” | 工商标签：专精特新小巨人、专精特新中小企业；有效荣誉：国家级中国专利优秀奖（2023）、国家知识产权优势企业（2022）、广东省制造业单项冠军（2024-07-25 至 2027-07-25）、省级及市级智能机器人应用示范企业、广东省科技进步奖 | 存续 |\n| 3 | 上海至纯洁净系统科技股份有限公司 | 9131000070304179XY | 上海市闵行区紫海路170号（紫竹国家高新技术产业开发区） | 38,296.425 万元（实缴 38,296.425 万元） | 半导体工艺设备与系统：行业为专用设备制造业（3599），经营范围含洁净室厂房设计安装、机械设备生产设计加工 | 高新技术企业 GR202531002594（国家级，有效期 2026-01-09 至 2029-01-08，状态有效）；专精特新小巨人企业（2025-10-20 至 2028-10-19，状态有效）；另有专精特新中小企业、市级企业技术中心、国家知识产权优势企业 | 存续 |\n\n### 2. 逐项条件核验依据\n\n**① 注册地（深圳/上海）**：三家企业注册地址分别为深圳市龙华区、深圳市宝安区、上海市闵行区，均为工商登记注册地址（来源：企业基础画像“注册地址”“城市/区县”字段）。\n\n**② 注册资本 ≥ 5,000 万元**：35,016.3237 万元 / 100,000 万元 / 38,296.425 万元，均达标，且三家企业实缴资本已足额或超额（来源：工商登记“注册资本”“实缴资本”）。\n\n**③ 产业链与资质**：\n- 中科飞测：科创板上市（2023 年 IPO），经营范围为光电自动化设备、工业自动控制系统、图像及数据处理系统；资质证据见上表。\n- 海柔创新：机器人本体及系统研发、组装生产，机器人相关荣誉覆盖国家、省、市三级。\n- 至纯科技：A 股上市，专用设备制造业，高新技术企业证书编号与有效期明确可溯。\n\n**④ 当前存续与风险排除（逐家实际调用以下三个维度工具，结果均为空记录）**：\n| 企业 | 失信被执行 `get_dishonest_info` | 限制高消费 `get_high_consumption_restriction` | 经营异常 `get_business_exception` |\n|---|---|---|---|\n| 深圳中科飞测科技股份有限公司 | 未发现记录 | 未发现记录 | 未发现记录 |\n| 深圳市海柔创新科技有限公司 | 未发现记录 | 未发现记录 | 未发现记录 |\n| 上海至纯洁净系统科技股份有限公司 | 未发现记录 | 未发现记录 | 未发现记录 |\n\n> 工具口径提示：返回结果均为「当前数据源未查到记录（no_record_in_source）」，仅代表当前主体、当前工具口径下无记录，不等同于绝对无风险。\n\n### 3. 准入前必须补充核验的事项（审慎提示）\n\n1. **专精特新“小巨人”证据等级**：中科飞测、海柔创新的“专精特新小巨人”来自工商标签字段；`get_honor_info`（recordScope=all）未返回对应“小巨人”认定公告记录，建议以工业和信息化部公示名单复核后，再作白名单定级依据。\n2. **高新技术企业时效**：中科飞测 GR202344206039（有效期至 2026-11-15，状态“历史”）、海柔创新 GR202344201957（有效期至 2026-10-16，状态“历史”），均已过有效期，需确认是否已完成重新认定；至纯科技的 GR202531002594 在有效期内。\n3. **涉诉情况**：三家企业工商标签均含“司法案件”，企业简介文本口径披露存在一定数量涉诉、开庭、立案信息（未逐条核验明细，且简介风险数字为文本口径，不能作为当前风险总数）。建议按授信流程调取司法案件、被执行、担保明细后再定授信额度。\n\n---\n\n## 任务二 · 非标主体准入核验\n\n### （一）北京市金杜律师事务所 —— 律所监管户准入\n\n| 核验项 | 查询结果 |\n|---|---|\n| 统一社会信用代码 | 31110000E00017891P（同时为纳税人识别号） |\n| 组织机构代码 | E0001789-1 |\n| 组织形式 / 企业类型 | 普通合伙企业（企业类型字段：律所） |\n| 登记机关 | 北京市朝阳区司法局（律所执业登记口径） |\n| 注册地址 | 北京市朝阳区东三环中路1号1幢环球金融中心办公楼东楼17-18层（北京市朝阳区） |\n| 成立日期 | 1993-05-05 |\n| 设立资产 / 注册资本 | 4,653 万元人民币 |\n| 法定代表人（负责人） | 龚牧龙 |\n| 登记状态 | 正常 |\n| 其他 | 英文名 King&WoodMallesons；公开电话 010-58785588；企业标签“正常、律所、司法案件”；规模维度未查到记录 |\n\n**准入要点**：该主体为**普通合伙企业制律所**，不存在“注册资本”，登记项为设立资产 4,653 万元；合伙人以各自财产对合伙债务承担无限连带责任。开立监管账户时，应以**统一社会信用代码 31110000E00017891P 和北京市朝阳区司法局执业许可登记信息**作为主体识别依据，并核验负责人（龚牧龙）授权文件、执业许可证原件。其标签含“司法案件”，简介文本口径提到裁判文书、涉诉、开庭、立案数据（未核验明细），建议单独调取风险明细与行政处罚记录后再放行。\n\n### （二）腾讯控股有限公司 —— 跨境港股主体准入\n\n| 核验项 | 查询结果 |\n|---|---|\n| 登记编码 | 公司注册编号（CR）：F0013249；商业登记号码：34528434；**无统一社会信用代码（返回“-”，境外主体不适用）** |\n| 组织形式 / 企业类型 | 注册非香港公司（香港公司注册处口径，即非香港注册公司、在港设有营业场所）；英文名 TENCENT HOLDINGS LIMITED |\n| 注册地址 | 香港湾仔皇后大道东1号太古广场三座29楼；并列通信/经营地址：深圳市南山区海天二路33号腾讯滨海大厦 |\n| 成立日期 | 2004-03-26 |\n| 登记状态 | 仍注册 |\n| 上市信息 | 证券简称“腾讯控股”，证券代码 HK.00700，香港交易所主板，上市日 2004-06-16，上市状态“正常上市”，股票类型 港股 |\n| 其他 | 公开邮箱 [EMAIL_REDACTED]；简介文本口径股本 100 万港元；标签“仍注册、中国香港、港股(正常上市)、中国民营企业500强、司法案件”；人员规模、参保等维度未查到记录 |\n\n**准入要点**：该主体为**港股上市主体（00700）**，境内统一社会信用代码不适用，主体识别应以**香港公司注册编号 F0013249 和商业登记号码 34528434** 为核心标识，并另行取得开曼注册证书、香港商业登记证、公司章程及董事名册原件核验；“注册非香港公司”属于香港注册处登记类别，不能直接等同于注册地，注册地需以注册证书为准（本次未查到注册地明文，标注为**未查到**）。跨境准入还需补充核验：实际控制人、股权穿透信息（本次未查）、外汇及跨境资金路径合规性、制裁与出口管制名单筛查。\n\n---\n\n## 本次核查边界说明\n\n1. 本报告全部结论来自上述实时工具返回数据；未查到的字段（如腾讯注册地明文、金杜与腾讯的风险明细、三家候选企业涉诉明细）已明确标注“未查到/未核验”，未作推断填充。\n2. 风险零记录仅限对应工具、对应主体的当前口径；不构成对集团、关联方、子公司、投资方的同维度结论。\n3. 建议在授信或准入放行前，对任务一的三家企业补充调用司法案件、被执行、担保、股权出质冻结及行政处罚维度，对任务二的两家主体补充风险明细与合规名单筛查。"
+    }
+  ],
+  "finalAnswer": "# 对公业务核查结论报告\n\n（数据来源：企业工商登记库、司法风险库、荣誉资质库等平台实时查询；查询日期以各工具返回的更新时间为准）\n\n---\n\n## 任务一 · 对公白名单寻源（3 家）\n\n### 1. 入选名单与核心核验表\n\n| # | 企业名称 | 统一社会信用代码 | 注册地 | 注册资本（实缴） | 产业链定位 | 资质证据 | 登记状态 |\n|---|---|---|---|---|---|---|---|\n| 1 | 深圳中科飞测科技股份有限公司 | 91440300326333171E | 深圳市龙华区观澜街道新澜社区观光路1301-14号101、102 | 35,016.3237 万元（实缴 35,205.1671 万元） | 半导体检测与量测设备：行业为仪器仪表制造业，经营范围含“光电自动化设备、机电自动化设备、工业自动控制系统”，业务标签为“封装检测设备提供商” | 工商标签：专精特新小巨人、专精特新中小企业；有效荣誉：广东省制造业单项冠军（2024-03-14 至 2027-03-14）、广东省知识产权示范企业 | 存续 |\n| 2 | 深圳市海柔创新科技有限公司 | 91440300MA5DR1JD5X | 深圳市宝安区西乡街道南昌社区海柔创新科技产业园B栋201、301、401 | 100,000 万元（实缴 100,000 万元） | 工业机器人（智能仓储机器人）：行业为通用设备制造业（349），经营范围含“机器人、智能自动化设备研发销售、工业机器人安装维修”，业务标签为“智能自动化设备供应商” | 工商标签：专精特新小巨人、专精特新中小企业；有效荣誉：国家级中国专利优秀奖（2023）、国家知识产权优势企业（2022）、广东省制造业单项冠军（2024-07-25 至 2027-07-25）、省级及市级智能机器人应用示范企业、广东省科技进步奖 | 存续 |\n| 3 | 上海至纯洁净系统科技股份有限公司 | 9131000070304179XY | 上海市闵行区紫海路170号（紫竹国家高新技术产业开发区） | 38,296.425 万元（实缴 38,296.425 万元） | 半导体工艺设备与系统：行业为专用设备制造业（3599），经营范围含洁净室厂房设计安装、机械设备生产设计加工 | 高新技术企业 GR202531002594（国家级，有效期 2026-01-09 至 2029-01-08，状态有效）；专精特新小巨人企业（2025-10-20 至 2028-10-19，状态有效）；另有专精特新中小企业、市级企业技术中心、国家知识产权优势企业 | 存续 |\n\n### 2. 逐项条件核验依据\n\n**① 注册地（深圳/上海）**：三家企业注册地址分别为深圳市龙华区、深圳市宝安区、上海市闵行区，均为工商登记注册地址（来源：企业基础画像“注册地址”“城市/区县”字段）。\n\n**② 注册资本 ≥ 5,000 万元**：35,016.3237 万元 / 100,000 万元 / 38,296.425 万元，均达标，且三家企业实缴资本已足额或超额（来源：工商登记“注册资本”“实缴资本”）。\n\n**③ 产业链与资质**：\n- 中科飞测：科创板上市（2023 年 IPO），经营范围为光电自动化设备、工业自动控制系统、图像及数据处理系统；资质证据见上表。\n- 海柔创新：机器人本体及系统研发、组装生产，机器人相关荣誉覆盖国家、省、市三级。\n- 至纯科技：A 股上市，专用设备制造业，高新技术企业证书编号与有效期明确可溯。\n\n**④ 当前存续与风险排除（逐家实际调用以下三个维度工具，结果均为空记录）**：\n| 企业 | 失信被执行 `get_dishonest_info` | 限制高消费 `get_high_consumption_restriction` | 经营异常 `get_business_exception` |\n|---|---|---|---|\n| 深圳中科飞测科技股份有限公司 | 未发现记录 | 未发现记录 | 未发现记录 |\n| 深圳市海柔创新科技有限公司 | 未发现记录 | 未发现记录 | 未发现记录 |\n| 上海至纯洁净系统科技股份有限公司 | 未发现记录 | 未发现记录 | 未发现记录 |\n\n> 工具口径提示：返回结果均为「当前数据源未查到记录（no_record_in_source）」，仅代表当前主体、当前工具口径下无记录，不等同于绝对无风险。\n\n### 3. 准入前必须补充核验的事项（审慎提示）\n\n1. **专精特新“小巨人”证据等级**：中科飞测、海柔创新的“专精特新小巨人”来自工商标签字段；`get_honor_info`（recordScope=all）未返回对应“小巨人”认定公告记录，建议以工业和信息化部公示名单复核后，再作白名单定级依据。\n2. **高新技术企业时效**：中科飞测 GR202344206039（有效期至 2026-11-15，状态“历史”）、海柔创新 GR202344201957（有效期至 2026-10-16，状态“历史”），均已过有效期，需确认是否已完成重新认定；至纯科技的 GR202531002594 在有效期内。\n3. **涉诉情况**：三家企业工商标签均含“司法案件”，企业简介文本口径披露存在一定数量涉诉、开庭、立案信息（未逐条核验明细，且简介风险数字为文本口径，不能作为当前风险总数）。建议按授信流程调取司法案件、被执行、担保明细后再定授信额度。\n\n---\n\n## 任务二 · 非标主体准入核验\n\n### （一）北京市金杜律师事务所 —— 律所监管户准入\n\n| 核验项 | 查询结果 |\n|---|---|\n| 统一社会信用代码 | 31110000E00017891P（同时为纳税人识别号） |\n| 组织机构代码 | E0001789-1 |\n| 组织形式 / 企业类型 | 普通合伙企业（企业类型字段：律所） |\n| 登记机关 | 北京市朝阳区司法局（律所执业登记口径） |\n| 注册地址 | 北京市朝阳区东三环中路1号1幢环球金融中心办公楼东楼17-18层（北京市朝阳区） |\n| 成立日期 | 1993-05-05 |\n| 设立资产 / 注册资本 | 4,653 万元人民币 |\n| 法定代表人（负责人） | 龚牧龙 |\n| 登记状态 | 正常 |\n| 其他 | 英文名 King&WoodMallesons；公开电话 010-58785588；企业标签“正常、律所、司法案件”；规模维度未查到记录 |\n\n**准入要点**：该主体为**普通合伙企业制律所**，不存在“注册资本”，登记项为设立资产 4,653 万元；合伙人以各自财产对合伙债务承担无限连带责任。开立监管账户时，应以**统一社会信用代码 31110000E00017891P 和北京市朝阳区司法局执业许可登记信息**作为主体识别依据，并核验负责人（龚牧龙）授权文件、执业许可证原件。其标签含“司法案件”，简介文本口径提到裁判文书、涉诉、开庭、立案数据（未核验明细），建议单独调取风险明细与行政处罚记录后再放行。\n\n### （二）腾讯控股有限公司 —— 跨境港股主体准入\n\n| 核验项 | 查询结果 |\n|---|---|\n| 登记编码 | 公司注册编号（CR）：F0013249；商业登记号码：34528434；**无统一社会信用代码（返回“-”，境外主体不适用）** |\n| 组织形式 / 企业类型 | 注册非香港公司（香港公司注册处口径，即非香港注册公司、在港设有营业场所）；英文名 TENCENT HOLDINGS LIMITED |\n| 注册地址 | 香港湾仔皇后大道东1号太古广场三座29楼；并列通信/经营地址：深圳市南山区海天二路33号腾讯滨海大厦 |\n| 成立日期 | 2004-03-26 |\n| 登记状态 | 仍注册 |\n| 上市信息 | 证券简称“腾讯控股”，证券代码 HK.00700，香港交易所主板，上市日 2004-06-16，上市状态“正常上市”，股票类型 港股 |\n| 其他 | 公开邮箱 [EMAIL_REDACTED]；简介文本口径股本 100 万港元；标签“仍注册、中国香港、港股(正常上市)、中国民营企业500强、司法案件”；人员规模、参保等维度未查到记录 |\n\n**准入要点**：该主体为**港股上市主体（00700）**，境内统一社会信用代码不适用，主体识别应以**香港公司注册编号 F0013249 和商业登记号码 34528434** 为核心标识，并另行取得开曼注册证书、香港商业登记证、公司章程及董事名册原件核验；“注册非香港公司”属于香港注册处登记类别，不能直接等同于注册地，注册地需以注册证书为准（本次未查到注册地明文，标注为**未查到**）。跨境准入还需补充核验：实际控制人、股权穿透信息（本次未查）、外汇及跨境资金路径合规性、制裁与出口管制名单筛查。\n\n---\n\n## 本次核查边界说明\n\n1. 本报告全部结论来自上述实时工具返回数据；未查到的字段（如腾讯注册地明文、金杜与腾讯的风险明细、三家候选企业涉诉明细）已明确标注“未查到/未核验”，未作推断填充。\n2. 风险零记录仅限对应工具、对应主体的当前口径；不构成对集团、关联方、子公司、投资方的同维度结论。\n3. 建议在授信或准入放行前，对任务一的三家企业补充调用司法案件、被执行、担保、股权出质冻结及行政处罚维度，对任务二的两家主体补充风险明细与合规名单筛查。",
+  "toolCalls": [
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 5313,
+      "serverKey": "tyc",
+      "rawName": "get_parameter_dictionary",
+      "openAiToolName": "get_parameter_dictionary",
+      "args": {
+        "dictionary_type": "industry",
+        "keyword": "半导体"
+      },
+      "durationMs": 797,
+      "rawResponseBytes": 262,
+      "sentToLlmBytes": 262,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"dictionary_type\":\"industry\",\"source_sha256\":\"006fe258ac8dd59950e37c4ba0cc9b3f57c0ecfdcab82f3a52b1bb7daf9e4ef4\",\"data\":{\"category\":[]},\"filtered\":true,\"message\":\"未匹配到行业，请尝试使用更短的关键词或上级行业名称。\",\"matched_codes\":[]}"
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 5727,
+      "serverKey": "tyc",
+      "rawName": "get_parameter_dictionary",
+      "openAiToolName": "get_parameter_dictionary",
+      "args": {
+        "dictionary_type": "industry",
+        "keyword": "工业机器人"
+      },
+      "durationMs": 414,
+      "rawResponseBytes": 262,
+      "sentToLlmBytes": 262,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"dictionary_type\":\"industry\",\"source_sha256\":\"006fe258ac8dd59950e37c4ba0cc9b3f57c0ecfdcab82f3a52b1bb7daf9e4ef4\",\"data\":{\"category\":[]},\"filtered\":true,\"message\":\"未匹配到行业，请尝试使用更短的关键词或上级行业名称。\",\"matched_codes\":[]}"
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 6127,
+      "serverKey": "tyc",
+      "rawName": "get_parameter_dictionary",
+      "openAiToolName": "get_parameter_dictionary",
+      "args": {
+        "dictionary_type": "tag",
+        "keyword": "专精特新"
+      },
+      "durationMs": 399,
+      "rawResponseBytes": 204,
+      "sentToLlmBytes": 204,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"dictionary_type\":\"tag\",\"source_sha256\":\"d4b526ad29bd4315955bd934015e2b8679b9ac1370857365f483937d32c8e23e\",\"data\":{\"total\":2,\"items\":[\"专精特新小巨人\",\"专精特新中小企业\"]},\"filtered\":true}"
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 6746,
+      "serverKey": "tyc",
+      "rawName": "search_companies",
+      "openAiToolName": "search_companies",
+      "args": {
+        "query": "北京市金杜律师事务所",
+        "scopes": [
+          "company_name"
+        ]
+      },
+      "durationMs": 619,
+      "rawResponseBytes": 4680,
+      "sentToLlmBytes": 4680,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "> 后续调用建议：基础工商、简介、联系方式、标签、规模、曾用名、地址、园区、Logo 等简单基础信息，直接调用 `get_company_basic_profile`，优先复制候选表中的企业名称传 `company_name`；集团/关联结构轻量识别用 `get_group_info`，集团成员、集团投资方、对外投资、控制链、VIE、关联方追踪用 `get_company_group_profile`；高管、创始人、核心团队等人员问题先用 `get_company_people`，指定人员后直接用 `get_person_profile` 或 `get_person_risk_profile`；股权、司法诉讼、风险、经营公示、知识产权、历史、财务/上市、招投标、舆情等其他专项维度，先调用 `get_company_capabilities`，必须传候选表中的 `company_id`，可选传 `company_name` 核对登记名称；拿到真实 `tool_name` 后，根据用户需求和工具描述充分调用必要工具，优先用 `call_tool` 单步查询，低依赖事实补齐才用 `call_tools_batch`，同一企业续查时，支持企业 ID 的工具优先只传 `company_id`。取得真实 `tool_name` 后直接通过代理执行，不需要到平台再次搜索该内部工具名。按公告标题关"
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 6919,
+      "serverKey": "tyc",
+      "rawName": "search_companies",
+      "openAiToolName": "search_companies",
+      "args": {
+        "query": "腾讯控股有限公司",
+        "scopes": [
+          "company_name"
+        ]
+      },
+      "durationMs": 173,
+      "rawResponseBytes": 3038,
+      "sentToLlmBytes": 3038,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "> 后续调用建议：基础工商、简介、联系方式、标签、规模、曾用名、地址、园区、Logo 等简单基础信息，直接调用 `get_company_basic_profile`，优先复制候选表中的企业名称传 `company_name`；集团/关联结构轻量识别用 `get_group_info`，集团成员、集团投资方、对外投资、控制链、VIE、关联方追踪用 `get_company_group_profile`；高管、创始人、核心团队等人员问题先用 `get_company_people`，指定人员后直接用 `get_person_profile` 或 `get_person_risk_profile`；股权、司法诉讼、风险、经营公示、知识产权、历史、财务/上市、招投标、舆情等其他专项维度，先调用 `get_company_capabilities`，必须传候选表中的 `company_id`，可选传 `company_name` 核对登记名称；拿到真实 `tool_name` 后，根据用户需求和工具描述充分调用必要工具，优先用 `call_tool` 单步查询，低依赖事实补齐才用 `call_tools_batch`，同一企业续查时，支持企业 ID 的工具优先只传 `company_id`。取得真实 `tool_name` 后直接通过代理执行，不需要到平台再次搜索该内部工具名。按公告标题关"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 12039,
+      "serverKey": "tyc",
+      "rawName": "get_parameter_dictionary",
+      "openAiToolName": "get_parameter_dictionary",
+      "args": {
+        "dictionary_type": "industry",
+        "keyword": "机器人"
+      },
+      "durationMs": 217,
+      "rawResponseBytes": 262,
+      "sentToLlmBytes": 262,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"dictionary_type\":\"industry\",\"source_sha256\":\"006fe258ac8dd59950e37c4ba0cc9b3f57c0ecfdcab82f3a52b1bb7daf9e4ef4\",\"data\":{\"category\":[]},\"filtered\":true,\"message\":\"未匹配到行业，请尝试使用更短的关键词或上级行业名称。\",\"matched_codes\":[]}"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 12193,
+      "serverKey": "tyc",
+      "rawName": "get_parameter_dictionary",
+      "openAiToolName": "get_parameter_dictionary",
+      "args": {
+        "dictionary_type": "region",
+        "keyword": "深圳市"
+      },
+      "durationMs": 154,
+      "rawResponseBytes": 1104,
+      "sentToLlmBytes": 1104,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"dictionary_type\":\"region\",\"source_sha256\":\"39f3d5e33a1f7517f2bc95cf1c25b28a8e1f52c9066e7fbf448636ccdc1ab13b\",\"data\":{\"areaCode\":[{\"name\":\"广东省\",\"areaCode\":\"00440000\",\"base\":\"gd\",\"city\":[{\"province\":\"广东省\",\"name\":\"深圳市\",\"areaCode\":\"00440300\",\"base\":\"shenzhen\",\"district\":[{\"province\":\"广东省\",\"city\":\"深圳市\",\"name\":\"罗湖区\",\"areaCode\":\"00440303\"},{\"province\":\"广东省\",\"city\":\"深圳市\",\"name\":\"福田区\",\"areaCode\":\"00440304\"},{\"province\":\"广东省\",\"city\":\"深圳市\",\"name\":\"南山区\",\"areaCode\":\"00440305\"},{\"province\":\"广东省\",\"city\":\"深圳市\",\"name\":\"宝安区\",\"areaCode\":\"00440306\"},{\"province\":\"广东省\",\"city\":\"深圳市\",\"name\":\"龙岗区\",\"areaCode\":\"004403"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 12261,
+      "serverKey": "tyc",
+      "rawName": "get_parameter_dictionary",
+      "openAiToolName": "get_parameter_dictionary",
+      "args": {
+        "dictionary_type": "region",
+        "keyword": "上海市"
+      },
+      "durationMs": 68,
+      "rawResponseBytes": 345,
+      "sentToLlmBytes": 345,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"dictionary_type\":\"region\",\"source_sha256\":\"39f3d5e33a1f7517f2bc95cf1c25b28a8e1f52c9066e7fbf448636ccdc1ab13b\",\"data\":{\"areaCode\":[{\"name\":\"上海市\",\"areaCode\":\"00310000\",\"base\":\"sh\",\"city\":[{\"province\":\"上海市\",\"name\":\"上海市\",\"areaCode\":\"00310100\",\"base\":\"sh\",\"district\":[]}]}]},\"filtered\":true,\"matched_codes\":[\"00310000\",\"00310100\"]}"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 12829,
+      "serverKey": "tyc",
+      "rawName": "get_company_basic_profile",
+      "openAiToolName": "get_company_basic_profile",
+      "args": {
+        "company_id": "3077518144",
+        "company_name": "北京市金杜律师事务所"
+      },
+      "durationMs": 569,
+      "rawResponseBytes": 4295,
+      "sentToLlmBytes": 4295,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 公司基础画像：北京市金杜律师事务所\n\n- company_name: `北京市金杜律师事务所`\n- company_id: `3077518144`\n\n## 基础工商登记\n\n> 字段口径：实缴资本未返回/未公示不代表未实缴或实缴为0；非工商照面必填项，可能见于年报或出资公示。\n> 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。\n\n### 企业基本信息\n\n#### 概览字段\n\n| 字段 | 值 |\n|---|---|\n| 企业名称 | 北京市金杜律师事务所 |\n| 英文名 | King&WoodMallesons |\n| 统一社会信用代码 | 31110000E00017891P |\n| 登记状态 | 正常 |\n| 法定代表人 | 龚牧龙 |\n| 注册资本 | 4653万人民币 |\n| 城市 | 北京市 |\n| 企业类型 | 普通合伙企业 |\n| 区县 | 朝阳区 |\n| 成立日期 | 1993-05-05 |\n| 是否小微企业 | 否 |\n| 组织机构代码 | E0001789-1 |\n| 联系电话 | 010-58785588 |\n| 注册资本币种 | 人民币 |\n| 登记机关 | 北京市朝阳区司法局 |\n| 注册地址 | 北京市朝阳区东三环中路1号1幢环球金融中心办公楼东楼17-18层 |\n| 标签 | 正常;律所;司法案件 |\n| 纳税人识"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 14033,
+      "serverKey": "tyc",
+      "rawName": "get_company_basic_profile",
+      "openAiToolName": "get_company_basic_profile",
+      "args": {
+        "company_id": "3191377411",
+        "company_name": "騰訊控股有限公司"
+      },
+      "durationMs": 1204,
+      "rawResponseBytes": 3392,
+      "sentToLlmBytes": 3392,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 公司基础画像：騰訊控股有限公司\n\n- company_name: `騰訊控股有限公司`\n- company_id: `3191377411`\n\n## 基础工商登记\n\n> 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。\n\n### 企业基本信息\n\n#### 概览字段\n\n| 字段 | 值 |\n|---|---|\n| 企业名称 | 腾讯控股有限公司 |\n| 英文名 | TENCENT HOLDINGS LIMITED |\n| 公司注册编号(CR) | F0013249 |\n| 商业登记号码 | 34528434 |\n| 登记状态 | 仍注册 |\n| 企业类型 | 注册非香港公司 |\n| 邮箱 | [EMAIL_REDACTED] |\n| 邮箱列表 | [EMAIL_REDACTED] |\n| 成立日期 | 2004-03-26 |\n| 是否小微企业 | 否 |\n| 注册地址 | 香港湾仔皇后大道东1号太古广场三座29楼;深圳市南山区海天二路33号腾讯滨海大厦 |\n| 标签 | 仍注册;中国香港;港股(正常上市);中国民营企业500强;司法案件 |\n| 更新时间 | 2026-12-17 04:20:41 |\n\n### 上游标识明细\n\n> 原字段和值按来源路径保留；记录主键、局部图节点或同值 ID 不自动表示同一公司或人员。空值不能作为关联键。\n\n| 来源路径（原"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 18980,
+      "serverKey": "tyc",
+      "rawName": "get_parameter_dictionary",
+      "openAiToolName": "get_parameter_dictionary",
+      "args": {
+        "dictionary_type": "industry",
+        "keyword": "专用设备"
+      },
+      "durationMs": 363,
+      "rawResponseBytes": 1052,
+      "sentToLlmBytes": 1052,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"dictionary_type\":\"industry\",\"source_sha256\":\"006fe258ac8dd59950e37c4ba0cc9b3f57c0ecfdcab82f3a52b1bb7daf9e4ef4\",\"data\":{\"category\":[{\"code\":\"C\",\"primInduName\":\"制造业\",\"secList\":[{\"code\":\"35\",\"secnduName\":\"专用设备制造业\",\"terList\":[{\"code\":\"359\",\"terInduName\":\"环保、邮政、社会公共服务及其他专用设备制造\"},{\"code\":\"354\",\"terInduName\":\"印刷、制药、日化及日用品生产专用设备制造\"},{\"code\":\"351\",\"terInduName\":\"采矿、冶金、建筑专用设备制造\"},{\"code\":\"355\",\"terInduName\":\"纺织、服装和皮革加工专用设备制造\"},{\"code\":\"356\",\"terInduName\":\"电子和电工机械专用设备制造\"},{\"code\":\"352\",\"terInduName\":\"化工、木材、非金属加工专用设备制造\"},{\"code\":\"353\",\"terInduName\":\"食品、饮料、烟草及饲料生产专用设备制造\"}]},{\"code\":\"43\",\"secnduName\":\"金属制"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 19481,
+      "serverKey": "tyc",
+      "rawName": "search_companies_by_tag",
+      "openAiToolName": "search_companies_by_tag",
+      "args": {
+        "page_size": 50,
+        "region": "00440300",
+        "tag": "专精特新小巨人"
+      },
+      "durationMs": 501,
+      "rawResponseBytes": 5179,
+      "sentToLlmBytes": 5179,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 企业基础信息\n\n> 展示条数：总数 161 条；本次原始返回 20 条，展示 20 条；必要时通过 `page` / `page_size` 翻页或扩大返回。\n\n## 概览字段\n\n| 字段 | 值 |\n|---|---|\n| 总数 | 161 |\n| 展示条数 | 20 |\n| 原始条数 | 20 |\n| pageNum | 1 |\n| pageSize | 50 |\n\n## 明细（20 条）\n\n| # | 名称 | 统一社会信用代码 | 登记状态 | 法定代表人 | 注册资本 | 成立日期 | 企业类型 | ID |\n|---|---|---|---|---|---|---|---|---|\n| 1 | 深圳市尚为照明有限公司 | 914403006837709519 | 存续 | 胡兴 | 20000万人民币 | 2008-12-22 | 公司 | 1394927499 |\n| 2 | 深圳市道通科技股份有限公司 | 91440300767550462C | 存续 | 李红京 | 67018.3758万人民币 | 2004-09-28 | 公司 | 1201135920 |\n| 3 | 深圳市深科达智能装备股份有限公司 | 91440300763466749Q | 存续 | 黄奕宏 | 9445.6295万人民币 | 2004-06-14 | 公司 | 1553538339"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 19729,
+      "serverKey": "tyc",
+      "rawName": "search_companies_by_tag",
+      "openAiToolName": "search_companies_by_tag",
+      "args": {
+        "page_size": 50,
+        "region": "00310100",
+        "tag": "专精特新小巨人"
+      },
+      "durationMs": 248,
+      "rawResponseBytes": 5140,
+      "sentToLlmBytes": 5140,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 企业基础信息\n\n> 展示条数：总数 153 条；本次原始返回 20 条，展示 20 条；必要时通过 `page` / `page_size` 翻页或扩大返回。\n\n## 概览字段\n\n| 字段 | 值 |\n|---|---|\n| 总数 | 153 |\n| 展示条数 | 20 |\n| 原始条数 | 20 |\n| pageNum | 1 |\n| pageSize | 50 |\n\n## 明细（20 条）\n\n| # | 名称 | 统一社会信用代码 | 登记状态 | 法定代表人 | 注册资本 | 成立日期 | 企业类型 | ID |\n|---|---|---|---|---|---|---|---|---|\n| 1 | 上海康恒环境股份有限公司 | 91310000682254509X | 存续 | 龙吉生 | 107209.6万人民币 | 2008-12-04 | 公司 | 1126195295 |\n| 2 | 上海熊猫机械（集团）有限公司 | 913100001321644452 | 存续 | 池学聪 | 20000万人民币 | 2000-08-25 | 公司 | 341185767 |\n| 3 | 上海之江生物科技股份有限公司 | 913100007743014560 | 存续 | 邵俊斌 | 18984.3712万人民币 | 2005-04-18 | 公司 | 75433541 |\n"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 28093,
+      "serverKey": "tyc",
+      "rawName": "get_company_capabilities",
+      "openAiToolName": "get_company_capabilities",
+      "args": {
+        "company_id": "2948235171",
+        "company_name": "深圳中科飞测科技股份有限公司"
+      },
+      "durationMs": 615,
+      "rawResponseBytes": 53472,
+      "sentToLlmBytes": 53472,
+      "truncated": false,
+      "contextBloatWarning": true,
+      "isError": false,
+      "responsePreview": "# 公司工具可用情况：深圳中科飞测科技股份有限公司\n\n## 元信息\n\n| 字段 | 值 |\n| --- | --- |\n| company_name | 深圳中科飞测科技股份有限公司 |\n| company_id | `2948235171` |\n| generated_at | 2026-12-17 16:03:08 |\n| 权益阶段 | 正式期 |\n| 当前数据权益 | VIP |\n| 计数为正的工具数 | 58 |\n| 当前未查询到记录的维度数 | 54 |\n| 按需可调用工具数 | 18 |\n\n- 调用：探索式追踪优先用 `call_tool` 单步调用；同一公司下互相独立的低依赖事实补齐才用 `call_tools_batch`，每批最多 3 个。\n- 工具名规则：`tool_name` 只能逐字复制下方 `tool_name` 列中的真实工具名；不要把中文维度翻译成英文工具名，不要使用其他系统的工具名，不要凭经验猜测同义工具名。\n- 执行衔接：取得真实 `tool_name` 后，按本表参数直接通过 `call_tool` 执行，不需要到平台再次搜索该内部工具名。\n- 主体参数规则：同一企业续查时，支持企业 ID 的工具优先只传顶层 `company_id`，翻页时沿用。要求名称的工具请使用已核验名称；其他特殊参数按表格填写。\n- 投资机构类工具（get_invest_"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 28423,
+      "serverKey": "tyc",
+      "rawName": "get_company_capabilities",
+      "openAiToolName": "get_company_capabilities",
+      "args": {
+        "company_id": "3018064042",
+        "company_name": "深圳市海柔创新科技有限公司"
+      },
+      "durationMs": 330,
+      "rawResponseBytes": 52660,
+      "sentToLlmBytes": 52660,
+      "truncated": false,
+      "contextBloatWarning": true,
+      "isError": false,
+      "responsePreview": "# 公司工具可用情况：深圳市海柔创新科技有限公司\n\n## 元信息\n\n| 字段 | 值 |\n| --- | --- |\n| company_name | 深圳市海柔创新科技有限公司 |\n| company_id | `3018064042` |\n| generated_at | 2026-12-17 16:03:08 |\n| 权益阶段 | 正式期 |\n| 当前数据权益 | VIP |\n| 计数为正的工具数 | 53 |\n| 当前未查询到记录的维度数 | 59 |\n| 按需可调用工具数 | 18 |\n\n- 调用：探索式追踪优先用 `call_tool` 单步调用；同一公司下互相独立的低依赖事实补齐才用 `call_tools_batch`，每批最多 3 个。\n- 工具名规则：`tool_name` 只能逐字复制下方 `tool_name` 列中的真实工具名；不要把中文维度翻译成英文工具名，不要使用其他系统的工具名，不要凭经验猜测同义工具名。\n- 执行衔接：取得真实 `tool_name` 后，按本表参数直接通过 `call_tool` 执行，不需要到平台再次搜索该内部工具名。\n- 主体参数规则：同一企业续查时，支持企业 ID 的工具优先只传顶层 `company_id`，翻页时沿用。要求名称的工具请使用已核验名称；其他特殊参数按表格填写。\n- 投资机构类工具（get_invest_ag"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 28980,
+      "serverKey": "tyc",
+      "rawName": "get_company_capabilities",
+      "openAiToolName": "get_company_capabilities",
+      "args": {
+        "company_id": "225467747",
+        "company_name": "上海至纯洁净系统科技股份有限公司"
+      },
+      "durationMs": 558,
+      "rawResponseBytes": 57181,
+      "sentToLlmBytes": 57181,
+      "truncated": false,
+      "contextBloatWarning": true,
+      "isError": false,
+      "responsePreview": "# 公司工具可用情况：上海至纯洁净系统科技股份有限公司\n\n## 元信息\n\n| 字段 | 值 |\n| --- | --- |\n| company_name | 上海至纯洁净系统科技股份有限公司 |\n| company_id | `225467747` |\n| generated_at | 2026-12-17 16:03:09 |\n| 权益阶段 | 正式期 |\n| 当前数据权益 | VIP |\n| 计数为正的工具数 | 83 |\n| 当前未查询到记录的维度数 | 29 |\n| 按需可调用工具数 | 18 |\n\n- 调用：探索式追踪优先用 `call_tool` 单步调用；同一公司下互相独立的低依赖事实补齐才用 `call_tools_batch`，每批最多 3 个。\n- 工具名规则：`tool_name` 只能逐字复制下方 `tool_name` 列中的真实工具名；不要把中文维度翻译成英文工具名，不要使用其他系统的工具名，不要凭经验猜测同义工具名。\n- 执行衔接：取得真实 `tool_name` 后，按本表参数直接通过 `call_tool` 执行，不需要到平台再次搜索该内部工具名。\n- 主体参数规则：同一企业续查时，支持企业 ID 的工具优先只传顶层 `company_id`，翻页时沿用。要求名称的工具请使用已核验名称；其他特殊参数按表格填写。\n- 投资机构类工具（get_inve"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 38946,
+      "serverKey": "tyc",
+      "rawName": "call_tools_batch",
+      "openAiToolName": "call_tools_batch",
+      "args": {
+        "calls": [
+          {
+            "tool_name": "get_dishonest_info",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          },
+          {
+            "tool_name": "get_high_consumption_restriction",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          },
+          {
+            "tool_name": "get_business_exception",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          }
+        ],
+        "company_id": "2948235171",
+        "company_name": "深圳中科飞测科技股份有限公司"
+      },
+      "durationMs": 651,
+      "rawResponseBytes": 1028,
+      "sentToLlmBytes": 1028,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 失信信息：深圳中科飞测科技股份有限公司\n\n- tool: `get_dishonest_info`\n\n> 摘要：当前未发现【失信信息】记录，仅表示本次未返回记录，不代表实际不存在或无风险。\n> 空结果：未发现该维度记录\n> 空结果状态：当前数据源未查到记录（`no_record_in_source`）\n\n# 限制高消费：深圳中科飞测科技股份有限公司\n\n- tool: `get_high_consumption_restriction`\n\n> 摘要：当前未发现【限制高消费】记录，仅表示本次未返回记录，不代表实际不存在或无风险。\n> 空结果：未发现该维度记录\n> 空结果状态：当前数据源未查到记录（`no_record_in_source`）\n\n# 经营异常：深圳中科飞测科技股份有限公司\n\n- tool: `get_business_exception`\n\n> 摘要：当前未发现【经营异常】记录，仅表示本次未返回记录，不代表实际不存在或无风险。\n> 空结果：未发现该维度记录\n> 空结果状态：当前数据源未查到记录（`no_record_in_source`）\n"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 39249,
+      "serverKey": "tyc",
+      "rawName": "call_tools_batch",
+      "openAiToolName": "call_tools_batch",
+      "args": {
+        "calls": [
+          {
+            "tool_name": "get_dishonest_info",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          },
+          {
+            "tool_name": "get_high_consumption_restriction",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          },
+          {
+            "tool_name": "get_business_exception",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          }
+        ],
+        "company_id": "3018064042",
+        "company_name": "深圳市海柔创新科技有限公司"
+      },
+      "durationMs": 303,
+      "rawResponseBytes": 1019,
+      "sentToLlmBytes": 1019,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 失信信息：深圳市海柔创新科技有限公司\n\n- tool: `get_dishonest_info`\n\n> 摘要：当前未发现【失信信息】记录，仅表示本次未返回记录，不代表实际不存在或无风险。\n> 空结果：未发现该维度记录\n> 空结果状态：当前数据源未查到记录（`no_record_in_source`）\n\n# 限制高消费：深圳市海柔创新科技有限公司\n\n- tool: `get_high_consumption_restriction`\n\n> 摘要：当前未发现【限制高消费】记录，仅表示本次未返回记录，不代表实际不存在或无风险。\n> 空结果：未发现该维度记录\n> 空结果状态：当前数据源未查到记录（`no_record_in_source`）\n\n# 经营异常：深圳市海柔创新科技有限公司\n\n- tool: `get_business_exception`\n\n> 摘要：当前未发现【经营异常】记录，仅表示本次未返回记录，不代表实际不存在或无风险。\n> 空结果：未发现该维度记录\n> 空结果状态：当前数据源未查到记录（`no_record_in_source`）\n"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 39535,
+      "serverKey": "tyc",
+      "rawName": "call_tools_batch",
+      "openAiToolName": "call_tools_batch",
+      "args": {
+        "calls": [
+          {
+            "tool_name": "get_dishonest_info",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          },
+          {
+            "tool_name": "get_high_consumption_restriction",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          },
+          {
+            "tool_name": "get_business_exception",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          }
+        ],
+        "company_id": "225467747",
+        "company_name": "上海至纯洁净系统科技股份有限公司"
+      },
+      "durationMs": 285,
+      "rawResponseBytes": 1046,
+      "sentToLlmBytes": 1046,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 失信信息：上海至纯洁净系统科技股份有限公司\n\n- tool: `get_dishonest_info`\n\n> 摘要：当前未发现【失信信息】记录，仅表示本次未返回记录，不代表实际不存在或无风险。\n> 空结果：未发现该维度记录\n> 空结果状态：当前数据源未查到记录（`no_record_in_source`）\n\n# 限制高消费：上海至纯洁净系统科技股份有限公司\n\n- tool: `get_high_consumption_restriction`\n\n> 摘要：当前未发现【限制高消费】记录，仅表示本次未返回记录，不代表实际不存在或无风险。\n> 空结果：未发现该维度记录\n> 空结果状态：当前数据源未查到记录（`no_record_in_source`）\n\n# 经营异常：上海至纯洁净系统科技股份有限公司\n\n- tool: `get_business_exception`\n\n> 摘要：当前未发现【经营异常】记录，仅表示本次未返回记录，不代表实际不存在或无风险。\n> 空结果：未发现该维度记录\n> 空结果状态：当前数据源未查到记录（`no_record_in_source`）\n"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 39821,
+      "serverKey": "tyc",
+      "rawName": "get_company_basic_profile",
+      "openAiToolName": "get_company_basic_profile",
+      "args": {
+        "company_id": "2948235171",
+        "company_name": "深圳中科飞测科技股份有限公司"
+      },
+      "durationMs": 286,
+      "rawResponseBytes": 6653,
+      "sentToLlmBytes": 6653,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 公司基础画像：深圳中科飞测科技股份有限公司\n\n- company_name: `深圳中科飞测科技股份有限公司`\n- company_id: `2948235171`\n\n## 基础工商登记\n\n> 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。\n\n### 企业基本信息\n\n#### 概览字段\n\n| 字段 | 值 |\n|---|---|\n| 企业名称 | 深圳中科飞测科技股份有限公司 |\n| 英文名 | Shenzhen Nanolighting Technology Co., Ltd. |\n| 统一社会信用代码 | 91440300326333171E |\n| 工商注册号 | 440301111982592 |\n| 登记状态 | 存续 |\n| 法定代表人 | 陈鲁 |\n| 注册资本 | 35016.3237万人民币 |\n| 实缴资本 | 35205.1671万人民币 |\n| 实缴资本币种 | 人民币 |\n| 核准日期 | 2026-03-26 |\n| 经营范围 | 一般经营项目：研发、设计、销售、上门安装、调试、测试、光电自动化设备、机电自动化设备、光电仪器、光电设备、电子产品、机械产品、计算机及软件、工业自动控制系统、图像及数据处理系统，并提供上述商品的售后维护；并提供相关技术咨询、技术维护、技术转让：从事货物及技术的进出口业务；自有物业租赁。（法律"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 40139,
+      "serverKey": "tyc",
+      "rawName": "get_company_basic_profile",
+      "openAiToolName": "get_company_basic_profile",
+      "args": {
+        "company_id": "3018064042",
+        "company_name": "深圳市海柔创新科技有限公司"
+      },
+      "durationMs": 318,
+      "rawResponseBytes": 6014,
+      "sentToLlmBytes": 6014,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 公司基础画像：深圳市海柔创新科技有限公司\n\n- company_name: `深圳市海柔创新科技有限公司`\n- company_id: `3018064042`\n\n## 基础工商登记\n\n> 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。\n\n### 企业基本信息\n\n#### 概览字段\n\n| 字段 | 值 |\n|---|---|\n| 企业名称 | 深圳市海柔创新科技有限公司 |\n| 英文名 | Shenzhen Hairou Innovation Technology Co., Ltd. |\n| 统一社会信用代码 | 91440300MA5DR1JD5X |\n| 工商注册号 | 440306118383709 |\n| 登记状态 | 存续 |\n| 法定代表人 | 房冰 |\n| 注册资本 | 100000万人民币 |\n| 实缴资本 | 100000万人民币 |\n| 实缴资本币种 | 人民币 |\n| 核准日期 | 2026-08-31 |\n| 经营范围 | 一般经营项目：智能自动化设备及产品、机器人、电子产品的研发、销售及技术配套服务；机器人系统租赁服务；国内贸易，货物进出口；工业机器人安装、维修；仓储设备租赁服务；机械设备租赁。（除依法须经批准的项目外，凭营业执照依法自主开展经营活动）许可经营项目：智能自动化设备及产品、机器人、电子产品的的组装和生产加工"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 40623,
+      "serverKey": "tyc",
+      "rawName": "get_company_basic_profile",
+      "openAiToolName": "get_company_basic_profile",
+      "args": {
+        "company_id": "225467747",
+        "company_name": "上海至纯洁净系统科技股份有限公司"
+      },
+      "durationMs": 484,
+      "rawResponseBytes": 6759,
+      "sentToLlmBytes": 6759,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 公司基础画像：上海至纯洁净系统科技股份有限公司\n\n- company_name: `上海至纯洁净系统科技股份有限公司`\n- company_id: `225467747`\n\n## 基础工商登记\n\n> 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。\n\n### 企业基本信息\n\n#### 概览字段\n\n| 字段 | 值 |\n|---|---|\n| 企业名称 | 上海至纯洁净系统科技股份有限公司 |\n| 英文名 | PNC Process Systems Co.,Ltd |\n| 统一社会信用代码 | 9131000070304179XY |\n| 工商注册号 | 310112000278119 |\n| 登记状态 | 存续 |\n| 法定代表人 | 蒋渊 |\n| 注册资本 | 38296.425万人民币 |\n| 实缴资本 | 38296.425万人民币 |\n| 实缴资本币种 | 人民币 |\n| 核准日期 | 2026-04-21 |\n| 经营范围 | 从事电子、光纤、生物工程及环保科技专业领域内的技术开发、技术转让、技术咨询、技术服务，水处理系统及洁净室厂房的设计、安装，技术咨询服务，机电产品、通信设备及相关产品、仪器仪表、计算机及配件、建筑材料、不锈钢制品的销售，机电设备安装（除专控），机械设备的生产（限紫海路170号2幢）、设计及加工，从事货物及技术的进出口"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 49099,
+      "serverKey": "tyc",
+      "rawName": "call_tools_batch",
+      "openAiToolName": "call_tools_batch",
+      "args": {
+        "calls": [
+          {
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            },
+            "tool_name": "get_honor_info"
+          },
+          {
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            },
+            "tool_name": "get_products_info"
+          }
+        ],
+        "company_id": "2948235171",
+        "company_name": "深圳中科飞测科技股份有限公司"
+      },
+      "durationMs": 727,
+      "rawResponseBytes": 3820,
+      "sentToLlmBytes": 3820,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 荣誉信息：深圳中科飞测科技股份有限公司\n\n- tool: `get_honor_info`\n\n> 查询范围：current\n> 字段口径：荣誉状态按上游原值保留；current 对应有效荣誉，historical 对应历史荣誉，不按本地日期推算状态。\n> 字段口径：publishYear（认证年份）为公告发布或备案年份，不等同于高新技术企业认定批次年度；跨年备案的高新技术企业（如证书编号 GR2025... 于 2026 年初备案）须以证书编号中的年份及公告标题中的认定年度为准。\n> 字段口径：空有效期表示上游未提供，不表示永久有效；来源原有的空值保留，缺失字段不补造。\n> 字段口径：total 是本次 recordScope 查询范围内的荣誉总数；不等于上榜榜单数量。\n> 摘要：该查询实体共有3条有效荣誉。\n\n> 分页：第1页；请求每页20条；实际每页20条；本工具每页上限20条；本次返回3条；共3条。已到末页。\n\n### 荣誉信息（3 条）\n\n| # | 发布日期 | 荣誉编号 | 荣誉类型 | 荣誉级别 | 荣誉名称 | 荣誉状态 | 认证单位 | 认证年份 | 来源链接 | 来源名称 | 有效期起 | 有效期止 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| 1 | 2024-03-14 | - | 制"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 49368,
+      "serverKey": "tyc",
+      "rawName": "call_tools_batch",
+      "openAiToolName": "call_tools_batch",
+      "args": {
+        "calls": [
+          {
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            },
+            "tool_name": "get_honor_info"
+          },
+          {
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            },
+            "tool_name": "get_products_info"
+          }
+        ],
+        "company_id": "3018064042",
+        "company_name": "深圳市海柔创新科技有限公司"
+      },
+      "durationMs": 269,
+      "rawResponseBytes": 7994,
+      "sentToLlmBytes": 7994,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 荣誉信息：深圳市海柔创新科技有限公司\n\n- tool: `get_honor_info`\n\n> 查询范围：current\n> 字段口径：荣誉状态按上游原值保留；current 对应有效荣誉，historical 对应历史荣誉，不按本地日期推算状态。\n> 字段口径：publishYear（认证年份）为公告发布或备案年份，不等同于高新技术企业认定批次年度；跨年备案的高新技术企业（如证书编号 GR2025... 于 2026 年初备案）须以证书编号中的年份及公告标题中的认定年度为准。\n> 字段口径：空有效期表示上游未提供，不表示永久有效；来源原有的空值保留，缺失字段不补造。\n> 字段口径：total 是本次 recordScope 查询范围内的荣誉总数；不等于上榜榜单数量。\n> 摘要：该查询实体共有12条有效荣誉。\n\n> 分页：第1页；请求每页20条；实际每页20条；本工具每页上限20条；本次返回12条；共12条。已到末页。\n\n### 荣誉信息（12 条）\n\n| # | 发布日期 | 荣誉编号 | 荣誉类型 | 荣誉级别 | 荣誉名称 | 荣誉状态 | 认证单位 | 认证年份 | 来源链接 | 来源名称 | 有效期起 | 有效期止 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| 1 | 2023-07-19 | - "
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 49999,
+      "serverKey": "tyc",
+      "rawName": "call_tools_batch",
+      "openAiToolName": "call_tools_batch",
+      "args": {
+        "calls": [
+          {
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            },
+            "tool_name": "get_honor_info"
+          },
+          {
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            },
+            "tool_name": "get_products_info"
+          }
+        ],
+        "company_id": "225467747",
+        "company_name": "上海至纯洁净系统科技股份有限公司"
+      },
+      "durationMs": 630,
+      "rawResponseBytes": 6293,
+      "sentToLlmBytes": 6293,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 荣誉信息：上海至纯洁净系统科技股份有限公司\n\n- tool: `get_honor_info`\n\n> 查询范围：current\n> 字段口径：荣誉状态按上游原值保留；current 对应有效荣誉，historical 对应历史荣誉，不按本地日期推算状态。\n> 字段口径：publishYear（认证年份）为公告发布或备案年份，不等同于高新技术企业认定批次年度；跨年备案的高新技术企业（如证书编号 GR2025... 于 2026 年初备案）须以证书编号中的年份及公告标题中的认定年度为准。\n> 字段口径：空有效期表示上游未提供，不表示永久有效；来源原有的空值保留，缺失字段不补造。\n> 字段口径：total 是本次 recordScope 查询范围内的荣誉总数；不等于上榜榜单数量。\n> 摘要：该查询实体共有8条有效荣誉。\n\n> 分页：第1页；请求每页20条；实际每页20条；本工具每页上限20条；本次返回8条；共8条。已到末页。\n\n### 荣誉信息（8 条）\n\n| # | 发布日期 | 荣誉编号 | 荣誉类型 | 荣誉级别 | 荣誉名称 | 荣誉状态 | 认证单位 | 认证年份 | 来源链接 | 来源名称 | 有效期起 | 有效期止 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| 1 | 2025-05-26 | - |"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 50256,
+      "serverKey": "tyc",
+      "rawName": "search_listed_companies",
+      "openAiToolName": "search_listed_companies",
+      "args": {
+        "query": "騰訊控股有限公司"
+      },
+      "durationMs": 257,
+      "rawResponseBytes": 652,
+      "sentToLlmBytes": 652,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 企业上市信息\n\n\n## 明细（1 条）\n\n| # | 企业名称 | 证券简称 | 证券代码 | 企业ID | 上市时间 | 上市状态 | 交易市场 | 股票类型 |\n|---|---|---|---|---|---|---|---|---|\n| 1 | 腾讯控股有限公司 | 腾讯控股 | HK.00700 | 3191377411 | 2004-06-16 | 正常上市 | 香港交易所主板 | 港股 |\n\n## 上游标识明细\n\n> 原字段和值按来源路径保留；记录主键、局部图节点或同值 ID 不自动表示同一公司或人员。空值不能作为关联键。\n\n| 来源路径（原键） | 所属记录 | 原值（JSON） |\n|---|---|---|\n| items[0].cgid | 腾讯控股有限公司 | 3191377411 |\n"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 57826,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20,
+          "recordScope": "all"
+        },
+        "company_id": "2948235171",
+        "tool_name": "get_honor_info"
+      },
+      "durationMs": 368,
+      "rawResponseBytes": 5143,
+      "sentToLlmBytes": 5143,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 荣誉信息：2948235171\n\n- tool: `get_honor_info`\n\n> 查询范围：all\n> 字段口径：荣誉状态按上游原值保留；current 对应有效荣誉，historical 对应历史荣誉，不按本地日期推算状态。\n> 字段口径：publishYear（认证年份）为公告发布或备案年份，不等同于高新技术企业认定批次年度；跨年备案的高新技术企业（如证书编号 GR2025... 于 2026 年初备案）须以证书编号中的年份及公告标题中的认定年度为准。\n> 字段口径：空有效期表示上游未提供，不表示永久有效；来源原有的空值保留，缺失字段不补造。\n> 字段口径：total 是本次 recordScope 查询范围内的荣誉总数；不等于上榜榜单数量。\n> 摘要：该查询实体共有8条全部荣誉。\n\n> 分页：第1页；请求每页20条；实际每页20条；本工具每页上限20条；本次返回8条；共8条。已到末页。\n\n### 荣誉信息（8 条）\n\n| # | 发布日期 | 荣誉编号 | 荣誉类型 | 荣誉级别 | 荣誉名称 | 荣誉状态 | 认证单位 | 认证年份 | 来源链接 | 来源名称 | 有效期起 | 有效期止 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| 1 | 2023-10-27 | - | 科技型企业 | 市"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 58225,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20,
+          "recordScope": "all"
+        },
+        "company_id": "3018064042",
+        "tool_name": "get_honor_info"
+      },
+      "durationMs": 399,
+      "rawResponseBytes": 8472,
+      "sentToLlmBytes": 8472,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 荣誉信息：3018064042\n\n- tool: `get_honor_info`\n\n> 查询范围：all\n> 字段口径：荣誉状态按上游原值保留；current 对应有效荣誉，historical 对应历史荣誉，不按本地日期推算状态。\n> 字段口径：publishYear（认证年份）为公告发布或备案年份，不等同于高新技术企业认定批次年度；跨年备案的高新技术企业（如证书编号 GR2025... 于 2026 年初备案）须以证书编号中的年份及公告标题中的认定年度为准。\n> 字段口径：空有效期表示上游未提供，不表示永久有效；来源原有的空值保留，缺失字段不补造。\n> 字段口径：total 是本次 recordScope 查询范围内的荣誉总数；不等于上榜榜单数量。\n> 摘要：该查询实体共有15条全部荣誉。\n\n> 分页：第1页；请求每页20条；实际每页20条；本工具每页上限20条；本次返回15条；共15条。已到末页。\n\n### 荣誉信息（15 条）\n\n| # | 发布日期 | 荣誉编号 | 荣誉类型 | 荣誉级别 | 荣誉名称 | 荣誉状态 | 认证单位 | 认证年份 | 来源链接 | 来源名称 | 有效期起 | 有效期止 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| 1 | 2023-07-19 | - | 荣获奖项 "
+    }
+  ],
+  "events": [
+    {
+      "tMs": 0,
+      "type": "turn_start",
+      "turn": 1,
+      "promptPreview": "请完成以下两项对公业务核查任务：\n【任务一 · 对公白名单寻源】请从真实数据中筛选 3 家同时满足以下条件的企业并附统一社会信用代码与核验依据：① 注册地位于深"
+    },
+    {
+      "tMs": 4517,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 1,
+      "durationMs": 4517,
+      "promptTokens": 11495,
+      "cachedTokens": 0,
+      "completionTokens": 690,
+      "requestedToolCount": 5,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 4517,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "get_parameter_dictionary"
+    },
+    {
+      "tMs": 5313,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "tyc",
+      "tool": "get_parameter_dictionary",
+      "durationMs": 797,
+      "kb": 0.26,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 5313,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "get_parameter_dictionary"
+    },
+    {
+      "tMs": 5727,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "tyc",
+      "tool": "get_parameter_dictionary",
+      "durationMs": 414,
+      "kb": 0.26,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 5727,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "get_parameter_dictionary"
+    },
+    {
+      "tMs": 6127,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "tyc",
+      "tool": "get_parameter_dictionary",
+      "durationMs": 399,
+      "kb": 0.2,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 6127,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "search_companies"
+    },
+    {
+      "tMs": 6746,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "tyc",
+      "tool": "search_companies",
+      "durationMs": 619,
+      "kb": 4.57,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 6746,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "search_companies"
+    },
+    {
+      "tMs": 6919,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "tyc",
+      "tool": "search_companies",
+      "durationMs": 173,
+      "kb": 2.97,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 11822,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 2,
+      "durationMs": 4903,
+      "promptTokens": 14668,
+      "cachedTokens": 11264,
+      "completionTokens": 500,
+      "requestedToolCount": 5,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 11822,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "get_parameter_dictionary"
+    },
+    {
+      "tMs": 12039,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "tyc",
+      "tool": "get_parameter_dictionary",
+      "durationMs": 217,
+      "kb": 0.26,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 12039,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "get_parameter_dictionary"
+    },
+    {
+      "tMs": 12193,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "tyc",
+      "tool": "get_parameter_dictionary",
+      "durationMs": 154,
+      "kb": 1.08,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 12193,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "get_parameter_dictionary"
+    },
+    {
+      "tMs": 12261,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "tyc",
+      "tool": "get_parameter_dictionary",
+      "durationMs": 68,
+      "kb": 0.34,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 12261,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "get_company_basic_profile"
+    },
+    {
+      "tMs": 12829,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "tyc",
+      "tool": "get_company_basic_profile",
+      "durationMs": 569,
+      "kb": 4.19,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 12829,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "get_company_basic_profile"
+    },
+    {
+      "tMs": 14033,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "tyc",
+      "tool": "get_company_basic_profile",
+      "durationMs": 1204,
+      "kb": 3.31,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 18617,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 3,
+      "durationMs": 4584,
+      "promptTokens": 17842,
+      "cachedTokens": 14592,
+      "completionTokens": 425,
+      "requestedToolCount": 3,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 18617,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "get_parameter_dictionary"
+    },
+    {
+      "tMs": 18980,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "tyc",
+      "tool": "get_parameter_dictionary",
+      "durationMs": 363,
+      "kb": 1.03,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 18980,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "search_companies_by_tag"
+    },
+    {
+      "tMs": 19481,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "tyc",
+      "tool": "search_companies_by_tag",
+      "durationMs": 501,
+      "kb": 5.06,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 19481,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "search_companies_by_tag"
+    },
+    {
+      "tMs": 19729,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "tyc",
+      "tool": "search_companies_by_tag",
+      "durationMs": 248,
+      "kb": 5.02,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 27478,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 4,
+      "durationMs": 7749,
+      "promptTokens": 22006,
+      "cachedTokens": 17664,
+      "completionTokens": 1078,
+      "requestedToolCount": 3,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 27478,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "get_company_capabilities"
+    },
+    {
+      "tMs": 28093,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "tyc",
+      "tool": "get_company_capabilities",
+      "durationMs": 615,
+      "kb": 52.22,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": true
+    },
+    {
+      "tMs": 28093,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "get_company_capabilities"
+    },
+    {
+      "tMs": 28423,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "tyc",
+      "tool": "get_company_capabilities",
+      "durationMs": 330,
+      "kb": 51.43,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": true
+    },
+    {
+      "tMs": 28423,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "get_company_capabilities"
+    },
+    {
+      "tMs": 28980,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "tyc",
+      "tool": "get_company_capabilities",
+      "durationMs": 558,
+      "kb": 55.84,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": true
+    },
+    {
+      "tMs": 38294,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 5,
+      "durationMs": 9314,
+      "promptTokens": 65119,
+      "cachedTokens": 21760,
+      "completionTokens": 1630,
+      "requestedToolCount": 6,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 38294,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "call_tools_batch"
+    },
+    {
+      "tMs": 38946,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "tyc",
+      "tool": "call_tools_batch",
+      "durationMs": 651,
+      "kb": 1,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 38946,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "call_tools_batch"
+    },
+    {
+      "tMs": 39249,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "tyc",
+      "tool": "call_tools_batch",
+      "durationMs": 303,
+      "kb": 1,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 39249,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "call_tools_batch"
+    },
+    {
+      "tMs": 39535,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "tyc",
+      "tool": "call_tools_batch",
+      "durationMs": 285,
+      "kb": 1.02,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 39535,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "get_company_basic_profile"
+    },
+    {
+      "tMs": 39821,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "tyc",
+      "tool": "get_company_basic_profile",
+      "durationMs": 286,
+      "kb": 6.5,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 39821,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "get_company_basic_profile"
+    },
+    {
+      "tMs": 40139,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "tyc",
+      "tool": "get_company_basic_profile",
+      "durationMs": 318,
+      "kb": 5.87,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 40139,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "get_company_basic_profile"
+    },
+    {
+      "tMs": 40623,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "tyc",
+      "tool": "get_company_basic_profile",
+      "durationMs": 484,
+      "kb": 6.6,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 48372,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 6,
+      "durationMs": 7749,
+      "promptTokens": 72792,
+      "cachedTokens": 65024,
+      "completionTokens": 989,
+      "requestedToolCount": 4,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 48372,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 6,
+      "tool": "call_tools_batch"
+    },
+    {
+      "tMs": 49099,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "tyc",
+      "tool": "call_tools_batch",
+      "durationMs": 727,
+      "kb": 3.73,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 49099,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 6,
+      "tool": "call_tools_batch"
+    },
+    {
+      "tMs": 49368,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "tyc",
+      "tool": "call_tools_batch",
+      "durationMs": 269,
+      "kb": 7.81,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 49369,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 6,
+      "tool": "call_tools_batch"
+    },
+    {
+      "tMs": 49999,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "tyc",
+      "tool": "call_tools_batch",
+      "durationMs": 630,
+      "kb": 6.15,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 49999,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 6,
+      "tool": "search_listed_companies"
+    },
+    {
+      "tMs": 50256,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "tyc",
+      "tool": "search_listed_companies",
+      "durationMs": 257,
+      "kb": 0.64,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 57458,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 7,
+      "durationMs": 7202,
+      "promptTokens": 79291,
+      "cachedTokens": 72704,
+      "completionTokens": 838,
+      "requestedToolCount": 2,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 57458,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "call_tool"
+    },
+    {
+      "tMs": 57826,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 368,
+      "kb": 5.02,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 57826,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "call_tool"
+    },
+    {
+      "tMs": 58225,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 399,
+      "kb": 8.27,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 82041,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 8,
+      "durationMs": 23816,
+      "promptTokens": 84222,
+      "cachedTokens": 79104,
+      "completionTokens": 4869,
+      "requestedToolCount": 0,
+      "finishReason": "stop",
+      "isContinuation": false
+    },
+    {
+      "tMs": 82041,
+      "type": "turn_end",
+      "turn": 1,
+      "answerLength": 3942
+    }
+  ]
+}

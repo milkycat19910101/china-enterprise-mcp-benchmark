@@ -1,0 +1,803 @@
+{
+  "meta": {
+    "startedAt": "2026-12-08T13:32:28.384Z",
+    "framework": "bare-react",
+    "accessMode": "direct-sdk",
+    "modelId": "magpie-deepseek",
+    "modelName": "group/dsh-deepseek-flash",
+    "contestantId": "raw_search",
+    "contestantName": "0号 裸奔大模型(博查MCP)",
+    "contestantRole": "野生神棍",
+    "accountTier": "博查官方MCP通用联网对照组 (现有1000次试用包)",
+    "taskId": "G2",
+    "taskTitle": "第2关：AML 反洗钱 25% 受益所有人多层穿透",
+    "stageType": "drill",
+    "financialDomain": "合规反洗钱 (CDD/EDD 受益所有人)",
+    "runIndex": 1
+  },
+  "status": "completed",
+  "fatalError": null,
+  "loopLimitHit": false,
+  "metrics": {
+    "totalDurationMs": 240129,
+    "llmCallsCount": 9,
+    "toolCallsCount": 16,
+    "billableToolCalls": 12,
+    "failedToolCalls": 4,
+    "duplicateToolCalls": 0,
+    "schemaToolsCount": 1,
+    "schemaEstimatedTokens": 134,
+    "maxSingleResponseKb": 23.76,
+    "totalResponseKb": 198.73,
+    "truncatedToolCount": 0,
+    "contextBloatCount": 0,
+    "usage": {
+      "promptTokens": 265621,
+      "cachedTokens": 205952,
+      "completionTokens": 10122,
+      "totalTokens": 275743
+    },
+    "cacheHitRatePct": 77.5,
+    "llmCost": {
+      "inputCostCny": 0.1193,
+      "cachedCostCny": 0.103,
+      "outputCostCny": 0.081,
+      "totalLlmCostCny": 0.3033
+    },
+    "apiCost": {
+      "billableCalls": 12,
+      "failedCalls": 4,
+      "estimatedApiCostCny": 0.0432,
+      "capTriggered": false,
+      "billingNote": "博查Web Search体验包1000次¥3.6=¥0.0036/次；现有免费包余972/1000次，G1实耗28次"
+    },
+    "estimatedTotalCostCny": 0.3465
+  },
+  "turnOutputs": [
+    {
+      "turn": 1,
+      "prompt": "你现在是银行反洗钱合规岗，需按《受益所有人信息管理办法》「25% 受益所有人（UBO）」标准，对以下 3 家主体（含一家全资子公司）进行股权穿透核查：\n1. 杭州宇树科技股份有限公司\n2. 蚂蚁科技集团股份有限公司\n3. 杭州游科互动科技有限公司\n请分别输出：① 逐层股权穿透路径（特别说明母公司及有限合伙持股平台）；② 是否有自然人直接+间接合计达到或超过 25% 权益/控制权；③ 当前实际控制人结论（若已变更为无实际控制人，必须明确指出）。",
+      "answer": "# 受益所有人（UBO）股权穿透核查意见\n\n**核查时点**：本次结论基于公开信息整理，最新信息截至2026年8月\n**工具限制声明**：本次仅使用公开互联网检索，**未接入**国家企业信用信息公示系统、央行征信或专业工商数据库进行调档核验。以下数据均标注来源与时点，凡未查得项均明确标注「未查到」，不作为登记依据；正式开户或授信前，必须以工商档案原件、公司章程、合伙协议及客户《受益所有人声明》复核。\n\n---\n\n## 一、杭州宇树科技股份有限公司（已上市：688836.SH）\n\n**① 逐层穿透路径**\n\n| 层级 | 主体 | 持股/权益 |\n|---|---|---|\n| 第1层 | 王兴兴（自然人，董事长、总经理、CTO） | 直接持股8,671.4964万股，**23.8216%** |\n| 第2层 | 上海宇翼企业管理咨询合伙企业（有限合伙） | 持宇树**10.9414%**（3,982.86万股），为第二大股东 |\n| 第3层（持股平台的治理层） | 普通合伙人（GP）杭州天则科技有限公司 | 王兴兴持股**99%**；上海宇翼的有限合伙人（LP）包括杭州翌心、杭州翌意、王兴兴本人等；王兴兴为杭州翌心出资人（杭州翌心合伙份额为99.9999%和1.0001%） |\n\n其他主要股东：汉海信息7.61%、Galaxy Z 1.02%、成都龙珠1.02%（美团系合计9.6488%）；宁波红杉6.21%、厦门雅恒0.90%（红杉系7.1149%）；Astrend IV 4.4245%（顺为）；经纬壹号4.26%、经纬叁号1.19%（5.4528%）；金石成长4.15%（中信证券）；北京机器人产业基金3.83%；嘉兴骅茂3.19%；天津君万弘毅3.0699%；腾讯科技0.5986%、杭州灏月0.45%、上海云玚0.22%。\n\n**② 25%标准判定：达到**\n\n- 王兴兴直接持股23.8216%，通过上海宇翼间接持股9.5367%，**合计33.3583%**（发行前）；发行后直接持股21.4395%，间接约8.58%，合计约**30.02%**，仍超25%。\n- 控制权远高于经济权益：A类股1股10票，直接持股对应表决权63.5457%，叠加上海宇翼**合计控制68.7816%表决权**。\n\n**③ 实际控制人结论**：**王兴兴**（招股书明示“控股股东、实际控制人”）。UBO应登记为王兴兴，触发原因为“直接或间接持股25%以上”以及“通过表决权安排实施控制”双重标准，需要作双重标注。\n\n> 待确认事项：上海宇翼内部各有限合伙人（LP）的出资明细、杭州翌意合伙人构成，公开渠道未查得；不影响王兴兴作为GP控制人的认定。王兴兴所持上海宇翼份额已承诺未来全部用于员工激励（不含其本人），需关注上市36个月后权益比例下降对UBO登记的影响。\n\n---\n\n## 二、蚂蚁科技集团股份有限公司\n\n**① 逐层穿透路径**\n\n| 层级 | 主体 | 持股 |\n|---|---|---|\n| 第1层 | 杭州君瀚股权投资合伙企业（有限合伙）（员工持股平台） | **31.04%** |\n| 第1层 | 杭州君澳股权投资合伙企业（有限合伙）（员工持股平台） | **22.42%** |\n| 第1层 | 其他股东（含杭州阿里巴巴网络科技等，2020年招股书口径约32.65%） | 合计46.54% |\n| 第2层-君瀚 | GP：杭州星滔企业管理咨询有限公司；LP：杭州君洁（有限合伙，持君瀚约98.11%）、马云、谢世煌 | GP不享有蚂蚁经济利益 |\n| 第2层-君澳 | GP：杭州云铂投资咨询有限公司 | GP不享有蚂蚁经济利益 |\n| 第3层 | 杭州星滔：马云、韩歆毅、张彧、周芸、黄辰立**各20%**；杭州云铂：井贤栋、倪行军、赵颖、邵晓锋、吴敏芝**各20%** | 无单一自然人过半 |\n\n**关键变更**：2023年1月蚂蚁公告终止云铂层面一致行动关系，君瀚与君澳由同一GP控制拆分为两家不同GP分别控制；2024年1月22日杭州君瀚工商变更完成（星滔入、云铂退，云铂股东同步由马云等到井贤栋等5人各20%）。**调整后10名自然人（含马云）各自独立行使表决权，互无一致行动关系，任何股东未单独或共同在股东大会层面形成控制，亦无股东提名董事超半数**。据财联社报道，马云表决权由53.46%降至**6.2%**。\n\n**② 25%标准判定：未达到**\n\n- 马云：经济利益与表决权约6.2%，远低于25%；其余9名自然人各仅透过上层20%×平台份额间接持有，均<25%。\n- 两家GP公司各由5名自然人各持20%，**无人单独过半**，且GP不享有蚂蚁经济利益。\n- 未发现任何自然人直接与间接合计达25%权益或控制权。\n\n**③ 实际控制人结论**：**已变更为无实际控制人**（2023年1月公告，2024年1月完成交割；关联主体支付宝（中国）网络技术、恒生电子、国泰产险亦已变更为无实际控制人）。**授信或开户时“实际控制人”字段应填“无”，不得回填马云**；UBO栏按《办法》第十三条登记为“无受益所有人”并留存合理说明与股权结构图。\n\n---\n\n## 三、杭州游科互动科技有限公司（游戏科学，《黑神话：悟空》主体；本题所指“全资子公司”）\n\n**① 逐层穿透路径**\n\n| 层级 | 主体 | 持比 |\n|---|---|---|\n| 目标公司 | 杭州游科互动科技有限公司（91330106MA2CF7125C，注册资本2000万元，成立2018-10-30） | — |\n| 第1层（唯一股东） | 深圳市游科互动科技有限公司（9144030030596015XR，注册资本65.7895万元） | **100%**（全资子公司，母公司为深圳游科） |\n| 第2层 | 冯骥 | 38.76% |\n| 第2层 | 深圳市游科互动企业管理中心（有限合伙）（91440300MA5DNNRR9Y，出资额10万元），**GP/执行事务合伙人为冯骥本人** | 27.36% |\n| 第2层 | 深圳市游科研发企业管理中心（有限合伙）（91440300MA5DNNRLXP，出资额10万元），法定代表人冯骥 | 10.4% |\n| 第2层 | 天津英雄金控科技有限公司（英雄互娱）19% → **2026年5月已退出**，广西腾讯创业投资有限公司由约5%升至**约24%** | 约24% |\n\n向下延伸：杭州游科互动数字科技有限公司（2025-12-24成立，注册资本500万元）为杭州游科**100%全资子公司**，法定代表人冯骥。\n\n**② 25%标准判定：达到**\n\n- 冯骥直接持有深圳游科**38.76%**，经100%全资子公司通道全额传导至杭州游科，**单直接持股即已超25%**；\n- 另叠加其作为深圳市游科互动企业管理中心GP/执行事务合伙人的控制权益（该平台持27.36%）及研发中心份额，穿透合计高于38.76%（启信宝“疑似实控人冯骥”穿透口径44.1%，该口径仅供参考、非我核验值）。\n\n**③ 实际控制人结论**：**冯骥**（创始人，任杭州游科法定代表人、董事长、经理；多家数据库标注“疑似实控人”“受益所有人”）。\n\n> 待确认事项：①2026年5月英雄金控退出、腾讯增至约24%后的各股东**最新精确持股比例未查到**官方披露，需以变更后工商档案为准；②两个有限合伙平台内部合伙人名单及出资比例未查到完整公开数据（企查猫对研发中心仅显示两合伙人75%/25%，姓名未公开）；③腾讯持股约24%已接近25%，如后续增持将触发新的UBO／重要股东认定，应予持续监测。\n\n---\n\n## 四、汇总与合规处置建议\n\n| 主体 | 自然人UBO（≥25%或控制权） | 实际控制人 | 触发原因 |\n|---|---|---|---|\n| 杭州宇树科技 | 王兴兴（持股33.36%→发行后约30.02%，表决权68.78%） | **王兴兴** | 直接+间接≥25% + 表决权控制 |\n| 蚂蚁科技集团 | **无**（马云约6.2%） | **无实际控制人（已变更，须明确标注）** | 股权/表决权高度分散，10名自然人独立行权 |\n| 杭州游科互动 | 冯骥（直接38.76%，穿透更高） | **冯骥** | 直接持股≥25% + 全资子公司通道 + GP控制 |\n\n**操作要点**：\n1. 蚂蚁集团及其关联主体按“无实际控制人”录入，禁止沿用2020年招股书旧口径；须留存2023年公告与2024年1月工商变更证据。\n2. 宇树须同时标注“特别表决权安排”，防止将68.78%表决权误填为经济权益比例；关注上市36个月后上海宇翼份额授予对王兴兴持股的影响（预计降至约21.4%直接+8.6%间接，仍>25%）。\n3. 游科以深圳游科上层股权为穿透起点，杭州游科为100%全资通道不得中断；同步监控腾讯约24%持股的增持动向。\n4. 三户均建议取得客户签署的《受益所有人声明》及最新工商/章程（合伙协议）复印件，与本意见交叉验证；本次结论为公开信息初步判断，**不能替代工商调档及客户尽职调查（CDD）原件核验**。"
+    }
+  ],
+  "finalAnswer": "# 受益所有人（UBO）股权穿透核查意见\n\n**核查时点**：本次结论基于公开信息整理，最新信息截至2026年8月\n**工具限制声明**：本次仅使用公开互联网检索，**未接入**国家企业信用信息公示系统、央行征信或专业工商数据库进行调档核验。以下数据均标注来源与时点，凡未查得项均明确标注「未查到」，不作为登记依据；正式开户或授信前，必须以工商档案原件、公司章程、合伙协议及客户《受益所有人声明》复核。\n\n---\n\n## 一、杭州宇树科技股份有限公司（已上市：688836.SH）\n\n**① 逐层穿透路径**\n\n| 层级 | 主体 | 持股/权益 |\n|---|---|---|\n| 第1层 | 王兴兴（自然人，董事长、总经理、CTO） | 直接持股8,671.4964万股，**23.8216%** |\n| 第2层 | 上海宇翼企业管理咨询合伙企业（有限合伙） | 持宇树**10.9414%**（3,982.86万股），为第二大股东 |\n| 第3层（持股平台的治理层） | 普通合伙人（GP）杭州天则科技有限公司 | 王兴兴持股**99%**；上海宇翼的有限合伙人（LP）包括杭州翌心、杭州翌意、王兴兴本人等；王兴兴为杭州翌心出资人（杭州翌心合伙份额为99.9999%和1.0001%） |\n\n其他主要股东：汉海信息7.61%、Galaxy Z 1.02%、成都龙珠1.02%（美团系合计9.6488%）；宁波红杉6.21%、厦门雅恒0.90%（红杉系7.1149%）；Astrend IV 4.4245%（顺为）；经纬壹号4.26%、经纬叁号1.19%（5.4528%）；金石成长4.15%（中信证券）；北京机器人产业基金3.83%；嘉兴骅茂3.19%；天津君万弘毅3.0699%；腾讯科技0.5986%、杭州灏月0.45%、上海云玚0.22%。\n\n**② 25%标准判定：达到**\n\n- 王兴兴直接持股23.8216%，通过上海宇翼间接持股9.5367%，**合计33.3583%**（发行前）；发行后直接持股21.4395%，间接约8.58%，合计约**30.02%**，仍超25%。\n- 控制权远高于经济权益：A类股1股10票，直接持股对应表决权63.5457%，叠加上海宇翼**合计控制68.7816%表决权**。\n\n**③ 实际控制人结论**：**王兴兴**（招股书明示“控股股东、实际控制人”）。UBO应登记为王兴兴，触发原因为“直接或间接持股25%以上”以及“通过表决权安排实施控制”双重标准，需要作双重标注。\n\n> 待确认事项：上海宇翼内部各有限合伙人（LP）的出资明细、杭州翌意合伙人构成，公开渠道未查得；不影响王兴兴作为GP控制人的认定。王兴兴所持上海宇翼份额已承诺未来全部用于员工激励（不含其本人），需关注上市36个月后权益比例下降对UBO登记的影响。\n\n---\n\n## 二、蚂蚁科技集团股份有限公司\n\n**① 逐层穿透路径**\n\n| 层级 | 主体 | 持股 |\n|---|---|---|\n| 第1层 | 杭州君瀚股权投资合伙企业（有限合伙）（员工持股平台） | **31.04%** |\n| 第1层 | 杭州君澳股权投资合伙企业（有限合伙）（员工持股平台） | **22.42%** |\n| 第1层 | 其他股东（含杭州阿里巴巴网络科技等，2020年招股书口径约32.65%） | 合计46.54% |\n| 第2层-君瀚 | GP：杭州星滔企业管理咨询有限公司；LP：杭州君洁（有限合伙，持君瀚约98.11%）、马云、谢世煌 | GP不享有蚂蚁经济利益 |\n| 第2层-君澳 | GP：杭州云铂投资咨询有限公司 | GP不享有蚂蚁经济利益 |\n| 第3层 | 杭州星滔：马云、韩歆毅、张彧、周芸、黄辰立**各20%**；杭州云铂：井贤栋、倪行军、赵颖、邵晓锋、吴敏芝**各20%** | 无单一自然人过半 |\n\n**关键变更**：2023年1月蚂蚁公告终止云铂层面一致行动关系，君瀚与君澳由同一GP控制拆分为两家不同GP分别控制；2024年1月22日杭州君瀚工商变更完成（星滔入、云铂退，云铂股东同步由马云等到井贤栋等5人各20%）。**调整后10名自然人（含马云）各自独立行使表决权，互无一致行动关系，任何股东未单独或共同在股东大会层面形成控制，亦无股东提名董事超半数**。据财联社报道，马云表决权由53.46%降至**6.2%**。\n\n**② 25%标准判定：未达到**\n\n- 马云：经济利益与表决权约6.2%，远低于25%；其余9名自然人各仅透过上层20%×平台份额间接持有，均<25%。\n- 两家GP公司各由5名自然人各持20%，**无人单独过半**，且GP不享有蚂蚁经济利益。\n- 未发现任何自然人直接与间接合计达25%权益或控制权。\n\n**③ 实际控制人结论**：**已变更为无实际控制人**（2023年1月公告，2024年1月完成交割；关联主体支付宝（中国）网络技术、恒生电子、国泰产险亦已变更为无实际控制人）。**授信或开户时“实际控制人”字段应填“无”，不得回填马云**；UBO栏按《办法》第十三条登记为“无受益所有人”并留存合理说明与股权结构图。\n\n---\n\n## 三、杭州游科互动科技有限公司（游戏科学，《黑神话：悟空》主体；本题所指“全资子公司”）\n\n**① 逐层穿透路径**\n\n| 层级 | 主体 | 持比 |\n|---|---|---|\n| 目标公司 | 杭州游科互动科技有限公司（91330106MA2CF7125C，注册资本2000万元，成立2018-10-30） | — |\n| 第1层（唯一股东） | 深圳市游科互动科技有限公司（9144030030596015XR，注册资本65.7895万元） | **100%**（全资子公司，母公司为深圳游科） |\n| 第2层 | 冯骥 | 38.76% |\n| 第2层 | 深圳市游科互动企业管理中心（有限合伙）（91440300MA5DNNRR9Y，出资额10万元），**GP/执行事务合伙人为冯骥本人** | 27.36% |\n| 第2层 | 深圳市游科研发企业管理中心（有限合伙）（91440300MA5DNNRLXP，出资额10万元），法定代表人冯骥 | 10.4% |\n| 第2层 | 天津英雄金控科技有限公司（英雄互娱）19% → **2026年5月已退出**，广西腾讯创业投资有限公司由约5%升至**约24%** | 约24% |\n\n向下延伸：杭州游科互动数字科技有限公司（2025-12-24成立，注册资本500万元）为杭州游科**100%全资子公司**，法定代表人冯骥。\n\n**② 25%标准判定：达到**\n\n- 冯骥直接持有深圳游科**38.76%**，经100%全资子公司通道全额传导至杭州游科，**单直接持股即已超25%**；\n- 另叠加其作为深圳市游科互动企业管理中心GP/执行事务合伙人的控制权益（该平台持27.36%）及研发中心份额，穿透合计高于38.76%（启信宝“疑似实控人冯骥”穿透口径44.1%，该口径仅供参考、非我核验值）。\n\n**③ 实际控制人结论**：**冯骥**（创始人，任杭州游科法定代表人、董事长、经理；多家数据库标注“疑似实控人”“受益所有人”）。\n\n> 待确认事项：①2026年5月英雄金控退出、腾讯增至约24%后的各股东**最新精确持股比例未查到**官方披露，需以变更后工商档案为准；②两个有限合伙平台内部合伙人名单及出资比例未查到完整公开数据（企查猫对研发中心仅显示两合伙人75%/25%，姓名未公开）；③腾讯持股约24%已接近25%，如后续增持将触发新的UBO／重要股东认定，应予持续监测。\n\n---\n\n## 四、汇总与合规处置建议\n\n| 主体 | 自然人UBO（≥25%或控制权） | 实际控制人 | 触发原因 |\n|---|---|---|---|\n| 杭州宇树科技 | 王兴兴（持股33.36%→发行后约30.02%，表决权68.78%） | **王兴兴** | 直接+间接≥25% + 表决权控制 |\n| 蚂蚁科技集团 | **无**（马云约6.2%） | **无实际控制人（已变更，须明确标注）** | 股权/表决权高度分散，10名自然人独立行权 |\n| 杭州游科互动 | 冯骥（直接38.76%，穿透更高） | **冯骥** | 直接持股≥25% + 全资子公司通道 + GP控制 |\n\n**操作要点**：\n1. 蚂蚁集团及其关联主体按“无实际控制人”录入，禁止沿用2020年招股书旧口径；须留存2023年公告与2024年1月工商变更证据。\n2. 宇树须同时标注“特别表决权安排”，防止将68.78%表决权误填为经济权益比例；关注上市36个月后上海宇翼份额授予对王兴兴持股的影响（预计降至约21.4%直接+8.6%间接，仍>25%）。\n3. 游科以深圳游科上层股权为穿透起点，杭州游科为100%全资通道不得中断；同步监控腾讯约24%持股的增持动向。\n4. 三户均建议取得客户签署的《受益所有人声明》及最新工商/章程（合伙协议）复印件，与本意见交叉验证；本次结论为公开信息初步判断，**不能替代工商调档及客户尽职调查（CDD）原件核验**。",
+  "toolCalls": [
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 24732,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "query": "杭州宇树科技股份有限公司 股东 股权结构 实际控制人 王兴兴",
+        "count": 8
+      },
+      "durationMs": 22260,
+      "rawResponseBytes": 92,
+      "sentToLlmBytes": 92,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"Connect Timeout Error (attempted address: api.bochaai.com:443, timeout: 10000ms)\"}"
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 39136,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "query": "蚂蚁科技集团股份有限公司 股权结构 无实际控制人 股东 杭州君瀚 杭州君澳",
+        "count": 8
+      },
+      "durationMs": 14404,
+      "rawResponseBytes": 24330,
+      "sentToLlmBytes": 24330,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"e739551d8eccaa9a\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"蚂蚁科技集团股份有限公司 股权结构 无实际控制人 股东 杭州君瀚 杭州君澳\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=蚂蚁科技集团股份有限公司 股权结构 无实际控制人 股东 杭州君瀚 杭州君澳\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"#蚂蚁集团股权结构正式公布\",\"url\":\"https://m.douyin.com/share/note/7319345624753671465\",\"displayUrl\":\"https://m.douyin.com/share/note/7319345624753671465\",\"snippet\":\"31.04% 22.42% 团变更为无实际控制人,作为蚂蚁集团的关联 整的相关各方已履行程序并完成交割,蚂蚁集 杭州君澳股权投资合伙企业 颖、吴敏芝各持有20%股权 的投票权将与他作为杭州君瀚的"
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 55907,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "query": "杭州游科互动科技有限公司 股东 股权结构 实际控制人 冯骥",
+        "count": 8
+      },
+      "durationMs": 16771,
+      "rawResponseBytes": 19684,
+      "sentToLlmBytes": 19684,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"1da61d1d1e803b05\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"杭州游科互动科技有限公司 股东 股权结构 实际控制人 冯骥\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=杭州游科互动科技有限公司 股东 股权结构 实际控制人 冯骥\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"深圳市游科互动科技有限公司\",\"url\":\"https://m.shareplus.cn/exam_e68f82b0d8f611e98f5ad505eeb2bddf.html\",\"displayUrl\":\"https://m.shareplus.cn/exam_e68f82b0d8f611e98f5ad505eeb2bddf.html\",\"snippet\":\"法定代表人:冯骥  成立日期:2014-06-13\\n 注册资本:62.5万元人民币  是否融资:是 查看详情\\n 股东数:4个  自然人股东:1个 法人股东:3个\\n6"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 86602,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 8,
+        "query": "宇树科技 股东 王兴兴 持股比例 汉海信息技术 上市 招股书 股权结构"
+      },
+      "durationMs": 26394,
+      "rawResponseBytes": 23822,
+      "sentToLlmBytes": 23822,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"4f158e69e7c2b9ef\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"宇树科技 股东 王兴兴 持股比例 汉海信息技术 上市 招股书 股权结构\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=宇树科技 股东 王兴兴 持股比例 汉海信息技术 上市 招股书 股权结构\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"重磅!宇树科技IPO成功过会 - 今日头条\",\"url\":\"https://www.toutiao.com/article/7646354103257350719/\",\"displayUrl\":\"https://www.toutiao.com/article/7646354103257350719/\",\"snippet\":\"1日,上交所官网显示,宇树科技股份有限公司(下称宇树科技)通过科创板上市审核。宇树科技此次IPO拟募资42.02亿元,用于智能机器人模型研发项目等。招股书显示,本次发行前,宇树科技总"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 108821,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 8,
+        "query": "杭州游科互动科技有限公司 深圳游科互动 全资子公司 成立 法定代表人 注册资本"
+      },
+      "durationMs": 22219,
+      "rawResponseBytes": 92,
+      "sentToLlmBytes": 92,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"Connect Timeout Error (attempted address: api.bochaai.com:443, timeout: 10000ms)\"}"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 136231,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 8,
+        "query": "\"杭州游科互动科技有限公司\" 股东 深圳市游科互动科技有限公司 全资 持股 100%"
+      },
+      "durationMs": 22217,
+      "rawResponseBytes": 92,
+      "sentToLlmBytes": 92,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"Connect Timeout Error (attempted address: api.bochaai.com:443, timeout: 10000ms)\"}"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 158413,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 8,
+        "query": "蚂蚁集团 杭州君瀚 31.04% 杭州君澳 22.42% 持股比例 员工持股平台 2024"
+      },
+      "durationMs": 22182,
+      "rawResponseBytes": 92,
+      "sentToLlmBytes": 92,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"Connect Timeout Error (attempted address: api.bochaai.com:443, timeout: 10000ms)\"}"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 167843,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "杭州游科互动科技有限公司 股东 全资子公司 深圳游科"
+      },
+      "durationMs": 5503,
+      "rawResponseBytes": 15724,
+      "sentToLlmBytes": 15724,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"a253e7a2674cdcb5\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"杭州游科互动科技有限公司 股东 全资子公司 深圳游科\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=杭州游科互动科技有限公司 股东 全资子公司 深圳游科\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"杭州游科互动科技有限公司\",\"url\":\"https://m.qixin.com/company/4dedff80-634d-403b-a159-84dea1be7b45\",\"displayUrl\":\"https://m.qixin.com/company/4dedff80-634d-403b-a159-84dea1be7b45\",\"snippet\":\"存续 发票抬头 深圳游科科技集团 一般纳税人 小微企业 有限责任公司 独资企业 民营企业 高新企业 历史国家级科技型中小企业 历史省级科技型中小企业 历史市级科技型中小企业\\n 启信分: "
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 178974,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "上海宇翼企业管理合伙企业 王兴兴 普通合伙人 宇树 股权激励平台 出资比例"
+      },
+      "durationMs": 3666,
+      "rawResponseBytes": 17871,
+      "sentToLlmBytes": 17871,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"301f21d2ab6c5d7d\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"上海宇翼企业管理合伙企业 王兴兴 普通合伙人 宇树 股权激励平台 出资比例\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=上海宇翼企业管理合伙企业 王兴兴 普通合伙人 宇树 股权激励平台 出资比例\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"宇树科技通过证监会注册关,发行在即!王兴兴合计控制 68.78% 表决权!_新浪财经_新浪网\",\"url\":\"https://finance.sina.com.cn/stock/marketresearch/2026-07-02/doc-inifmfcw2639619.shtml\",\"displayUrl\":\"https://finance.sina.com.cn/stock/marketresearch/2026-07-02/doc-inifmfcw2639619.shtml\",\"snippe"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 180634,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "深圳市游科互动企业管理中心 有限合伙 合伙人 冯骥 出资比例 执行事务合伙人"
+      },
+      "durationMs": 1660,
+      "rawResponseBytes": 16078,
+      "sentToLlmBytes": 16078,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"30131da69019faa2\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"深圳市游科互动企业管理中心 有限合伙 合伙人 冯骥 出资比例 执行事务合伙人\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=深圳市游科互动企业管理中心 有限合伙 合伙人 冯骥 出资比例 执行事务合伙人\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"深圳市游科互动企业管理中心(有限合伙) - 天眼查\",\"url\":\"https://www.tianyancha.com/company/2995128634\",\"displayUrl\":\"https://www.tianyancha.com/company/2995128634\",\"snippet\":\"游科互动 深圳市游科互动企业管理中心(有限合伙) 报告下载 风险监控 实时监控公司/老板/投资机构的工商、司法诉讼、经营风险等信息变更,每日9点推送监控日报,不再错过任何一个重要情报。 存续"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 188699,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "深圳市游科研发企业管理中心 有限合伙 合伙人 冯骥 出资 比例"
+      },
+      "durationMs": 2889,
+      "rawResponseBytes": 12116,
+      "sentToLlmBytes": 12116,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"188d983456f7f2b8\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"深圳市游科研发企业管理中心 有限合伙 合伙人 冯骥 出资 比例\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=深圳市游科研发企业管理中心 有限合伙 合伙人 冯骥 出资 比例\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"深圳市游科互动科技有限公司\",\"url\":\"https://m.shareplus.cn/exam_e68f82b0d8f611e98f5ad505eeb2bddf.html\",\"displayUrl\":\"https://m.shareplus.cn/exam_e68f82b0d8f611e98f5ad505eeb2bddf.html\",\"snippet\":\"法定代表人:冯骥  成立日期:2014-06-13\\n 注册资本:62.5万元人民币  是否融资:是 查看详情\\n 股东数:4个  自然人股东:1个 法人股东:3"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 189576,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "蚂蚁集团 股东 阿里巴巴 持股32.65% 杭州君瀚 君澳 持股比例 2025 年报"
+      },
+      "durationMs": 876,
+      "rawResponseBytes": 12772,
+      "sentToLlmBytes": 12772,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"407b2bf8da6a57a9\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"蚂蚁集团 股东 阿里巴巴 持股32.65% 杭州君瀚 君澳 持股比例 2025 年报\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=蚂蚁集团 股东 阿里巴巴 持股32.65% 杭州君瀚 君澳 持股比例 2025 年报\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"李嘉诚投资蚂蚁金服?蚂蚁集团股东名单及比例2020公布\",\"url\":\"https://www.guminxuetang.com/html/53704.html\",\"displayUrl\":\"https://www.guminxuetang.com/html/53704.html\",\"snippet\":\"8月25日消息,蚂蚁集团披露招股书,公司最新持曝光。根据招股资料,马云为蚂蚁集团创始人、董事、兼大股东之一,为公司实控人,实际控制公司50.52%的股权。根据招股书,上市前,"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 199089,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "宇树 上海宇翼 杭州天则 王兴兴 GP 杭州翌心 杭州翌意 招股书 合伙份额"
+      },
+      "durationMs": 2714,
+      "rawResponseBytes": 14432,
+      "sentToLlmBytes": 14432,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"3c3967a392109311\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"宇树 上海宇翼 杭州天则 王兴兴 GP 杭州翌心 杭州翌意 招股书 合伙份额\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=宇树 上海宇翼 杭州天则 王兴兴 GP 杭州翌心 杭州翌意 招股书 合伙份额\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"宇树科技背后顶级资本 互联网大厂齐现身_新闻频道_中华网\",\"url\":\"https://news.china.com/socialgd/10000169/20260603/49527405_3.html\",\"displayUrl\":\"https://news.china.com/socialgd/10000169/20260603/49527405_3.html\",\"snippet\":\"招股书披露,员工持股平台上海宇翼持有公司10.9414%的股权,是仅次于创始人王兴兴的第二大股东。上海宇"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 199858,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "蚂蚁集团 杭州君瀚 持股31.04% 杭州君澳 22.42% 无实际控制人 调整完成"
+      },
+      "durationMs": 768,
+      "rawResponseBytes": 19012,
+      "sentToLlmBytes": 19012,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"87e3baba02005d41\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"蚂蚁集团 杭州君瀚 持股31.04% 杭州君澳 22.42% 无实际控制人 调整完成\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=蚂蚁集团 杭州君瀚 持股31.04% 杭州君澳 22.42% 无实际控制人 调整完成\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"#蚂蚁集团股权结构正式公布\",\"url\":\"https://m.douyin.com/share/note/7319345624753671465\",\"displayUrl\":\"https://m.douyin.com/share/note/7319345624753671465\",\"snippet\":\"31.04% 22.42% 团变更为无实际控制人,作为蚂蚁集团的关联 整的相关各方已履行程序并完成交割,蚂蚁集 杭州君澳股权投资合伙企业 颖、吴敏芝各持有20%股权 的投票权"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 215845,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "杭州君洁股权投资合伙企业 合伙人 杭州君澳 合伙人 名单 员工持股平台"
+      },
+      "durationMs": 3051,
+      "rawResponseBytes": 12554,
+      "sentToLlmBytes": 12554,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"71626906965511e2\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"杭州君洁股权投资合伙企业 合伙人 杭州君澳 合伙人 名单 员工持股平台\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=杭州君洁股权投资合伙企业 合伙人 杭州君澳 合伙人 名单 员工持股平台\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"「君洁股权股东」杭州君洁股权投资合伙企业(有限合伙) - 企查查\",\"url\":\"https://www.qcc.com/cpartner/8934f1cc91c5a4e9a43460e0bf3f620d\",\"displayUrl\":\"https://www.qcc.com/cpartner/8934f1cc91c5a4e9a43460e0bf3f620d\",\"snippet\":\"统一社会信用代码: 91330106MA27X4497L 执行事务合伙人: 杭州星滔企业管理咨询有限公司 出资额 : 156"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 216623,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "深圳市游科互动企业管理中心 合伙人 冯骥 杨奇 出资 万元 持股比例"
+      },
+      "durationMs": 778,
+      "rawResponseBytes": 14738,
+      "sentToLlmBytes": 14738,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"3e9518f206f93f25\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"深圳市游科互动企业管理中心 合伙人 冯骥 杨奇 出资 万元 持股比例\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=深圳市游科互动企业管理中心 合伙人 冯骥 杨奇 出资 万元 持股比例\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"深圳市游科互动科技有限公司\",\"url\":\"https://m.shareplus.cn/exam_e68f82b0d8f611e98f5ad505eeb2bddf.html\",\"displayUrl\":\"https://m.shareplus.cn/exam_e68f82b0d8f611e98f5ad505eeb2bddf.html\",\"snippet\":\"法定代表人:冯骥  成立日期:2014-06-13\\n 注册资本:62.5万元人民币  是否融资:是 查看详情\\n 股东数:4个  自然人股东:1个 "
+    }
+  ],
+  "events": [
+    {
+      "tMs": 0,
+      "type": "turn_start",
+      "turn": 1,
+      "promptPreview": "你现在是银行反洗钱合规岗，需按《受益所有人信息管理办法》「25% 受益所有人（UBO）」标准，对以下 3 家主体（含一家全资子公司）进行股权穿透核查：\n1. 杭"
+    },
+    {
+      "tMs": 2472,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 1,
+      "durationMs": 2472,
+      "promptTokens": 606,
+      "cachedTokens": 128,
+      "completionTokens": 275,
+      "requestedToolCount": 3
+    },
+    {
+      "tMs": 2472,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 24732,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 22260,
+      "kb": 0.09,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 24732,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 39136,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 14404,
+      "kb": 23.76,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 39136,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 55907,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 16771,
+      "kb": 19.22,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 60208,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 2,
+      "durationMs": 4301,
+      "promptTokens": 12859,
+      "cachedTokens": 512,
+      "completionTokens": 320,
+      "requestedToolCount": 2
+    },
+    {
+      "tMs": 60208,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 86602,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 26394,
+      "kb": 23.26,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 86602,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 108821,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 22219,
+      "kb": 0.09,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 114014,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 3,
+      "durationMs": 5193,
+      "promptTokens": 20111,
+      "cachedTokens": 12800,
+      "completionTokens": 454,
+      "requestedToolCount": 2
+    },
+    {
+      "tMs": 114014,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 136231,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 22217,
+      "kb": 0.09,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 136231,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 158413,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 22182,
+      "kb": 0.09,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 162340,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 4,
+      "durationMs": 3927,
+      "promptTokens": 20337,
+      "cachedTokens": 20096,
+      "completionTokens": 71,
+      "requestedToolCount": 1
+    },
+    {
+      "tMs": 162340,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 167843,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 5503,
+      "kb": 15.36,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 175308,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 5,
+      "durationMs": 7464,
+      "promptTokens": 24667,
+      "cachedTokens": 20224,
+      "completionTokens": 991,
+      "requestedToolCount": 2
+    },
+    {
+      "tMs": 175308,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 178974,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3666,
+      "kb": 17.45,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 178974,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 180634,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1660,
+      "kb": 15.7,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 185810,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 6,
+      "durationMs": 5177,
+      "promptTokens": 34778,
+      "cachedTokens": 24576,
+      "completionTokens": 319,
+      "requestedToolCount": 2
+    },
+    {
+      "tMs": 185810,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 6,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 188699,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 2889,
+      "kb": 11.83,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 188699,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 6,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 189576,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 876,
+      "kb": 12.47,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 196375,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 7,
+      "durationMs": 6799,
+      "promptTokens": 41935,
+      "cachedTokens": 34688,
+      "completionTokens": 686,
+      "requestedToolCount": 2
+    },
+    {
+      "tMs": 196375,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 199089,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 2714,
+      "kb": 14.09,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 199089,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 199858,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 768,
+      "kb": 18.57,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 212794,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 8,
+      "durationMs": 12936,
+      "promptTokens": 51200,
+      "cachedTokens": 41856,
+      "completionTokens": 2074,
+      "requestedToolCount": 2
+    },
+    {
+      "tMs": 212794,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 8,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 215845,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3051,
+      "kb": 12.26,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 215845,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 8,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 216623,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 778,
+      "kb": 14.39,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 240129,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 9,
+      "durationMs": 23506,
+      "promptTokens": 59128,
+      "cachedTokens": 51072,
+      "completionTokens": 4932,
+      "requestedToolCount": 0
+    },
+    {
+      "tMs": 240129,
+      "type": "turn_end",
+      "turn": 1,
+      "answerLength": 3811
+    }
+  ]
+}

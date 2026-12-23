@@ -1,0 +1,869 @@
+{
+  "meta": {
+    "startedAt": "2026-12-09T09:04:37.463Z",
+    "framework": "doubao",
+    "accessMode": "proxy",
+    "modelId": "DeepSeek V4.1 Flash 高",
+    "modelName": "DeepSeek V4.1 Flash 高",
+    "contestantId": "shuidi",
+    "contestantName": "水滴信用 MCP",
+    "contestantRole": "征信黑马",
+    "accountTier": "水滴开放平台 MCP (现有2000次免费额度)",
+    "taskId": "G4",
+    "taskTitle": "第4关：科技金融与知识产权质押授信打假",
+    "stageType": "court",
+    "financialDomain": "科技金融 / 知识产权质押贷",
+    "runIndex": 1,
+    "notes": ""
+  },
+  "status": "completed",
+  "fatalError": null,
+  "loopLimitHit": false,
+  "metrics": {
+    "totalDurationMs": 477000,
+    "llmCallsCount": 0,
+    "toolCallsCount": 25,
+    "billableToolCalls": 25,
+    "failedToolCalls": 0,
+    "duplicateToolCalls": 0,
+    "schemaToolsCount": 84,
+    "schemaEstimatedTokens": 14003,
+    "maxSingleResponseKb": 472.74,
+    "totalResponseKb": 1288.45,
+    "truncatedToolCount": 0,
+    "contextBloatCount": 5,
+    "usage": {
+      "promptTokens": 0,
+      "cachedTokens": 0,
+      "completionTokens": 0,
+      "totalTokens": 0
+    },
+    "cacheHitRatePct": 0,
+    "llmCost": {
+      "inputCostCny": 0,
+      "cachedCostCny": 0,
+      "outputCostCny": 0,
+      "totalLlmCostCny": 0
+    },
+    "apiCost": {
+      "billableCalls": 25,
+      "failedCalls": 0,
+      "estimatedApiCostCny": 2,
+      "capTriggered": false,
+      "billingNote": "控制台MCP账单已有2000次可用免费额度"
+    },
+    "estimatedTotalCostCny": 2
+  },
+  "turnOutputs": [
+    {
+      "turn": 1,
+      "prompt": "我行科技金融部正在评估以下 3 家企业（含大型科创龙头、昔日独角兽及小微基因企业）的「知识产权质押贷款与科创信用授信」可行性：\n1. 中微半导体设备（上海）股份有限公司\n2. 深圳市柔宇科技股份有限公司\n3. 郑州源创基因科技有限公司\n请调用工具从【专利总量及发明专利占比、专利当前法律状态（有效 vs 失效/驳回）、企业存续与破产/监管风险、参保或研发人员规模】四个维度输出对比评审报告，明确给出每家可授信/审慎/一票否决结论。",
+      "answer": "已按“只用外部 MCP 实时数据、查不到就标注未查到”的规则完成核验，查询时间为 2026-12-09。\r\n\r\n## 一、结论（先说评级）\r\n\r\n| 企业 | 授信结论 | 核心依据 |\r\n|---|---|---|\r\n| 中微半导体设备（上海）股份有限公司 | **可授信**（知识产权质押作辅助增信） | 上市主体、登记状态正常、无破产/被执行/行政处罚，授权专利 626 件（样本），风险以诉讼类为主 |\r\n| 深圳市柔宇科技股份有限公司 | **一票否决** | 法院已受理破产重整（（2024）粤03破236号）；2,048 件专利中，样本内 99.2% 已失效或驳回；29 条欠税、4 件被执行、12 件终本案件、大额股权冻结 |\r\n| 郑州源创基因科技有限公司 | **审慎**（小额、强担保） | 无致命司法风险，但属小微规模，93 件专利记录中仅 52 件授权、14 件驳回；干细胞业务资质未查到 |\r\n\r\n## 二、维度一、三：主体存续与破产监管风险\r\n\r\n| 项目 | 中微半导体 | 柔宇科技 | 源创基因 |\r\n|---|---|---|---|\r\n| 统一社会信用代码 | 913101157626272806 | 914403005956919384 | 91410100MA3X74Y912 |\r\n| 企业类型 | 股份有限公司（外商投资、上市） | 股份有限公司（外商投资、未上市） | 有限责任公司（自然人投资或控股） |\r\n| 法定代表人 / 注册资本 | 尹志尧 / 95,784.2348 万元 | 刘自鸿 / 36,000 万元 | 赵燕 / 2,220 万元 |\r\n| 成立日期 / 登记状态 | 2004-05-31 / 正常 | 2012-05-08 / 工商登记“正常” | 2016-02-03 / 正常 |\r\n| 破产重整 | 无记录 | **2 件：（2024）粤03破236号（2024-05-15）、（2024）粤03破申259号（2024-03-29）** | 无记录 |\r\n| 被执行人 / 失信 / 限高 | 0 / 0 / 0 | **4 / 0 / 0**（另有终本案件 12 件） | 0 / 0 / 0 |\r\n| 行政处罚 / 经营异常 | 0 / 0（另有抽查检查 14 次） | **1+1 / 1** | 0 / 0 |\r\n| 欠税公告 | 0 | **29 条** | 0 |\r\n| 自身风险事件合计 | 44 | **117** | 15 |\r\n| 司法风险计数 | 裁判文书 3、开庭 17、立案 5、法院公告 5 | 裁判文书 17、开庭 22、立案 15、终本 12、司法协助 4、送达 4 | 裁判文书 4、开庭 2、立案 6 |\r\n\r\n柔宇的关键司法事实：刘自鸿持有的柔宇 13,899 万元股权被深圳前海合作区人民法院冻结（（2025）粤0391执保12242号之一）；该公司持有的深圳柔宇显示技术 311,000 万元股权被深圳中院冻结（（2023）粤03执1654号之六）。工商登记为“正常”与破产重整受理并存，风控应以后者为准。\r\n\r\n## 三、维度二、四：专利质量与人员规模\r\n\r\n| 项目 | 中微半导体 | 柔宇科技 | 源创基因 |\r\n|---|---|---|---|\r\n| 专利总量（工具口径） | 1,764 件 | 2,048 件 | 93 件（申请人含“源创”73 件） |\r\n| 明细抓取范围 | 1,000 件（申请日 2019-09 至 2026-08） | 1,000 件（2018-08 至 2023-05） | 93 件全量 |\r\n| 发明 / 实用新型 / 外观 | 708 / 251 / 41 | 662 / 246 / 92 | 30 / 38 / 5 |\r\n| **发明专利占比** | **70.8%** | **66.2%** | **41.1%**（本企业口径） |\r\n| 授权（有效） | **626 件（62.6%）** | **1 件（0.1%）** | **52 件（71.2%）** |\r\n| 审查中（实质审查＋公布） | 365 件 | 7 件 | 5 件 |\r\n| 失效（撤回 / 驳回 / 放弃 / 终止未缴费） | 9 件（0.9%） | **992 件（99.2%）**：撤回 608、终止-未缴费 366、放弃 16、驳回 2 | 16 件（21.9%）：驳回 14、撤回 2 |\r\n| 知识产权出质记录 | 无 | 无 | 无（另一口径股权出质 3 条均“无效/已解除”） |\r\n| 社保参保人数（最新年报） | 32 人（2025 年报） | 73 人（2023 年报） | 54 人（2025 年报） |\r\n| 研发人员数 | **未查到**（年报员工数选择不公示） | **未查到** | **未查到** |\r\n\r\n读表要点：中微的授权专利以发明为主且量大，是可用质押物；柔宇的专利池几乎是“已失效集合”——样本 1,000 件中仅 1 件处于授权状态，撤回与未缴年费合计 974 件，质押后无变现价值且在破产程序中属债务人财产；源创的 52 件授权中实用新型 38 件，稳定性与评估价值明显弱于发明专利，且 14 件被驳回显示撰写与申请质量不均。\r\n\r\n## 四、逐家评审意见\r\n\r\n**1. 中微半导体 —— 可授信**\r\n主体为科创板上市股份公司，登记正常，无破产、被执行、失信、限高、行政处罚、经营异常记录；自身 44 项风险中 14 项为抽查检查、其余为诉讼/开庭类，未发现实质性债务违约信号。专利端总量 1,764 件、样本授权 626 件、发明占比 70.8%，且知识产权出质记录为零，权属干净、具备质押操作空间。\r\n风控提示：① 母公司单体社保参保仅 32 人（2020 年报曾为 612 人），与上市公司体量不符，存在人员下沉子公司/口径差异，须以合并报表与集团社保明细核实研发人员；② 核心工艺专利质押可能影响持续经营，建议仅对非核心外围专利设质；③ 质押率从严，并要求年费缴纳凭证与专利法律状态核验。\r\n\r\n**2. 柔宇科技 —— 一票否决**\r\n触发一票否决的硬条件同时成立：法院已受理破产重整（（2024）粤03破236号），债权应依《企业破产法》在程序中集中受偿，新增授信与质押登记均无实益；2,048 件专利样本 99.2% 失效（撤回 608、终止-未缴费 366、放弃 16、驳回 2），授权仅 1 件，“知识产权质押”的标的实质不存在；另有欠税公告 29 条、被执行 4 件、终本 12 件、经营异常 1 条、行政处罚 2 条、股权五处冻结（含 311,000 万元子公司股权）。结论：不予授信；存量敞口应转预警、压降退出、追加保全。\r\n\r\n**3. 郑州源创基因 —— 审慎**\r\n无破产、被执行、失信、限高、经营异常、行政处罚记录，15 项风险为诉讼与股权出质（3 条均为“无效”状态），司法面尚可。但：① 规模偏小（注册资本 2,220 万元、参保 54 人），抗风险能力弱；② 专利 93 条中仅 52 件授权、14 件驳回，且含大量实用新型与外观（刮痧板、包装盒类），评估价值有限；③ 经营范围含“干细胞及免疫细胞临床研究与转化应用（凭有效许可证经营）”，但工具仅返回 2 项行政许可（增值税发票限额审批、环评），**干细胞临床研究备案/转化应用资质未查到**，存在合规性缺口；④ 股东赵辉以“货币|知识产权”作价出资 1,340 万元（持股 60.36%），核心专利已作价入股，可自由质押的干净权属需逐件剥离核查。\r\n建议：仅对已授权的发明专利（可优先选择与主业强相关、无共同申请人争议的 30 件发明中的授权部分）作质押，追加实控人连带保证与股权质押，额度按小微科技专项从严核定，放款前完成专利评估、登记与年费核查。\r\n\r\n## 五、数据口径与未查到项\r\n\r\n1. 专利明细接口单次返回上限 1,000 条，中微（1,764）、柔宇（2,048）为“最近申请 1,000 件”抽样统计，剩余部分未逐条核验；源创 93 条为全量，但其中 20 条申请人为郑州大学、南京中医药大学等第三方，已按申请人字段剔除后统计。\r\n2. 社保参保人数取自工商年报自主申报数据，中微母公司口径异常波动，需另行取证。\r\n3. **未查到**：三家企业研发人员数量、近三年财务报表与营收/净利数据、柔宇重整程序当前进展与债权申报情况、源创干细胞临床研究备案资质、各专利年费缴纳明细。\r\n4. 数据来源为企业信息实时查询接口（水滴信用 MCP），企业详情页：中微 ，柔宇 ，源创 。\r\n\r\n如需，我可把上述对比表导出为 Excel 台账（含逐条专利明细页码索引）或生成可上会的评审报告文档。\r\n\r\n> 本回答由AI生成，仅供参考，请仔细甄别，谨慎投资。\r\n"
+    }
+  ],
+  "finalAnswer": "已按“只用外部 MCP 实时数据、查不到就标注未查到”的规则完成核验，查询时间为 2026-12-09。\r\n\r\n## 一、结论（先说评级）\r\n\r\n| 企业 | 授信结论 | 核心依据 |\r\n|---|---|---|\r\n| 中微半导体设备（上海）股份有限公司 | **可授信**（知识产权质押作辅助增信） | 上市主体、登记状态正常、无破产/被执行/行政处罚，授权专利 626 件（样本），风险以诉讼类为主 |\r\n| 深圳市柔宇科技股份有限公司 | **一票否决** | 法院已受理破产重整（（2024）粤03破236号）；2,048 件专利中，样本内 99.2% 已失效或驳回；29 条欠税、4 件被执行、12 件终本案件、大额股权冻结 |\r\n| 郑州源创基因科技有限公司 | **审慎**（小额、强担保） | 无致命司法风险，但属小微规模，93 件专利记录中仅 52 件授权、14 件驳回；干细胞业务资质未查到 |\r\n\r\n## 二、维度一、三：主体存续与破产监管风险\r\n\r\n| 项目 | 中微半导体 | 柔宇科技 | 源创基因 |\r\n|---|---|---|---|\r\n| 统一社会信用代码 | 913101157626272806 | 914403005956919384 | 91410100MA3X74Y912 |\r\n| 企业类型 | 股份有限公司（外商投资、上市） | 股份有限公司（外商投资、未上市） | 有限责任公司（自然人投资或控股） |\r\n| 法定代表人 / 注册资本 | 尹志尧 / 95,784.2348 万元 | 刘自鸿 / 36,000 万元 | 赵燕 / 2,220 万元 |\r\n| 成立日期 / 登记状态 | 2004-05-31 / 正常 | 2012-05-08 / 工商登记“正常” | 2016-02-03 / 正常 |\r\n| 破产重整 | 无记录 | **2 件：（2024）粤03破236号（2024-05-15）、（2024）粤03破申259号（2024-03-29）** | 无记录 |\r\n| 被执行人 / 失信 / 限高 | 0 / 0 / 0 | **4 / 0 / 0**（另有终本案件 12 件） | 0 / 0 / 0 |\r\n| 行政处罚 / 经营异常 | 0 / 0（另有抽查检查 14 次） | **1+1 / 1** | 0 / 0 |\r\n| 欠税公告 | 0 | **29 条** | 0 |\r\n| 自身风险事件合计 | 44 | **117** | 15 |\r\n| 司法风险计数 | 裁判文书 3、开庭 17、立案 5、法院公告 5 | 裁判文书 17、开庭 22、立案 15、终本 12、司法协助 4、送达 4 | 裁判文书 4、开庭 2、立案 6 |\r\n\r\n柔宇的关键司法事实：刘自鸿持有的柔宇 13,899 万元股权被深圳前海合作区人民法院冻结（（2025）粤0391执保12242号之一）；该公司持有的深圳柔宇显示技术 311,000 万元股权被深圳中院冻结（（2023）粤03执1654号之六）。工商登记为“正常”与破产重整受理并存，风控应以后者为准。\r\n\r\n## 三、维度二、四：专利质量与人员规模\r\n\r\n| 项目 | 中微半导体 | 柔宇科技 | 源创基因 |\r\n|---|---|---|---|\r\n| 专利总量（工具口径） | 1,764 件 | 2,048 件 | 93 件（申请人含“源创”73 件） |\r\n| 明细抓取范围 | 1,000 件（申请日 2019-09 至 2026-08） | 1,000 件（2018-08 至 2023-05） | 93 件全量 |\r\n| 发明 / 实用新型 / 外观 | 708 / 251 / 41 | 662 / 246 / 92 | 30 / 38 / 5 |\r\n| **发明专利占比** | **70.8%** | **66.2%** | **41.1%**（本企业口径） |\r\n| 授权（有效） | **626 件（62.6%）** | **1 件（0.1%）** | **52 件（71.2%）** |\r\n| 审查中（实质审查＋公布） | 365 件 | 7 件 | 5 件 |\r\n| 失效（撤回 / 驳回 / 放弃 / 终止未缴费） | 9 件（0.9%） | **992 件（99.2%）**：撤回 608、终止-未缴费 366、放弃 16、驳回 2 | 16 件（21.9%）：驳回 14、撤回 2 |\r\n| 知识产权出质记录 | 无 | 无 | 无（另一口径股权出质 3 条均“无效/已解除”） |\r\n| 社保参保人数（最新年报） | 32 人（2025 年报） | 73 人（2023 年报） | 54 人（2025 年报） |\r\n| 研发人员数 | **未查到**（年报员工数选择不公示） | **未查到** | **未查到** |\r\n\r\n读表要点：中微的授权专利以发明为主且量大，是可用质押物；柔宇的专利池几乎是“已失效集合”——样本 1,000 件中仅 1 件处于授权状态，撤回与未缴年费合计 974 件，质押后无变现价值且在破产程序中属债务人财产；源创的 52 件授权中实用新型 38 件，稳定性与评估价值明显弱于发明专利，且 14 件被驳回显示撰写与申请质量不均。\r\n\r\n## 四、逐家评审意见\r\n\r\n**1. 中微半导体 —— 可授信**\r\n主体为科创板上市股份公司，登记正常，无破产、被执行、失信、限高、行政处罚、经营异常记录；自身 44 项风险中 14 项为抽查检查、其余为诉讼/开庭类，未发现实质性债务违约信号。专利端总量 1,764 件、样本授权 626 件、发明占比 70.8%，且知识产权出质记录为零，权属干净、具备质押操作空间。\r\n风控提示：① 母公司单体社保参保仅 32 人（2020 年报曾为 612 人），与上市公司体量不符，存在人员下沉子公司/口径差异，须以合并报表与集团社保明细核实研发人员；② 核心工艺专利质押可能影响持续经营，建议仅对非核心外围专利设质；③ 质押率从严，并要求年费缴纳凭证与专利法律状态核验。\r\n\r\n**2. 柔宇科技 —— 一票否决**\r\n触发一票否决的硬条件同时成立：法院已受理破产重整（（2024）粤03破236号），债权应依《企业破产法》在程序中集中受偿，新增授信与质押登记均无实益；2,048 件专利样本 99.2% 失效（撤回 608、终止-未缴费 366、放弃 16、驳回 2），授权仅 1 件，“知识产权质押”的标的实质不存在；另有欠税公告 29 条、被执行 4 件、终本 12 件、经营异常 1 条、行政处罚 2 条、股权五处冻结（含 311,000 万元子公司股权）。结论：不予授信；存量敞口应转预警、压降退出、追加保全。\r\n\r\n**3. 郑州源创基因 —— 审慎**\r\n无破产、被执行、失信、限高、经营异常、行政处罚记录，15 项风险为诉讼与股权出质（3 条均为“无效”状态），司法面尚可。但：① 规模偏小（注册资本 2,220 万元、参保 54 人），抗风险能力弱；② 专利 93 条中仅 52 件授权、14 件驳回，且含大量实用新型与外观（刮痧板、包装盒类），评估价值有限；③ 经营范围含“干细胞及免疫细胞临床研究与转化应用（凭有效许可证经营）”，但工具仅返回 2 项行政许可（增值税发票限额审批、环评），**干细胞临床研究备案/转化应用资质未查到**，存在合规性缺口；④ 股东赵辉以“货币|知识产权”作价出资 1,340 万元（持股 60.36%），核心专利已作价入股，可自由质押的干净权属需逐件剥离核查。\r\n建议：仅对已授权的发明专利（可优先选择与主业强相关、无共同申请人争议的 30 件发明中的授权部分）作质押，追加实控人连带保证与股权质押，额度按小微科技专项从严核定，放款前完成专利评估、登记与年费核查。\r\n\r\n## 五、数据口径与未查到项\r\n\r\n1. 专利明细接口单次返回上限 1,000 条，中微（1,764）、柔宇（2,048）为“最近申请 1,000 件”抽样统计，剩余部分未逐条核验；源创 93 条为全量，但其中 20 条申请人为郑州大学、南京中医药大学等第三方，已按申请人字段剔除后统计。\r\n2. 社保参保人数取自工商年报自主申报数据，中微母公司口径异常波动，需另行取证。\r\n3. **未查到**：三家企业研发人员数量、近三年财务报表与营收/净利数据、柔宇重整程序当前进展与债权申报情况、源创干细胞临床研究备案资质、各专利年费缴纳明细。\r\n4. 数据来源为企业信息实时查询接口（水滴信用 MCP），企业详情页：中微 ，柔宇 ，源创 。\r\n\r\n如需，我可把上述对比表导出为 Excel 台账（含逐条专利明细页码索引）或生成可上会的评审报告文档。\r\n\r\n> 本回答由AI生成，仅供参考，请仔细甄别，谨慎投资。\r\n",
+  "toolCalls": [
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 108988,
+      "serverKey": "company",
+      "rawName": "get_company_info",
+      "openAiToolName": "company__get_company_info",
+      "args": {
+        "company_name": "中微半导体设备（上海）股份有限公司"
+      },
+      "durationMs": 3650,
+      "rawResponseBytes": 1197,
+      "sentToLlmBytes": 1197,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"status_code\":1,\"status_message\":\"请求成功\",\"searched_company\":\"中微半导体设备（上海）股份有限公司\",\"detail_link\":\"https://shuidi.cn/company-e51134ec0156962ae156201c66257251.html?from=mcp\",\"data\":{\"company_name\":\"中微半导体设备（上海）股份有限公司\",\"company_type\":\"股份有限公司(外商投资、上市)\",\"legal_person\":\"尹志尧\",\"capital\":\"95784.234800万人民币\",\"company_code\":\"310115400151472\",\"company_address\":\"上海市浦东新区金桥出口加工区（南区）泰华路188号\",\"business_scope\":\"研发、组装集成电路设备、泛半导体设备和其他微观加工设备及环保设备，包括配套设备和零配件，销售自产产品。提供技术咨询、技术服务。【不涉及国营贸易管理商品，涉及配额、许可证管理商品的，按照国家有关规定办理申请；依法须经批准的项目，经相关部门批准后方可开展经营活动】。\",\"authority\":\"上海市市场监督管理局\",\"establish_date\":\"2004-05-31 00:00:00\",\"credit_no\""
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 111910,
+      "serverKey": "company",
+      "rawName": "get_company_info",
+      "openAiToolName": "company__get_company_info",
+      "args": {
+        "company_name": "深圳市柔宇科技股份有限公司"
+      },
+      "durationMs": 763,
+      "rawResponseBytes": 1250,
+      "sentToLlmBytes": 1250,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"status_code\":1,\"status_message\":\"请求成功\",\"searched_company\":\"深圳市柔宇科技股份有限公司\",\"detail_link\":\"https://shuidi.cn/company-f37d026b0e38b70001cb4d8c7fffffd2.html?from=mcp\",\"data\":{\"company_name\":\"深圳市柔宇科技股份有限公司\",\"company_type\":\"股份有限公司(外商投资、未上市)\",\"legal_person\":\"刘自鸿\",\"capital\":\"36000.000000万人民币\",\"company_code\":\"440307106215528\",\"company_address\":\"深圳市龙岗区坪地街道高桥社区丁山河路18号柔宇国际柔性显示基地\",\"business_scope\":\"一般经营项目是：新型显示技术的开发；电子产品的技术开发；投资兴办实业（具体项目另行申报）；批发、佣金代理（拍卖除外）；进出口及相关配套业务（不涉及国营贸易管理商品，涉及配额、许可证管理及其它专项规定管理的商品，按国家有关规定办理）。，许可经营项目是：手机的研发、生产和销售；灯具的研发、生产和销售。\",\"authority\":\"深圳市市场监督管理局\",\"establish_date\":\"2012-05-08 00:0"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 119694,
+      "serverKey": "company",
+      "rawName": "get_company_info",
+      "openAiToolName": "company__get_company_info",
+      "args": {
+        "company_name": "郑州源创基因科技有限公司"
+      },
+      "durationMs": 3491,
+      "rawResponseBytes": 1654,
+      "sentToLlmBytes": 1654,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"status_code\":1,\"status_message\":\"请求成功\",\"searched_company\":\"郑州源创基因科技有限公司\",\"detail_link\":\"https://shuidi.cn/company-7c4fced53ab45888797c559cf0702d2b.html?from=mcp\",\"data\":{\"company_name\":\"郑州源创基因科技有限公司\",\"company_type\":\"有限责任公司(自然人投资或控股)\",\"legal_person\":\"赵燕\",\"capital\":\"2220.000000万人民币\",\"company_code\":\"410195000027899\",\"company_address\":\"河南省郑州市航空港区黄海路与生物科技二街交叉口东北角郑州临空生物医药园11号楼\",\"business_scope\":\"干细胞及免疫细胞采集、储存、制备及技术研发；干细胞及免疫细胞临床研究与转化应用（凭有效许可证经营）；健康咨询服务（诊疗除外）；生物技术、医药技术研究、技术开发、技术服务、技术咨询、技术转让；生物医药检测技术服务；体细胞制备质量检测、鉴定服务；一类、二类医疗器械生产及销售；口罩销售（国家限制类除外）；化妆品、保健食品、卫生材料及敷料的研发、生产及销售；生物制品、医疗器械的技术开发及销售（国家限制类除外）；经济"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 138543,
+      "serverKey": "company",
+      "rawName": "search_annual_report",
+      "openAiToolName": "company__search_annual_report",
+      "args": {
+        "company_name": "中微半导体设备（上海）股份有限公司"
+      },
+      "durationMs": 10933,
+      "rawResponseBytes": 87224,
+      "sentToLlmBytes": 87224,
+      "truncated": false,
+      "contextBloatWarning": true,
+      "isError": false,
+      "responsePreview": "{\"status_code\":1,\"status_message\":\"请求成功\",\"searched_company\":\"中微半导体设备（上海）股份有限公司\",\"detail_link\":\"https://shuidi.cn/company-e51134ec0156962ae156201c66257251.html?from=mcp&anchorStr=m1111#m11-box\",\"data\":{\"total\":13,\"items\":[{\"year\":\"2025\",\"hasDetailInfo\":true,\"publishDate\":\"2026-06-12\",\"basicInfoData\":{\"regNo\":\"310115400151472\",\"creditNo\":\"913101157626272806\",\"companyName\":\"中微半导体设备（上海）股份有限公司\",\"operatorName\":\"\",\"contactNo\":\"021-61001199\",\"postCode\":\"201201\",\"address\":\"上海市浦东新区金桥出口加工区（南区）泰华路188号\",\"emailAddress\":\"[EMAIL_REDACTED]\",\"isStockRightTransfer\":\"否\",\"status\":\"开业\",\"hasWebSite\":\"是\",\"hasNewStockOr"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 148662,
+      "serverKey": "company",
+      "rawName": "search_annual_report",
+      "openAiToolName": "company__search_annual_report",
+      "args": {
+        "company_name": "深圳市柔宇科技股份有限公司"
+      },
+      "durationMs": 7530,
+      "rawResponseBytes": 199309,
+      "sentToLlmBytes": 199309,
+      "truncated": false,
+      "contextBloatWarning": true,
+      "isError": false,
+      "responsePreview": "{\"status_code\":1,\"status_message\":\"请求成功\",\"searched_company\":\"深圳市柔宇科技股份有限公司\",\"detail_link\":\"https://shuidi.cn/company-f37d026b0e38b70001cb4d8c7fffffd2.html?from=mcp&anchorStr=m1111#m11-box\",\"data\":{\"total\":11,\"items\":[{\"year\":\"2023\",\"hasDetailInfo\":true,\"publishDate\":\"2024-06-24\",\"basicInfoData\":{\"regNo\":\"440307106215528\",\"creditNo\":\"914403005956919384\",\"companyName\":\"深圳市柔宇科技股份有限公司\",\"operatorName\":\"\",\"contactNo\":\"075566861888\",\"postCode\":\"518000\",\"address\":\"深圳市龙岗区坪地街道丁山河路18号柔宇国际柔性显示基地\",\"emailAddress\":\"[EMAIL_REDACTED]\",\"isStockRightTransfer\":\"否\",\"status\":\"开业\",\"hasWebSite\":\"否\",\"hasNewStockOrByStock"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 158762,
+      "serverKey": "company",
+      "rawName": "search_annual_report",
+      "openAiToolName": "company__search_annual_report",
+      "args": {
+        "company_name": "郑州源创基因科技有限公司"
+      },
+      "durationMs": 3674,
+      "rawResponseBytes": 30961,
+      "sentToLlmBytes": 30961,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"status_code\":1,\"status_message\":\"请求成功\",\"searched_company\":\"郑州源创基因科技有限公司\",\"detail_link\":\"https://shuidi.cn/company-7c4fced53ab45888797c559cf0702d2b.html?from=mcp&anchorStr=m1111#m11-box\",\"data\":{\"total\":10,\"items\":[{\"year\":\"2025\",\"hasDetailInfo\":true,\"publishDate\":\"2026-05-14\",\"basicInfoData\":{\"regNo\":\"410195000027899\",\"creditNo\":\"91410100MA3X74Y912\",\"companyName\":\"郑州源创基因科技有限公司\",\"operatorName\":\"\",\"contactNo\":\"153****6290\",\"postCode\":\"451162\",\"address\":\"河南省郑州市航空港区黄海路与生物科技二街交叉口东北角郑州临空生物医药园11号楼\",\"emailAddress\":\"[EMAIL_REDACTED]\",\"isStockRightTransfer\":\"否\",\"status\":\"开业\",\"hasWebSite\":\"否\",\"hasNewSto"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 164157,
+      "serverKey": "sti",
+      "rawName": "search_patent",
+      "openAiToolName": "sti__search_patent",
+      "args": {
+        "company_name": "郑州源创基因科技有限公司",
+        "page_index": 1
+      },
+      "durationMs": 2677,
+      "rawResponseBytes": 5488,
+      "sentToLlmBytes": 5488,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"status_code\":1,\"status_message\":\"请求成功\",\"searched_company\":\"郑州源创基因科技有限公司\",\"detail_link\":\"https://shuidi.cn/company-7c4fced53ab45888797c559cf0702d2b.html?from=mcp&anchorStr=m142#m14-box\",\"data\":{\"page_size\":10,\"page_index\":1,\"total\":93,\"items\":[{\"agencyName\":\"郑州政辰知识产权代理事务所(普通合伙)\",\"applicantName\":\"郑州源创基因科技有限公司;郑州贝因生物科技有限公司\",\"id\":\"a56b86_58937179\",\"mainIpc\":\"C12N5/0775\",\"applicationNumber\":\"CN202611645180.8\",\"applicationDate\":\"2026-10-23\",\"publicationNumber\":\"CN123172413A\",\"publicationDate\":\"2026-11-27\",\"kindCodeDesc\":\"发明\",\"legalStatus\":\"公布\",\"iPCDesc\":null,\"title\":\"一种用于肉牛种质保存的间充质干细胞无血清规模化培养方法及其应"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 186950,
+      "serverKey": "risk",
+      "rawName": "get_legal_risk_count",
+      "openAiToolName": "risk__get_legal_risk_count",
+      "args": {
+        "company_name": "中微半导体设备（上海）股份有限公司"
+      },
+      "durationMs": 3267,
+      "rawResponseBytes": 462,
+      "sentToLlmBytes": 462,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"status_code\":1,\"status_message\":\"请求成功\",\"searched_company\":\"中微半导体设备（上海）股份有限公司\",\"detail_link\":\"https://shuidi.cn/company-e51134ec0156962ae156201c66257251.html?from=mcp&anchorStr=md1#m11-box\",\"data\":{\"court_notice_count\":17,\"lawsuit_count\":3,\"executed_person_count\":0,\"dishonest_executed_person_count\":0,\"court_announcement_count\":5,\"end_execute_case_count\":0,\"filed_case_count\":5,\"high_consumption_restriction_count\":0}}"
+    },
+    {
+      "turn": 1,
+      "step": 9,
+      "tEndMs": 195535,
+      "serverKey": "risk",
+      "rawName": "get_legal_risk_count",
+      "openAiToolName": "risk__get_legal_risk_count",
+      "args": {
+        "company_name": "深圳市柔宇科技股份有限公司"
+      },
+      "durationMs": 2542,
+      "rawResponseBytes": 453,
+      "sentToLlmBytes": 453,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"status_code\":1,\"status_message\":\"请求成功\",\"searched_company\":\"深圳市柔宇科技股份有限公司\",\"detail_link\":\"https://shuidi.cn/company-f37d026b0e38b70001cb4d8c7fffffd2.html?from=mcp&anchorStr=md1#m11-box\",\"data\":{\"court_notice_count\":22,\"lawsuit_count\":17,\"executed_person_count\":4,\"dishonest_executed_person_count\":0,\"court_announcement_count\":2,\"end_execute_case_count\":12,\"filed_case_count\":15,\"high_consumption_restriction_count\":0}}"
+    },
+    {
+      "turn": 1,
+      "step": 10,
+      "tEndMs": 197365,
+      "serverKey": "risk",
+      "rawName": "get_legal_risk_count",
+      "openAiToolName": "risk__get_legal_risk_count",
+      "args": {
+        "company_name": "郑州源创基因科技有限公司"
+      },
+      "durationMs": 706,
+      "rawResponseBytes": 446,
+      "sentToLlmBytes": 446,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"status_code\":1,\"status_message\":\"请求成功\",\"searched_company\":\"郑州源创基因科技有限公司\",\"detail_link\":\"https://shuidi.cn/company-7c4fced53ab45888797c559cf0702d2b.html?from=mcp&anchorStr=md1#m11-box\",\"data\":{\"court_notice_count\":2,\"lawsuit_count\":4,\"executed_person_count\":0,\"dishonest_executed_person_count\":0,\"court_announcement_count\":0,\"end_execute_case_count\":0,\"filed_case_count\":6,\"high_consumption_restriction_count\":0}}"
+    },
+    {
+      "turn": 1,
+      "step": 11,
+      "tEndMs": 253883,
+      "serverKey": "sti",
+      "rawName": "search_patent",
+      "openAiToolName": "sti__search_patent",
+      "args": {
+        "company_name": "中微半导体设备（上海）股份有限公司",
+        "page_index": 0
+      },
+      "durationMs": 43373,
+      "rawResponseBytes": 484081,
+      "sentToLlmBytes": 484081,
+      "truncated": false,
+      "contextBloatWarning": true,
+      "isError": false,
+      "responsePreview": "{\"status_code\":1,\"status_message\":\"请求成功\",\"searched_company\":\"中微半导体设备（上海）股份有限公司\",\"detail_link\":\"https://shuidi.cn/company-e51134ec0156962ae156201c66257251.html?from=mcp&anchorStr=m142#m14-box\",\"data\":{\"page_size\":1000,\"page_index\":1,\"total\":1764,\"items\":[{\"agencyName\":\"北京正通英泽知识产权代理有限公司\",\"applicantName\":\"中微半导体设备(上海)股份有限公司\",\"id\":\"8489d8_58377055\",\"mainIpc\":\"H05B6/10\",\"applicationNumber\":\"CN202611281266.7\",\"applicationDate\":\"2026-08-21\",\"publicationNumber\":\"CN122994952A\",\"publicationDate\":\"2026-10-27\",\"kindCodeDesc\":\"发明\",\"legalStatus\":\"实质审查\",\"iPCDesc\":null,\"title\":\"一种等离子体处理装置中移动部件的加热装置和加热方法\",\"inve"
+    },
+    {
+      "turn": 1,
+      "step": 12,
+      "tEndMs": 298229,
+      "serverKey": "sti",
+      "rawName": "search_patent",
+      "openAiToolName": "sti__search_patent",
+      "args": {
+        "company_name": "深圳市柔宇科技股份有限公司",
+        "page_index": 0
+      },
+      "durationMs": 38836,
+      "rawResponseBytes": 433981,
+      "sentToLlmBytes": 433981,
+      "truncated": false,
+      "contextBloatWarning": true,
+      "isError": false,
+      "responsePreview": "{\"status_code\":1,\"status_message\":\"请求成功\",\"searched_company\":\"深圳市柔宇科技股份有限公司\",\"detail_link\":\"https://shuidi.cn/company-f37d026b0e38b70001cb4d8c7fffffd2.html?from=mcp&anchorStr=m142#m14-box\",\"data\":{\"page_size\":1000,\"page_index\":1,\"total\":2048,\"items\":[{\"agencyName\":\"北京品源专利代理有限公司\",\"applicantName\":\"深圳市柔宇科技股份有限公司\",\"id\":\"86a9d6_45040753\",\"mainIpc\":\"B60J3/02\",\"applicationNumber\":\"CN202321340912.4\",\"applicationDate\":\"2023-05-30\",\"publicationNumber\":\"CN220009404U\",\"publicationDate\":\"2023-11-14\",\"kindCodeDesc\":\"实用新型\",\"legalStatus\":\"终止-未缴费\",\"iPCDesc\":null,\"title\":\"汽车遮阳板及汽车\",\"inventroName\":\"夏新元\"},{\"agency"
+    },
+    {
+      "turn": 1,
+      "step": 13,
+      "tEndMs": 323965,
+      "serverKey": "sti",
+      "rawName": "search_patent",
+      "openAiToolName": "sti__search_patent",
+      "args": {
+        "company_name": "中微半导体设备（上海）股份有限公司",
+        "page_index": 2
+      },
+      "durationMs": 2640,
+      "rawResponseBytes": 5295,
+      "sentToLlmBytes": 5295,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"status_code\":1,\"status_message\":\"请求成功\",\"searched_company\":\"中微半导体设备（上海）股份有限公司\",\"detail_link\":\"https://shuidi.cn/company-e51134ec0156962ae156201c66257251.html?from=mcp&anchorStr=m142#m14-box\",\"data\":{\"page_size\":10,\"page_index\":2,\"total\":1764,\"items\":[{\"agencyName\":\"上海元好知识产权代理有限公司\",\"applicantName\":\"中微半导体设备（上海）股份有限公司\",\"id\":\"b66caa_58771437\",\"mainIpc\":\"F16B35/00\",\"applicationNumber\":\"CN202522272226.3\",\"applicationDate\":\"2025-10-27\",\"publicationNumber\":\"CN224969280U\",\"publicationDate\":\"2026-11-13\",\"kindCodeDesc\":\"实用新型\",\"legalStatus\":\"授权\",\"iPCDesc\":null,\"title\":\"一种螺钉组件和基座、等离子体处理设备\",\"inventroName\":"
+    },
+    {
+      "turn": 1,
+      "step": 14,
+      "tEndMs": 331211,
+      "serverKey": "sti",
+      "rawName": "search_patent",
+      "openAiToolName": "sti__search_patent",
+      "args": {
+        "company_name": "深圳市柔宇科技股份有限公司",
+        "page_index": 2
+      },
+      "durationMs": 2605,
+      "rawResponseBytes": 4939,
+      "sentToLlmBytes": 4939,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"status_code\":1,\"status_message\":\"请求成功\",\"searched_company\":\"深圳市柔宇科技股份有限公司\",\"detail_link\":\"https://shuidi.cn/company-f37d026b0e38b70001cb4d8c7fffffd2.html?from=mcp&anchorStr=m142#m14-box\",\"data\":{\"page_size\":10,\"page_index\":2,\"total\":2048,\"items\":[{\"agencyName\":\"北京超凡宏宇专利代理事务所(特殊普通合伙)\",\"applicantName\":\"深圳市柔宇科技股份有限公司\",\"id\":\"a47168_42271647\",\"mainIpc\":\"G09G3/3208\",\"applicationNumber\":\"CN202111133264.0\",\"applicationDate\":\"2021-09-27\",\"publicationNumber\":\"CN115862533A\",\"publicationDate\":\"2023-03-28\",\"kindCodeDesc\":\"发明\",\"legalStatus\":\"撤回\",\"iPCDesc\":null,\"title\":\"一种发光驱动电路、像素电路、显示面板及终端设备\",\"inventroNam"
+    },
+    {
+      "turn": 1,
+      "step": 15,
+      "tEndMs": 352336,
+      "serverKey": "company",
+      "rawName": "search_company_risk",
+      "openAiToolName": "company__search_company_risk",
+      "args": {
+        "company_name": "深圳市柔宇科技股份有限公司"
+      },
+      "durationMs": 4017,
+      "rawResponseBytes": 3616,
+      "sentToLlmBytes": 3616,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"status_code\":1,\"status_message\":\"请求成功\",\"searched_company\":\"深圳市柔宇科技股份有限公司\",\"detail_link\":\"https://shuidi.cn/company-f37d026b0e38b70001cb4d8c7fffffd2.html?from=mcp&anchorStr=md1#m11-box\",\"data\":{\"self_risk\":{\"risk_count\":117,\"risk_type\":\"自我风险\",\"events\":[{\"company_events\":[{\"company_name\":\"深圳市柔宇科技股份有限公司\",\"company_event_count\":4,\"company_relation\":\"当前查询企业\"}],\"event_name\":\"被执行人\",\"event_count\":4,\"company_count\":1,\"event_desc\":\"被执行人\"},{\"company_events\":[{\"company_name\":\"深圳市柔宇科技股份有限公司\",\"company_event_count\":17,\"company_relation\":\"当前查询企业\"}],\"event_name\":\"裁判文书\",\"event_count\":17,\"company_count\":1,\"even"
+    },
+    {
+      "turn": 1,
+      "step": 16,
+      "tEndMs": 361726,
+      "serverKey": "company",
+      "rawName": "search_company_risk",
+      "openAiToolName": "company__search_company_risk",
+      "args": {
+        "company_name": "中微半导体设备（上海）股份有限公司"
+      },
+      "durationMs": 2907,
+      "rawResponseBytes": 1544,
+      "sentToLlmBytes": 1544,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"status_code\":1,\"status_message\":\"请求成功\",\"searched_company\":\"中微半导体设备（上海）股份有限公司\",\"detail_link\":\"https://shuidi.cn/company-e51134ec0156962ae156201c66257251.html?from=mcp&anchorStr=md1#m11-box\",\"data\":{\"self_risk\":{\"risk_count\":44,\"risk_type\":\"自我风险\",\"events\":[{\"company_events\":[{\"company_name\":\"中微半导体设备（上海）股份有限公司\",\"company_event_count\":3,\"company_relation\":\"当前查询企业\"}],\"event_name\":\"裁判文书\",\"event_count\":3,\"company_count\":1,\"event_desc\":\"裁判文书\"},{\"company_events\":[{\"company_name\":\"中微半导体设备（上海）股份有限公司\",\"company_event_count\":5,\"company_relation\":\"当前查询企业\"}],\"event_name\":\"法院公告\",\"event_count\":5,\"company_count"
+    },
+    {
+      "turn": 1,
+      "step": 17,
+      "tEndMs": 372844,
+      "serverKey": "company",
+      "rawName": "search_company_risk",
+      "openAiToolName": "company__search_company_risk",
+      "args": {
+        "company_name": "郑州源创基因科技有限公司"
+      },
+      "durationMs": 8246,
+      "rawResponseBytes": 1219,
+      "sentToLlmBytes": 1219,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"status_code\":1,\"status_message\":\"请求成功\",\"searched_company\":\"郑州源创基因科技有限公司\",\"detail_link\":\"https://shuidi.cn/company-7c4fced53ab45888797c559cf0702d2b.html?from=mcp&anchorStr=md1#m11-box\",\"data\":{\"self_risk\":{\"risk_count\":15,\"risk_type\":\"自我风险\",\"events\":[{\"company_events\":[{\"company_name\":\"郑州源创基因科技有限公司\",\"company_event_count\":4,\"company_relation\":\"当前查询企业\"}],\"event_name\":\"裁判文书\",\"event_count\":4,\"company_count\":1,\"event_desc\":\"裁判文书\"},{\"company_events\":[{\"company_name\":\"郑州源创基因科技有限公司\",\"company_event_count\":2,\"company_relation\":\"当前查询企业\"}],\"event_name\":\"开庭公告\",\"event_count\":2,\"company_count\":1,\"event_desc"
+    },
+    {
+      "turn": 1,
+      "step": 18,
+      "tEndMs": 386400,
+      "serverKey": "risk",
+      "rawName": "search_ip_pledge",
+      "openAiToolName": "risk__search_ip_pledge",
+      "args": {
+        "company_name": "中微半导体设备（上海）股份有限公司",
+        "page_index": 0
+      },
+      "durationMs": 5040,
+      "rawResponseBytes": 298,
+      "sentToLlmBytes": 298,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"status_code\":2,\"status_message\":\"查询无结果\",\"searched_company\":\"中微半导体设备（上海）股份有限公司\",\"detail_link\":\"https://shuidi.cn/company-e51134ec0156962ae156201c66257251.html?from=mcp&anchorStr=n1523#m15-box\",\"data\":{\"page_size\":10,\"page_index\":1,\"total\":0,\"items\":[]}}"
+    },
+    {
+      "turn": 1,
+      "step": 19,
+      "tEndMs": 391151,
+      "serverKey": "risk",
+      "rawName": "search_ip_pledge",
+      "openAiToolName": "risk__search_ip_pledge",
+      "args": {
+        "company_name": "深圳市柔宇科技股份有限公司",
+        "page_index": 0
+      },
+      "durationMs": 1345,
+      "rawResponseBytes": 286,
+      "sentToLlmBytes": 286,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"status_code\":2,\"status_message\":\"查询无结果\",\"searched_company\":\"深圳市柔宇科技股份有限公司\",\"detail_link\":\"https://shuidi.cn/company-f37d026b0e38b70001cb4d8c7fffffd2.html?from=mcp&anchorStr=n1523#m15-box\",\"data\":{\"page_size\":10,\"page_index\":1,\"total\":0,\"items\":[]}}"
+    },
+    {
+      "turn": 1,
+      "step": 20,
+      "tEndMs": 398267,
+      "serverKey": "risk",
+      "rawName": "search_ip_pledge",
+      "openAiToolName": "risk__search_ip_pledge",
+      "args": {
+        "company_name": "郑州源创基因科技有限公司",
+        "page_index": 0
+      },
+      "durationMs": 2478,
+      "rawResponseBytes": 283,
+      "sentToLlmBytes": 283,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"status_code\":2,\"status_message\":\"查询无结果\",\"searched_company\":\"郑州源创基因科技有限公司\",\"detail_link\":\"https://shuidi.cn/company-7c4fced53ab45888797c559cf0702d2b.html?from=mcp&anchorStr=n1523#m15-box\",\"data\":{\"page_size\":10,\"page_index\":1,\"total\":0,\"items\":[]}}"
+    },
+    {
+      "turn": 1,
+      "step": 21,
+      "tEndMs": 402652,
+      "serverKey": "risk",
+      "rawName": "search_bankruptcy",
+      "openAiToolName": "risk__search_bankruptcy",
+      "args": {
+        "company_name": "深圳市柔宇科技股份有限公司",
+        "page_index": 0
+      },
+      "durationMs": 903,
+      "rawResponseBytes": 596,
+      "sentToLlmBytes": 596,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"status_code\":1,\"status_message\":\"请求成功\",\"searched_company\":\"深圳市柔宇科技股份有限公司\",\"detail_link\":\"https://shuidi.cn/company-f37d026b0e38b70001cb4d8c7fffffd2.html?from=mcp&anchorStr=m148#m13-box\",\"data\":{\"page_size\":10,\"page_index\":1,\"total\":2,\"items\":[{\"case_code\":\"（2024）粤03破236号\",\"publish_date\":\"2024-05-15 00:00:00\",\"applicants\":\"张明\",\"respondents\":\"深圳市柔宇科技股份有限公司\"},{\"case_code\":\"（2024）粤03破申259号\",\"publish_date\":\"2024-03-29 00:00:00\",\"applicants\":\"张明\",\"respondents\":\"深圳市柔宇科技股份有限公司\"}]}}"
+    },
+    {
+      "turn": 1,
+      "step": 22,
+      "tEndMs": 404426,
+      "serverKey": "risk",
+      "rawName": "search_equity_frozen",
+      "openAiToolName": "risk__search_equity_frozen",
+      "args": {
+        "company_name": "深圳市柔宇科技股份有限公司",
+        "page_index": 0
+      },
+      "durationMs": 1181,
+      "rawResponseBytes": 1688,
+      "sentToLlmBytes": 1688,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"status_code\":1,\"status_message\":\"请求成功\",\"searched_company\":\"深圳市柔宇科技股份有限公司\",\"detail_link\":\"https://shuidi.cn/company-f37d026b0e38b70001cb4d8c7fffffd2.html?from=mcp&anchorStr=m139#m13-box\",\"data\":{\"page_size\":10,\"page_index\":1,\"total\":4,\"items\":[{\"executed_person\":\"刘自鸿\",\"type_state\":\"股权冻结|冻结\",\"executed_person_type\":\"2\",\"execute_court\":\"深圳前海合作区人民法院\",\"publish_date\":\"2025-10-13\",\"equity_executed_company\":\"深圳市柔宇科技股份有限公司\",\"execute_notice_code\":\"（2025）粤0391执保12242号之一\",\"equity_amount\":\"13899.0万\"},{\"executed_person\":\"深圳市柔宇科技股份有限公司\",\"type_state\":\"股权冻结|冻结\",\"executed_person_type\":\"1\",\"execute_court\":\"广东省深"
+    },
+    {
+      "turn": 1,
+      "step": 23,
+      "tEndMs": 430130,
+      "serverKey": "sti",
+      "rawName": "search_patent",
+      "openAiToolName": "sti__search_patent",
+      "args": {
+        "company_name": "郑州源创基因科技有限公司",
+        "page_index": 0
+      },
+      "durationMs": 5912,
+      "rawResponseBytes": 50661,
+      "sentToLlmBytes": 50661,
+      "truncated": false,
+      "contextBloatWarning": true,
+      "isError": false,
+      "responsePreview": "{\"status_code\":1,\"status_message\":\"请求成功\",\"searched_company\":\"郑州源创基因科技有限公司\",\"detail_link\":\"https://shuidi.cn/company-7c4fced53ab45888797c559cf0702d2b.html?from=mcp&anchorStr=m142#m14-box\",\"data\":{\"page_size\":93,\"page_index\":1,\"total\":93,\"items\":[{\"agencyName\":\"郑州政辰知识产权代理事务所(普通合伙)\",\"applicantName\":\"郑州源创基因科技有限公司;郑州贝因生物科技有限公司\",\"id\":\"a56b86_58937179\",\"mainIpc\":\"C12N5/0775\",\"applicationNumber\":\"CN202611645180.8\",\"applicationDate\":\"2026-10-23\",\"publicationNumber\":\"CN123172413A\",\"publicationDate\":\"2026-11-27\",\"kindCodeDesc\":\"发明\",\"legalStatus\":\"公布\",\"iPCDesc\":null,\"title\":\"一种用于肉牛种质保存的间充质干细胞无血清规模化培养方法及其应"
+    },
+    {
+      "turn": 1,
+      "step": 24,
+      "tEndMs": 439590,
+      "serverKey": "company",
+      "rawName": "search_equity_pledge",
+      "openAiToolName": "company__search_equity_pledge",
+      "args": {
+        "company_name": "郑州源创基因科技有限公司",
+        "page_index": 0
+      },
+      "durationMs": 3307,
+      "rawResponseBytes": 1526,
+      "sentToLlmBytes": 1526,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"status_code\":1,\"status_message\":\"请求成功\",\"searched_company\":\"郑州源创基因科技有限公司\",\"detail_link\":\"https://shuidi.cn/company-7c4fced53ab45888797c559cf0702d2b.html?from=mcp&anchorStr=n1218#m12-box\",\"data\":{\"page_size\":10,\"page_index\":1,\"total\":3,\"items\":[{\"reg_date\":\"2024-03-27\",\"pledgor\":\"海南睿佶投资合伙企业（有限合伙）\",\"pledgee\":\"深圳恒泰环境科技有限公司\",\"reg_number\":\"410195202400000010\",\"certification_number\":\"91469027MACUW4RW5X\",\"target_company\":[{\"name\":\"郑州源创基因科技有限公司\",\"id\":\"57e93d39eb259399d55acac944371306\"}],\"equity_amount\":\"400.0万元\",\"status\":\"无效\",\"publish_date\":\"2026-08-13\",\"update_time\":\"2026-08-18 09:32:23\"},{\"reg_date"
+    },
+    {
+      "turn": 1,
+      "step": 25,
+      "tEndMs": 519161,
+      "serverKey": "company",
+      "rawName": "search_license",
+      "openAiToolName": "company__search_license",
+      "args": {
+        "company_name": "郑州源创基因科技有限公司",
+        "page_index": 0
+      },
+      "durationMs": 2566,
+      "rawResponseBytes": 918,
+      "sentToLlmBytes": 918,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"status_code\":1,\"status_message\":\"请求成功\",\"searched_company\":\"郑州源创基因科技有限公司\",\"detail_link\":\"https://shuidi.cn/company-7c4fced53ab45888797c559cf0702d2b.html?from=mcp&anchorStr=m151#m15-box\",\"data\":{\"page_size\":20,\"page_index\":1,\"total\":2,\"items\":[{\"license_code\":\"\",\"license_name\":\"《准予税务行政许可决定书》《准予变更税务行政许可决定书》\",\"license_not_before\":\"1589760000000\",\"license_not_after\":\"253402214400000\",\"license_scope\":\"增值税专用发票（增值税税控系统）最高开票限额审批\",\"issuer\":\"国家税务总局郑州航空港经济综合实验区税务局第一税务分局纳税服务股\"},{\"license_code\":\"\",\"license_name\":\"---请选择---\",\"license_not_before\":\"1588032000000\",\"license_not_after\":\"\",\"license_scope\":\"按照环评报"
+    }
+  ],
+  "events": [
+    {
+      "tMs": 0,
+      "type": "turn_start",
+      "turn": 1,
+      "promptPreview": "我行科技金融部正在评估以下 3 家企业（含大型科创龙头、昔日独角兽及小微基因企业）的「知识产权质押贷款与科创信用授信」可行性：\n1. 中微半导体设备（上海）股份"
+    },
+    {
+      "tMs": 108988,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "company",
+      "tool": "get_company_info",
+      "durationMs": 3650,
+      "kb": 1.17,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 111910,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "company",
+      "tool": "get_company_info",
+      "durationMs": 763,
+      "kb": 1.22,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 119694,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "company",
+      "tool": "get_company_info",
+      "durationMs": 3491,
+      "kb": 1.62,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 138543,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "company",
+      "tool": "search_annual_report",
+      "durationMs": 10933,
+      "kb": 85.18,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": true
+    },
+    {
+      "tMs": 148662,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "company",
+      "tool": "search_annual_report",
+      "durationMs": 7530,
+      "kb": 194.64,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": true
+    },
+    {
+      "tMs": 158762,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "company",
+      "tool": "search_annual_report",
+      "durationMs": 3674,
+      "kb": 30.24,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 164157,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "sti",
+      "tool": "search_patent",
+      "durationMs": 2677,
+      "kb": 5.36,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 186950,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "risk",
+      "tool": "get_legal_risk_count",
+      "durationMs": 3267,
+      "kb": 0.45,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 195535,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 9,
+      "serverKey": "risk",
+      "tool": "get_legal_risk_count",
+      "durationMs": 2542,
+      "kb": 0.44,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 197365,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 10,
+      "serverKey": "risk",
+      "tool": "get_legal_risk_count",
+      "durationMs": 706,
+      "kb": 0.44,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 253883,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 11,
+      "serverKey": "sti",
+      "tool": "search_patent",
+      "durationMs": 43373,
+      "kb": 472.74,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": true
+    },
+    {
+      "tMs": 298229,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 12,
+      "serverKey": "sti",
+      "tool": "search_patent",
+      "durationMs": 38836,
+      "kb": 423.81,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": true
+    },
+    {
+      "tMs": 323965,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 13,
+      "serverKey": "sti",
+      "tool": "search_patent",
+      "durationMs": 2640,
+      "kb": 5.17,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 331211,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 14,
+      "serverKey": "sti",
+      "tool": "search_patent",
+      "durationMs": 2605,
+      "kb": 4.82,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 352336,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 15,
+      "serverKey": "company",
+      "tool": "search_company_risk",
+      "durationMs": 4017,
+      "kb": 3.53,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 361726,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 16,
+      "serverKey": "company",
+      "tool": "search_company_risk",
+      "durationMs": 2907,
+      "kb": 1.51,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 372844,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 17,
+      "serverKey": "company",
+      "tool": "search_company_risk",
+      "durationMs": 8246,
+      "kb": 1.19,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 386400,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 18,
+      "serverKey": "risk",
+      "tool": "search_ip_pledge",
+      "durationMs": 5040,
+      "kb": 0.29,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 391151,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 19,
+      "serverKey": "risk",
+      "tool": "search_ip_pledge",
+      "durationMs": 1345,
+      "kb": 0.28,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 398267,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 20,
+      "serverKey": "risk",
+      "tool": "search_ip_pledge",
+      "durationMs": 2478,
+      "kb": 0.28,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 402652,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 21,
+      "serverKey": "risk",
+      "tool": "search_bankruptcy",
+      "durationMs": 903,
+      "kb": 0.58,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 404426,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 22,
+      "serverKey": "risk",
+      "tool": "search_equity_frozen",
+      "durationMs": 1181,
+      "kb": 1.65,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 430130,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 23,
+      "serverKey": "sti",
+      "tool": "search_patent",
+      "durationMs": 5912,
+      "kb": 49.47,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": true
+    },
+    {
+      "tMs": 439590,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 24,
+      "serverKey": "company",
+      "tool": "search_equity_pledge",
+      "durationMs": 3307,
+      "kb": 1.49,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 519161,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 25,
+      "serverKey": "company",
+      "tool": "search_license",
+      "durationMs": 2566,
+      "kb": 0.9,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 682825,
+      "type": "turn_end",
+      "turn": 1,
+      "answerLength": 3682
+    }
+  ]
+}

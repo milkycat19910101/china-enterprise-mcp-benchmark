@@ -1,0 +1,1285 @@
+{
+  "meta": {
+    "startedAt": "2026-12-08T13:30:50.703Z",
+    "framework": "bare-react",
+    "accessMode": "direct-sdk",
+    "modelId": "magpie-deepseek",
+    "modelName": "group/dsh-deepseek-flash",
+    "contestantId": "kuaicha",
+    "contestantName": "快查 MCP",
+    "contestantRole": "按次精算师",
+    "accountTier": "同花顺快查个人按次版 (kuaicha365.com)",
+    "taskId": "G2",
+    "taskTitle": "第2关：AML 反洗钱 25% 受益所有人多层穿透",
+    "stageType": "drill",
+    "financialDomain": "合规反洗钱 (CDD/EDD 受益所有人)",
+    "runIndex": 1
+  },
+  "status": "completed",
+  "fatalError": null,
+  "loopLimitHit": false,
+  "metrics": {
+    "totalDurationMs": 97676,
+    "llmCallsCount": 7,
+    "toolCallsCount": 29,
+    "billableToolCalls": 29,
+    "failedToolCalls": 0,
+    "duplicateToolCalls": 0,
+    "schemaToolsCount": 8,
+    "schemaEstimatedTokens": 2776,
+    "maxSingleResponseKb": 129.84,
+    "totalResponseKb": 407.55,
+    "truncatedToolCount": 1,
+    "contextBloatCount": 2,
+    "usage": {
+      "promptTokens": 590971,
+      "cachedTokens": 467200,
+      "completionTokens": 14286,
+      "totalTokens": 605257
+    },
+    "cacheHitRatePct": 79.1,
+    "llmCost": {
+      "inputCostCny": 0.2475,
+      "cachedCostCny": 0.2336,
+      "outputCostCny": 0.1143,
+      "totalLlmCostCny": 0.5954
+    },
+    "apiCost": {
+      "billableCalls": 29,
+      "failedCalls": 0,
+      "estimatedApiCostCny": 1.45,
+      "capTriggered": false,
+      "billingNote": "官网公开个人按次价¥50/1000次=¥0.05/次；当前账号可用9,999,000次，G1本月调用56次"
+    },
+    "estimatedTotalCostCny": 2.0454
+  },
+  "turnOutputs": [
+    {
+      "turn": 1,
+      "prompt": "你现在是银行反洗钱合规岗，需按《受益所有人信息管理办法》「25% 受益所有人（UBO）」标准，对以下 3 家主体（含一家全资子公司）进行股权穿透核查：\n1. 杭州宇树科技股份有限公司\n2. 蚂蚁科技集团股份有限公司\n3. 杭州游科互动科技有限公司\n请分别输出：① 逐层股权穿透路径（特别说明母公司及有限合伙持股平台）；② 是否有自然人直接+间接合计达到或超过 25% 权益/控制权；③ 当前实际控制人结论（若已变更为无实际控制人，必须明确指出）。",
+      "answer": "# 三家主体 UBO（25%口径）股权穿透核查报告\n\n**核查口径**：《受益所有人信息管理办法》\"直接或间接拥有超过25%股权或表决权\"标准 + 实际控制人认定。\n**数据来源**：快查企业数据引擎（工商登记/最新公示股东/逐层穿透/受益所有人/实际控制人）＋ 企业公开公告、招股说明书披露。\n**重要方法提示**：工具库\"实际控制人\"字段存在**未同步历史治理变更**的情形（见蚂蚁集团），本报告以企业公告及最新工商登记为准，并已标注冲突。\n\n---\n\n## 一、宇树科技股份有限公司（原\"杭州宇树科技股份有限公司\"）\n\n**工商底稿**：统一社会信用代码以工具返回编码为准；存续；股份有限公司（外商投资、上市）；注册资本 40,446.434 万元（实缴同额）；法定代表人 王兴兴；注册地杭州市滨江区；已在上交所科创板上市（688836）。曾用名含\"杭州宇树科技有限公司\"\"杭州宇树科技股份有限公司\"。\n\n### ① 逐层穿透路径（最新公示，总股本 404,464,340 股）\n\n| 层级 | 股东 | 持股比例 |\n|---|---|---|\n| 直接 | 王兴兴（自然人，董事长/经理） | 21.44% |\n| 直接 | 上海宇翼企业管理咨询合伙企业（有限合伙）**←员工持股/激励平台** | 9.85% |\n| 直接 | 汉海信息技术（上海）有限公司 | 6.85% |\n| 直接 | Solid Bit Hong Kong Limited（100%持股汉海，美团系） | 6.85%（间接口径） |\n| 直接 | 宁波红杉科盛（有限合伙） | 5.59% |\n| 直接 | Astrend IV (HK) Alpha Limited | 3.98% |\n| 直接 | 南京经纬创壹号（有限合伙） | 3.83% |\n| 直接 | 金石成长股权投资（杭州）（有限合伙） | 3.74% |\n| 直接 | 北京机器人产业发展投资基金等其余机构 | 均＜3.5% |\n\n**有限合伙持股平台穿透（关键）**：\n- **上海宇翼**：GP/执行事务合伙人为**杭州天则科技有限公司**，天则由**王兴兴持股100%**；LP 结构为王兴兴直接持有 12.1772% 份额，另通过**两层嵌套有限合伙**（杭州翌意 43.7231%、杭州翌心 43.7231%）间接持有；员工仅享收益权、**无表决权**，全部表决权由 GP 行使。\n- 穿透后自然人对宇树科技的合计权益：\n  - 王兴兴：直接 21.44% ＋ 经宇翼 5.5309%（1.1995+4.2929+0.0125+0.0138+0.0124）＝ **26.9709%**\n  - 赖学仕 0.5309%、尹方鸣 0.4588%、唐璇 0.3032%（均远低于25%）\n\n### ② 自然人是否达到/超过25%\n**是。王兴兴直接＋间接合计 26.9709%（≥25%），构成 UBO。** 其余自然人及全国社保基金理事会（1.0516%）等均未达25%。\n\n### ③ 实际控制人结论\n**王兴兴为实际控制人（官方公示口径）**，控制链为\"直接持股 21.44% ＋ 通过杭州天则控制宇翼 9.85% 表决权\"，合计控制表决权约 31%。**不存在变更为无实际控制人的情形**。\n\n---\n\n## 二、蚂蚁科技集团股份有限公司\n\n**工商底稿**：统一社会信用代码 913301067046373179；存续；其他股份有限公司（非上市）；注册资本 3,500,000 万元、实缴 1,500,000 万元；法定代表人 韩歆毅；注册地杭州市西湖区。曾用名含\"浙江蚂蚁小微金融服务集团股份有限公司\"。\n\n### ① 逐层穿透路径\n\n| 层级 | 股东 | 持股比例 |\n|---|---|---|\n| 直接 | **杭州君瀚股权投资合伙企业（有限合伙）** | 42.2794% |\n| 直接 | **杭州君澳股权投资合伙企业（有限合伙）** | 34.15% |\n| — | 两平台合计（控股股东） | **76.43%** |\n| 直接 | 全国社会保障基金理事会 | 4.8833% |\n| 直接 | 置付（上海）投资中心（有限合伙） | 3.0757% |\n| 直接 | 上海众付股权投资管理中心（有限合伙） | 1.9955% |\n| 其余 | 中国人寿(集团)、上海麒鸿、上海祺展、春华景信景福等 | 均＜1.7% |\n\n**有限合伙持股平台穿透（关键，2023年1月治理重构后）**：\n- **杭州君瀚（42.2794%）**：GP/执行事务合伙人为**杭州星滔企业管理咨询有限公司**（2023-01-05 新设），星滔股东为**马云、韩歆毅、张彧、黄辰立、周芸各 20%**（五人均分，无一人控制）。君瀚 LP 主要为：吴泽明 30.5638%、曾松柏 29.0868%、宋洁 15.2754%、蒋江伟 15.2754%、韩歆毅 7.6775%、**马云 1.414%**、杭州星滔 0.3535%、谢世煌 0.3535%。\n- **杭州君澳（34.15%）**：GP/执行事务合伙人为**杭州云铂投资咨询有限公司**，现登记股东为**井贤栋、邵晓锋、倪行军、吴敏芝、徐晟薇各 20%**（注：2023年1月公告口径为\"井贤栋、邵晓锋、倪行军、赵颖、吴敏芝各20%\"，现工商登记为徐晟薇，**以最新登记为准**）。\n\n### ② 自然人是否达到/超过25%\n**否，无任何单一自然人穿透持股或表决权达到25%。** 工具穿透结果：吴泽明 12.9222%、曾松柏 12.2977%、蒋江伟 6.4583%、宋洁 6.4583%、韩歆毅 3.2460%、马云（君瀚 LP 1.414% 份额 + 星滔20%权益，折合对蚂蚁权益约 0.6% 量级），均为个位数。\n\n### ③ 实际控制人结论——**已变更为无实际控制人（必须明确）**\n2023年1月7日《蚂蚁集团关于持续完善公司治理的公告》及相关《一致行动协议终止协议》《股权转让协议》《入伙及退伙协议》《承诺函》安排：\n1. 杭州云铂退伙杭州君瀚，杭州星滔入伙并任 GP；\n2. 马云将其持有的云铂股权全部转让，不再持有云铂股权；\n3. 马云、井贤栋、胡晓明、蒋芳在云铂的一致行动关系解除，各方承诺独立行使股东权利、不与任何方达成一致行动安排、不单独或共同谋求蚂蚁集团控制权。\n\n**据此，马云不再为蚂蚁集团实际控制人，蚂蚁集团目前无实际控制人；阿里巴巴集团亦不控制蚂蚁集团。**\n\n> ⚠️ **数据冲突提示**：工具库\"实际控制人\"及\"受益所有人\"字段仍返回\"马云（实际控制人）\"，系未同步2023年治理变更的历史/规则推定数据（其判断理由为\"未能穿透识别出超过25%股权的自然人，将实际控制人视同最终受益人\"）。**该字段不得作为授信合规结论使用**，应以企业公告及最新登记结构为准。\n\n---\n\n## 三、杭州游科互动科技有限公司（全资子公司）\n\n**工商底稿**：统一社会信用代码 91330106MA2CF7125C；存续；有限责任公司（非自然人投资或控股的法人独资）；注册资本 2,000 万元、实缴 2,000 万元；法定代表人 冯骥；注册地杭州市西湖区转塘街道。\n\n### ① 逐层穿透路径\n\n| 层级 | 主体/股东 | 持股比例 |\n|---|---|---|\n| 第1层 | **深圳市游科互动科技有限公司（唯一股东、母公司）** | **100%** |\n| 第2层 | 冯骥（自然人，董事长/经理） | 38.76% |\n| 第2层 | **深圳市游科互动企业管理中心（有限合伙）** | 27.36% |\n| 第2层 | 广西腾讯创业投资有限公司（腾讯系） | 24.00% |\n| 第2层 | **深圳市游科研发企业管理中心（有限合伙）** | 9.88% |\n\n**有限合伙持股平台穿透（关键）**：\n- **深圳游科互动企业管理中心**：执行事务合伙人/GP 为**冯骥**；LP 为**郑润宗 89.5%、冯骥 10.5%** → 折合对杭州游科权益：郑润宗 24.4872%、冯骥 2.8728%。\n- **深圳游科研发企业管理中心**：GP 为**冯骥**；LP 为**郑润宗 73.53%、冯骥 26.47%** → 折合：郑润宗 7.2648%、冯骥 2.6152%。\n- **腾讯系路径**：马化腾 → 深圳市藤青企业管理（80%）→ 藤绿/藤远（各50%）→ 腾讯睿投 → 腾讯睿见 → 广西腾讯创业投资 24% → 深圳游科 100% → 杭州游科；**马化腾合计穿透 16.8%**，许晨晔 6.6%，卢山 0.6%。\n\n### ② 自然人是否达到/超过25%\n**是，但有两人达到：**\n- **冯骥：38.76% + 2.8728% + 2.6152% = 44.2481%（≥25%，构成 UBO）**\n- **郑润宗：24.4872% + 7.2648% = 31.7519%（≥25%，构成 UBO，但非实际控制人）**\n- 马化腾 16.8%、许晨晔 6.6%、卢山 0.6%（均＜25%，不构成本主体25%口径UBO）\n\n### ③ 实际控制人结论\n**冯骥为实际控制人（大数据分析口径，未查到官方公示认定）。**控制依据：直接持股 38.76%，并担任两个员工持股平台 GP，合计控制表决权约 **76.00%**（38.76%＋27.36%＋9.88%）。**未发生变更为无实际控制人的情形。**\n\n---\n\n## 四、汇总与合规提示\n\n| 主体 | 控股股东/母公司 | 持股平台 | ≥25% 自然人 UBO | 实际控制人结论 |\n|---|---|---|---|---|\n| 宇树科技股份有限公司 | 无单一控股股东（股权分散） | 上海宇翼（GP 杭州天则，王兴兴100%） | **王兴兴 26.9709%** | **王兴兴**（控制表决权约31%） |\n| 蚂蚁科技集团股份有限公司 | 杭州君瀚 42.2794%＋杭州君澳 34.15%＝76.43% | 君瀚 GP 杭州星滔（5人各20%）；君澳 GP 杭州云铂（5人各20%） | **无** | **无实际控制人**（2023年1月马云不再为实控人） |\n| 杭州游科互动科技有限公司 | 深圳市游科互动科技 100%（全资子公司） | 游科互动企管中心、游科研发中心（GP 均为冯骥） | **冯骥 44.2481%；郑润宗 31.7519%** | **冯骥**（控制表决权约76%） |\n\n**风控要点**：\n1. **蚂蚁集团为\"无实际控制人\"主体**，授信尽调不得沿用\"马云为实控人\"的旧结论；应强化董事会/高管层实际运作、股东承诺函（不谋求控制权）及关联方穿透（含阿里系、社保基金、险资 LP）核查，并关注其 LP 权益变动对控制权稳定性的影响。\n2. **游科为全资子公司**，须以母公司深圳游科为统一授信/关联方口径；郑润宗持股超25%但无控制权，**UBO 申报应同时列示冯骥、郑润宗**（前者为控制型，后者为纯权益型）。\n3. **宇树科技**持股平台 GP 为一人公司（杭州天则，王兴兴100%），\"激励不分权\"架构使王兴兴以 26.97% 权益掌握约 31% 表决权，控制权稳定但需关注上市后限售解禁对持股比例的稀释。\n4. 三主体均未发现需在本报告范围内认定的境外 UBO 分歧；Solid Bit HK、Astrend IV HK 等境外股东上层穿透未查到进一步自然人数据，如需 AML 高强度核查建议另行取得其股东名册。\n\n*数据来源于同花顺旗下快查企业数据引擎；蚂蚁集团控制权结论另依据企业2023年1月7日公告及阿里巴巴同日自愿公告。*"
+    }
+  ],
+  "finalAnswer": "# 三家主体 UBO（25%口径）股权穿透核查报告\n\n**核查口径**：《受益所有人信息管理办法》\"直接或间接拥有超过25%股权或表决权\"标准 + 实际控制人认定。\n**数据来源**：快查企业数据引擎（工商登记/最新公示股东/逐层穿透/受益所有人/实际控制人）＋ 企业公开公告、招股说明书披露。\n**重要方法提示**：工具库\"实际控制人\"字段存在**未同步历史治理变更**的情形（见蚂蚁集团），本报告以企业公告及最新工商登记为准，并已标注冲突。\n\n---\n\n## 一、宇树科技股份有限公司（原\"杭州宇树科技股份有限公司\"）\n\n**工商底稿**：统一社会信用代码以工具返回编码为准；存续；股份有限公司（外商投资、上市）；注册资本 40,446.434 万元（实缴同额）；法定代表人 王兴兴；注册地杭州市滨江区；已在上交所科创板上市（688836）。曾用名含\"杭州宇树科技有限公司\"\"杭州宇树科技股份有限公司\"。\n\n### ① 逐层穿透路径（最新公示，总股本 404,464,340 股）\n\n| 层级 | 股东 | 持股比例 |\n|---|---|---|\n| 直接 | 王兴兴（自然人，董事长/经理） | 21.44% |\n| 直接 | 上海宇翼企业管理咨询合伙企业（有限合伙）**←员工持股/激励平台** | 9.85% |\n| 直接 | 汉海信息技术（上海）有限公司 | 6.85% |\n| 直接 | Solid Bit Hong Kong Limited（100%持股汉海，美团系） | 6.85%（间接口径） |\n| 直接 | 宁波红杉科盛（有限合伙） | 5.59% |\n| 直接 | Astrend IV (HK) Alpha Limited | 3.98% |\n| 直接 | 南京经纬创壹号（有限合伙） | 3.83% |\n| 直接 | 金石成长股权投资（杭州）（有限合伙） | 3.74% |\n| 直接 | 北京机器人产业发展投资基金等其余机构 | 均＜3.5% |\n\n**有限合伙持股平台穿透（关键）**：\n- **上海宇翼**：GP/执行事务合伙人为**杭州天则科技有限公司**，天则由**王兴兴持股100%**；LP 结构为王兴兴直接持有 12.1772% 份额，另通过**两层嵌套有限合伙**（杭州翌意 43.7231%、杭州翌心 43.7231%）间接持有；员工仅享收益权、**无表决权**，全部表决权由 GP 行使。\n- 穿透后自然人对宇树科技的合计权益：\n  - 王兴兴：直接 21.44% ＋ 经宇翼 5.5309%（1.1995+4.2929+0.0125+0.0138+0.0124）＝ **26.9709%**\n  - 赖学仕 0.5309%、尹方鸣 0.4588%、唐璇 0.3032%（均远低于25%）\n\n### ② 自然人是否达到/超过25%\n**是。王兴兴直接＋间接合计 26.9709%（≥25%），构成 UBO。** 其余自然人及全国社保基金理事会（1.0516%）等均未达25%。\n\n### ③ 实际控制人结论\n**王兴兴为实际控制人（官方公示口径）**，控制链为\"直接持股 21.44% ＋ 通过杭州天则控制宇翼 9.85% 表决权\"，合计控制表决权约 31%。**不存在变更为无实际控制人的情形**。\n\n---\n\n## 二、蚂蚁科技集团股份有限公司\n\n**工商底稿**：统一社会信用代码 913301067046373179；存续；其他股份有限公司（非上市）；注册资本 3,500,000 万元、实缴 1,500,000 万元；法定代表人 韩歆毅；注册地杭州市西湖区。曾用名含\"浙江蚂蚁小微金融服务集团股份有限公司\"。\n\n### ① 逐层穿透路径\n\n| 层级 | 股东 | 持股比例 |\n|---|---|---|\n| 直接 | **杭州君瀚股权投资合伙企业（有限合伙）** | 42.2794% |\n| 直接 | **杭州君澳股权投资合伙企业（有限合伙）** | 34.15% |\n| — | 两平台合计（控股股东） | **76.43%** |\n| 直接 | 全国社会保障基金理事会 | 4.8833% |\n| 直接 | 置付（上海）投资中心（有限合伙） | 3.0757% |\n| 直接 | 上海众付股权投资管理中心（有限合伙） | 1.9955% |\n| 其余 | 中国人寿(集团)、上海麒鸿、上海祺展、春华景信景福等 | 均＜1.7% |\n\n**有限合伙持股平台穿透（关键，2023年1月治理重构后）**：\n- **杭州君瀚（42.2794%）**：GP/执行事务合伙人为**杭州星滔企业管理咨询有限公司**（2023-01-05 新设），星滔股东为**马云、韩歆毅、张彧、黄辰立、周芸各 20%**（五人均分，无一人控制）。君瀚 LP 主要为：吴泽明 30.5638%、曾松柏 29.0868%、宋洁 15.2754%、蒋江伟 15.2754%、韩歆毅 7.6775%、**马云 1.414%**、杭州星滔 0.3535%、谢世煌 0.3535%。\n- **杭州君澳（34.15%）**：GP/执行事务合伙人为**杭州云铂投资咨询有限公司**，现登记股东为**井贤栋、邵晓锋、倪行军、吴敏芝、徐晟薇各 20%**（注：2023年1月公告口径为\"井贤栋、邵晓锋、倪行军、赵颖、吴敏芝各20%\"，现工商登记为徐晟薇，**以最新登记为准**）。\n\n### ② 自然人是否达到/超过25%\n**否，无任何单一自然人穿透持股或表决权达到25%。** 工具穿透结果：吴泽明 12.9222%、曾松柏 12.2977%、蒋江伟 6.4583%、宋洁 6.4583%、韩歆毅 3.2460%、马云（君瀚 LP 1.414% 份额 + 星滔20%权益，折合对蚂蚁权益约 0.6% 量级），均为个位数。\n\n### ③ 实际控制人结论——**已变更为无实际控制人（必须明确）**\n2023年1月7日《蚂蚁集团关于持续完善公司治理的公告》及相关《一致行动协议终止协议》《股权转让协议》《入伙及退伙协议》《承诺函》安排：\n1. 杭州云铂退伙杭州君瀚，杭州星滔入伙并任 GP；\n2. 马云将其持有的云铂股权全部转让，不再持有云铂股权；\n3. 马云、井贤栋、胡晓明、蒋芳在云铂的一致行动关系解除，各方承诺独立行使股东权利、不与任何方达成一致行动安排、不单独或共同谋求蚂蚁集团控制权。\n\n**据此，马云不再为蚂蚁集团实际控制人，蚂蚁集团目前无实际控制人；阿里巴巴集团亦不控制蚂蚁集团。**\n\n> ⚠️ **数据冲突提示**：工具库\"实际控制人\"及\"受益所有人\"字段仍返回\"马云（实际控制人）\"，系未同步2023年治理变更的历史/规则推定数据（其判断理由为\"未能穿透识别出超过25%股权的自然人，将实际控制人视同最终受益人\"）。**该字段不得作为授信合规结论使用**，应以企业公告及最新登记结构为准。\n\n---\n\n## 三、杭州游科互动科技有限公司（全资子公司）\n\n**工商底稿**：统一社会信用代码 91330106MA2CF7125C；存续；有限责任公司（非自然人投资或控股的法人独资）；注册资本 2,000 万元、实缴 2,000 万元；法定代表人 冯骥；注册地杭州市西湖区转塘街道。\n\n### ① 逐层穿透路径\n\n| 层级 | 主体/股东 | 持股比例 |\n|---|---|---|\n| 第1层 | **深圳市游科互动科技有限公司（唯一股东、母公司）** | **100%** |\n| 第2层 | 冯骥（自然人，董事长/经理） | 38.76% |\n| 第2层 | **深圳市游科互动企业管理中心（有限合伙）** | 27.36% |\n| 第2层 | 广西腾讯创业投资有限公司（腾讯系） | 24.00% |\n| 第2层 | **深圳市游科研发企业管理中心（有限合伙）** | 9.88% |\n\n**有限合伙持股平台穿透（关键）**：\n- **深圳游科互动企业管理中心**：执行事务合伙人/GP 为**冯骥**；LP 为**郑润宗 89.5%、冯骥 10.5%** → 折合对杭州游科权益：郑润宗 24.4872%、冯骥 2.8728%。\n- **深圳游科研发企业管理中心**：GP 为**冯骥**；LP 为**郑润宗 73.53%、冯骥 26.47%** → 折合：郑润宗 7.2648%、冯骥 2.6152%。\n- **腾讯系路径**：马化腾 → 深圳市藤青企业管理（80%）→ 藤绿/藤远（各50%）→ 腾讯睿投 → 腾讯睿见 → 广西腾讯创业投资 24% → 深圳游科 100% → 杭州游科；**马化腾合计穿透 16.8%**，许晨晔 6.6%，卢山 0.6%。\n\n### ② 自然人是否达到/超过25%\n**是，但有两人达到：**\n- **冯骥：38.76% + 2.8728% + 2.6152% = 44.2481%（≥25%，构成 UBO）**\n- **郑润宗：24.4872% + 7.2648% = 31.7519%（≥25%，构成 UBO，但非实际控制人）**\n- 马化腾 16.8%、许晨晔 6.6%、卢山 0.6%（均＜25%，不构成本主体25%口径UBO）\n\n### ③ 实际控制人结论\n**冯骥为实际控制人（大数据分析口径，未查到官方公示认定）。**控制依据：直接持股 38.76%，并担任两个员工持股平台 GP，合计控制表决权约 **76.00%**（38.76%＋27.36%＋9.88%）。**未发生变更为无实际控制人的情形。**\n\n---\n\n## 四、汇总与合规提示\n\n| 主体 | 控股股东/母公司 | 持股平台 | ≥25% 自然人 UBO | 实际控制人结论 |\n|---|---|---|---|---|\n| 宇树科技股份有限公司 | 无单一控股股东（股权分散） | 上海宇翼（GP 杭州天则，王兴兴100%） | **王兴兴 26.9709%** | **王兴兴**（控制表决权约31%） |\n| 蚂蚁科技集团股份有限公司 | 杭州君瀚 42.2794%＋杭州君澳 34.15%＝76.43% | 君瀚 GP 杭州星滔（5人各20%）；君澳 GP 杭州云铂（5人各20%） | **无** | **无实际控制人**（2023年1月马云不再为实控人） |\n| 杭州游科互动科技有限公司 | 深圳市游科互动科技 100%（全资子公司） | 游科互动企管中心、游科研发中心（GP 均为冯骥） | **冯骥 44.2481%；郑润宗 31.7519%** | **冯骥**（控制表决权约76%） |\n\n**风控要点**：\n1. **蚂蚁集团为\"无实际控制人\"主体**，授信尽调不得沿用\"马云为实控人\"的旧结论；应强化董事会/高管层实际运作、股东承诺函（不谋求控制权）及关联方穿透（含阿里系、社保基金、险资 LP）核查，并关注其 LP 权益变动对控制权稳定性的影响。\n2. **游科为全资子公司**，须以母公司深圳游科为统一授信/关联方口径；郑润宗持股超25%但无控制权，**UBO 申报应同时列示冯骥、郑润宗**（前者为控制型，后者为纯权益型）。\n3. **宇树科技**持股平台 GP 为一人公司（杭州天则，王兴兴100%），\"激励不分权\"架构使王兴兴以 26.97% 权益掌握约 31% 表决权，控制权稳定但需关注上市后限售解禁对持股比例的稀释。\n4. 三主体均未发现需在本报告范围内认定的境外 UBO 分歧；Solid Bit HK、Astrend IV HK 等境外股东上层穿透未查到进一步自然人数据，如需 AML 高强度核查建议另行取得其股东名册。\n\n*数据来源于同花顺旗下快查企业数据引擎；蚂蚁集团控制权结论另依据企业2023年1月7日公告及阿里巴巴同日自愿公告。*",
+  "toolCalls": [
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 3128,
+      "serverKey": "company",
+      "rawName": "discover",
+      "openAiToolName": "discover",
+      "args": {
+        "query": "企业股东信息与股权穿透"
+      },
+      "durationMs": 54,
+      "rawResponseBytes": 15354,
+      "sentToLlmBytes": 15354,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\n  \"tools\" : [ {\n    \"legacy_tool_id\" : 29,\n    \"similarity\" : 0.6651,\n    \"name\" : \"穿透股东信息\",\n    \"tool_id\" : \"basic_get_penetrate_holder_info\",\n    \"description\" : \"用户问“一层层往上穿透到最终股东”、“这家公司被谁控股穿透到最后”时用它。股权穿透链（逐层向上到顶）。仅在用户问“穿透股东”“最终持股方”“层层穿透到谁”时用；只看直接股东用「最新公示股东」，向下查投资用「参控股企业」。返回：各层股东名称、持股比例、层级、最终受益人。主体三选一，勿同传。\",\n    \"id\" : \"basic_get_penetrate_holder_info\",\n    \"tool_key\" : \"get_penetrate_holder_info\",\n    \"params\" : [ {\n      \"name\" : \"corp_name\",\n      \"type\" : \"string\",\n      \"required\" : false,\n      \"description\" : \"企业名称（企业名称、统一社会信用代码、同花顺企业编码三选一）\"\n    }, {\n      \"name\" : \"creditcode\",\n   "
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 3186,
+      "serverKey": "company",
+      "rawName": "discover",
+      "openAiToolName": "discover",
+      "args": {
+        "query": "实际控制人与最终受益人"
+      },
+      "durationMs": 59,
+      "rawResponseBytes": 18126,
+      "sentToLlmBytes": 18126,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\n  \"tools\" : [ {\n    \"legacy_tool_id\" : 26,\n    \"similarity\" : 0.7366,\n    \"name\" : \"实际控制人\",\n    \"tool_id\" : \"basic_get_actual_controller\",\n    \"description\" : \"用户问“实际控制人是谁”、“谁真正控制”、“是不是自己人开的”时用它。实际控制人认定结论——这是结论，不是清单。返回：实际控制人名称与类型、合计持股比例、控制路径、认定依据。三种口径别混：「受益所有人」是持股25%+控制权的全量清单，「最终受益人」是股权链末端那一位。主体三选一，勿同传。\",\n    \"id\" : \"basic_get_actual_controller\",\n    \"tool_key\" : \"get_actual_controller\",\n    \"params\" : [ {\n      \"name\" : \"corp_name\",\n      \"type\" : \"string\",\n      \"required\" : false,\n      \"description\" : \"企业名称（企业名称、统一社会信用代码、机构编码三选一）\"\n    }, {\n      \"name\" : \"creditcode\",\n      \"type\" : \"str"
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 3593,
+      "serverKey": "company",
+      "rawName": "call",
+      "openAiToolName": "call",
+      "args": {
+        "tool_id": "basic_get_enterprise_associate",
+        "params_to_tool": "{\"query\":\"杭州宇树科技股份有限公司\"}"
+      },
+      "durationMs": 406,
+      "rawResponseBytes": 19097,
+      "sentToLlmBytes": 19097,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\n  \"raw\" : \"{\\\"status_code\\\":0,\\\"status_msg\\\":\\\"企业模糊搜索\\\",\\\"data\\\":{\\\"total\\\":441,\\\"show_total\\\":null,\\\"list\\\":[{\\\"orgid\\\":\\\"T004811117\\\",\\\"corp_name\\\":\\\"宇树科技股份有限公司\\\",\\\"creditcode\\\":\\\"91330108MA27YJ5H56\\\",\\\"state\\\":\\\"存续\\\",\\\"established_date\\\":\\\"2016-08-26\\\",\\\"capital\\\":\\\"40446.4340万人民币\\\",\\\"org_type\\\":\\\"大陆企业\\\",\\\"corp_type\\\":[\\\"股份有限公司\\\",\\\"外商投资企业\\\"],\\\"type\\\":\\\"股份有限公司(外商投资、上市)\\\",\\\"legal_person\\\":\\\"王兴兴\\\",\\\"matched\\\":[\\\"品牌产品\\\",\\\"股票名称\\\",\\\"企业曾用名\\\"],\\\"former_name\\\":[\\\"杭州宇树科技有限公司\\\",\\\"杭州宇树科技股份有限公司\\\"],\\\"short_name\\\":\\\"宇树科技\\\",\\\"reg_num\\\":\\\"330108000300111\\\",\\\"org_code\\\":\\\"MA27YJ5H5\\\",\\\"actual_capital\\\":\\\"4"
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 3935,
+      "serverKey": "company",
+      "rawName": "call",
+      "openAiToolName": "call",
+      "args": {
+        "tool_id": "basic_get_enterprise_associate",
+        "params_to_tool": "{\"query\":\"蚂蚁科技集团股份有限公司\"}"
+      },
+      "durationMs": 342,
+      "rawResponseBytes": 16305,
+      "sentToLlmBytes": 16305,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\n  \"raw\" : \"{\\\"status_code\\\":0,\\\"status_msg\\\":\\\"企业模糊搜索\\\",\\\"data\\\":{\\\"total\\\":37064,\\\"show_total\\\":null,\\\"list\\\":[{\\\"orgid\\\":\\\"T000186793\\\",\\\"corp_name\\\":\\\"蚂蚁科技集团股份有限公司\\\",\\\"creditcode\\\":\\\"913301067046373179\\\",\\\"state\\\":\\\"存续\\\",\\\"established_date\\\":\\\"2000-10-19\\\",\\\"capital\\\":\\\"3500000.0000万人民币\\\",\\\"org_type\\\":\\\"大陆企业\\\",\\\"corp_type\\\":[\\\"股份有限公司\\\",\\\"股份有限公司\\\",\\\"私营企业\\\"],\\\"type\\\":\\\"其他股份有限公司(非上市)\\\",\\\"legal_person\\\":\\\"韩歆毅\\\",\\\"matched\\\":[\\\"品牌产品\\\",\\\"企业名称\\\",\\\"微信公众号\\\"],\\\"former_name\\\":[\\\"浙江蚂蚁小微金融服务集团有限公司\\\",\\\"浙江蚂蚁小微金融服务集团股份有限公司\\\",\\\"浙江阿里巴巴电子商务有限公司\\\"],\\\"short_name\\\":\\\"蚂蚁集团\\\",\\\"reg_num\\\":\\\"330000000082753\\\",\\\"org"
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 4326,
+      "serverKey": "company",
+      "rawName": "call",
+      "openAiToolName": "call",
+      "args": {
+        "tool_id": "basic_get_enterprise_associate",
+        "params_to_tool": "{\"query\":\"杭州游科互动科技有限公司\"}"
+      },
+      "durationMs": 391,
+      "rawResponseBytes": 18678,
+      "sentToLlmBytes": 18678,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\n  \"raw\" : \"{\\\"status_code\\\":0,\\\"status_msg\\\":\\\"企业模糊搜索\\\",\\\"data\\\":{\\\"total\\\":76,\\\"show_total\\\":null,\\\"list\\\":[{\\\"orgid\\\":\\\"Q015582AF1\\\",\\\"corp_name\\\":\\\"杭州游科互动科技有限公司\\\",\\\"creditcode\\\":\\\"91330106MA2CF7125C\\\",\\\"state\\\":\\\"存续\\\",\\\"established_date\\\":\\\"2018-10-30\\\",\\\"capital\\\":\\\"2000.0000万人民币\\\",\\\"org_type\\\":\\\"大陆企业\\\",\\\"corp_type\\\":[\\\"一人有限责任公司\\\",\\\"有限责任公司\\\",\\\"私营企业\\\"],\\\"type\\\":\\\"有限责任公司(非自然人投资或控股的法人独资)\\\",\\\"legal_person\\\":\\\"冯骥\\\",\\\"matched\\\":[\\\"企业地址\\\",\\\"企业名称\\\"],\\\"former_name\\\":null,\\\"short_name\\\":null,\\\"reg_num\\\":\\\"330196000111982\\\",\\\"org_code\\\":\\\"MA2CF7125\\\",\\\"actual_capital\\\":\\\"2000万人民币\\\",\\\"operating_scop"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 12326,
+      "serverKey": "company",
+      "rawName": "call",
+      "openAiToolName": "call",
+      "args": {
+        "params_to_tool": "{\"orgid\":\"T004811117\",\"page_size\":50}",
+        "tool_id": "basic_get_penetrate_holder_info"
+      },
+      "durationMs": 2170,
+      "rawResponseBytes": 77648,
+      "sentToLlmBytes": 77648,
+      "truncated": false,
+      "contextBloatWarning": true,
+      "isError": false,
+      "responsePreview": "{\n  \"raw\" : \"{\\\"status_code\\\":0,\\\"status_msg\\\":\\\"请求成功\\\",\\\"data\\\":{\\\"total\\\":367,\\\"list\\\":[{\\\"holder_id\\\":\\\"H003689557\\\",\\\"holder_name\\\":\\\"王兴兴\\\",\\\"is_org\\\":0,\\\"hold_ratio\\\":26.9709,\\\"invest_chain\\\":\\\"{\\\\\\\"subChains\\\\\\\":[{\\\\\\\"gql\\\\\\\":[{\\\\\\\"gsmc\\\\\\\":\\\\\\\"王兴兴@H003689557\\\\\\\"},{\\\\\\\"tzbl\\\\\\\":\\\\\\\"12.1772\\\\\\\"},{\\\\\\\"gsmc\\\\\\\":\\\\\\\"上海宇翼企业管理咨询合伙企业(有限合伙)@Q11D56B5F7\\\\\\\"},{\\\\\\\"tzbl\\\\\\\":\\\\\\\"9.8500\\\\\\\"},{\\\\\\\"gsmc\\\\\\\":\\\\\\\"宇树科技股份有限公司@T004811117\\\\\\\"}],\\\\\\\"tzbl\\\\\\\":\\\\\\\"1.1995\\\\\\\"},{\\\\\\\"gql\\\\\\\":[{\\\\\\\"gsmc\\\\\\\":\\\\\\\"王兴兴@H003689557\\\\\\\"},{\\\\\\\"tzbl\\\\\\\":\\\\\\\"100.0000\\\\\\\"},{\\\\\\\"gsmc\\\\\\\":\\\\\\\"杭州天则科技有限公司@Q11D533BA9\\\\\\\"},{\\\\\\\"tzbl"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 12435,
+      "serverKey": "company",
+      "rawName": "call",
+      "openAiToolName": "call",
+      "args": {
+        "params_to_tool": "{\"orgid\":\"T004811117\",\"page_size\":50}",
+        "tool_id": "basic_get_corp_all_beneficiary"
+      },
+      "durationMs": 108,
+      "rawResponseBytes": 6019,
+      "sentToLlmBytes": 6019,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\n  \"raw\" : \"{\\\"status_code\\\":0,\\\"status_msg\\\":\\\"受益所有人\\\",\\\"data\\\":{\\\"total\\\":7,\\\"show_total\\\":7,\\\"list\\\":[{\\\"key\\\":\\\"6dc01c721e6eab63e1d97ff9dc11ff7e\\\",\\\"orgid\\\":\\\"T004811117\\\",\\\"corp_name\\\":\\\"宇树科技股份有限公司\\\",\\\"final_beneficiary_id\\\":\\\"H003689557\\\",\\\"final_beneficiary_name\\\":\\\"王兴兴\\\",\\\"final_beneficiary_type\\\":1,\\\"held_ratio\\\":\\\"26.9709\\\",\\\"is_org\\\":false,\\\"sub_type\\\":0,\\\"benefit_type\\\":\\\"直接或间接持股,实际控制人,人事财务控制人,法定代表人/负责人,关键管理人员\\\",\\\"duty\\\":\\\"董事长,经理\\\",\\\"judgement_reason\\\":\\\"穿透识别出直接或间接拥有超过25%公司股权或者表决权的自然人，将其视为最终受益人\\\",\\\"equity_chain\\\":[{\\\"tzbl\\\":\\\"0.0125\\\",\\\"gql\\\":[{\\\"gsmc\\\":\\\"宇树科技股份有限公司\\\",\\\"code\\\":\\\"T"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 12578,
+      "serverKey": "company",
+      "rawName": "call",
+      "openAiToolName": "call",
+      "args": {
+        "params_to_tool": "{\"orgid\":\"T004811117\"}",
+        "tool_id": "basic_get_actual_controller"
+      },
+      "durationMs": 143,
+      "rawResponseBytes": 2643,
+      "sentToLlmBytes": 2643,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\n  \"raw\" : \"{\\\"status_code\\\":0,\\\"status_msg\\\":\\\"实际控制人\\\",\\\"data\\\":{\\\"total\\\":1,\\\"show_total\\\":1,\\\"list\\\":[{\\\"orgid\\\":\\\"T004811117\\\",\\\"actual_controller_id\\\":\\\"H003689557\\\",\\\"actual_controller_name\\\":\\\"王兴兴\\\",\\\"held_ratio\\\":\\\"26.9709\\\",\\\"actual_is_org\\\":false,\\\"data_source\\\":\\\"官方公示\\\",\\\"equity_chain\\\":[{\\\"tzbl\\\":\\\"1.1995\\\",\\\"gql\\\":[{\\\"gsmc\\\":\\\"宇树科技股份有限公司\\\",\\\"code\\\":\\\"T004811117\\\"},{\\\"tzbl\\\":\\\"9.8500\\\"},{\\\"gsmc\\\":\\\"上海宇翼企业管理咨询合伙企业(有限合伙)\\\",\\\"code\\\":\\\"Q11D56B5F7\\\"},{\\\"tzbl\\\":\\\"12.1772\\\"},{\\\"gsmc\\\":\\\"王兴兴\\\",\\\"code\\\":\\\"H003689557\\\"}]},{\\\"tzbl\\\":\\\"0.0125\\\",\\\"gql\\\":[{\\\"gsmc\\\":\\\"宇树科技股份有限公司\\\",\\\"code\\\":\\\"T00"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 13347,
+      "serverKey": "company",
+      "rawName": "call",
+      "openAiToolName": "call",
+      "args": {
+        "params_to_tool": "{\"orgid\":\"T000186793\",\"page_size\":50}",
+        "tool_id": "basic_get_penetrate_holder_info"
+      },
+      "durationMs": 769,
+      "rawResponseBytes": 132957,
+      "sentToLlmBytes": 78107,
+      "truncated": true,
+      "contextBloatWarning": true,
+      "isError": false,
+      "responsePreview": "{\n  \"raw\" : \"{\\\"status_code\\\":0,\\\"status_msg\\\":\\\"请求成功\\\",\\\"data\\\":{\\\"total\\\":383,\\\"list\\\":[{\\\"holder_id\\\":\\\"T004374804\\\",\\\"holder_name\\\":\\\"杭州君瀚股权投资合伙企业(有限合伙)\\\",\\\"is_org\\\":1,\\\"hold_ratio\\\":42.2794,\\\"invest_chain\\\":\\\"{\\\\\\\"subChains\\\\\\\":[{\\\\\\\"gql\\\\\\\":[{\\\\\\\"gsmc\\\\\\\":\\\\\\\"杭州君瀚股权投资合伙企业(有限合伙)@T004374804\\\\\\\"},{\\\\\\\"tzbl\\\\\\\":\\\\\\\"42.2794\\\\\\\"},{\\\\\\\"gsmc\\\\\\\":\\\\\\\"蚂蚁科技集团股份有限公司@T000186793\\\\\\\"}],\\\\\\\"tzbl\\\\\\\":\\\\\\\"42.2794\\\\\\\"}]}\\\",\\\"uscc\\\":\\\"913301060920309271\\\",\\\"reg_num\\\":\\\"330106000303759\\\",\\\"legal_person\\\":\\\"杭州星滔企业管理咨询有限公司\\\",\\\"address\\\":\\\"浙江省杭州市西湖区西溪新座5幢807室\\\",\\\"org_type\\\":\\\"有限合伙企业\\\",\\\"state\\\":\\\"存续\\\",\\\"establi"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 13439,
+      "serverKey": "company",
+      "rawName": "call",
+      "openAiToolName": "call",
+      "args": {
+        "params_to_tool": "{\"orgid\":\"T000186793\",\"page_size\":50}",
+        "tool_id": "basic_get_corp_all_beneficiary"
+      },
+      "durationMs": 92,
+      "rawResponseBytes": 4231,
+      "sentToLlmBytes": 4231,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\n  \"raw\" : \"{\\\"status_code\\\":0,\\\"status_msg\\\":\\\"受益所有人\\\",\\\"data\\\":{\\\"total\\\":9,\\\"show_total\\\":9,\\\"list\\\":[{\\\"key\\\":\\\"16b9a05d52f2b5297b9dac775cb40f94\\\",\\\"orgid\\\":\\\"T000186793\\\",\\\"corp_name\\\":\\\"蚂蚁科技集团股份有限公司\\\",\\\"final_beneficiary_id\\\":\\\"T164464500\\\",\\\"final_beneficiary_name\\\":\\\"韩歆毅\\\",\\\"final_beneficiary_type\\\":0,\\\"held_ratio\\\":\\\"3.246\\\",\\\"is_org\\\":false,\\\"sub_type\\\":0,\\\"benefit_type\\\":\\\"法定代表人/负责人\\\",\\\"duty\\\":\\\"首席财务官\\\",\\\"judgement_reason\\\":\\\"--\\\",\\\"equity_chain\\\":[{\\\"tzbl\\\":\\\"3.2460\\\",\\\"gql\\\":[{\\\"gsmc\\\":\\\"蚂蚁科技集团股份有限公司\\\",\\\"code\\\":\\\"T000186793\\\"},{\\\"tzbl\\\":\\\"42.2794\\\"},{\\\"gsmc\\\":\\\"杭州君瀚股权投资合伙企业(有限合伙)"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 13569,
+      "serverKey": "company",
+      "rawName": "call",
+      "openAiToolName": "call",
+      "args": {
+        "params_to_tool": "{\"orgid\":\"T000186793\"}",
+        "tool_id": "basic_get_actual_controller"
+      },
+      "durationMs": 130,
+      "rawResponseBytes": 306,
+      "sentToLlmBytes": 306,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\n  \"raw\" : \"{\\\"status_code\\\":0,\\\"status_msg\\\":\\\"实际控制人\\\",\\\"data\\\":{\\\"total\\\":1,\\\"show_total\\\":1,\\\"list\\\":[{\\\"orgid\\\":\\\"T000186793\\\",\\\"actual_controller_id\\\":\\\"T000270981\\\",\\\"actual_controller_name\\\":\\\"马云\\\",\\\"actual_is_org\\\":false,\\\"data_source\\\":\\\"官方公示\\\",\\\"data_source_type\\\":1}]}}\"\n}"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 13774,
+      "serverKey": "company",
+      "rawName": "call",
+      "openAiToolName": "call",
+      "args": {
+        "params_to_tool": "{\"orgid\":\"Q015582AF1\",\"page_size\":50}",
+        "tool_id": "basic_get_penetrate_holder_info"
+      },
+      "durationMs": 205,
+      "rawResponseBytes": 17498,
+      "sentToLlmBytes": 17498,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\n  \"raw\" : \"{\\\"status_code\\\":0,\\\"status_msg\\\":\\\"请求成功\\\",\\\"data\\\":{\\\"total\\\":14,\\\"list\\\":[{\\\"holder_id\\\":\\\"Q00154D705\\\",\\\"holder_name\\\":\\\"深圳市游科互动科技有限公司\\\",\\\"is_org\\\":1,\\\"hold_ratio\\\":100.0,\\\"invest_chain\\\":\\\"{\\\\\\\"subChains\\\\\\\":[{\\\\\\\"gql\\\\\\\":[{\\\\\\\"gsmc\\\\\\\":\\\\\\\"深圳市游科互动科技有限公司@Q00154D705\\\\\\\"},{\\\\\\\"tzbl\\\\\\\":\\\\\\\"100.0\\\\\\\"},{\\\\\\\"gsmc\\\\\\\":\\\\\\\"杭州游科互动科技有限公司@Q015582AF1\\\\\\\"}],\\\\\\\"tzbl\\\\\\\":\\\\\\\"100.0000\\\\\\\"}]}\\\",\\\"uscc\\\":\\\"9144030030596015XR\\\",\\\"reg_num\\\":\\\"440301109584880\\\",\\\"legal_person\\\":\\\"冯骥\\\",\\\"address\\\":\\\"深圳市南山区西丽街道中山园路1001号TCL科学园国际E城C3栋C单元\\\",\\\"org_type\\\":\\\"有限责任公司\\\",\\\"state\\\":\\\"存续\\\",\\\"establish_date\\\":"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 13876,
+      "serverKey": "company",
+      "rawName": "call",
+      "openAiToolName": "call",
+      "args": {
+        "params_to_tool": "{\"orgid\":\"Q015582AF1\",\"page_size\":50}",
+        "tool_id": "basic_get_corp_all_beneficiary"
+      },
+      "durationMs": 102,
+      "rawResponseBytes": 4427,
+      "sentToLlmBytes": 4427,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\n  \"raw\" : \"{\\\"status_code\\\":0,\\\"status_msg\\\":\\\"受益所有人\\\",\\\"data\\\":{\\\"total\\\":5,\\\"show_total\\\":5,\\\"list\\\":[{\\\"key\\\":\\\"52b7ffc45c0df9a63033118279b14f68\\\",\\\"orgid\\\":\\\"Q015582AF1\\\",\\\"corp_name\\\":\\\"杭州游科互动科技有限公司\\\",\\\"final_beneficiary_id\\\":\\\"Q00000153199694\\\",\\\"final_beneficiary_name\\\":\\\"冯骥\\\",\\\"final_beneficiary_type\\\":1,\\\"held_ratio\\\":\\\"44.2481\\\",\\\"is_org\\\":false,\\\"sub_type\\\":0,\\\"benefit_type\\\":\\\"直接或间接持股,疑似实际控制人,人事财务控制人,法定代表人/负责人,关键管理人员\\\",\\\"duty\\\":\\\"董事长,经理\\\",\\\"judgement_reason\\\":\\\"穿透识别出直接或间接拥有超过25%公司股权或者表决权的自然人，将其视为最终受益人\\\",\\\"equity_chain\\\":[{\\\"tzbl\\\":\\\"2.8728\\\",\\\"gql\\\":[{\\\"gsmc\\\":\\\"杭州游科互动科技有限公司\\\",\\\""
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 13968,
+      "serverKey": "company",
+      "rawName": "call",
+      "openAiToolName": "call",
+      "args": {
+        "params_to_tool": "{\"orgid\":\"Q015582AF1\"}",
+        "tool_id": "basic_get_actual_controller"
+      },
+      "durationMs": 92,
+      "rawResponseBytes": 2653,
+      "sentToLlmBytes": 2653,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\n  \"raw\" : \"{\\\"status_code\\\":0,\\\"status_msg\\\":\\\"实际控制人\\\",\\\"data\\\":{\\\"total\\\":1,\\\"show_total\\\":1,\\\"list\\\":[{\\\"orgid\\\":\\\"Q015582AF1\\\",\\\"actual_controller_id\\\":\\\"Q00000153199694\\\",\\\"actual_controller_name\\\":\\\"冯骥\\\",\\\"held_ratio\\\":\\\"44.2481\\\",\\\"actual_is_org\\\":false,\\\"data_source\\\":\\\"大数据分析\\\",\\\"equity_chain\\\":[{\\\"tzbl\\\":\\\"2.6152\\\",\\\"gql\\\":[{\\\"gsmc\\\":\\\"杭州游科互动科技有限公司\\\",\\\"code\\\":\\\"Q015582AF1\\\"},{\\\"tzbl\\\":\\\"100.0000\\\"},{\\\"gsmc\\\":\\\"深圳市游科互动科技有限公司\\\",\\\"code\\\":\\\"Q00154D705\\\"},{\\\"tzbl\\\":\\\"9.8800\\\"},{\\\"gsmc\\\":\\\"深圳市游科研发企业管理中心(有限合伙)\\\",\\\"code\\\":\\\"Q015F484A3\\\"},{\\\"tzbl\\\":\\\"26.4700\\\"},{\\\"gsmc\\\":\\\"冯骥\\\",\\\"code\\\":\\\"Q00"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 27097,
+      "serverKey": "law",
+      "rawName": "webpage_search",
+      "openAiToolName": "webpage_search",
+      "args": {
+        "query": "蚂蚁集团 2023年1月 调整投票权 马云 不再为实际控制人 变更为无实际控制人 公告",
+        "size": 8
+      },
+      "durationMs": 1072,
+      "rawResponseBytes": 4502,
+      "sentToLlmBytes": 4502,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\n  \"status_code\" : 0,\n  \"status_msg\" : \"请求成功\",\n  \"data\" : [ {\n    \"uid\" : \"160b2b89ef75e680\",\n    \"url\" : \"https://mp.weixin.qq.com/s?__biz=MzI0NzYyNjQ2NQ==&mid=2247491897&idx=1&sn=e2b9b3f708958ab295276e50f0ea4ee9&chksm=e9af8eb7ded807a1b82a0b01aa05efbc261afeb206a87696f6876c663140d4d87b790f49df2f\",\n    \"title\" : \"从蚂蚁集团的股权变动看实际控制人的认定及其影响\",\n    \"origin\" : \"开年伊始，蚂蚁集团公告发生股权结构的重大调整，自2020冲刺IPO未果后，蚂蚁集团突发如此重大的股权动作，引发了市场的高度关注，也为其再度冲击IPO的进程蒙上了重重疑云。尤为值得注意的是，本次股权调整后，马云不再为蚂蚁集团的实际控制人，蚂蚁集团正式进入无实控人状态。一蚂蚁集团股权结构变动的情况（一）变更前的股权情况根据1月7日发布的《蚂蚁集团关于持续完善公司治理的公告》（以下简称“公告”），蚂蚁集团股权结构调整前的情况如下：图1 蚂蚁集团股权结构（变更前）\",\n    \"conte"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 28052,
+      "serverKey": "law",
+      "rawName": "webpage_search",
+      "openAiToolName": "webpage_search",
+      "args": {
+        "query": "宇树科技 科创板 招股说明书 股权结构 王兴兴 上海宇翼企业管理咨询合伙企业 持股比例",
+        "size": 8
+      },
+      "durationMs": 955,
+      "rawResponseBytes": 5865,
+      "sentToLlmBytes": 5865,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\n  \"status_code\" : 0,\n  \"status_msg\" : \"请求成功\",\n  \"data\" : [ {\n    \"uid\" : \"962b5c39b7119224\",\n    \"url\" : \"https://mp.weixin.qq.com/s?__biz=MzA5NzU5ODQyMA==&chksm=8a2a3d88901ceca87cbf46f9928ea20df63f1278787e1b5ab96669559696f1e8c089c97ddb5d&idx=2&mid=2651964228&sn=9b75ce1de9ad9303cd197494637cc23f\",\n    \"title\" : \"卓建专业| 宇树科技股权激励全解析：基于招股书及监管文件的专业拆解（三）\",\n    \"origin\" : \"前言作为人形机器人赛道的AI独角兽，宇树科技的股权激励体系是硬科技企业“人才绑定、控制权稳定、财税合规”的典型范本。本文严格依据宇树科技招股说明书、上交所问询回复及北京德恒律师事务所出具的法律意见书，系统梳理其股权激励的实施背景、核心架构与操作路径，重点拆解税务处理合规性、一人公司GP设计、嵌套合伙平台搭建三大核心问题，结合监管披露原文与法律依据，总结其背后的实操逻辑与可借鉴的行业规律，为AI硬科技企业股权激励设计提供参考。一、宇树科技股权激励基本情况（基"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 28252,
+      "serverKey": "company",
+      "rawName": "call",
+      "openAiToolName": "call",
+      "args": {
+        "params_to_tool": "{\"corp_name\":\"杭州君瀚股权投资合伙企业(有限合伙)\",\"page_size\":30}",
+        "tool_id": "basic_get_penetrate_holder_info"
+      },
+      "durationMs": 200,
+      "rawResponseBytes": 5871,
+      "sentToLlmBytes": 5871,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\n  \"raw\" : \"{\\\"status_code\\\":0,\\\"status_msg\\\":\\\"请求成功\\\",\\\"data\\\":{\\\"total\\\":11,\\\"list\\\":[{\\\"holder_id\\\":\\\"Q00000299054101\\\",\\\"holder_name\\\":\\\"吴泽明\\\",\\\"is_org\\\":0,\\\"hold_ratio\\\":30.5638,\\\"invest_chain\\\":\\\"{\\\\\\\"subChains\\\\\\\":[{\\\\\\\"gql\\\\\\\":[{\\\\\\\"gsmc\\\\\\\":\\\\\\\"吴泽明@Q00000299054101\\\\\\\"},{\\\\\\\"tzbl\\\\\\\":\\\\\\\"30.5638\\\\\\\"},{\\\\\\\"gsmc\\\\\\\":\\\\\\\"杭州君瀚股权投资合伙企业(有限合伙)@T004374804\\\\\\\"}],\\\\\\\"tzbl\\\\\\\":\\\\\\\"30.5638\\\\\\\"}]}\\\",\\\"uscc\\\":null,\\\"reg_num\\\":null,\\\"legal_person\\\":null,\\\"address\\\":null,\\\"org_type\\\":null,\\\"state\\\":null,\\\"establish_date\\\":null},{\\\"holder_id\\\":\\\"T160089900\\\",\\\"holder_name\\\":\\\"曾松柏\\\",\\\"is_org\\\":0,\\\"hold"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 28306,
+      "serverKey": "company",
+      "rawName": "call",
+      "openAiToolName": "call",
+      "args": {
+        "params_to_tool": "{\"corp_name\":\"杭州君澳股权投资合伙企业(有限合伙)\",\"page_size\":30}",
+        "tool_id": "basic_get_penetrate_holder_info"
+      },
+      "durationMs": 54,
+      "rawResponseBytes": 102,
+      "sentToLlmBytes": 102,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\n  \"raw\" : \"{\\\"status_code\\\":0,\\\"status_msg\\\":\\\"请求成功\\\",\\\"data\\\":{\\\"total\\\":0,\\\"list\\\":[]}}\"\n}"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 37483,
+      "serverKey": "company",
+      "rawName": "discover",
+      "openAiToolName": "discover",
+      "args": {
+        "query": "最新公示股东 当前股东名单"
+      },
+      "durationMs": 56,
+      "rawResponseBytes": 26108,
+      "sentToLlmBytes": 26108,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\n  \"tools\" : [ {\n    \"legacy_tool_id\" : 9,\n    \"similarity\" : 0.6576,\n    \"name\" : \"工商登记股东\",\n    \"tool_id\" : \"basic_get_share_holder_info\",\n    \"description\" : \"用户问“认缴出资额是多少”、“股东出资比例”、“注册资本是谁出的”时用它。查工商登记口径的股东与认缴出资。✗ 上市公司的登记股东多是历史发起人（可能十几年前），要当前股东结构改用「最新公示股东」。返回：股东名称、股东类型、认缴出资额、出资比例；实缴字段多为 0，不能据此认定未实缴。要逐层向上用「穿透股东信息」，前十大用「十大股东」，年报口径用「工商年报股东」。主体三选一，勿同传。\",\n    \"id\" : \"basic_get_share_holder_info\",\n    \"tool_key\" : \"get_share_holder_info\",\n    \"params\" : [ {\n      \"name\" : \"corp_name\",\n      \"type\" : \"string\",\n      \"required\" : false,\n      \"description\" : \"企业名称（企业名称、统一社会信用代码、机构编码三选一）\"\n    }, {\n "
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 37578,
+      "serverKey": "company",
+      "rawName": "call",
+      "openAiToolName": "call",
+      "args": {
+        "params_to_tool": "{\"corp_name\":\"杭州君澳股权投资合伙企业(有限合伙)\",\"page_size\":30}",
+        "tool_id": "basic_get_share_holder_info"
+      },
+      "durationMs": 95,
+      "rawResponseBytes": 8172,
+      "sentToLlmBytes": 8172,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\n  \"raw\" : \"{\\\"status_code\\\":0,\\\"status_msg\\\":\\\"股东信息-工商登记\\\",\\\"data\\\":{\\\"total\\\":33,\\\"show_total\\\":null,\\\"list\\\":[{\\\"key\\\":\\\"e4fb5a6edc4be178e9f9126c2de83ff2\\\",\\\"sponsor\\\":\\\"童文红\\\",\\\"holder_id\\\":\\\"H001230654\\\",\\\"holder_type\\\":\\\"个人\\\",\\\"held_ratio\\\":null,\\\"human_image_url\\\":null,\\\"capital\\\":[],\\\"capital_actl\\\":[]},{\\\"key\\\":\\\"a6c5add241d1a53364dd68e75b979de8\\\",\\\"sponsor\\\":\\\"邵晓锋\\\",\\\"holder_id\\\":\\\"T000415408\\\",\\\"holder_type\\\":\\\"个人\\\",\\\"held_ratio\\\":null,\\\"human_image_url\\\":null,\\\"capital\\\":[],\\\"capital_actl\\\":[]},{\\\"key\\\":\\\"7e41bcce51786bbd33727094968aa1f4\\\",\\\"sponsor\\\":\\\"倪行军\\\",\\\"holder_id\\\":\\\"T12419"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 37653,
+      "serverKey": "company",
+      "rawName": "call",
+      "openAiToolName": "call",
+      "args": {
+        "params_to_tool": "{\"corp_name\":\"杭州云铂投资咨询有限公司\",\"page_size\":20}",
+        "tool_id": "basic_get_share_holder_info"
+      },
+      "durationMs": 75,
+      "rawResponseBytes": 1546,
+      "sentToLlmBytes": 1546,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\n  \"raw\" : \"{\\\"status_code\\\":0,\\\"status_msg\\\":\\\"股东信息-工商登记\\\",\\\"data\\\":{\\\"total\\\":5,\\\"show_total\\\":null,\\\"list\\\":[{\\\"key\\\":\\\"541f3154251763ce92d30af0bdd93742\\\",\\\"sponsor\\\":\\\"吴敏芝\\\",\\\"holder_id\\\":\\\"H000709063\\\",\\\"holder_type\\\":\\\"个人\\\",\\\"held_ratio\\\":20.0,\\\"human_image_url\\\":null,\\\"capital\\\":[{\\\"contribution_amt\\\":202.0,\\\"contribution_time\\\":\\\"2015-12-31\\\"}],\\\"capital_actl\\\":[]},{\\\"key\\\":\\\"aa9ab2a1aef8e0a6adacbda32f750098\\\",\\\"sponsor\\\":\\\"徐晟薇\\\",\\\"holder_id\\\":\\\"Q00000509216139\\\",\\\"holder_type\\\":\\\"个人\\\",\\\"held_ratio\\\":20.0,\\\"human_image_url\\\":null,\\\"capital\\\":[{\\\"contribution_amt\\\":202.0,\\\"contribution"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 37751,
+      "serverKey": "company",
+      "rawName": "call",
+      "openAiToolName": "call",
+      "args": {
+        "params_to_tool": "{\"corp_name\":\"杭州星滔企业管理咨询有限公司\",\"page_size\":20}",
+        "tool_id": "basic_get_share_holder_info"
+      },
+      "durationMs": 98,
+      "rawResponseBytes": 1710,
+      "sentToLlmBytes": 1710,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\n  \"raw\" : \"{\\\"status_code\\\":0,\\\"status_msg\\\":\\\"股东信息-工商登记\\\",\\\"data\\\":{\\\"total\\\":5,\\\"show_total\\\":null,\\\"list\\\":[{\\\"key\\\":\\\"238d465398540893eea541dbf6135645\\\",\\\"sponsor\\\":\\\"黄辰立\\\",\\\"holder_id\\\":\\\"Q00000580951718\\\",\\\"holder_type\\\":\\\"个人\\\",\\\"held_ratio\\\":20.0,\\\"human_image_url\\\":null,\\\"capital\\\":[{\\\"contribution_amt\\\":202.0,\\\"contribution_time\\\":null}],\\\"capital_actl\\\":[{\\\"contribution_paid\\\":0.0,\\\"invest_time\\\":null}]},{\\\"key\\\":\\\"6eda7657f6f8a291b81976fcb341e4f6\\\",\\\"sponsor\\\":\\\"张彧\\\",\\\"holder_id\\\":\\\"Q00000580327974\\\",\\\"holder_type\\\":\\\"个人\\\",\\\"held_ratio\\\":20.0,\\\"human_image_url\\\":null,\\\"capital\\\":["
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 37820,
+      "serverKey": "company",
+      "rawName": "call",
+      "openAiToolName": "call",
+      "args": {
+        "params_to_tool": "{\"corp_name\":\"杭州天则科技有限公司\",\"page_size\":20}",
+        "tool_id": "basic_get_share_holder_info"
+      },
+      "durationMs": 69,
+      "rawResponseBytes": 445,
+      "sentToLlmBytes": 445,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\n  \"raw\" : \"{\\\"status_code\\\":0,\\\"status_msg\\\":\\\"股东信息-工商登记\\\",\\\"data\\\":{\\\"total\\\":1,\\\"show_total\\\":null,\\\"list\\\":[{\\\"key\\\":\\\"d678d6d0b86d7442cb1d1394fed14e10\\\",\\\"sponsor\\\":\\\"王兴兴\\\",\\\"holder_id\\\":\\\"H003689557\\\",\\\"holder_type\\\":\\\"个人\\\",\\\"held_ratio\\\":100.0,\\\"human_image_url\\\":null,\\\"capital\\\":[{\\\"contribution_amt\\\":5.0,\\\"contribution_time\\\":null}],\\\"capital_actl\\\":[{\\\"contribution_paid\\\":0.0,\\\"invest_time\\\":null}]}]}}\"\n}"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 49014,
+      "serverKey": "law",
+      "rawName": "webpage_search",
+      "openAiToolName": "webpage_search",
+      "args": {
+        "query": "蚂蚁集团 关于持续完善公司治理的公告 2023年1月7日 无实际控制人 马云 表决权",
+        "size": 8
+      },
+      "durationMs": 834,
+      "rawResponseBytes": 6951,
+      "sentToLlmBytes": 6951,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\n  \"status_code\" : 0,\n  \"status_msg\" : \"请求成功\",\n  \"data\" : [ {\n    \"uid\" : \"566474ca762e00dc\",\n    \"url\" : \"https://mp.weixin.qq.com/s?__biz=MzA5MDgxOTEwMA==&mid=2657684202&idx=3&sn=9ac862bb068dd223a865dbe4351e599d&chksm=8b987599bceffc8fce1925a0fa6bd65084d45de250b914cab159c4beffbb2a7faaaf9e5c1a67\",\n    \"title\" : \"股权投融资 | 从蚂蚁集团的股权变动看实际控制人的认定及其影响\",\n    \"origin\" : \"法盛金融投资 致力于分享金融与不良资产、投融资并购、资管基金、资本市场、公司纠纷、房地产、税务筹划及疑难案例等干货。 来源：证券律师论坛‍ 开年伊始，蚂蚁集团公告发生股权结构的重大调整，自2020冲刺IPO未果后，蚂蚁集团突发如此重大的股权动作，引发了市场的高度关注，也为其再度冲击IPO的进程蒙上了重重疑云。尤为值得注意的是，本次股权调整后，马云不再为蚂蚁集团的实际控制人，蚂蚁集团正式进入无实控人状态。 一 蚂蚁集团股权结构变动的情况 （一）变更前的股权情况 根据1"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 49157,
+      "serverKey": "company",
+      "rawName": "call",
+      "openAiToolName": "call",
+      "args": {
+        "params_to_tool": "{\"orgid\":\"T004811117\",\"page_size\":20}",
+        "tool_id": "basic_get_share_holder_newest"
+      },
+      "durationMs": 143,
+      "rawResponseBytes": 8092,
+      "sentToLlmBytes": 8092,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\n  \"raw\" : \"{\\\"status_code\\\":0,\\\"status_msg\\\":\\\"股东信息-最新公示\\\",\\\"data\\\":{\\\"total\\\":23,\\\"show_total\\\":null,\\\"list\\\":[{\\\"key\\\":\\\"00f5104b06e65524be7c35d2b0f3e0db\\\",\\\"orgid\\\":\\\"T004811117\\\",\\\"corp_name\\\":\\\"宇树科技股份有限公司\\\",\\\"creditcode\\\":null,\\\"holder_id\\\":\\\"H003689557\\\",\\\"holder_name\\\":\\\"王兴兴\\\",\\\"holder_type\\\":\\\"个人\\\",\\\"hold_ratio\\\":21.44,\\\"hold_num\\\":86714964,\\\"paid_type\\\":\\\"股\\\",\\\"corp_address\\\":null},{\\\"key\\\":\\\"c1483e9d66144b4acf1df4b620475b02\\\",\\\"orgid\\\":\\\"T004811117\\\",\\\"corp_name\\\":\\\"宇树科技股份有限公司\\\",\\\"creditcode\\\":\\\"91120222MA073TMM9R\\\",\\\"holder_id\\\":\\\"Q11D56B5F7\\\",\\\"holder_name\\\":\\\"上海宇翼企业管理咨询合伙企业(有限合伙"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 49260,
+      "serverKey": "company",
+      "rawName": "call",
+      "openAiToolName": "call",
+      "args": {
+        "params_to_tool": "{\"corp_name\":\"深圳市游科互动科技有限公司\",\"page_size\":20}",
+        "tool_id": "basic_get_share_holder_info"
+      },
+      "durationMs": 102,
+      "rawResponseBytes": 1347,
+      "sentToLlmBytes": 1347,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\n  \"raw\" : \"{\\\"status_code\\\":0,\\\"status_msg\\\":\\\"股东信息-工商登记\\\",\\\"data\\\":{\\\"total\\\":4,\\\"show_total\\\":null,\\\"list\\\":[{\\\"key\\\":\\\"c749f2568cec89433c7e6ace4351c015\\\",\\\"sponsor\\\":\\\"冯骥\\\",\\\"holder_id\\\":\\\"Q00000153199694\\\",\\\"holder_type\\\":\\\"个人\\\",\\\"held_ratio\\\":38.76,\\\"human_image_url\\\":null,\\\"capital\\\":[{\\\"contribution_amt\\\":25.5,\\\"contribution_time\\\":\\\"2031-03-01\\\"}],\\\"capital_actl\\\":[]},{\\\"key\\\":\\\"cd9d6d09a406726699f8bc28296339c3\\\",\\\"sponsor\\\":\\\"深圳市游科互动企业管理中心(有限合伙)\\\",\\\"holder_id\\\":\\\"Q015F484A2\\\",\\\"holder_type\\\":\\\"企业\\\",\\\"held_ratio\\\":27.36,\\\"human_image_url\\\":null,\\\"capital\\\":[{\\\"contribution_amt\\\":18.0"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 49342,
+      "serverKey": "company",
+      "rawName": "call",
+      "openAiToolName": "call",
+      "args": {
+        "params_to_tool": "{\"orgid\":\"Q015F484A2\",\"page_size\":20}",
+        "tool_id": "basic_get_share_holder_info"
+      },
+      "durationMs": 82,
+      "rawResponseBytes": 559,
+      "sentToLlmBytes": 559,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\n  \"raw\" : \"{\\\"status_code\\\":0,\\\"status_msg\\\":\\\"股东信息-工商登记\\\",\\\"data\\\":{\\\"total\\\":2,\\\"show_total\\\":null,\\\"list\\\":[{\\\"key\\\":\\\"67f5582985e74042c7a222f4f8ecc519\\\",\\\"sponsor\\\":\\\"冯骥\\\",\\\"holder_id\\\":\\\"Q00000153199694\\\",\\\"holder_type\\\":\\\"个人\\\",\\\"held_ratio\\\":null,\\\"human_image_url\\\":null,\\\"capital\\\":[],\\\"capital_actl\\\":[]},{\\\"key\\\":\\\"2768b9ad6518439e096043c88cebbf69\\\",\\\"sponsor\\\":\\\"郑润宗\\\",\\\"holder_id\\\":\\\"Q00000036335050\\\",\\\"holder_type\\\":\\\"个人\\\",\\\"held_ratio\\\":null,\\\"human_image_url\\\":null,\\\"capital\\\":[],\\\"capital_actl\\\":[]}]}}\"\n}"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 49442,
+      "serverKey": "company",
+      "rawName": "call",
+      "openAiToolName": "call",
+      "args": {
+        "params_to_tool": "{\"orgid\":\"Q015F484A3\",\"page_size\":20}",
+        "tool_id": "basic_get_share_holder_info"
+      },
+      "durationMs": 100,
+      "rawResponseBytes": 559,
+      "sentToLlmBytes": 559,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\n  \"raw\" : \"{\\\"status_code\\\":0,\\\"status_msg\\\":\\\"股东信息-工商登记\\\",\\\"data\\\":{\\\"total\\\":2,\\\"show_total\\\":null,\\\"list\\\":[{\\\"key\\\":\\\"e0e5477908154f9c9c87d108d37bf867\\\",\\\"sponsor\\\":\\\"郑润宗\\\",\\\"holder_id\\\":\\\"Q00000036335050\\\",\\\"holder_type\\\":\\\"个人\\\",\\\"held_ratio\\\":null,\\\"human_image_url\\\":null,\\\"capital\\\":[],\\\"capital_actl\\\":[]},{\\\"key\\\":\\\"25837f51bc2bc16e32784f0354935c98\\\",\\\"sponsor\\\":\\\"冯骥\\\",\\\"holder_id\\\":\\\"Q00000153199694\\\",\\\"holder_type\\\":\\\"个人\\\",\\\"held_ratio\\\":null,\\\"human_image_url\\\":null,\\\"capital\\\":[],\\\"capital_actl\\\":[]}]}}\"\n}"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 68627,
+      "serverKey": "law",
+      "rawName": "webpage_search",
+      "openAiToolName": "webpage_search",
+      "args": {
+        "query": "2025年 蚂蚁集团 仍然 无实际控制人 股权结构 杭州君瀚 杭州君澳 持股比例",
+        "size": 6
+      },
+      "durationMs": 826,
+      "rawResponseBytes": 9562,
+      "sentToLlmBytes": 9562,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\n  \"status_code\" : 0,\n  \"status_msg\" : \"请求成功\",\n  \"data\" : [ {\n    \"uid\" : \"53fc403c8c31bab7\",\n    \"url\" : \"https://mp.weixin.qq.com/s?__biz=Mzg5NTE4Mzk0OQ==&mid=2247484018&idx=1&sn=6b69f9889e3bc41fbd7cf283def07416&chksm=c0157f50f762f6463d034a7c2e514b0fefe6b9d681b9a62e58eed094d574cd13c2f4767e8d95\",\n    \"title\" : \"公司股权控制分析\",\n    \"origin\" : \"2沃尔玛通过平安让渡的80%的股权进而绝对控股1号店，进一步的结局是资方沃尔玛通过股东会的绝对投票权平稳收购创始人仅剩的20%股权，创始人于刚出局1号店。 1.3餐饮大鳄俏江南的创始人张兰是2015年被资本“简单粗暴”的逐出公司。 1.4去哪儿公司创始人庄辰超在2016年公司股东会议重大事项“决定去哪儿公司与携程公司是否联姻”的投票中，创始人庄辰超的投票权不敌占比68.7%投票权的大股东百度，最终导致庄辰超离开自己亲手创立的去哪儿公司。 2、蚂蚁科技集团的股权“绝对”控制分析 2.1马云控股蚂蚁科技集团50.2"
+    }
+  ],
+  "events": [
+    {
+      "tMs": 0,
+      "type": "turn_start",
+      "turn": 1,
+      "promptPreview": "你现在是银行反洗钱合规岗，需按《受益所有人信息管理办法》「25% 受益所有人（UBO）」标准，对以下 3 家主体（含一家全资子公司）进行股权穿透核查：\n1. 杭"
+    },
+    {
+      "tMs": 3073,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 1,
+      "durationMs": 3073,
+      "promptTokens": 2553,
+      "cachedTokens": 128,
+      "completionTokens": 489,
+      "requestedToolCount": 5
+    },
+    {
+      "tMs": 3073,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "discover"
+    },
+    {
+      "tMs": 3128,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "company",
+      "tool": "discover",
+      "durationMs": 54,
+      "kb": 14.99,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 3128,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "discover"
+    },
+    {
+      "tMs": 3186,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "company",
+      "tool": "discover",
+      "durationMs": 59,
+      "kb": 17.7,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 3187,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "call"
+    },
+    {
+      "tMs": 3593,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "company",
+      "tool": "call",
+      "durationMs": 406,
+      "kb": 18.65,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 3593,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "call"
+    },
+    {
+      "tMs": 3935,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "company",
+      "tool": "call",
+      "durationMs": 342,
+      "kb": 15.92,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 3935,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "call"
+    },
+    {
+      "tMs": 4326,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "company",
+      "tool": "call",
+      "durationMs": 391,
+      "kb": 18.24,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 10156,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 2,
+      "durationMs": 5830,
+      "promptTokens": 26343,
+      "cachedTokens": 2432,
+      "completionTokens": 741,
+      "requestedToolCount": 9
+    },
+    {
+      "tMs": 10156,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "call"
+    },
+    {
+      "tMs": 12326,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "company",
+      "tool": "call",
+      "durationMs": 2170,
+      "kb": 75.83,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": true
+    },
+    {
+      "tMs": 12326,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "call"
+    },
+    {
+      "tMs": 12435,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "company",
+      "tool": "call",
+      "durationMs": 108,
+      "kb": 5.88,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 12435,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "call"
+    },
+    {
+      "tMs": 12578,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "company",
+      "tool": "call",
+      "durationMs": 143,
+      "kb": 2.58,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 12578,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "call"
+    },
+    {
+      "tMs": 13347,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "company",
+      "tool": "call",
+      "durationMs": 769,
+      "kb": 129.84,
+      "isError": false,
+      "truncated": true,
+      "contextBloatWarning": true
+    },
+    {
+      "tMs": 13347,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "call"
+    },
+    {
+      "tMs": 13439,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "company",
+      "tool": "call",
+      "durationMs": 92,
+      "kb": 4.13,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 13439,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "call"
+    },
+    {
+      "tMs": 13569,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "company",
+      "tool": "call",
+      "durationMs": 130,
+      "kb": 0.3,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 13569,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "call"
+    },
+    {
+      "tMs": 13774,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "company",
+      "tool": "call",
+      "durationMs": 205,
+      "kb": 17.09,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 13774,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "call"
+    },
+    {
+      "tMs": 13876,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "company",
+      "tool": "call",
+      "durationMs": 102,
+      "kb": 4.32,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 13876,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "call"
+    },
+    {
+      "tMs": 13968,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "company",
+      "tool": "call",
+      "durationMs": 92,
+      "kb": 2.59,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 26025,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 3,
+      "durationMs": 12056,
+      "promptTokens": 98497,
+      "cachedTokens": 26240,
+      "completionTokens": 1673,
+      "requestedToolCount": 4
+    },
+    {
+      "tMs": 26025,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "webpage_search"
+    },
+    {
+      "tMs": 27097,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "law",
+      "tool": "webpage_search",
+      "durationMs": 1072,
+      "kb": 4.4,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 27097,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "webpage_search"
+    },
+    {
+      "tMs": 28052,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "law",
+      "tool": "webpage_search",
+      "durationMs": 955,
+      "kb": 5.73,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 28052,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "call"
+    },
+    {
+      "tMs": 28252,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "company",
+      "tool": "call",
+      "durationMs": 200,
+      "kb": 5.73,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 28252,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "call"
+    },
+    {
+      "tMs": 28306,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "company",
+      "tool": "call",
+      "durationMs": 54,
+      "kb": 0.1,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 37428,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 4,
+      "durationMs": 9122,
+      "promptTokens": 103596,
+      "cachedTokens": 98432,
+      "completionTokens": 1224,
+      "requestedToolCount": 5
+    },
+    {
+      "tMs": 37428,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "discover"
+    },
+    {
+      "tMs": 37483,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "company",
+      "tool": "discover",
+      "durationMs": 56,
+      "kb": 25.5,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 37483,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "call"
+    },
+    {
+      "tMs": 37578,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "company",
+      "tool": "call",
+      "durationMs": 95,
+      "kb": 7.98,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 37578,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "call"
+    },
+    {
+      "tMs": 37653,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "company",
+      "tool": "call",
+      "durationMs": 75,
+      "kb": 1.51,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 37653,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "call"
+    },
+    {
+      "tMs": 37751,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "company",
+      "tool": "call",
+      "durationMs": 98,
+      "kb": 1.67,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 37751,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "call"
+    },
+    {
+      "tMs": 37820,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "company",
+      "tool": "call",
+      "durationMs": 69,
+      "kb": 0.43,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 48180,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 5,
+      "durationMs": 10360,
+      "promptTokens": 115521,
+      "cachedTokens": 103552,
+      "completionTokens": 1491,
+      "requestedToolCount": 5
+    },
+    {
+      "tMs": 48180,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "webpage_search"
+    },
+    {
+      "tMs": 49014,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "law",
+      "tool": "webpage_search",
+      "durationMs": 834,
+      "kb": 6.79,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 49014,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "call"
+    },
+    {
+      "tMs": 49157,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "company",
+      "tool": "call",
+      "durationMs": 143,
+      "kb": 7.9,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 49157,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "call"
+    },
+    {
+      "tMs": 49260,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "company",
+      "tool": "call",
+      "durationMs": 102,
+      "kb": 1.32,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 49260,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "call"
+    },
+    {
+      "tMs": 49342,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "company",
+      "tool": "call",
+      "durationMs": 82,
+      "kb": 0.55,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 49342,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "call"
+    },
+    {
+      "tMs": 49442,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "company",
+      "tool": "call",
+      "durationMs": 100,
+      "kb": 0.55,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 67801,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 6,
+      "durationMs": 18359,
+      "promptTokens": 121074,
+      "cachedTokens": 115456,
+      "completionTokens": 2658,
+      "requestedToolCount": 1
+    },
+    {
+      "tMs": 67801,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 6,
+      "tool": "webpage_search"
+    },
+    {
+      "tMs": 68627,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "law",
+      "tool": "webpage_search",
+      "durationMs": 826,
+      "kb": 9.34,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 97676,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 7,
+      "durationMs": 29049,
+      "promptTokens": 123387,
+      "cachedTokens": 120960,
+      "completionTokens": 6010,
+      "requestedToolCount": 0
+    },
+    {
+      "tMs": 97676,
+      "type": "turn_end",
+      "turn": 1,
+      "answerLength": 4880
+    }
+  ]
+}

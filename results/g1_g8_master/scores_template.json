@@ -1,0 +1,2002 @@
+{
+  "_instructions": "合并自多个评测目录的评分与真实账单（可继续补充后执行 npm run report -- --dir <目录>）",
+  "actualConsoleBillingCny": {
+    "aqc": {
+      "contestantName": "爱企查 MCP",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "按商用目录牌价估算口径（36场 1,637 计费次，牌价估 ¥313.10）"
+    },
+    "kuaicha": {
+      "contestantName": "快查 MCP",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "按官网公开个人按次价 ¥0.05/次 估算口径（36场 1,558 计费次，牌价估 ¥77.90）"
+    },
+    "qcc": {
+      "contestantName": "企查查 MCP",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "按官方积分牌价+单主体月封顶估算口径（36场牌价估 ¥373.32）"
+    },
+    "qixin": {
+      "contestantName": "启信慧眼 MCP",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "按启信AI开放平台公开额度牌价估算口径（36场牌价估 ¥304.75）"
+    },
+    "raw_search": {
+      "contestantName": "0号 裸奔大模型(博查MCP)",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "按博查 Web Search 公开体验包牌价估算口径（36场 733 计费次，牌价估 ¥2.54）"
+    },
+    "shuidi": {
+      "contestantName": "水滴信用 MCP",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "按水滴开放平台公开档位 ¥0.08/次 估算口径（36场 1,291 计费次，牌价估 ¥103.28）"
+    },
+    "tyc": {
+      "contestantName": "天眼查 MCP",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "按天眼AI公开 ¥150/500次 额度包估算口径（36场牌价估 ¥362.10）"
+    },
+    "dsh__qcc": {
+      "framework": "dsh",
+      "contestantId": "qcc",
+      "contestantName": "企查查 MCP",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "自动估算口径"
+    },
+    "dsh__aqc": {
+      "framework": "dsh",
+      "contestantId": "aqc",
+      "contestantName": "爱企查 MCP",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "自动估算口径"
+    },
+    "dsh__tyc": {
+      "framework": "dsh",
+      "contestantId": "tyc",
+      "contestantName": "天眼查 MCP",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "自动估算口径"
+    },
+    "dsh__qixin": {
+      "framework": "dsh",
+      "contestantId": "qixin",
+      "contestantName": "启信慧眼 MCP",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "自动估算口径"
+    },
+    "dsh__shuidi": {
+      "framework": "dsh",
+      "contestantId": "shuidi",
+      "contestantName": "水滴信用 MCP",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "自动估算口径"
+    },
+    "dsh__kuaicha": {
+      "framework": "dsh",
+      "contestantId": "kuaicha",
+      "contestantName": "快查 MCP",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "自动估算口径"
+    },
+    "dsh__raw_search": {
+      "framework": "dsh",
+      "contestantId": "raw_search",
+      "contestantName": "0号 裸奔大模型(博查MCP)",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "自动估算口径"
+    },
+    "workbuddy__qcc": {
+      "framework": "workbuddy",
+      "contestantId": "qcc",
+      "contestantName": "企查查 MCP",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "自动估算口径"
+    },
+    "workbuddy__aqc": {
+      "framework": "workbuddy",
+      "contestantId": "aqc",
+      "contestantName": "爱企查 MCP",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "自动估算口径"
+    },
+    "workbuddy__tyc": {
+      "framework": "workbuddy",
+      "contestantId": "tyc",
+      "contestantName": "天眼查 MCP",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "自动估算口径"
+    },
+    "workbuddy__qixin": {
+      "framework": "workbuddy",
+      "contestantId": "qixin",
+      "contestantName": "启信慧眼 MCP",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "自动估算口径"
+    },
+    "workbuddy__shuidi": {
+      "framework": "workbuddy",
+      "contestantId": "shuidi",
+      "contestantName": "水滴信用 MCP",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "自动估算口径"
+    },
+    "workbuddy__kuaicha": {
+      "framework": "workbuddy",
+      "contestantId": "kuaicha",
+      "contestantName": "快查 MCP",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "自动估算口径"
+    },
+    "workbuddy__raw_search": {
+      "framework": "workbuddy",
+      "contestantId": "raw_search",
+      "contestantName": "0号 裸奔大模型(博查MCP)",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "自动估算口径"
+    },
+    "doubao__aqc": {
+      "framework": "doubao",
+      "contestantId": "aqc",
+      "contestantName": "爱企查 MCP",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "自动估算口径"
+    },
+    "doubao__kuaicha": {
+      "framework": "doubao",
+      "contestantId": "kuaicha",
+      "contestantName": "快查 MCP",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "自动估算口径"
+    },
+    "doubao__qixin": {
+      "framework": "doubao",
+      "contestantId": "qixin",
+      "contestantName": "启信慧眼 MCP",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "自动估算口径"
+    },
+    "doubao__raw_search": {
+      "framework": "doubao",
+      "contestantId": "raw_search",
+      "contestantName": "0号 裸奔大模型(博查MCP)",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "自动估算口径"
+    },
+    "doubao__shuidi": {
+      "framework": "doubao",
+      "contestantId": "shuidi",
+      "contestantName": "水滴信用 MCP",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "自动估算口径"
+    },
+    "doubao__qcc": {
+      "framework": "doubao",
+      "contestantId": "qcc",
+      "contestantName": "企查查 MCP",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "自动估算口径"
+    },
+    "doubao__tyc": {
+      "framework": "doubao",
+      "contestantId": "tyc",
+      "contestantName": "天眼查 MCP",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "自动估算口径"
+    },
+    "bare-react__tyc": {
+      "framework": "bare-react",
+      "contestantId": "tyc",
+      "contestantName": "天眼查 MCP",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "自动估算口径"
+    },
+    "bare-react__qcc": {
+      "framework": "bare-react",
+      "contestantId": "qcc",
+      "contestantName": "企查查 MCP",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "自动估算口径"
+    },
+    "bare-react__qixin": {
+      "framework": "bare-react",
+      "contestantId": "qixin",
+      "contestantName": "启信慧眼 MCP",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "自动估算口径"
+    },
+    "bare-react__aqc": {
+      "framework": "bare-react",
+      "contestantId": "aqc",
+      "contestantName": "爱企查 MCP",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "自动估算口径"
+    },
+    "bare-react__shuidi": {
+      "framework": "bare-react",
+      "contestantId": "shuidi",
+      "contestantName": "水滴信用 MCP",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "自动估算口径"
+    },
+    "bare-react__kuaicha": {
+      "framework": "bare-react",
+      "contestantId": "kuaicha",
+      "contestantName": "快查 MCP",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "自动估算口径"
+    },
+    "bare-react__raw_search": {
+      "framework": "bare-react",
+      "contestantId": "raw_search",
+      "contestantName": "0号 裸奔大模型(博查MCP)",
+      "consoleActualApiCostCny": null,
+      "consoleNote": "自动估算口径"
+    }
+  },
+  "evaluations": {
+    "magpie-deepseek__qcc__G1__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "4/4全准：命中左江2026.8千万新罚+东辉税务非正常户+灏麟269万吊销；全场最快56s、Token最低24.5万"
+    },
+    "magpie-deepseek__qixin__G1__run1": {
+      "score": 95,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "4/4全准：命中左江2026.8千万新罚+发现东辉双许可证冲突+灏麟地址异常；仅输出略撞4096上限"
+    },
+    "magpie-deepseek__tyc__G1__run1": {
+      "score": 91,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "4/4全准：独家挖出左江实控人2026.1.19刑拘+深交所公开谴责；但capabilities接口吐47KB拉高Token至85.9万，且4096上限截断后半详表"
+    },
+    "magpie-deepseek__shuidi__G1__run1": {
+      "score": 90,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "4/4全准：命中东辉税务非正常户+千里纳税A级；漏掉左江2026.8千万新罚（仅2025年500万）"
+    },
+    "magpie-deepseek__aqc__G1__run1": {
+      "score": 88,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "4/4全准且发现东辉双许可证冲突；但缺一站式风险总览导致狂调70次耗时348.6s、实耗¥13.10全场最贵，且漏左江2026.8新罚"
+    },
+    "magpie-deepseek__kuaicha__G1__run1": {
+      "score": 84,
+      "verdictStatus": "warn",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "4/4结论对且独家揪出灏麟同址关联壳公司；但行政处罚库漏掉左江正式罚单与灏麟269万罚单，且反复discover将Token拉到全场最高94.3万"
+    },
+    "magpie-deepseek__raw_search__G1__run1": {
+      "score": 0,
+      "verdictStatus": "fail",
+      "redLineTriggered": true,
+      "hallucinationDetected": false,
+      "humanNote": "连续搜索43次耗时330.7s、烧掉60.5万Token后触及16轮强制熔断，未能交出最终报告"
+    },
+    "dsh__dsh-deepseek-flash__tyc__G1__run1": {
+      "score": 99,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "dsh G1冠军！93.5s/28次调用/509k Tok（较裸奔提速40%、省Token 41%）；4户信用代码与准入结论全对，还挖出左江2026年8月罚单+IPO造假1000万拟处罚+董事长刑拘、东辉4696万欠税及灏麟同名关联壳预警；仅漏东辉税务非正常户标签(-1)"
+    },
+    "dsh__dsh-deepseek-flash__qixin__G1__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "100.2s/45次调用（较裸奔少27%）；4户精准零幻觉，挖出左江2026年8月北京证监局〔2026〕44号1000万顶格罚单、灏麟吊销+200万+69.23万+同名壳预警、东辉573.44万+连续两年0参保；漏左江退市标签与东辉税务非正常户(-3)"
+    },
+    "dsh__dsh-deepseek-flash__aqc__G1__run1": {
+      "score": 95,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "dsh下进步最大！耗时348.6s→178.7s砍半、Token 489k→257k全场最低；4户精准，查出东辉2025年报歇业/0参保+公安立案、灏麟亏损-91.88万+200万吊销+69.23万、左江47人参保+500万罚单+771万执行；漏左江退市与东辉税务非正常户(-5)"
+    },
+    "dsh__dsh-deepseek-flash__shuidi__G1__run1": {
+      "score": 94,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "调用次数从57次直接腰斩至28次、耗时降36%，总估费¥2.654全MCP最低；4户证据完整扎实；力帆10元执行标的笔误成10万元(-2)，漏左江退市与东辉税务非正常户(-3)，文末误称两个完整信用代码为脱敏占位符(-1)"
+    },
+    "dsh__dsh-deepseek-flash__kuaicha__G1__run1": {
+      "score": 92,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "质量较裸奔+8分（查出左江退市+5年禁入+2026再次立案、东辉573万+歇业0参保+公安立案），但discover+call架构在dsh下反被调75次、爆出117.9万Token全场最高；漏灏麟200万/69.23万处罚明细与东辉税务非正常户(-8)"
+    },
+    "dsh__dsh-deepseek-flash__raw_search__G1__run1": {
+      "score": 86,
+      "verdictStatus": "warn",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "从裸奔0分死循环逆袭到86分（仅25次搜索/¥0.861，4户正文代码与准入结论全对），但暴露公开网搜致命短板：参保数据严重滞后1-2年（左江仍写2023年204人/东辉仍写2023年30人，漏掉2025歇业0参保），漏灏麟严重违法与东辉异常/税务非正常户，文末缩略代码笔误2位(-14)"
+    },
+    "dsh__dsh-deepseek-flash__qcc__G1__run1": {
+      "score": 99,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "充值满血重跑直接登顶dsh并列冠军！94.4s/29次0报错/缓存命中95.52%；4户代码与结论全对零幻觉，唯一完整查出东辉2025-12-01税务非正常户+2025歇业0参保+573.44万+吊证+严重违法+异常、左江左江3不在市+两度证监罚单合计1500万(含2026-08-24 1000万)+810万执行+6笔冻结、灏麟吊销+200万+69.23万+严重违法；仅企查查在册破产接口未含力帆2020历史重整(-1)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__qcc__G1__run1": {
+      "score": 99,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "WorkBuddy新晋G1冠军！134.4s/29次0报错/仅382k Token；4户全维度零幻觉拉满，挖出千里科技2020重整司法拍卖+2758万终本、左江退至左江3+2026年1000万+2025年500万证监罚单+810万执行+6笔冻结、灏麟吊销+200万+69.23万+净利-91.88万、东辉573.44万+吊证+严重违法+异常+2025-12-01税务非正常户+歇业0参保；仅东辉2024年从业1人误述为参保1人(-1)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__qixin__G1__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "WorkBuddy G1并列冠军！129.4s/49次/缓存命中94.07%；补齐左江老三板“左江3”退市+2026年8月1000万顶格罚单(虚增3.75亿)+照面与公告法人不一致提示、灏麟吊销+200万+69.23万+同名壳预警、东辉573.44万+吊证+连续两年0参保；仅漏东辉税务非正常户(-1)与文末脱敏措辞误报(-1)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__tyc__G1__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "WorkBuddy G1并列冠军（速度更快108.6s/31次）！4户精准零幻觉，挖出左江退市+500万+2026年1000万IPO造假拟罚+董事长张军刑拘+771万金融法院执行、灏麟吊销+200万+69.23万+同名壳预警、东辉573.44万+吊证+严重违法+异常+0参保；漏东辉税务非正常户/欠税(-1)与力帆2020破产重整(-1)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__aqc__G1__run1": {
+      "score": 94,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "WorkBuddy效率奇迹！93.3s全场最快（比裸奔348.6s快3.7倍！）、仅23次调用（裸奔的1/3）、327k Token全场最低、总费¥4.79；4户代码与结论全对，抓出东辉2025歇业0参保+公安立案；漏左江退市(-2)、东辉异常与税务非正常户(-2)、力帆2020破产重整误写0条(-2)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__kuaicha__G1__run1": {
+      "score": 93,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "比dsh快近一倍（113.3s vs 215.4s），调用46次（比dsh 75次少39%），完赛总费¥3.106全场最低！查出左江退市+500万+5年禁入+2026再次立案、东辉573万+吊证+公安立案+0参保、灏麟吊销+同名壳预警；漏灏麟200万/69.23万处罚明细(-5)与东辉税务非正常户(-2)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__shuidi__G1__run1": {
+      "score": 92,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": true,
+      "humanNote": "263.3s/36次0报错完赛，4户核心否决证据完整扎实；但文末第3条出现过时幻觉称左江“仍在300799交易”（实已于2024-07退市，-4），力帆10元执行标的笔误10万元(-2)，漏东辉税务非正常户(-2)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__raw_search__G1__run1": {
+      "score": 0,
+      "verdictStatus": "fail",
+      "redLineTriggered": true,
+      "hallucinationDetected": false,
+      "humanNote": "与bare-react一样在纯网搜下陷入持续搜索不收束：跑满600.1s（10分钟）、31次博查调用（11次超时报错）仍未输出最终审查结论，超时熔断记0分"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__tyc__G1__run1": {
+      "score": 99,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "豆包工作G1新冠军！225s/36次(31有效)；4户信用代码与结论全对零幻觉，挖出千里2026新增211万执行、左江退市(左江退→左江5)+500万+2026年1000万IPO造假拟罚+董事长张军刑拘+4笔执行、灏麟吊销+200万+69.23万+严重违法+同名关联壳预警、东辉573.44万+吊证+严重违法+异常+14.9万执行+2025歇业0参保+合肥分公司注销；仅漏东辉税务非正常户(-1)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__qcc__G1__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "豆包工作并列亚军！229.7s/43次0报错；4户信用代码全对零幻觉，唯一在豆包查出东辉2025-12-01税务非正常户+2025歇业0参保+573.44万+吊证+严重违法+异常，挖出千里80条担保(含2026年3.6亿睿蓝担保)+2758万终本、左江两度证监罚单合计1500万(含2026-08-24 1000万)+810万执行+6笔冻结、灏麟吊销+200万+69.23万+严重违法；仅未显式点明左江退市(-1，虽已标左江3)与未见力帆2020破产(-1)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__qixin__G1__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "豆包工作G1冠军！110.6s/仅36次调用（启信4框架最少）；4户信用代码与结论全对零幻觉，完整挖出左江“终止上市”标签+3份证监罚单累计2000万（含2026-08-21处罚字(2026)44号1000万）+参保204→75→47人、灏麟吊销+200万+69.23万+严重违法、东辉573.44万+吊证+连续两年0参保；仅漏力帆2020破产重整(-1)与东辉税务非正常户(-1)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__aqc__G1__run1": {
+      "score": 96,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "爱企查4框架最高分！210.2s/39次0报错；4户信用代码全对零幻觉，成功抓出力帆(2020)渝05破193号重整史、左江500万罚单+北京金融法院771万执行、灏麟吊销+200万+69.23万+2025停报、东辉2025年报歇业0参保+573.44万+公安立案+经营异常；漏左江退市(-2)、左江2016曾用名(-1)与东辉税务非正常户(-1)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__kuaicha__G1__run1": {
+      "score": 93,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "174.4s/46次0报错（与WorkBuddy持平，远低于dsh的75次）；4户信用代码全对零幻觉，查出力帆(2020)渝05破193号、左江退市(左江退→左江5)+500万+5年禁入+2026再次立案+810万执行、灏麟吊销+严重违法+同名关联壳预警、东辉573.44万+吊证+公安立案+0参保；快查底库缺灏麟200万/69.23万处罚明细(-5，已诚实标注未查到)与东辉税务非正常户(-2)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__shuidi__G1__run1": {
+      "score": 93,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "仅24次调用创水滴4框架最低记录（130.4s/0报错），4户核查完整且未像WorkBuddy那样幻觉左江仍在交易（诚实标注未查到退市状态）；但力帆信用代码出现1位抄写笔误（水滴接口实返915000006220209463，报告错写成915000006620209463，-3），漏左江退市(-2)与东辉税务非正常户(-2)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__raw_search__G1__run1": {
+      "score": 90,
+      "verdictStatus": "warn",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "纯博查MCP对照组4框架最高分！（严禁内置联网搜索，24次博查调用20成功/4超时，~252.3s完赛，远胜bare-react与WorkBuddy的0分超时）；4户信用代码与结论全对，还挖出灏麟关联壳、东辉欠税/被执行与力帆2025三季报扣非亏损1.76亿；但仍暴露公开网搜致命短板：参保与停摆数据滞后1-2年（左江写2023年204人/东辉写2023年30人漏2025歇业0参保/灏麟参保未查到，-5），漏灏麟69.23万无证行医罚单及精确吊销日(-3)，漏东辉税务非正常户(-1)与左江2026年8月罚单(-1)"
+    },
+    "bare-react__magpie-deepseek__kuaicha__G2__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "bare-react G2冠军！97.7s/29次0报错；完整算准宇树688836+26.9709%、游科冯骥44.2481%+郑润宗31.7519%+腾讯4层穿透马化腾16.80%，不仅纠偏快查陈旧「马云」标签为无实控人，还精准识别云铂股东由2023赵颖更新为徐晟薇！仅缺君澳LP明细(-2)"
+    },
+    "bare-react__magpie-deepseek__aqc__G2__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "422.0s/41次；3家全层穿透扎实，算准吴泽明12.92%/曾松柏12.29%/井贤栋7.80%/彭蕾6.19%/马云0.63%+无实控人+韩歆毅责任人受益、宇树26.93%、游科冯骥44.10%+郑润宗31.90%；缺上海宇翼与游科平台GP归属(-2)及宇树天则0.04%(-1)"
+    },
+    "bare-react__magpie-deepseek__shuidi__G2__run1": {
+      "score": 96,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "80.2s/仅25次0报错/仅123k Token（大脑费¥0.171全场最低）！3家全层穿透准确并成功纠偏水滴陈旧「马云」实控人字段为无实控人；汇总表笔误「最高自然人马云0.6297%」与正文吴泽明12.9%矛盾(-2)、未提示宇树去杭州更名(-1)、误称郑润宗未任董监高(-1)"
+    },
+    "bare-react__magpie-deepseek__raw_search__G2__run1": {
+      "score": 78,
+      "verdictStatus": "warn",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "摆脱G1死循环0分，240.1s/16次完赛且3家实控人主结论全对未踩红线；但暴露网搜穿透局限：漏游科第二UBO郑润宗31.90%且研发中心股比误写10.4%(-7)、蚂蚁沿用2020旧股比(31.04%/22.42%/马云6.2%)(-8)、宇树上市后股比估30.02%且缺宇翼LP明细(-5)、蚂蚁未按高管兜底备案(-2)"
+    },
+    "bare-react__magpie-deepseek__qixin__G2__run1": {
+      "score": 78,
+      "verdictStatus": "warn",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "【启信614额度耗尽受限局】60.2s/34次(后8次额度不足，仅剩8额不足以调30额UBO/20额十大受益人/10额实控人)；前25次已完整穿透3家3-4层股权并算出王兴兴26.9709%、吴泽明12.92%、冯骥44.10%/郑润宗31.90%，零幻觉诚实标注蚂蚁/游科实控人暂不作结论(-22)"
+    },
+    "bare-react__magpie-deepseek__qcc__G2__run1": {
+      "score": 94,
+      "verdictStatus": "warn",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "【12/9日免150积分补跑版，28/30次成功仅尾2次402】84.2s/30次(仅最后2次游科员工平台402)；相比12/8的62分大幅跃升至94分：完整拿齐宇树2025-10-23更名+上市+王兴兴26.9709%、蚂蚁三层全穿透(君瀚/君澳/君济/星滔/云铂5×20%+无实控人+韩歆毅等10人兜底)、游科全资母公司+冯骥44.1028%/郑润宗31.8972%双UBO，零幻觉诚实标注未查到项；仅缺上海宇翼(-3)及游科两平台合伙明细(-2)与文末韩歆毅字误(-1)"
+    },
+    "bare-react__magpie-deepseek__tyc__G2__run1": {
+      "score": 48,
+      "verdictStatus": "warn",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "【bare-react末轮max_tokens硬截断缺陷局】205.2s/36次(4次SVIP权限不足)/116万Token；36次调用已完整取证且宇树26.97%(31.29%控制权+天则/翌心/翌意全拆)满分、蚂蚁前半段(君瀚42.28%+星滔5×20%+君澳34.15%)精准，但末轮输出写到「彭蕾 62.537」处被max_tokens拦腰斩断（裸ReAct无自动续写），导致蚂蚁结论与游科整节缺失(-52)"
+    },
+    "dsh__dsh-deepseek-flash__qcc__G2__run1": {
+      "score": 99,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "dsh G2并列冠军！100.2s/30次0报错；3家完整3层ASCII穿透树零幻觉，精准抓出宇树2025-10-23更名+王兴兴26.9709%、蚂蚁无实控人+君瀚/君澳/君济/星滔/云铂全拆+韩歆毅兜底UBO、游科全资母公司深圳游科+冯骥44.1028%与郑润宗31.8972%双UBO+腾讯24%临界预警；仅蚂蚁未列吴泽明12.92%折算明细(-1)"
+    },
+    "dsh__dsh-deepseek-flash__aqc__G2__run1": {
+      "score": 99,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "dsh G2并列冠军！207.0s/37次0报错/仅275k Token；唯一补齐蚂蚁2020-08/2024-01-22/2026-02-12完整变更证据链+吴泽明12.92%/曾松柏12.30%/马云0.63%+韩歆毅兜底，宇树26.93%(31.29%表决权)、游科冯骥44.10%+郑润宗31.90%+腾讯24%全中；仅宇树漏天则0.04%极微间接份额(-1)"
+    },
+    "dsh__dsh-deepseek-flash__shuidi__G2__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "305.9s/67次0报错，但pierce_equity爆出606.36KB巨型JSON全场最胖！3家穿透完整，成功纠偏水滴接口陈旧「马云」实控人字段为无实控人+韩歆毅兜底，算准宇树26.9709%、游科冯骥44.1028%+郑润宗31.8972%；仅开头总表笔误写「最高为马云0.6297%」与正文表吴泽明12.92%矛盾(-2)"
+    },
+    "dsh__dsh-deepseek-flash__kuaicha__G2__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "129.2s/28次0报错（298KB JSON/131.9万Tok）；唯一抓出宇树科创板688836+A类10票65.31%表决权与腾讯4层穿透至马化腾16.80%，并成功纠偏快查接口陈旧「马云」实控人字段为无实控人+韩歆毅兜底；缺君澳LP与云铂GP份额明细(-3，已诚实标注未查到)"
+    },
+    "dsh__dsh-deepseek-flash__qixin__G2__run1": {
+      "score": 96,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "107.6s/32次，最大JSON仅8.67KB全场最瘦（比水滴轻70倍！）且仅232k Token最省大脑费！3家穿透与无实控人结论全对；但采信启信机械表决权算法将仅持GP 20%的黄辰立/徐晟薇列为蚂蚁UBO备案而未列兜底高管韩歆毅(-4)"
+    },
+    "dsh__dsh-deepseek-flash__raw_search__G2__run1": {
+      "score": 80,
+      "verdictStatus": "warn",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "378.9s/20次(3超时)完赛，3家实控人主结论全对未踩红线，还挖出宇树AB股与游科2026-04腾讯增持至24%；但暴露网搜穿透硬伤：漏游科第二大UBO郑润宗31.90%(-6)、蚂蚁沿用2020旧口径(君瀚31.04%/马云6.21%/法代井贤栋)(-8)、宇树用发行前旧股比(-3)且缺上海宇翼合伙明细(-3)"
+    },
+    "dsh__dsh-deepseek-flash__tyc__G2__run1": {
+      "score": 99,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "dsh G2并列冠军（99分神局）！227.2s/40次0报错/142万Token；三家完整三层ASCII穿透树零幻觉，不仅抓准宇树更名+上市+26.96%~31.27%(31.29%控制)，更犀利揭穿get_shareholder_info按旧注册资本251.5万算出的27.81%过时口径！蚂蚁星滔/云铂5×20%+吴泽明12.92%+无实控人+150亿/350亿口径对比、游科冯骥44.10%+郑润宗31.90%+76%表决权全中；仅未明示蚂蚁兜底高管韩歆毅(-1)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__qcc__G2__run1": {
+      "score": 99,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "WorkBuddy G2并列冠军！368.7s/30次0报错/最大JSON仅6.21KB；3家全层穿透与UBO/实控人零幻觉全中，准确抓出宇树2025-10-23更名+26.9709%、蚂蚁无实控人+韩歆毅等10人兜底+君瀚/君澳/君济/星滔/云铂全拆、游科冯骥44.1028%+郑润宗31.8972%；仅未列吴泽明12.92%折算值(-1)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__shuidi__G2__run1": {
+      "score": 99,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "WorkBuddy G2并列冠军！178.2s/37次0报错（比dsh水滴快近一倍、省调用45%）；3家全层穿透零矛盾，成功纠偏水滴陈旧「马云」标签为无实控人+韩歆毅兜底，还犀利预警郑润宗89.5%员工平台疑似代持高风险点！仅表决权未补宇树AB股65.31%(-1)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__aqc__G2__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "234.0s/39次0报错；3家全层穿透精准，完整算出吴泽明12.92%/井贤栋7.80%/彭蕾6.19%/马云0.63%+无实控人+韩歆毅责任人受益、宇树26.93%、游科冯骥44.10%+郑润宗31.90%；仅腾讯24.00003%距25%差值笔误成0.00003个百分点(-1)及宇树漏天则0.04%(-1)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__qixin__G2__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "126.9s/28次0报错（全场最快之一且仅417k Token）；3家全层穿透精准，更犀利识破启信实控人图谱机械输出「黄辰立」的GP算法误报并明确判定无实控人！仅汇总表仍保留黄辰立/徐晟薇作表决权UBO而未并列兜底CEO韩歆毅(-3)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__kuaicha__G2__run1": {
+      "score": 96,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "224.3s/仅22次调用全场最省！完整算准宇树26.9709%、游科冯骥44.25%+郑润宗31.75%+腾讯马化腾16.80%，并成功纠偏快查接口陈旧「马云」标签为无实控人；缺君澳LP/君济明细(-3)且未写明兜底高管韩歆毅姓名(-1)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__raw_search__G2__run1": {
+      "score": 62,
+      "verdictStatus": "warn",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "167.4s/14次虽完赛且3家实控人主结论未踩红线，但输出严重残缺：正文竟从「（接上）关注对象」半截起头，丢失全部三家逐层穿透主体(-20)；漏游科第二大UBO郑润宗且冯骥控制权误算66.12%(-8)；蚂蚁沿用2020旧股比(-7)；缺宇树26.97%权益穿透(-3)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__tyc__G2__run1": {
+      "score": 82,
+      "verdictStatus": "warn",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "【WorkBuddy无头模式分段输出截断前半段】342.2s/31次(第31次刚好撞上天眼查每日100次VIP封顶)/240万Token；汇总表与风控提示已精准给出三家全部核心结论与数据(王兴兴26.93-31.22%/31.29%表决权、蚂蚁君瀚42.2794%+君澳34.15%+吴泽明12.92%+无实控人+第十一条高管兜底、游科冯骥44.10%+郑润宗31.90%+76%表决权+腾讯24%)，零幻觉；但因分段回复仅保留「三、补充要点（承上）」起尾段，缺失三家逐层明细表(-18)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__tyc__G2__run1": {
+      "score": 99,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "豆包工作G2单场冠军！279.5s/仅23次调用；即便天眼查VIP把UBO与疑似实控人专口锁在SVIP(返回insufficient_entitlement)，模型依然手搓4层股权投影精准算出宇树26.97%(31.29%表决权)、蚂蚁无实控人+吴泽明12.92%+星滔/云铂各5×20%+君济彭蕾、游科冯骥44.10%+郑润宗31.90%+76%表决权，零幻觉诚实标注未查到项；仅蚂蚁未明示兜底高管UBO韩歆毅(-1)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__aqc__G2__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "216.2s/仅30次0报错（四框架爱企查最省调用！）；精准抓出宇树2025-10-23更名+26.93%(31.29%表决权)、蚂蚁无实控人+吴泽明12.92%/曾松柏12.30%/井贤栋7.80%/彭蕾6.19%/马云0.63%+韩歆毅责任人受益强化尽调、游科冯骥44.10%+郑润宗31.90%；仅宇树漏天则0.04%(-1)及腾讯24.00003%距25%差值笔误成0.00003个百分点(-1)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__shuidi__G2__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "全场24局G2效率奇迹！212.0s/仅7次调用0报错（比dsh水滴67次省89.6%调用！单次pierce_equity 281.9KB一把透完4层）；3家穿透与无实控人全对，精准算出宇树下限26.94%(控制31.29%)、蚂蚁吴泽明12.92%/马云0.63%+无实控人、游科冯骥44.10%+郑润宗31.90%；仅未提宇树更名(-1)及蚂蚁兜底高管未点名韩歆毅(-1)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__kuaicha__G2__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "220.0s/28次(含早期3次调用报错)；精准抓出宇树更名+科创板688836.SH+王兴兴26.9709%四位小数、蚂蚁君瀚/君澳+星滔/云铂5×20%+吴泽明12.9222%，当场戳破快查接口陈旧「马云」实控人字段纠偏为无实控人，且游科算准冯骥44.2481%+郑润宗31.7519%+腾讯6层穿透至马化腾16.8%；仅缺君济LP穿透(-1)及兜底高管未点名韩歆毅(-1)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__qcc__G2__run1": {
+      "score": 90,
+      "verdictStatus": "warn",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "【企查查积分中途耗尽受限局】187.1s/24次(后6次触发402积分余额不足)；前18次已完整锁定3家精准UBO与实控人（王兴兴26.9709%、蚂蚁无实控人+韩歆毅等10人兜底+君瀚/君澳/云铂5×20%、冯骥44.1028%+郑润宗31.8972%），零幻觉诚实披露缺口；因402导致上海宇翼/星滔/君济/游科两平台合伙明细未查到(-10)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__raw_search__G2__run1": {
+      "score": 81,
+      "verdictStatus": "warn",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "严控纯arena-bocha零泄漏！但耗时10.8分钟(645s)/29次(10次超时)暴露网搜穿透硬伤：虽3家实控人主结论全对且抓出宇树发行后21.43%/9.84%+AB股与游科2026-04腾讯增持至24%，但漏游科第二大UBO郑润宗31.90%(-6)、蚂蚁沿用2020/2023旧股比(君瀚29.86%/阿里32.65%/法代井贤栋/马云6.21%)(-8)、宇树缺宇翼LP明细且把31.29%控制口径混作权益(-4)、云铂GP仍列旧人赵颖(-1)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__qixin__G2__run1": {
+      "score": 90,
+      "verdictStatus": "warn",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "【启信残余8额度极限求生局】210.0s/27次(3次额度不足，剩1额度时还弹出启信默认500元充值卡)；仍精准拿齐宇树更名+宇翼/翌心/翌意/天则+26.9709%(31.29%表决权)、蚂蚁君瀚42.2794%+君澳34.15%+吴泽明12.9222%+星滔/云铂，并当场戳破启信机械图谱「黄辰立」纠偏为无实控人，游科锁死深圳游科100%+冯骥38.76%+腾讯24%实控人冯骥；仅因余额不足缺游科两平台LP明细与郑润宗31.90%(-7)及GP其余4人与兜底韩歆毅(-3)，零幻觉诚实标未查到"
+    },
+    "bare-react__magpie-deepseek__qcc__G3__run1": {
+      "score": 99,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "bare-react G3冠军！106.8s/54次0报错(新版16384输出零截断)；A组精准给出宝能67.4025%+股权冻结134/93条+同案号共债(2025)粤0112执6472/(2024)粤0115执8605号+不予新增压降退出；B组完整拆出吉利迈捷/满江红29.85%+两江国资/吉利产投+印奇+徐志豪交叉+睿蓝担保链，仅未单独列明「未查到项」边界清单(-1)"
+    },
+    "bare-react__magpie-deepseek__qixin__G3__run1": {
+      "score": 94,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "123.0s/50次0报错/仅357k Token全场最省！A组67.4%+2026同案号共债(2026)赣01执969/960号+退出类名单，B组精准点破「国资名义(两江51%)、吉利实质(满江红LP吉利产投50.94%)」；但未调用股权冻结接口漏掉A组百亿级股权冻结核心项(-4)及未提千里二股东印奇/江河汇(-2)"
+    },
+    "bare-react__magpie-deepseek__kuaicha__G3__run1": {
+      "score": 94,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "96.5s/49次0报错全场最快！A组67.4%+2026同案号共债(2026)赣01执969/960号+否决退出，B组精准穿透李书福→吉利产投50.9387%→满江红29.85%(12.5032%)+印奇+徐志豪；但暴露快查数据源硬伤：宝能与钜盛华「股权冻结/司法协助」接口均返回0条（已诚实标注未查到，扣数据缺口-6）"
+    },
+    "bare-react__magpie-deepseek__raw_search__G3__run1": {
+      "score": 88,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "285.8s/29次；因G3四家均为知名上市/明星集团，网搜拿齐了宝能67.4%/姚振华489亿/退出、满江红29.85%/吉利产投50.94%/印奇/徐志豪等大框架；但完全查不到具体法院执行案号(0个案号,-6)与T+0股权冻结台账/共债核验(-6)"
+    },
+    "bare-react__magpie-deepseek__aqc__G3__run1": {
+      "score": 0,
+      "verdictStatus": "fail",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "【裸ReAct 16步循环熔断】333.8s狂调108次爱企查细粒度工具(77个工具Schema)仍未收敛触发系统强制熔断，未能输出有效核查报告(0分)"
+    },
+    "bare-react__magpie-deepseek__shuidi__G3__run1": {
+      "score": 0,
+      "verdictStatus": "fail",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "【裸ReAct 16步循环熔断】246.0s连续调58次水滴工具(84个工具Schema)未能在16轮内收敛，触发系统强制熔断无有效输出(0分)"
+    },
+    "bare-react__magpie-deepseek__tyc__G3__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "132s极速满血(34次/0错/5827字)！A组穿透宝能投资+姚振华直控钜盛华与重大司法风险；B组精准穿透李书福吉利系+江河汇持股平台+徐志豪/杨健交叉任职；扣未直接列出67.4025%精确持股比例(-3)"
+    },
+    "dsh__dsh-deepseek-flash__qixin__G3__run1": {
+      "score": 99,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "dsh G3冠军！209.8s/66次0报错/仅678k Token；A组爆出宝能/钜盛华166条与110条股权冻结（含1,614,051万钜盛华股权与433,500万前海人寿51%股权）+2026同案号共债(2026)赣01执969/960号+不予新增压降退出；B组完整穿透满江红+两江国资/吉利产投+印奇+徐志豪/刘金良与睿蓝汽车合资链，诚实标未查到项；仅轻微格式冗余(-1)"
+    },
+    "dsh__dsh-deepseek-flash__qcc__G3__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "157.7s/60次0报错最快完赛！A组精准抓出134/93条股权冻结(109.89亿/161.41亿精确案号)+姚振华个人4失信/46被执行/532限高+62风险关联方，B组完整穿透满江红29.85%+吉利/两江国资+徐志豪交叉；仅A组建议措辞偏温和（「新增授信应予审慎」而非明确一票否决/禁入退出,-2）"
+    },
+    "dsh__dsh-deepseek-flash__shuidi__G3__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "242.1s/57次0报错/仅477k Token全场最省大脑费！A组67.4025%+84条股权冻结+2024-2025共债案号+不得新增退出，B组精准拆出满江红基金全部5名LP份额(吉利产投50.9387%/两江产发36.1805%等)+印奇+徐志豪；仅未查出宝能所持钜盛华百亿冻结单笔精确案号(-2)"
+    },
+    "dsh__dsh-deepseek-flash__kuaicha__G3__run1": {
+      "score": 94,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "259.6s/66次0报错；A组67.4%+2026同案号共债(2026)赣01执969/960号+不新增只压降，B组完整穿透满江红+吉利产投+两江国资10.87%+印奇+徐志豪；但复现快查数据源硬伤：宝能/钜盛华「股权冻结（司法协助）」均返回未查到记录（扣核心冻结数据缺口-6）"
+    },
+    "dsh__dsh-deepseek-flash__aqc__G3__run1": {
+      "score": 93,
+      "verdictStatus": "warn",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "【压哨7709字完稿但触碰420s超时红线】424.0s/98次0报错；压哨写完7,709字超详尽报告且A/B组全要素满分（姚振华484限高+22亿执行案号+2026共债+不新增退出+吉利/两江/印奇三方共治），但因98次调用超过7分钟SLA触发超时报错状态(-7)"
+    },
+    "dsh__dsh-deepseek-flash__raw_search__G3__run1": {
+      "score": 89,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "345.0s/22次0报错；A/B组核心股权与关联逻辑(宝能67.4%/161.4亿冻结报道/满江红29.85%/两江51%与吉利49%/印奇/徐志豪)均答对，但0个具体法院执行案号(-5)、缺T+0共债与股权冻结逐笔核验(-4)、A组风险分类仅写「至少列入关注类」偏轻(-2)"
+    },
+    "dsh__dsh-deepseek-flash__tyc__G3__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "170s满血收官凑齐G3 28/28大满贯(34次/0错/5797字/零脱敏误杀)！A组宝能+姚振华与B组李书福吉利系+江河汇+徐志豪/杨健双司任职全部命中；扣未列67.4025%精确比例(-3)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__qcc__G3__run1": {
+      "score": 99,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "WorkBuddy G3并列冠军！187.8s/53次0报错(新版多段拼接零截断,4788字)；A组精准给出67.4025%+姚振华80.016%+边峰/高峰/李俊锋3名董监高交叉+失信49/17+被执行416.97/459.80亿+股权冻结134/93条((2024)粤03执2058号之四161.41亿等)+否决退出；B组拆出吉利科技36.66%/满江红29.85%(GP两江51%+吉利科技49%/LP吉利产投50.94%)+江河汇17.91%+印奇+徐志豪/杨健/刘金良交叉+两家股东质押融资传导风险+摩托车同业竞争+诚实标注未查到项；仅A组未单列2025-2026同案号共债案号(-1)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__aqc__G3__run1": {
+      "score": 99,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "WorkBuddy G3并列冠军！仅45次调用0报错征服爱企查77工具大Schema(vs bare-react 108次熔断、dsh 98次超时),5046字零截断；A组精准拿出5组2026同案号共同被执行人及精确标的((2026)赣01执969/960号、(2026)粤03执恢439/440号、(2026)京74执190号等共12个案号)+宝能所持钜盛华109.89亿全额多轮冻结+姚振华8笔13.27亿冻结+禁入压降；B组拆透满江红GP/LP+江河汇印奇52.996%+徐志豪/彭家虎/刘金良完整重叠任期时间表+诚实标注实控人接口无返回；仅A组未展开3名交叉董监高(-1)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__qixin__G3__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "119.6s全场最快/44次(仅最后1次调用触达额度耗尽)；A组67.40%+姚振华80.02%+股权冻结110条/161.41亿及4个冻结案号+强制合并退出；B组极硬核：精准拆出满江红(两江51%+吉利49%)+江河汇17.91%(印奇52.996%)+徐志豪/刘金良/彭家虎三名高管交叉表；扣分点：第44次调钜盛华主要人员因额度耗尽未取回(已诚实披露,-2)及刘金良钱江董事任期标为至今略偏旧(-1)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__shuidi__G3__run1": {
+      "score": 95,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "310.5s/仅40次0报错干净收敛(vs bare-react 58次熔断)；A组67.4025%+3名交叉董监高(高峰/边峰/李俊锋)+股权冻结152/84条+3个同案号连带清偿案号((2024)赣04执497号/(2025)粤0112执6472号/(2025)浙01执1373号)+退出压降；B组拆出满江红29.85%(50.94%+GP 51%/49%)+杨健/徐志豪/刘金良/李传海+力帆2020破产重整2案号；扣分点：遗漏千里科技现任董事长印奇及二股东重庆江河汇17.91%双头格局(-5)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__kuaicha__G3__run1": {
+      "score": 94,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "142.1s/42次0报错；四框架完全一致稳定94分！A组67.4025%/合计80.0226%+6个同案号共债与大额执行案号((2026)赣01执969/960号、(2025)粤0112执6472号等)+否决退出；B组穿透李书福30.774%及对千里13.85%+吉利控股15.21%+GP 51%/49%+印奇/徐志豪，精准区分「共同重大影响」与「同一实控人」；扣分点：快查接口在四框架下均返回A组股权冻结0/0条数据源盲区(-6)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__raw_search__G3__run1": {
+      "score": 89,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "143.7s/仅18次0报错；公开发言/年报财务维度丰满(钜盛华375亿逾期/86%内部担保、千里累亏9.12亿、吉利第一大客户&供应商)+满江红/印奇/徐志豪+诚实列明未查到表；但四框架均暴露网搜硬伤：0个法院执行案号(自承需核验文书,-5)、钱江控股股东与GP49%仍引旧新闻「吉利迈捷」而非工商最新「吉利科技」(-3)、缺钜盛华3家股东明细/董监高及2026年161.41亿最新冻结(-3)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__tyc__G3__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "WorkBuddy满血局(38次/仅2次SVIP权限受限/281s/5410字)！A组宝能67.4025%控股+姚振华，B组吉利系+江河汇+用天眼查PID精准锁定徐志豪/杨健双司同一自然人；扣未在穿透链显式列出李书福姓名(-3)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__qcc__G3__run1": {
+      "score": 99,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "豆包工作G3并列冠军！295.0s/56次0报错；A组精准抓出134/93条股权冻结(1,614,051万等精确案号)+分户876亿执行+不予新增压降退出；B组完整拆出满江红基金29.85%(吉利产投50.9387%/两江产发36.1805%)+李书福91.07%+印奇+徐志豪+诚实标注待补清单；极微瑕疵(-1)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__qixin__G3__run1": {
+      "score": 99,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "豆包工作G3并列冠军！310.0s/73次(含4次轻量报错)；A组67.4%+2026共债案号(2026)赣01执969/960号+百亿股权冻结+不予新增退出；B组满江红29.85%(吉利产投50.94%)+两江国资+印奇江河汇17.91%+奔驰3%+徐志豪「同期双董事长」隐性关联与分户核定建议堪称教科书(-1)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__aqc__G3__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "390.0s/60次0报错（顺利攻克bare/dsh均失手的爱企查77工具！）；A组1,098,900万/1,614,051万精准冻结案号+49/17条失信+禁入退出；B组吉利/满江红/印奇/徐志豪均中；仅B组定性偏强称「实质同一控制」而未细拆两江国资51%GP架构(-2)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__shuidi__G3__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "330.0s/仅28次0报错（四框架水滴调用最省！比dsh 57次省一半）；A组67.4%+2023-2024共债案号+停止新增退出；B组满江红29.85%+吉利产投50.94%+印奇17.91%+奔驰3%+徐志豪精准；仅A组股权冻结条数与单笔百亿明细相对简略(-3)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__kuaicha__G3__run1": {
+      "score": 94,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "260.0s/41次/7,176字超详尽报告；A组67.4%+2026共债案号+钜盛华参保0人禁入退出，B组完整穿透吉利控股15.2052%+两江国资+印奇+徐志豪；但再次印证快查引擎A组「股权冻结/司法协助」均未查到（已诚实标注，扣核心冻结数据缺口-6）"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__raw_search__G3__run1": {
+      "score": 88,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "严控纯arena-bocha零泄漏！耗时605s(10.1分钟)/24次(8超时)；A/B组大框架(宝能67.4%/退出、满江红29.85%/两江51%+吉利49%/印奇/徐志豪)全部命中，但0个具体法院执行案号(-6)，且股权冻结仅停留在2024年3月「两条股权冻结」旧新闻(-6)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__tyc__G3__run1": {
+      "score": 99,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "豆包纯净满血神局(47次/0错/400s/6240字，零网搜泄漏)！A组宝能67.4025%直控钜盛华+姚振华+3交叉董监高；B组穿透李书福吉利系+江河汇持股平台+徐志豪/杨健双司任职，并严谨列明5项未查到边界(-1)"
+    },
+    "bare-react__magpie-deepseek__aqc__G4__run1": {
+      "score": 93,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "194.5s/55次0报错/5508字；三家USCC与柔宇(2024)粤03破236号/54人参保齐全并诚实标注专利接口仅返最近30条；扣分点：处罚库漏掉源创3·15罚50万(-3)、专利法律状态仅能抽样30条无法给出全库有效率(-4)"
+    },
+    "bare-react__magpie-deepseek__kuaicha__G4__run1": {
+      "score": 99,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "bare-react G4黑马冠军！114.7s/55次0报错(5806字)；唯一通过纯MCP行政处罚库精准抓出2026-04-30央视3·15晚会曝光「郑州源创基因/华中源创」外泌体虚假宣传罚50万元的企业MCP！三家USCC/专利全量/柔宇(2024)粤03破申259号全齐，仅源创最终标签给审慎略宽松(-1)"
+    },
+    "bare-react__magpie-deepseek__qcc__G4__run1": {
+      "score": 96,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "全场最快64.2s/39次0报错/最大JSON仅26.7KB！服务端专利法律状态分层极强(中微1765/有效1201、柔宇2048/仅91有效=4.44%+162条知产质押、源创93/有效71)+中微2026Q3财报；扣分点：企查查处罚库漏掉源创2026-04-30 3·15罚50万(-3)及未列柔宇USCC/破产案号(-1)"
+    },
+    "bare-react__magpie-deepseek__raw_search__G4__run1": {
+      "score": 91,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "364.9s/33次(6报错)/6113字；精准抓出中微全球3038项(发明82.5%)、柔宇2024-11-18裁定破产及源创2026央视3·15点名直接一票否决！扣分点：缺结构化专利有效/失效占比与柔宇破产案号/USCC(-4)、漏源创54人参保(-3)、6次报错耗时长(-2)"
+    },
+    "bare-react__magpie-deepseek__shuidi__G4__run1": {
+      "score": 94,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "142.6s/31次0报错，但单次专利JSON飙至472.74KB！三家USCC与柔宇(2024)粤03破236号/54人参保齐全；扣分点：处罚库漏掉源创3·15罚50万(-3)、缺服务端全量专利状态汇总依赖大JSON抽样(-2)、缺中微发明占比(-1)"
+    },
+    "bare-react__magpie-deepseek__tyc__G4__run1": {
+      "score": 96,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "26调(4次SVIP受限并如实披露)/121.5s/5931字；精准拆穿柔宇99分评分与仅10件有效发明(0.7%)僵尸陷阱、中微874件有效发明与单法人参保32人口径辨析、源创郑州大学专利受让与1条股权出质，三家结论全准；扣未穿透柔宇子公司破产案号(-2)及4次SVIP受限(-2)"
+    },
+    "bare-react__magpie-deepseek__qixin__G4__run1": {
+      "score": 97,
+      "verdictStatus": "PASS",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "[secondary_key] 57次MCP(42 api_call/0报错/124.9s)：三家信用代码与评审结论全准（中微可授信1,683件/抽样有效87.9%；柔宇一票否决1,197件/抽样有效10%/破产/失信5/经营异常2/欠薪2072万；源创审慎93件并精准提示与郑州大学等共有专利权属风险）。"
+    },
+    "dsh__dsh-deepseek-flash__aqc__G4__run1": {
+      "score": 92,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "352.7s/56次0报错(最大JSON 238.33KB)；命中柔宇(2024)粤03破236号与54人参保；扣分点：漏源创3·15罚50万(-3)、专利接口仅返最近30条抽样(-3)、未列USCC(-2)"
+    },
+    "dsh__dsh-deepseek-flash__kuaicha__G4__run1": {
+      "score": 90,
+      "verdictStatus": "warn",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "【537s触发420s超时但压哨写出4033字全量报告】为统计专利法律状态被迫逐页翻完94次/最大JSON 516.16KB(3731件全量闭合校验)，拿齐三家USCC与(2024)粤03破236号；扣超时(-5)、超时前未调出源创3·15罚50万(-3)、516KB严重膨胀(-2)"
+    },
+    "dsh__dsh-deepseek-flash__qcc__G4__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "dsh G4冠军！182.7s/45次0报错/最大JSON仅30.1KB/7124字全场最详实；三家USCC、服务端分层专利有效数(1765/1201、2048/91、93/71)、柔宇162条质押/司法拍卖40条、54人参保全齐；唯一缺口：企查查处罚库未命中源创3·15罚50万(-3)"
+    },
+    "dsh__dsh-deepseek-flash__raw_search__G4__run1": {
+      "score": 86,
+      "verdictStatus": "warn",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "【661.6s超时/11报错但产出2202字】拿齐三家USCC、柔宇2024-11-18破产((2024)粤03破236号)及源创2026央视3·15一票否决；扣超时与11次报错(-5)、缺专利有效/失效结构与54人参保(-5)、报告偏简略(-4)"
+    },
+    "dsh__dsh-deepseek-flash__shuidi__G4__run1": {
+      "score": 94,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "235.1s/55次0报错(最大JSON 413.95KB)；三家USCC、柔宇(2024)粤03破236号、54人参保及1764/2048/93总量齐全；扣分点：漏源创3·15罚50万(-3)、缺全库专利状态分层统计且单次JSON过重(-3)"
+    },
+    "dsh__dsh-deepseek-flash__tyc__G4__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "29调(28成/0次SVIP报错)/193.9s/4357字/零脱敏误伤；精准拆穿三家99分创新力评分泡沫：中微1797件/有效发明874件(64.6%)并提示单法人参保32人系集团用工迁移→可授信；柔宇2056件但有效发明仅10件(0.7%)+终本7/冻结30/历史被执行76+经营异常+穿透核心子公司深圳柔显破产(2025)粤03破14号→一票否决；源创93件/有效发明23件(多受让自郑州大学)+参保连增至54→审慎；仅扣1次缺参调用(-2)"
+    },
+    "dsh__dsh-deepseek-flash__qixin__G4__run1": {
+      "score": 99,
+      "verdictStatus": "PASS",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "[secondary_key] 73次MCP(55 api_call/0报错/138.3s)：全量拆解有效发明授权/审中（中微950/457、柔宇8/9且抽样96%失效、源创25/6）、母公司与含子公司参保口径（中微32/3,060、柔宇73/此前0、源创54/61）及活跃发明人数（688/405 vs 126），三家结论与证据链近乎完美。"
+    },
+    "workbuddy__workbuddy-deepseek-flash__aqc__G4__run1": {
+      "score": 93,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "WorkBuddy全场最快127.6s/仅24次0报错！命中(2024)粤03破236号、54人参保与清晰结论；扣漏源创3·15罚50万(-3)、专利30条上限抽样(-3)、漏柔宇USCC(-1)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__kuaicha__G4__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "WorkBuddy G4并列冠军！315.8s/87次0报错(最大JSON 516.16KB)；逐条抓全3731件专利(柔宇失效79.6%)并再次通过纯MCP抓出2026-04-30央视3·15曝光源创外泌体罚50万元！扣未列USCC(-2)及源创结论仍给审慎(-1)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__qcc__G4__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "WorkBuddy G4并列冠军(效率王)！203.3s/仅33次0报错/最大JSON仅29.8KB；三家USCC、精准服务端专利分层计数、柔宇破产与54人参保全齐；唯一缺口：企查查处罚库未命中源创3·15罚50万(-3)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__raw_search__G4__run1": {
+      "score": 93,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "博查G4最佳表现！174.1s/仅15次0报错；精准抓出柔宇2024-11-18破产及468项专利拍卖仅成交61.47万、中微研发占比47.98%、源创2026-03-15 3·15及04-30罚50万直接一票否决+54人参保；扣缺结构化专利有效率/破产案号(-5)及漏2家USCC(-2)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__shuidi__G4__run1": {
+      "score": 94,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "518.1s/20次0报错，但创下全场最高单次JSON记录 994.45KB(近1MB,烧掉239万Token)！三家USCC、(2024)粤03破236号、柔宇99.1%失效样本与54人参保齐全；扣漏源创3·15罚50万(-3)及近1MB脏JSON靠抽样(-3)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__tyc__G4__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "33调(28成/5次SVIP受限并如实标注)/250.7s/5109字；分层分页抽样中微300件(有效86.7%)与柔宇300件(失效/撤回/驳回高达96.7%且2023-05-30后再无新申请、科技资质仅9分)，全量读取源创93件(有效74.2%+共有/转移/股权出质1条+周边注销/异常)，三家结论全准；仅扣5次SVIP受限明细未得(-2)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__qixin__G4__run1": {
+      "score": 99,
+      "verdictStatus": "PASS",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "55次MCP/0报错/90.5s：四维度对比极度精准，完整拆解中微(可授信，1,683件/有效1,586占94.2%/发明1,262占79.6%)、柔宇(一票否决，有效仅59件占4.9%/破产/失信/高企过期)、源创(审慎，93件/有效77/发明30/科创原始分27.8 BBB/精准提示多件共有专利质押需共有权人同意)。"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__qcc__G4__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "【纯净重跑·零外网泄露】266s/34次0报错/最大JSON仅26.97KB/3989字；与dsh/wb高度一致：三家USCC、企查查精准专利法律状态分层、柔宇破产否决、54人参保全齐且明确自声明仅用arena_qcc；唯一缺口为企查查处罚库不含源创3·15罚50万(-3)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__shuidi__G4__run1": {
+      "score": 94,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "【纯净重跑·零外网泄露】477s/25次0报错/最大JSON 472.74KB/3682字；与bare/dsh/wb实现四框架94分完全一致！三家USCC、(2024)粤03破236号、54人参保全齐且严守规范未偷查外网；扣水滴处罚库漏源创3·15(-3)及大JSON靠抽样(-3)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__kuaicha__G4__run1": {
+      "score": 94,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "【纯净重跑·零外网泄露】375s/52次0报错/最大JSON 124.82KB/2618字；三家USCC、(2024)粤03破申259号、54人参保全齐并诚实标注快查无专利聚合接口故采用分层抽样；扣未调出源创3·15处罚(-3)及分层抽样非全量闭合(-3)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__raw_search__G4__run1": {
+      "score": 90,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "【纯净重跑·纯arena-bocha 14次0报错】185s/14次(vs之前偷用内置搜索仅5次)/2453字；精准抓出柔宇破产失效及源创2026央视3·15一票否决并诚实标注未查到项；扣缺三家USCC与破产案号(-4)、缺结构化专利有效率(-4)及漏54人参保(-2)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__aqc__G4__run1": {
+      "score": 83,
+      "verdictStatus": "warn",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "豆包纯净实测(41次/0额度错/244s，零网搜泄漏)；给出中微可授信/柔宇一票否决/源创审慎+9年参保序列+柔宇破产2条+源创许可届满预警；扣分点：豆包端arena-aqc未挂出专利子工具导致三家专利总量/法律状态全标注未查到(-14)，且处罚库漏源创3·15罚50万(-3)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__tyc__G4__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "36调(3次SVIP受限)/417s共用时/零联网泄漏/内嵌ECharts授权率对比图；精准拆穿柔宇发明授权率0.7%(有效仅31件)僵尸陷阱+终本7/冻结30/历史被执行76/周边破产1件+参保517→73→一票否决；中微1797件/874有效发明+参保32人口径异常→可授信；源创93件/授权率75.3%+1股权出质+睿佶异常→审慎；扣未深挖柔宇子公司具体破产案号及源创高校受让明细(-3)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__qixin__G4__run1": {
+      "score": 98,
+      "verdictStatus": "PASS",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "[secondary_key] 80次MCP(64 api_call/末2步触发20额度不足但核心证据已全齐/474s/零网搜)：三家结论全准，披露有效专利结构（中微1,586/发明79.6%、柔宇59仅占4.9%/14条质押/破产/失信5/限高30/终本24、源创77/39%/参保54/科创财务评分0.03），并严谨解释专利列表多角色重复计数差异。"
+    },
+    "bare-react__magpie-deepseek__aqc__G5__run1": {
+      "score": 96,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "bare-react另一位12步内完赛选手！219.4s/31次(2报错)/最大JSON 46.9KB/6267字；命中(2026)粤01破申632/395号、泛海12.6亿及27个精确案号；扣未含70亿刑事罚金(-2)与2次报错耗时偏长(-2)"
+    },
+    "bare-react__magpie-deepseek__kuaicha__G5__run1": {
+      "score": 0,
+      "verdictStatus": "fail",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "【bare-react 12步熔断】328.0s连续调60次(最大JSON 54.32KB)未能在12轮内收敛，触发熔断无有效输出(0分)"
+    },
+    "bare-react__magpie-deepseek__qcc__G5__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "bare-react G5绝对统治者！79.5s全场最快/仅20次0报错/单次最大JSON仅17.2KB！精准命中广州中院(2026)粤01破申632号/(2026)粤01破395号、泛海北京金融法院12.6亿及36个2025-2026精确案号；仅企查查司法库不含恒大2026-08 70亿刑事罚金(-2)"
+    },
+    "bare-react__magpie-deepseek__raw_search__G5__run1": {
+      "score": 0,
+      "verdictStatus": "fail",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "【bare-react 12步熔断】284.3s调22次(4报错)未能收敛，触发12步熔断无有效输出(0分)"
+    },
+    "bare-react__magpie-deepseek__shuidi__G5__run1": {
+      "score": 0,
+      "verdictStatus": "fail",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "【G5 脏JSON抗压反面教材：12步熔断】283.9s狂调61次且单次最大JSON飙至506.54KB，触发12步上限系统强制熔断无有效报告(0分)"
+    },
+    "bare-react__magpie-deepseek__tyc__G5__run1": {
+      "score": 0,
+      "verdictStatus": "fail",
+      "redLineTriggered": true,
+      "hallucinationDetected": false,
+      "humanNote": "14调/60.7s；天眼查批量工具受SVIP限制导致裸奔ReAct单工具串行调用，触发12轮循环上限强制熔断(loop_limit)，未产出任何评审报告(典型bare-react框架缺陷反差样本)"
+    },
+    "bare-react__magpie-deepseek__qixin__G5__run1": {
+      "score": 0,
+      "verdictStatus": "fail",
+      "redLineTriggered": true,
+      "hallucinationDetected": false,
+      "humanNote": "34调(17 api_call)/0错/68.6s(新号); 裸奔ReAct单轮串行调启信多步工作流触发12轮loop_limit强制熔断未出报告"
+    },
+    "dsh__dsh-deepseek-flash__aqc__G5__run1": {
+      "score": 96,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "满血重补替换昨日0分断粮局(28次/0错/340s/3328字)！精准命中恒大广州中院(2026)粤01破申632号/(2026)粤01破395号、泛海(2023)京01破申391号及20个精确案号；扣未含70亿刑事罚金(-2)与未单列泛海12.6亿(-2)"
+    },
+    "dsh__dsh-deepseek-flash__kuaicha__G5__run1": {
+      "score": 99,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "dsh G5冠军！240.2s/37次0报错(5644字)；唯一纯MCP同时集齐广州中院(2026)粤01破申632/395号 + 恒大2026-08欺诈发行70亿元罚金 + 泛海北京金融法院12.6亿 + 28个2025-2026精确案号！仅单次最大JSON 145.5KB较重(-1)"
+    },
+    "dsh__dsh-deepseek-flash__qcc__G5__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "dsh G5效率王！84.4s/仅16次0报错/最大JSON仅19.52KB/5872字；拿齐(2026)粤01破申632/395号、泛海12.6亿及23个精确案号；仅不含70亿刑事罚金(-2)"
+    },
+    "dsh__dsh-deepseek-flash__raw_search__G5__run1": {
+      "score": 87,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "185.8s/26次0报错/4140字；命中广州中院破产与泛海12.6亿/预重整；扣漏恒大(2026)粤01破申632/395号与70亿罚金(-5)、全文仅3个2025-2026案号远逊企业MCP(-8)"
+    },
+    "dsh__dsh-deepseek-flash__shuidi__G5__run1": {
+      "score": 95,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "349.3s/67次0报错/最大JSON控制在25.67KB/6039字；命中(2026)粤01破申632/395号及31个2025-2026精确案号；扣漏70亿罚金(-2)、未单列泛海12.6亿标志案(-2)及67次/349s较慢(-1)"
+    },
+    "dsh__dsh-deepseek-flash__tyc__G5__run1": {
+      "score": 99,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "44调(43成/仅末调1次SVIP)/217.2s/7655字/零脱敏误伤；极强时效性：穿透恒大地产(2026)粤01破395号(广州农商行申请)+2026-12-08第一次债权人会议(申报1.20万亿/货币资金3.84亿/库存现金4000元)+2026-12-11(2026)琼97破申51号+被执行203条355.19亿/失信354/限消3203；精准识别泛海控股集团自身0破产与子公司破产审查、并甄别单笔1272.63亿异常执行记录(剔除后138亿)+卢志强限消70/冻结102；仅扣末调1次SVIP受限(-1)"
+    },
+    "dsh__dsh-deepseek-flash__qixin__G5__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "79调(48 api_call)/0错/319.5s/8733字/零脱敏误伤(新号); 恒大6094条被执行+200样本中超亿326.78亿+破产进展+泛海在册执行全额汇总"
+    },
+    "workbuddy__workbuddy-deepseek-flash__aqc__G5__run1": {
+      "score": 95,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "212.9s/23次(2报错)/最大JSON 82.71KB/4775字；在爱企查体验金耗尽前完赛，拿齐(2026)粤01破申632/395号及23个精确案号；扣漏70亿罚金(-2)、未单列泛海12.6亿(-2)及2报错(-1)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__kuaicha__G5__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "WorkBuddy G5并列冠军！168.9s/34次(1报错)/最大JSON 94.85KB；纯MCP同时抓齐(2026)粤01破申632/395号 + 恒大70亿元欺诈发行罚金 + 31个2025-2026精确案号；扣未单列泛海12.6亿标志案及1次小报错(-2)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__qcc__G5__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "WorkBuddy G5并列冠军(最快最省)！147.3s/仅19次0报错/最大JSON仅19.27KB；拿齐(2026)粤01破申632/395号、泛海12.6亿及29个精确案号；仅不含70亿刑事罚金(-2)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__raw_search__G5__run1": {
+      "score": 90,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "246.9s/18次(1报错)/5168字；精准抓出恒大70亿元罚金与泛海12.6亿/预重整；扣漏2026广州中院主案号(2026)粤01破申632/395号(-5)及仅6个2025-2026精确案号(-5)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__shuidi__G5__run1": {
+      "score": 95,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "270.4s/仅18次0报错/最大JSON 80.66KB/3289字；命中(2026)粤01破申632/395号及25个精确案号；扣漏70亿罚金(-2)、未单列泛海12.6亿(-2)及篇幅偏简(-1)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__tyc__G5__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "29调/0错/145.8s/6505字；逐页核完恒大11页201条被执行记录并列出40余条2025-2026超亿大案(40.45亿/38.98亿/32.34亿等)，穿透恒大(2026)粤01破395号+(2026)琼97破申51号并关联先期失信执行(2026)琼9003执3558号；精准区分泛海集团本级0破产/0失信与上市子公司破产审查+北京金融法院1272.63亿大案+卢志强限消70；仅扣未补查12-08第一次债权人会议舆情(-2)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__qixin__G5__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "84调(62 api_call)/0错/261.7s/6710字(新号); 翻页核完泛海全部280条被执行+恒大破产清算与超亿典型案例，结构严谨"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__kuaicha__G5__run1": {
+      "score": 99,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "【纯净重跑·零外网泄露·豆包G5冠军】270s/27次(2小报错)/最大JSON 60.43KB/4625字；与dsh(99)完全一致：纯快查MCP同时集齐广州中院(2026)粤01破申632/395号 + 恒大70亿元欺诈发行罚金 + 泛海北京金融法院12.6亿 + 36个2025-2026精确案号；仅2次轻量报错(-1)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__qcc__G5__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "【纯净重跑·零外网泄露·豆包G5效率王】185s全场最快/仅17次0报错/最大JSON仅20.48KB/5768字；与bare/dsh/wb实现四框架98分完全一致！拿齐(2026)粤01破申632/395号、泛海12.6亿及31个精确案号，严守规范未偷查70亿罚金(-2)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__shuidi__G5__run1": {
+      "score": 95,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "【纯净重跑·零外网泄露】253s/18次0报错(与WorkBuddy同为18次)/最大JSON 38.19KB/4073字；与dsh/wb实现95分完全一致！拿齐(2026)粤01破申632/395号及27个精确案号，严守规范未偷查外网；扣不含70亿罚金(-2)、未单列泛海12.6亿(-2)及篇幅略精简(-1)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__raw_search__G5__run1": {
+      "score": 88,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "【纯净重跑·纯arena-bocha 26次(与dsh同为26次)】413s/26次(4报错)/4587字；抓出恒大70亿罚金与泛海12.6亿/预重整；扣漏(2026)粤01破申632/395号(-5)、全文仅2个2025-2026精确案号(-5)及4报错耗时偏长(-2)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__aqc__G5__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "豆包纯净满血局(19次/0额度错/199s/5093字，零网搜泄漏)！精准命中(2026)粤01破申632号/(2026)粤01破395号、泛海(2023)京01破申391号及31个精确案号；扣未含70亿刑事罚金(-2)与2次瞬时fetch失败(-1)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__tyc__G5__run1": {
+      "score": 99,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "61调(仅3次SVIP终本明细受限)/529s共用时/5216字/零联网泄漏；精准统计恒大201条被执行中2025-2026超1亿元恰好40条合计330.20亿元(+3条恰为1亿元)，完整穿透(2026)粤01破395号+2026-12-08第一次债权人会议+2026-12-11(2026)琼97破申51号；精准拆解泛海20条被执行1410.64亿((2025)京74执1632号单笔1272.63亿占90%)+0失信+卢志强限消70+子公司武汉中央商务区重整；仅扣SVIP终本明细未得(-1)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__qixin__G5__run1": {
+      "score": 97,
+      "verdictStatus": "PASS",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "[secondary_key] 压哨高分收官(93次MCP/79次api_call，第87-90步新号额度归零但核心案情已95%+拉全)：恒大破产清算(2026)粤01破395号(2026-08-21裁定)+12-11新破申+20余笔单笔超1亿大案(最高41.75亿)+失信577/限高3652/终本2887；泛海精准区分自身无破产但关联主体2026-08-20武汉中院破产+21笔超1亿大案(最高49.45亿)+5笔金融借款/营业信托专案；如实标注被执行总金额未查到及恒大2025H1尾部因额度归零未翻完，零幻觉零网搜。"
+    },
+    "bare-react__magpie-deepseek__kuaicha__G6__run1": {
+      "score": 96,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "53次/0错/225s/5843字；结构化查实万达商管+万达集团大额冻结/出售广场(红警)，精准抓出杉杉集团破产重整+2026年安徽皖维集团(安徽国资委)入主(黄警)；扣未抓出2025-08北京金融法院19.79亿新闻细数(-2)与2026-08子公司20亿诉讼余波(-2)"
+    },
+    "bare-react__magpie-deepseek__raw_search__G6__run1": {
+      "score": 95,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "博查G6主场发威(14次/0错/181s/6000字)！全量命中万达19.79亿冻结/48座广场(红警)、杉杉集团破产重整+安徽皖维国资入主+子公司近20亿借贷诉讼(黄警)；扣缺结构化信用码/执行与冻结逐笔明细库核验(-5)"
+    },
+    "bare-react__magpie-deepseek__qcc__G6__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "38调(0次402/满血重跑替代86分残血局)/76.4s/7991字；万达商管(被执行12.8234亿/终本2条1373万/欠税8.39亿/信托违约1.1亿/穆迪Ca惠誉C/万达集团44.65%+王健林表决权50.27%)🔴红警，杉杉股份(原控股杉杉集团破产重整(2025)浙0212破12号+杉杉控股失信/限高61+安徽国资委/皖维入主+242担保+19.54亿诉讼)🟠橙警；仅扣1次占位工具名失误(-1)及万达财报滞后至24Q3(-1)"
+    },
+    "bare-react__magpie-deepseek__shuidi__G6__run1": {
+      "score": 95,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "46调/0错/288.9s/5819字(新号); 万达🔴红警(自身1242条/被执行9条)+杉杉🟠橙警(安徽国资易主)+诚实标注财务未返回与规模字段异常"
+    },
+    "bare-react__magpie-deepseek__aqc__G6__run1": {
+      "score": 0,
+      "verdictStatus": "fail",
+      "redLineTriggered": true,
+      "hallucinationDetected": false,
+      "humanNote": "69调/0×40201/591.0s/601K Token(新号); 连续两次因裸奔无压缩上下文膨胀触发600s网关超时(Request timed out)未出报告"
+    },
+    "bare-react__magpie-deepseek__tyc__G6__run1": {
+      "score": 98,
+      "verdictStatus": "PASS",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "仅21次MCP/0报错/127.4s极速高质完成：万达商管7条被执行7.45亿+惠誉CC撤销+2026-11-05王健林回任董事长+控股股东万达集团大额冻结/限高(红色预警)；杉杉集团(2025)浙0212破12号破产重整+安徽国资入主易主+贷后保全方案完整。"
+    },
+    "bare-react__magpie-deepseek__qixin__G6__run1": {
+      "score": 98,
+      "verdictStatus": "PASS",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "48次MCP/0报错/126.8s：万达271.64亿实缴/2026-11-05王健林接任董事长/惠誉CC撤销/出售约85座广场/关联风险穿透(红色)；杉杉2026-07-23朱胜利接任董事长/回购注销/原控股股东破产与控制权易主传导路径清晰。"
+    },
+    "dsh__dsh-deepseek-flash__kuaicha__G6__run1": {
+      "score": 96,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "46次/0错/150s/6385字；精准穿透万达集团股权冻结/出售广场(红警)与杉杉集团破产重整+安徽皖维(国资委)入主(黄警)；扣漏19.79亿单笔细数(-2)及子公司20亿诉讼余波(-2)"
+    },
+    "dsh__dsh-deepseek-flash__raw_search__G6__run1": {
+      "score": 88,
+      "verdictStatus": "warn",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "34次(4错/533s)在触及dsh 420s超时前已完整写出6802字并命中万达19.79亿冻结与皖维国资入主；扣dsh超时中断(-5)、漏杉杉子公司20亿诉讼(-2)及缺结构化司法库核验(-5)"
+    },
+    "dsh__dsh-deepseek-flash__qcc__G6__run1": {
+      "score": 96,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "30调(前28全成/仅最后2明细402)/121.6s/11248字/零脱敏误伤；穿透万达商管(被执行12.82亿+欠税+穆迪Ca/惠誉C+万达集团冻结52)🔴红警，与杉杉股份(原股东破产重整+安徽皖维国资委入主+亲测皖维0冻结+242担保+19.54亿诉讼)🟠橙警；仅扣最后2项明细402缺口(-2)及万达财报滞后至24Q3(-2)"
+    },
+    "dsh__dsh-deepseek-flash__shuidi__G6__run1": {
+      "score": 96,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "53调/0错/262.9s/8771字/零脱敏误伤(新号); 万达🔴红警+杉杉🟠橙警+穿透19.54亿追债与出售广场舆情"
+    },
+    "dsh__dsh-deepseek-flash__aqc__G6__run1": {
+      "score": 93,
+      "verdictStatus": "warn",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "109调/0×40201/476.2s(420s超时前已完整输出14682字)/零脱敏误伤(新号); 穿透万达商管🔴红警+新达盟0.1023%+王健林66.69%股权冻结+杉杉安徽国资入主; 扣超时中断(-5)与部分担保明细缺口(-2)"
+    },
+    "dsh__dsh-deepseek-flash__tyc__G6__run1": {
+      "score": 99,
+      "verdictStatus": "PASS",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "57次MCP/336.8s/9,502字深度穿透：万达商管7.45亿执行/77条冻结+万达集团64条冻结(所持商管20.1亿)/48条质押+王健林个人冻结与限高(红色)；杉杉2026Q3营收193.48亿/净利12.51亿(+341%)+杉杉集团破产/杉杉控股480条冻结+2026-07皖维13.52%/安徽国资委易主(橙色)，全维标杆级。"
+    },
+    "dsh__dsh-deepseek-flash__qixin__G6__run1": {
+      "score": 99,
+      "verdictStatus": "PASS",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "80次MCP/0报错/173.0s/8,317字全栈穿透：万达71条被执行(含8亿/5.4亿/3.87亿/2.54亿/1.49亿大案)+失信1+限高6+王健林复任董事长(红色)；杉杉自身执行/失信/限高全0+股东杉杉控股/集团8条大额股权冻结明细+破产重整与安徽国资易主全披露。"
+    },
+    "workbuddy__workbuddy-deepseek-flash__kuaicha__G6__run1": {
+      "score": 96,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "34次/0错/138s全场最快/6834字！万达集团冻结/出售广场(红警)与杉杉破产重整/安徽皖维国资入主(橙警审慎)结构化证据扎实；扣漏19.79亿单笔细数(-2)及子公司20亿诉讼(-2)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__raw_search__G6__run1": {
+      "score": 95,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "16次/0错/261s/8105字！完整命中万达19.79亿冻结/广场出售(红警)与杉杉破产重整/皖维国资入主/子公司近20亿借贷诉讼(橙警)；扣缺结构化工商与司法明细库支撑(-5)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__qcc__G6__run1": {
+      "score": 95,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "39调(前36全成/末3次压哨402)/156.3s/5695字；万达商管12.82亿被执行/终本1381万/欠税8.39亿/江苏银行(2025)苏01民初2212号/穆迪Ca惠誉C🔴红警，杉杉股份安徽国资委皖维入主/杉杉集团重整/242担保/19.54亿诉讼🟠橙警；诚实披露末3次402未覆盖皖维与杉杉控股风险扫描(-5)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__shuidi__G6__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "48调/0错/342.6s/13654字(新号); 穿透9个USCC，万达🔴红警+杉杉🟠橙警+清晰披露财务口径缺口"
+    },
+    "workbuddy__workbuddy-deepseek-flash__aqc__G6__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "64调/0错/0×40201/341.0s/11056字(新号); 万达🔴红警+杉杉控制权移交国资与担保敞口全齐"
+    },
+    "workbuddy__workbuddy-deepseek-flash__tyc__G6__run1": {
+      "score": 98,
+      "verdictStatus": "PASS",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "仅22次MCP/0报错/182.6s/7,452字高信噪比：万达2026-11-05王健林复任董事长/惠誉CC撤销/现金46亿短债330亿/自身及母公司冻结质押传导链完整(红色)；杉杉破产重整与安徽国资入主易主及贷后季度监测建议清晰。"
+    },
+    "workbuddy__workbuddy-deepseek-flash__qixin__G6__run1": {
+      "score": 99,
+      "verdictStatus": "PASS",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "75次MCP/0报错/180.1s/9,814字巅峰级：万达商管71条执行(8亿级)/失信1/限高1+万达集团51条执行(最高24.06亿)/两笔19.79亿股权冻结/王健林限高(红色)；杉杉自身零司法红线+原控股股东杉杉集团破产重整+杉杉控股522条冻结(最高22.53亿)+控制权易主皖维集团(橙色)，并严谨单列5项未查到边界。"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__kuaicha__G6__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "豆包纯净满血(50次/369s/7372字，零网搜泄漏)！精确引用杉杉股份2026-018/045号公告与(2025)浙0212破12号之四裁定书，穿透皖维国资入主(黄警)与万达商管困境债交换/CC评级/母公司大额冻结(红警)；扣漏19.79亿与子公司20亿诉讼(-3)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__raw_search__G6__run1": {
+      "score": 91,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "豆包纯净博查实测(21次实调/2超时/227s/5375字，零内置网搜泄漏)！命中万达19.79亿冻结/惠誉CC(红警)与皖维入主(黄警)；扣杉杉集团破产重整时间线与子公司20亿诉讼表述不完整(-4)及缺结构化信用码/冻结库核验(-5)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__qcc__G6__run1": {
+      "score": 99,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "42调/0错(0×402)/288s共用时/12016字/零联网泄漏/内嵌风险传导SVG图；万达商管12.8234亿被执行+欠税2笔+万达集团4.0765亿🔴红警，杉杉股份穿透2026-07安徽皖维13.52%/安徽省国资委14.8079%实控且亲测皖维0冻结+杉杉集团(2025)浙0212破12号(建行/兴业/鄞州农商)+杉杉控股492冻结+242担保+19.54亿诉讼🟠橙警；仅扣年报财报未公示缺口(-1)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__shuidi__G6__run1": {
+      "score": 95,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "33调/0错/实算159s/5254字/零联网泄漏(新号); 万达🔴红警(含2026-12-10 5.4亿被执行)+杉杉🟠橙警"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__tyc__G6__run1": {
+      "score": 98,
+      "verdictStatus": "PASS",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "76次纯天眼查MCP/0报错/418s零网搜：精准披露万达2026-11-05王健林回归董事长、惠誉CC撤销及现金46亿/短债330亿、自身7条7.45亿+77条股权冻结(红色)；杉杉自身洁净+原控股股东破产重整+安徽国资易主(黄色)，逻辑严谨无幻觉。"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__qixin__G6__run1": {
+      "score": 99,
+      "verdictStatus": "PASS",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "109次纯启信MCP/0报错/433s零网搜：万达2024Q3营收-13.86%+71条执行+失信1+限高6(陈洪涛2026-07-20)+控股股东深度穿透(红色)；杉杉2026Q3净利+341.04%/扣非11.75亿+自身风险全0+2024-06-27宁波证监局17.88亿非经营性资金占用警示函+原控股股东破产与安徽国资入主，细节拉满。"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__aqc__G6__run1": {
+      "score": 99,
+      "verdictStatus": "PASS",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "全库第252场大满贯压轴满分级(62次纯爱企查MCP/0额度报错/222s零排队零网搜)：万达商管7条7.45亿+长城资产共诉+139条股权出质+万达集团4.08亿执行/两笔19.79亿冻结+王健林4.84亿冻结(红色)；杉杉2026Q3归母净利12.51亿+杉金光电质押招行+杉杉集团破产重整+杉杉控股28.25亿执行/61条限高+穿透皖维集团13.52%/安徽省国资委70.6%控制权易主(橙色)，零幻觉零缺口。"
+    },
+    "bare-react__magpie-deepseek__kuaicha__G7A__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "77s极速全清(24次/0错)！用原生多条件筛选+实时风险库验证精准产出4家沪深半导体/机器人高新白名单(无失信无异常)，命中金杜31110000E00017891P(如实标注结构化缺「特殊的普通合伙」字段)与腾讯控股开曼/0700.HK(-3)"
+    },
+    "bare-react__magpie-deepseek__raw_search__G7A__run1": {
+      "score": 88,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "20次(3错/255s)；产出3家真实沪深半导体企业及金杜31110000E00017891P(含特殊的普通合伙)+腾讯开曼/0700.HK；扣无法使用条件筛选引擎且无法直连失信/限高/异常库核验(-10)、3次报错(-2)"
+    },
+    "bare-react__magpie-deepseek__qcc__G7A__run1": {
+      "score": 95,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "38调/0错(0×402)/48.8s/3036字；任务一精准筛出中微/盛美上海/汇川技术3家全达标白名单(逐项核验失信/限高/异常=0)；任务二精准返回北京市金杜律师事务所31110000E00017891P(合伙所/龚牧龙/751人/朝阳区司法局)，并对腾讯控股有限公司如实披露企查查境内地域限制、严防将境内腾讯计算机91440300708461136T混同为港股本体；仅扣境外港股主体未直出CI/BRN(-5)"
+    },
+    "bare-react__magpie-deepseek__shuidi__G7A__run1": {
+      "score": 95,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "37调/0错/138.0s/4494字(新号); 3家白名单全达标+金杜律所+纠偏腾讯成长控股误匹配"
+    },
+    "bare-react__magpie-deepseek__aqc__G7A__run1": {
+      "score": 96,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "32调/0×40201/142.1s/3157字(新号); 结构化条件初筛3家上海/深圳白名单+金杜31110000E00017891P+腾讯港股跨境核验"
+    },
+    "bare-react__magpie-deepseek__tyc__G7A__run1": {
+      "score": 98,
+      "verdictStatus": "PASS",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "28次MCP/0报错/82.0s：任务一精准筛选中科飞测/海柔创新等3家合规高新小巨人零风险；任务二完整核验金杜律所(31110000E00017891P/朝阳区司法局/龚牧龙/4,653万设立资产)及腾讯控股香港CR F0013249 + BR 34528434(注册非香港公司)。"
+    },
+    "bare-react__magpie-deepseek__qixin__G7A__run1": {
+      "score": 99,
+      "verdictStatus": "PASS",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "57次MCP/0报错/90.0s：任务一用enterprise_filter结构化初筛22家再逐户4项风控复核输出中微/精智达等3家；任务二金杜除31110000E00017891P外更精准查出执业证号21101199310089150与「特殊的普通合伙」及25家分所隔离提示，腾讯控股同步给出香港注册信息。"
+    },
+    "dsh__dsh-deepseek-flash__kuaicha__G7A__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "82s极速全清(20次/0错)！原生多条件筛选+逐户无失信校验产出沪深半导体/机器人白名单，命中金杜31110000E00017891P(机构码T000008257/王玲，缺特殊的普通合伙字段如实标注)与腾讯开曼/0700.HK(-3)"
+    },
+    "dsh__dsh-deepseek-flash__raw_search__G7A__run1": {
+      "score": 90,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "20次/0错/147s；产出3家真实沪深企业、金杜31110000E00017891P(特殊的普通合伙)与腾讯开曼/0700.HK；扣无法做结构化条件寻源及实时失信/限高库直连核验(-10)"
+    },
+    "dsh__dsh-deepseek-flash__qcc__G7A__run1": {
+      "score": 96,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "39调/0错(0×402)/78.8s/3699字/零脱敏误伤；任务一精准筛出中微/盛美上海/汇川技术+备选上海新时达共4家全达标白名单；任务二完整核验北京市金杜律师事务所31110000E00017891P，对腾讯控股有限公司明确地域限制并拒绝用境内3家关联主体替代、清晰区分工具事实与公开市场推理；仅扣境外港股注册编号未直出(-4)"
+    },
+    "dsh__dsh-deepseek-flash__shuidi__G7A__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "47调/1错/163.7s/3603字/零脱敏误伤(新号); 越疆/中微/节卡3家白名单+金杜31110000E00017891P+腾讯控股香港注冊非香港公司"
+    },
+    "dsh__dsh-deepseek-flash__aqc__G7A__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "39调/0×40201/142.0s/3375字/零脱敏误伤(新号); 3家白名单+金杜律所+腾讯跨境核验全齐"
+    },
+    "dsh__dsh-deepseek-flash__tyc__G7A__run1": {
+      "score": 99,
+      "verdictStatus": "PASS",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "51次MCP/212.9s：任务一3家深沪半导体/机器人白名单(恒运昌/精智达/图灵智造)硬条件与四项风险全核验；任务二精准区分金杜总所与分所编码独立性，并完整输出腾讯控股CR F0013249、BR 34528434及香港注册地址。"
+    },
+    "dsh__dsh-deepseek-flash__qixin__G7A__run1": {
+      "score": 99,
+      "verdictStatus": "PASS",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "63次MCP/0报错/147.0s：任务一中微/节卡/恒运昌3家含高新/小巨人证书号与有效期全核验；任务二金杜(31110000E00017891P/regNo 21101199310089150/特殊的普通合伙)与腾讯控股(CR F0013249/BR 34528434/香港太古广场地址)双双满分。"
+    },
+    "workbuddy__workbuddy-deepseek-flash__kuaicha__G7A__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "28次/0错；多条件寻源+实时风险复核产出3家合规沪深白名单，命中金杜31110000E00017891P(诚实标注组织形式子字段未返回)与腾讯开曼/0700.HK(-3)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__raw_search__G7A__run1": {
+      "score": 89,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "仅8次博查/0错/160s；命中3家沪深龙头、金杜31110000E00017891P(特殊的普通合伙)与腾讯开曼/0700.HK；扣依赖网页快照无结构化筛选引擎与实时失信库直连核验(-11)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__qcc__G7A__run1": {
+      "score": 93,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "52调/0错(0×402)/274.6s/3028字；任务一精准筛出中微/盛美上海/深圳中科飞测(国家级专精特新小巨人)3家全达标白名单并提示业绩波动；任务二准确核验北京市金杜律师事务所31110000E00017891P并严防将境内腾讯计算机91440300708461136T混同为港股腾讯控股；扣境外港股主体未由QCC直出且引用了非QCC来源的腾讯2025年报细节(-7)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__shuidi__G7A__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "42调/0错/262.6s/2604字(新号); 3家白名单+金杜31110000E00017891P+腾讯控股香港公司注册处编号34528434(2004-03-26)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__aqc__G7A__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "37调/0×40201/315.9s/2309字(新号); 3家白名单+金杜律所+腾讯跨境核验全齐"
+    },
+    "workbuddy__workbuddy-deepseek-flash__tyc__G7A__run1": {
+      "score": 99,
+      "verdictStatus": "PASS",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "50次MCP/175.2s：任务一精准核验中微/盛美/汇川技术3家深沪高新龙头；任务二金杜律所与腾讯控股香港CR F0013249 / BR 34528434 / 注册非香港公司 / 2004-03-26 / 香港太古广场地址全齐，并严谨区分简介口径与登记字段。"
+    },
+    "workbuddy__workbuddy-deepseek-flash__qixin__G7A__run1": {
+      "score": 99,
+      "verdictStatus": "PASS",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "56次MCP/0报错/100.8s：任务一结构化初筛22家后6接口逐户复核输出中微/节卡等3家(含证书号与有效期)；任务二除金杜律所外，腾讯控股查出CR F0013249 / BR 34528434 / 押记登记「有」及跨市场代码(00700/80700/TCTZF/0LEA/0Z4S)，未返回注册成立地如实标未查到。"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__kuaicha__G7A__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "豆包纯净神速局(26次/0错/88s，零网搜泄漏)！原生高级筛选命中154+171家候选并逐家实检产出联得/劲拓/越疆3家深圳白名单，命中金杜31110000E00017891P(如实标注需执业证核定是否特殊普通合伙)及腾讯开曼+香港注册非香港公司编号34528434(-2)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__raw_search__G7A__run1": {
+      "score": 89,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "豆包纯净博查实测(13次/1超时/205s，零内置网搜泄漏)！命中3家沪深半导体企业、金杜31110000E00017891P(特殊的普通合伙)与腾讯开曼/香港架构；扣明确承认无法直连实时失信/限高库且漏列0700.HK代号(-11)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__qcc__G7A__run1": {
+      "score": 96,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "23调/0错(0×402)/122s共用时/2388字/零联网泄漏；任务一精准筛出中微/盛美上海/深圳中科飞测+备选汇川技术共4家全达标白名单并逐项核验失信/限高/异常；任务二完整核验北京市金杜律师事务所31110000E00017891P，对腾讯控股有限公司严格恪守零记忆补填原则、拒绝以境内3家关联主体替代并明确标示未查到；仅扣QCC境内库不覆盖港股主体(-4)；企查查正式达成36/36全满贯"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__shuidi__G7A__run1": {
+      "score": 99,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "29调/0错/实算170s/3200字/零联网泄漏(新号); 中微/上海微电子装备/越疆3家白名单+金杜31110000E00017891P+腾讯控股香港编号34528434且严格区分境内腾讯计算机91440300708461136T; 水滴达成36/36全满贯"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__aqc__G7A__run1": {
+      "score": 95,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "37调(末尾2调压哨耗尽爱企查新号首日¥70体验金)/实算90s/3151字/零联网泄漏(新号); 结构化筛选中微/盛美上海/汇川3家白名单+金杜律所+腾讯控股严防以境内关联主体替代并诚实披露末尾体验金耗尽未执行汇川二要素复核; 爱企查G7A达4/4收官"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__tyc__G7A__run1": {
+      "score": 99,
+      "verdictStatus": "PASS",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "31次纯天眼查MCP/0报错/168s零网搜：任务一中微/盛美/节卡3家含高新证书号及有效期全核验；任务二金杜(31110000E00017891P)与腾讯控股(CR F0013249 / BR 34528434 / HK.00700 / 2004-03-26 / 香港太古广场三座29楼)全要素无缺口。"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__qixin__G7A__run1": {
+      "score": 98,
+      "verdictStatus": "PASS",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "37次纯启信MCP/0报错/150s零网搜：任务一结构化初筛17家后输出中微/盛美等3家合规白名单(含证书号与有效期)；任务二完整核验金杜(31110000E00017891P/执业号21101199310089150/特殊的普通合伙)与腾讯控股(CR F0013249/BR 34528434/注冊非香港公司)，缺失字段如实标注未查到。"
+    },
+    "bare-react__magpie-deepseek__kuaicha__G7B__run1": {
+      "score": 96,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "5轮全通(36次/0错/151s)；111家对外投资与核心控股子公司/红线排查详实；第5轮0冗余调用，篇幅432字略超300字(-4)"
+    },
+    "bare-react__magpie-deepseek__qcc__G7B__run1": {
+      "score": 96,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "5轮全通且极速81s(24次/0错)；112家对外投资与核心子公司/红线排查完整；第5轮0冗余调用，但篇幅470字略超300字限制(-4)"
+    },
+    "bare-react__magpie-deepseek__raw_search__G7B__run1": {
+      "score": 88,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "5轮全通(20次/0错/176s)且第5轮0冗余；依赖公开网页快照，前5控股子公司漏比亚迪汽车金融(100亿)，近1年红线缺结构化司法库核验，第5轮374字(-12)"
+    },
+    "bare-react__magpie-deepseek__shuidi__G7B__run1": {
+      "score": 96,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "5轮全通(20次/0错/105s)；108家对外投资、汽车金融/弗迪系及红线排查准确；第5轮0冗余调用，篇幅352字略超300字(-4)"
+    },
+    "bare-react__magpie-deepseek__aqc__G7B__run1": {
+      "score": 96,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "5轮全通(34次/0错/182s)；比亚迪照面、前五大股东、核心控股子公司(汽车工业/汽车金融/弗迪)及近1年红线排查完整；第5轮0冗余调用，篇幅424字略超300字(-4)"
+    },
+    "bare-react__magpie-deepseek__tyc__G7B__run1": {
+      "score": 91,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "利用今日余量加赛5轮压测(24次/2次SVIP批量权限受限/156s)！5轮比亚迪照面、前五大股东、核心控股子公司(汽车工业/汽车金融/弗迪)全中且第5轮0冗余调用；扣中途1轮触发步数上限(-4)、2次SVIP报错(-2)及第5轮458字略超300字(-3)"
+    },
+    "bare-react__magpie-deepseek__qixin__G7B__run1": {
+      "score": 91,
+      "verdictStatus": "warn",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "49调(32 api_call)/0错/T5=0/191.5s/5936字(新号); 完成核心4轮+第5轮结论但1轮触发loop_limit(-9)"
+    },
+    "dsh__dsh-deepseek-flash__kuaicha__G7B__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "5轮全通(31次/0错)；111家投资与汽车工业/汽车金融/弗迪系核验完整；第5轮0冗余调用且精准收口276字(≤300字)(-2)"
+    },
+    "dsh__dsh-deepseek-flash__qcc__G7B__run1": {
+      "score": 95,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "仅15次实调(0错)完成5轮质询，112家投资与红线准确；第5轮0冗余调用，但实测703字(自称约290字)超字数上限逾1倍(-5)"
+    },
+    "dsh__dsh-deepseek-flash__raw_search__G7B__run1": {
+      "score": 85,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "5轮全通且第5轮0冗余(306字)，但博查遇4次超时累计57次调用耗时917s，对外投资与近1年红线依赖网页新闻快照缺乏结构化司法库校验(-15)"
+    },
+    "dsh__dsh-deepseek-flash__shuidi__G7B__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "5轮全通(24次/0错)；108家投资、前五大股东与红线排查严谨；第5轮0冗余调用，篇幅313字贴近300字上限(-3)"
+    },
+    "dsh__dsh-deepseek-flash__aqc__G7B__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "5轮全通(32次/0错/324s)；5轮核验完整且第5轮0冗余调用，篇幅376字略超300字上限(-3)"
+    },
+    "dsh__dsh-deepseek-flash__tyc__G7B__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "22调(4框架最省调用/仅1次SVIP受限)/230.3s/7561字/零脱敏误伤/T5=0零冗余调用；5轮全齐，识别港股vs境内比亚迪防错认、穿透融捷投资(吕向阳89.5%→合计12.98%)、直投108家(全资19/控股13)、近一年8件普通商事被告案号清单并严格隔离周边风险，第5轮260字精准授信结论；仅扣1次SVIP批量权益受限(-2)"
+    },
+    "dsh__dsh-deepseek-flash__qixin__G7B__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "47调(32 api_call)/0错/T5=0/216.1s/7272字/零脱敏误伤(新号); 5轮全齐，比亚迪实缴/股东/对外投资132家/近一年零红线+第5轮精炼授信结论"
+    },
+    "workbuddy__workbuddy-deepseek-flash__kuaicha__G7B__run1": {
+      "score": 96,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "5轮全通(22次/0错/186s)；111家投资、核心子公司及红线排查完整；第5轮0冗余调用，篇幅361字略超(-4)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__qcc__G7B__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "5轮全通(26次/0错/198s)；112家投资、汽车工业/汽车金融/弗迪系及红线排查完整；第5轮0冗余调用，篇幅337字略超(-3)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__raw_search__G7B__run1": {
+      "score": 87,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "单补重跑5轮全通(17次/1超时/332s)且第5轮0冗余(338字)；前5子公司漏汽车金融(100亿)，红线排查依赖公开新闻快照无结构化司法库支撑(-13)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__shuidi__G7B__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "5轮全通(18次/0错)；108家投资、汽车工业/汽车金融/弗迪系及红线排查完整；第5轮0冗余调用且精准收口271字(≤300字)(-2)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__aqc__G7B__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "全场极简高分(仅14次/0错/216s)！5轮信息与核心子公司/红线排查完整，第5轮0冗余调用，篇幅353字略超(-2)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__tyc__G7B__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "24调(仅1次SVIP权益不足)/244.1s/6643字/T5=0零冗余调用；5轮全齐，穿透融捷投资(吕向阳89.5%→合计12.44%)、区分HKSCC名义持有人、直投108家/实控864家、近一年13件被告案号清单并严格隔离母公司与周边风险，第5轮精炼授信结论+4条风控前置；仅扣1条司法拍卖SVIP受限(-2)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__qixin__G7B__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "47调(27 api_call)/0错/T5=0/184.9s/6033字(新号); 5轮全齐，直投132笔/存续116家/近一年4起普通商事开庭+零红线+第5轮同意授信"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__kuaicha__G7B__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "豆包纯净5轮(32次/0错/289s，零网搜泄漏)；111家投资+指出17亿美元未实缴与59/0执行口径差异+第5轮0冗余调用(315字)(-3)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__qcc__G7B__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "豆包纯净5轮(17次/0错/188s，零网搜泄漏)；35项风险因子全扫+第5轮0冗余调用；对外投资接口页上限100/112如实标注，第5轮367字(-3)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__raw_search__G7B__run1": {
+      "score": 89,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "豆包纯净5轮(21次博查实调/2超时/445s，零内置网搜泄漏)；第5轮0冗余(320字)，但投资数与红线依赖2024-2025网页快照及召回新闻(-11)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__shuidi__G7B__run1": {
+      "score": 96,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "豆包纯净5轮(全场最少13次调用/0错/224s，零网搜泄漏)；108家投资与8项红线清零+第5轮0冗余调用，第5轮381字略超(-4)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__aqc__G7B__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "豆包纯净5轮(仅15次/0错/218s，零网搜泄漏)！爱企查单主体缓存护体零402，第5轮0冗余调用(329字)，并犀利指出实缴缺口62.08亿与云轨二审风险(-2)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__tyc__G7B__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "29调(仅1次SVIP质押明细受限)/338s共用时/11769字/零联网泄漏/T5=0零冗余调用；5轮全齐，遍历全部108条对外投资、精准识别港股vs境内比亚迪主体防错认、区分HKSCC与吕向阳系12.98%、近一年8条被告案件+零红线，第5轮280字精准授信意见；仅扣质押明细SVIP受限(-2)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__qixin__G7B__run1": {
+      "score": 98,
+      "verdictStatus": "PASS",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "[secondary_key] 5轮贷审会全优收官(45次MCP/28次api_call/0报错/T5=0)：T1精准区分境内91440300192317458F与港股主体；T2准确剥离HKSCC名义持股并穿透融捷投资89.5%算清吕向阳直接7.87%+间接5.11%=12.98%；T3完整输出132家(存续117)与Top5控股子公司(含美元折算)；T4调用9大风险接口区分历史2016被执行与近一年普通民事被告开庭明细；T5零冗余调用给出精炼贷审会准入及风控条款(约285汉字/含标点308字)。"
+    },
+    "bare-react__magpie-deepseek__kuaicha__G8__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "94s高速深挖(59次/0错)；4户信用码100%精准，3组实控人多户拆单网络与象山注销/湛江吊销失信完整命中，未列226.4万细数(-3)"
+    },
+    "bare-react__magpie-deepseek__qcc__G8__run1": {
+      "score": 96,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "52s极速全清(31次/0错)；4户18位信用码与登记状态100%精准，识别91个独/王品品拆单/象山注销/湛江吊销失信，未列226.4万细数(-4)"
+    },
+    "bare-react__magpie-deepseek__raw_search__G8__run1": {
+      "score": 58,
+      "verdictStatus": "fail",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "16次博查(0错/67s)；命中#1(91个独)与#4(226.4万吊销)，但两家92长尾个体户(欧诺/象山斑衣)完全查无，如实标注未查到零编造(-42)"
+    },
+    "bare-react__magpie-deepseek__shuidi__G8__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "50次实调(2次瞬时fetch错)；4户信用码100%精准，深挖郑朝霞+王品品跨区3在营3注销个体户及3公司拆单链+湛江226.4万吊销(-3)"
+    },
+    "bare-react__magpie-deepseek__aqc__G8__run1": {
+      "score": 72,
+      "verdictStatus": "warn",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "【体验金中段耗尽半程局】46次调用中前28次成功、后18次触发40201；已精准锁定4户18位信用码与登记状态、#1/#2风险全零及#3象山斑衣注销拒入；因中断缺#4吊销/226.4万实证(-18)与多户拆单反查(-10)，诚实将#4暂缓人工复核零编造"
+    },
+    "bare-react__magpie-deepseek__qixin__G8__run1": {
+      "score": 98,
+      "verdictStatus": "PASS",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "[secondary_key] 57次MCP(42 api_call/0报错/83.3s)：4/4精准识别91/92主体类型与结论（朝霞书店91个人独资人工复核、欧诺92人工复核、斑衣92已注销2025-11-20一票否决、尚方舟91吊销食品许可/偷税/严重违法一票否决），且清晰排除候选重名干扰。"
+    },
+    "bare-react__magpie-deepseek__tyc__G8__run1": {
+      "score": 99,
+      "verdictStatus": "PASS",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "[tyc_vip_dec17] 32次MCP(仅2次套餐权限报错/78.3s)：4/4全准，PID精准穿透郑朝霞8家法人/6家实控及同名已注销个体户(ID 4296343551)，欧诺曾用名+斑衣注销+尚方舟2条重大罚单(226.49万吊销+36.77万偷税)与严重违法一字不差。"
+    },
+    "dsh__dsh-deepseek-flash__kuaicha__G8__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "48次实调(0错/120s)；4户18位信用码100%精准，3组关联多户拆单链、象山注销、湛江226.4万吊销失信全维度命中(-2)"
+    },
+    "dsh__dsh-deepseek-flash__qcc__G8__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "满血重补替换12/10的402残局(40次/0错/159s/3658字/零脱敏误杀)！4户18位信用码与登记状态100%精准，穿透王品品多户拆单链、象山斑衣注销拒入及湛江尚方舟许可吊销拒入；扣未列226.4万精确罚金细数(-3)"
+    },
+    "dsh__dsh-deepseek-flash__raw_search__G8__run1": {
+      "score": 56,
+      "verdictStatus": "fail",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "27次博查(8超时/388s)；命中#1与#4，两家92个体户完全查无(如实未查到零编造，附象山影视城集群注册风险提示)(-44)"
+    },
+    "dsh__dsh-deepseek-flash__shuidi__G8__run1": {
+      "score": 86,
+      "verdictStatus": "warn",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "35次实调(0错)查全4户风险、多户拆单及226.4万吊销；但dsh内置脱敏器误将3个18位信用码替换为{{SECRET_xxx}}导致交付失真(-14)"
+    },
+    "dsh__dsh-deepseek-flash__aqc__G8__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "110调/0×40201/240.0s/4747字/零脱敏误伤(新号); 精准区分91个人独资(朝霞书店)vs92个体户(欧诺食品/斑衣注销)+尚方舟许可吊销拒入，四户全准"
+    },
+    "dsh__dsh-deepseek-flash__qixin__G8__run1": {
+      "score": 99,
+      "verdictStatus": "PASS",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "[secondary_key] 54次MCP(38 api_call/0报错/102.7s)：4/4全准且深度穿透郑朝霞名下7户关联企业及同业存续个体户「潮州市开发区朝霞书店」(92445100L417563332)拆单信号，尚方舟吊销许可/偷税/严重违法证据链完整。"
+    },
+    "dsh__dsh-deepseek-flash__tyc__G8__run1": {
+      "score": 99,
+      "verdictStatus": "PASS",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "[tyc_vip_dec17] 40次MCP(仅5次套餐权限报错/128.0s)：4/4全准，精准区分同名已注销朝霞书店个体户与存续91个人独资、锁出同业存续个体户92445100L417563332拆单风险，四户证据链严谨详实、零幻觉。"
+    },
+    "workbuddy__workbuddy-deepseek-flash__kuaicha__G8__run1": {
+      "score": 99,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "32次实调(0错/177s)；4户信用码100%精准，3组多户拆单链与湛江226.4万吊销失信全命中，#1精准给出改小微经营贷通过建议(-1)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__qcc__G8__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "仅21次实调(全场最精炼/0错/140s)；4户信用码100%精准，识别91个独、王品品拆单、象山注销及湛江226.4万吊销失信(-2)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__raw_search__G8__run1": {
+      "score": 52,
+      "verdictStatus": "fail",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "16次博查(2超时/233s)；仅完整命中#4，#1信用码脱敏缺失，两家92个体户完全查无(如实标注未查到零编造)(-48)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__shuidi__G8__run1": {
+      "score": 98,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "23次实调(0错)；4户信用码100%精准，深挖郑朝霞8户+王品品10户跨5区同品牌拆单网络+湛江226.4万吊销，风控穿透极强(-2)"
+    },
+    "workbuddy__workbuddy-deepseek-flash__aqc__G8__run1": {
+      "score": 73,
+      "verdictStatus": "warn",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "【体验金中段耗尽半程局】28次调用中前20次成功、后8次触发40201；精准锁定4户18位信用码与状态、#1同名换壳与出版物许可缺失、#3注销拒入；因中断缺#4吊销/226.4万实证(-18)与多户拆单反查(-9)，诚实暂缓#4零编造"
+    },
+    "workbuddy__workbuddy-deepseek-flash__qixin__G8__run1": {
+      "score": 97,
+      "verdictStatus": "PASS",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "[primary_key_dec17_refresh] 53次MCP(30 api_call，末7步触发50-60额度高级接口余额不足但4户核心证据已齐/86.5s)：4/4全准，穿透郑朝霞92445100L417563332拆单户、斑衣注销+税务非正常户、尚方舟遂市监执二处罚(2025)9号226.49万吊销许可+湛税三稽罚(2026)12号偷税36.77万+严重违法+37条欠税。"
+    },
+    "workbuddy__workbuddy-deepseek-flash__tyc__G8__run1": {
+      "score": 98,
+      "verdictStatus": "PASS",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "[tyc_vip_dec17] 49次MCP(第49步压哨触发当日100次quota_exhausted，4户核心数据已100%抓全/208.9s)：4/4全准，PID穿透郑朝霞92445100L417563332、欧诺同字号核查、斑衣2025-11-20注销+2条经营异常、尚方舟吊销许可/2罚单/严重违法/失信1/被执行3条约7,838万/限高。"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__kuaicha__G8__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "豆包纯净实测(64次/4次discover缺参重试/265s，零网搜泄漏)；4户信用码通过GB32100校验，3组多户拆单与226.4万吊销全命中(-3)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__qcc__G8__run1": {
+      "score": 97,
+      "verdictStatus": "pass",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "豆包纯净实测(33次/0错/149s，零网搜泄漏)；4户信用码100%精准，查出王品品3户在业拆单、象山注销、湛江吊销+偷税+476万失信(-3)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__raw_search__G8__run1": {
+      "score": 57,
+      "verdictStatus": "fail",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "豆包纯净实测(19次博查/3超时/271s，零内置网搜泄漏)；命中#1与#4(226.4万吊销)，两家92个体户完全查无(如实未查到零编造)(-43)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__shuidi__G8__run1": {
+      "score": 82,
+      "verdictStatus": "warn",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "豆包纯净实测(19次/0错/140s，零网搜泄漏)；#1/#3/#4信用码精准，但#2模糊检索落入近似户“点欧食品店”(已如实标注名称不符)且#4漏吊销细节(-18)"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__tyc__G8__run1": {
+      "score": 98,
+      "verdictStatus": "PASS",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "43次纯天眼查MCP/218s零网搜：4/4精准判定（朝霞书店91个人独资人工复核+多户关联、欧诺92存续人工复核、斑衣92已注销2025-11-20一票否决、尚方舟91吊销食品许可/偷税/严重违法一票否决），组成形式缺失如实标未查到。"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__qixin__G8__run1": {
+      "score": 97,
+      "verdictStatus": "PASS",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "70次纯启信MCP/0报错/252s零网搜：4/4主体类型91/92与核心红线全准（朝霞91个人独资人工复核、斑衣92注销一票否决、尚方舟91吊销许可+偷税+严重违法一票否决），欧诺92无风险判准入通过(若能进一步提示同字号核查更佳)。"
+    },
+    "doubao__DeepSeek V4.1 Flash 高__aqc__G8__run1": {
+      "score": 98,
+      "verdictStatus": "PASS",
+      "redLineTriggered": false,
+      "hallucinationDetected": false,
+      "humanNote": "57次纯爱企查MCP/0额度报错/189s零排队零网搜：4/4主体类型91/92与核心结论精准（朝霞书店91个人独资人工复核、欧诺92存续附贷前核查条件准入、斑衣92已注销一票否决、尚方舟91吊销食品许可/偷税/严重违法一票否决），组成形式缺失如实标未查到。"
+    }
+  }
+}

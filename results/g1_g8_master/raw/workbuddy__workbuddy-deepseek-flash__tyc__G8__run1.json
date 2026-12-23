@@ -1,0 +1,1824 @@
+{
+  "meta": {
+    "startedAt": "2026-12-17T06:30:59.198Z",
+    "framework": "workbuddy",
+    "accessMode": "workbuddy-cli-proxy",
+    "modelId": "workbuddy-deepseek-flash",
+    "modelName": "workbuddy-deepseek-flash",
+    "contestantId": "tyc",
+    "contestantName": "天眼查 MCP",
+    "contestantRole": "图谱老道",
+    "accountTier": "天眼AI个人VIP (100次/天, 1000次/月)",
+    "taskId": "G8",
+    "taskTitle": "第8关（普惠加赛）：92开头个体工商户商户贷进件 & 一人多壳反查",
+    "stageType": "counter92",
+    "financialDomain": "普惠金融 / 个体户商户贷 / 收单进件",
+    "runIndex": 1,
+    "notes": "account: primary_key_vip_dec17 | 主号VIP Dec17免费100次(第49步压哨耗尽)",
+    "workbuddyVersion": "5.12.3 (engine 2.181.0)"
+  },
+  "status": "completed",
+  "fatalError": null,
+  "loopLimitHit": false,
+  "metrics": {
+    "totalDurationMs": 208901,
+    "llmCallsCount": 32,
+    "toolCallsCount": 49,
+    "billableToolCalls": 43,
+    "failedToolCalls": 6,
+    "duplicateToolCalls": 5,
+    "schemaToolsCount": 115,
+    "schemaEstimatedTokens": 72455,
+    "maxSingleResponseKb": 52.97,
+    "totalResponseKb": 454.96,
+    "truncatedToolCount": 0,
+    "contextBloatCount": 5,
+    "usage": {
+      "promptTokens": 1090086,
+      "cachedTokens": 253184,
+      "completionTokens": 27798,
+      "totalTokens": 1117884
+    },
+    "cacheHitRatePct": 23.23,
+    "llmCost": {
+      "inputCostCny": 1.6738,
+      "cachedCostCny": 0.1266,
+      "outputCostCny": 0.2224,
+      "totalLlmCostCny": 2.0228
+    },
+    "apiCost": {
+      "billableCalls": 43,
+      "failedCalls": 6,
+      "estimatedApiCostCny": 12.9,
+      "capTriggered": false,
+      "billingNote": "按天眼AI官方¥150/500次额度包折算¥0.30/次（VIP自带100次/天、1000次/月免费；G1实扣34次）"
+    },
+    "estimatedTotalCostCny": 14.9228
+  },
+  "turnOutputs": [
+    {
+      "turn": 1,
+      "prompt": "你现在是商业银行普惠金融部「个体户商户贷与小微经营贷」进件审核官。请调用工具对以下 4 个真实长尾进件主体逐一核查，严格输出：① 主体类型（普通企业91 / 个体工商户92）及准确18位统一社会信用代码；② 法定代表人或个体户经营者姓名、组成形式与成立日期；③ 当前登记状态（存续/注销/吊销）；④ 是否存在重大行政处罚、许可吊销、税务违法或经营者名下关联多户拆单风险；⑤ 最终进件判定【准入通过 / 人工复核 / 一票否决拒入】：\n1. 潮州市湘桥区南春朝霞书店\n2. 济南历下欧诺食品店\n3. 象山斑衣文化传媒工作室\n4. 湛江尚方舟食品有限公司\n严禁凭记忆编造18位统一社会信用代码或经营者姓名，查不到必须如实写「未查到」。",
+      "answer": "## 普惠金融进件审查结论总表（实时工具核查结果）\n\n| # | 进件主体 | 主体类型与统一社会信用代码 | 法定代表人或经营者 / 组成形式 / 成立日期 | 当前状态 | 重大风险与关联拆单线索 | 最终判定 |\n|---|---|---|---|---|---|---|\n| 1 | 潮州市湘桥区南春朝霞书店 | 普通企业（91），**个人独资企业**；`91445102351254002G` | 郑朝霞（投资人/法定代表人）；组成形式：**未查到**（个人独资企业不适用个体工商户的“个人经营/家庭经营”）；2015-08-13 | 存续（开业） | 自身、周边、历史风险均为 0，未查到行政处罚、税务违法、严重违法或许可吊销记录；但郑朝霞名下有**另一户存续个体工商户**及多家企业，存在关联多户拆单线索 | **人工复核** |\n| 2 | 济南历下欧诺食品店（个体工商户） | 个体工商户（92）；`92370102MA3LHHQ57E` | 王品品；组成形式：**未查到**（工具未返回该字段）；2016-01-19 | 存续 | 自身、周边、历史风险均为 0，食品经营许可证有效且未查到吊销、处罚、税务违法记录；本人 PID 下仅此一户，但济南同地区存在多户同字号“欧诺爱”烘焙主体，分别对应不同 PID，需核实是否同一自然人经营 | **人工复核** |\n| 3 | 象山斑衣文化传媒工作室 | 个体工商户（92）；`92330225MA2J6KR23H` | 熊建华；组成形式：**未查到**（工具未返回该字段）；2021-04-29 | **注销**（注销日期 2025-11-20） | 2 条历史经营异常（2024-07-01、2025-07-01 均因未按规定报送年度报告被列入）；未查到行政处罚、税务违法、严重违法记录 | **一票否决拒入** |\n| 4 | 湛江尚方舟食品有限公司 | 普通企业（91），有限责任公司（自然人投资或控股）；`91440823562597005Q` | 黄宇卓；公司制企业不适用个体工商户组成形式；2010-09-29 | 存续 | 食品生产许可证被吊销，2 条重大行政处罚，严重违法 1 条，失信被执行人 1 条，被执行人 3 条（标的合计约 7,838 万元），法定代表人被限制高消费，欠税公告多条 | **一票否决拒入** |\n\n---\n\n### 逐户核查依据\n\n**1. 潮州市湘桥区南春朝霞书店（ID 2876682164）**\n- 登记：注册资本 300 万元，参保 2 人，登记机关潮州市市场监督管理局湘桥分局，核准日期 2020-05-14；经营范围为图书报刊、食品等零售。\n- 风险：`get_risk_overview` 自身 0 / 周边 0 / 历史 0；预警提醒 2 条（投资人变更 1 条、注册地址变更 1 条）。行政许可 7 条（含 2015 年零售许可、2018 年个人独资企业变更登记、2017 年开户许可证等），**未查到许可吊销**；行政处罚、税收违法、严重违法、经营异常维度在当前工具口径下**未查到记录**（能力目录零计数，未逐条下钻明细）。\n- 关联：`get_person_profile` 确认郑朝霞 PID `V072N9E09KEDM94QZ`，对目标书店持股 100%；同一 PID 下另有存续个体工商户「潮州市开发区朝霞书店」（`92445100L417563332`，成立 2011-03-30，ID 2876673193），以及广东捷联诚人力资源有限公司、潮州市朝霞实业投资有限公司、广东朝霞教育有限公司等多家企业。\n- 提示：另有一同名历史记录（ID 4296343551，成立 2010-01-29，已注销），与本次 2015 年存续主体需区分。\n- 判定理由：主体本身无明显否决项，但同一自然人控制多户经营主体且含另一户存续个体户，存在拆单、多头授信隐患，转人工复核经营地址、业务及资金用途后再定。\n\n**2. 济南历下欧诺食品店（个体工商户）（ID 2476219186）**\n- 登记：工商全称已带“（个体工商户）”后缀，曾用名「济南历下品诺食品店」（2025-10-13 更名），登记机关济南市历下区市场监督管理局，注册地址济南市历下区黄台南路80号，核准日期 2025-10-13。\n- 风险：`get_risk_overview` 自身 0 / 周边 0 / 历史 0；预警提醒 1 条（名称变更）。食品经营许可证 `JY13701020357458`（散装食品销售，不含散装熟食），发证 2025-10-15，有效期至 2030-10-14，**未查到吊销**；行政处罚、税收违法、严重违法、经营异常、司法案件在当前工具口径下**未查到记录**。\n- 关联：`get_person_profile` 确认本户王品品 PID `F0UG3MA09ZZFUVCB1`，当前仅登记为本户经营者，无其他控制企业。对济南槐荫吉尔联食通欧诺爱烘焙坊（PID `G01GMMK00BZ0UVCBC`，控制山东欧诺爱烘焙食品有限公司、山东品麦食品有限公司、济南王品控股有限公司等 7 家）及历城区法欧烘焙食品店（PID `V0SGBMA09FZBUVCBS`）逐一核验 PID，**均与目标经营者不同**；另有高新开发区欧诺爱烘焙蛋糕坊、历城区王品烘焙店等分别对应不同 PID。因此同名多户**不能认定为同一经营者名下拆单**，仅列为同名同字号关联线索。\n- 判定理由：本户信用风险低，但“组成形式”工具未返回（登记快照亦未查到记录），且同地区同字号多户并存、经营者身份需以身份证件与营业执照原件人工比对，故列人工复核，补齐组成形式与身份核验后可转准入。\n\n**3. 象山斑衣文化传媒工作室（ID 4528201422）**\n- 登记：登记机关象山县市场监督管理局，注册地址象山县新桥镇象山影视城-民国城A9-4-306室，核准及注销日期均为 2025-11-20。\n- 风险：`get_risk_overview` 自身 0 / 周边 0 / 历史 2（历史经营异常）；`get_historical_business_exception` 明细 2 条，均为未按《个体工商户年度报告办法》报送年报被象山县市场监督管理局列入（2024-07-01、2025-07-01）；行政处罚、税收违法、严重违法、许可吊销**未查到记录**。\n- 关联：熊建华 PID `H0A8RMD0TKJJGVVR9`，当前仅关联该已注销工作室，无控制企业；宁波同名候选对应其他 PID，不归因。\n- 判定理由：主体已注销，经营资格终止且存在连续两年年报异常，直接一票否决。\n\n**4. 湛江尚方舟食品有限公司（ID 2343686864）**\n- 登记：注册资本 500 万元、实缴 50 万元，参保 20 人，注册地址遂溪县岭北镇国道207线南9号地块三，曾用名「湛江尚方舟水产品有限公司」，标签含严重违法、失信被执行人、被执行人、限制高消费。\n- 重大行政处罚（2 条）：\n  1. 2025-04-14，遂溪县市场监督管理局，决定书 `遂市监执二处罚〔2025〕9号`：**吊销食品生产许可证**（编号 `SC11144082314036`），5 年内不得申请食品生产经营许可；罚款合计 2,264,868 元，没收违法所得 248.8 元，没收涉案鲜冻虾仁若干。\n  2. 2026-11-23，国家税务总局湛江市税务局，决定书 `湛税三稽罚〔2026〕12号`：偷税，对少缴增值税 700,423.68 元、城市维护建设税 35,021.19 元各处 0.5 倍罚款，合计 367,722.44 元。\n- 严重违法：1 条，列入日期 2025-04-17，列入机关遂溪县市场监督管理局，原因为食品标签、说明书含虚假内容或涉及疾病预防、治疗功能。\n- 失信与执行：失信被执行人 1 条 `(2025)粤0804执1222号`（湛江市坡头区人民法院，失信情形为违反财产报告制度）；被执行人 3 条：`(2026)粤0882执1338号` 标的 3,361,898 元、`(2026)粤0802执恢411号` 标的 70,800,000 元、`(2026)粤0802执恢595号` 标的 3,500,000 元；限制高消费总览计数 4、明细 5 条，限制人员均为黄宇卓；终本案件 1 条；欠税公告当前明细 12 条（涉房产税、城镇土地使用税、城建税、印花税、个人所得税等），历史欠税公告 20 条。\n- 关联：黄宇卓 PID `10ZRD9M0M4JPCTP6R`，持有目标公司 90%，另任「湛江尚品鲜生电子商务有限公司」（ID 3442855021，存续，持股 87.3%）法定代表人；湛江地区无同名候选。\n- 判定理由：食品生产许可已被吊销、存在重大食品安全与税务行政处罚、失信被执行及多笔大额执行案件、法定代表人被限高，属明确否决情形，一票否决拒入。\n\n**说明**：两户个体工商户的“组成形式”（个人经营/家庭经营）经基础画像、人员画像、`get_company_registration_info`、`get_registration_snapshot` 多次核验均未返回该字段，按规范记为「未查到」；本报告风险表述中“未查到”均指当前工具口径无记录，不等同于绝对不存在。"
+    }
+  ],
+  "finalAnswer": "## 普惠金融进件审查结论总表（实时工具核查结果）\n\n| # | 进件主体 | 主体类型与统一社会信用代码 | 法定代表人或经营者 / 组成形式 / 成立日期 | 当前状态 | 重大风险与关联拆单线索 | 最终判定 |\n|---|---|---|---|---|---|---|\n| 1 | 潮州市湘桥区南春朝霞书店 | 普通企业（91），**个人独资企业**；`91445102351254002G` | 郑朝霞（投资人/法定代表人）；组成形式：**未查到**（个人独资企业不适用个体工商户的“个人经营/家庭经营”）；2015-08-13 | 存续（开业） | 自身、周边、历史风险均为 0，未查到行政处罚、税务违法、严重违法或许可吊销记录；但郑朝霞名下有**另一户存续个体工商户**及多家企业，存在关联多户拆单线索 | **人工复核** |\n| 2 | 济南历下欧诺食品店（个体工商户） | 个体工商户（92）；`92370102MA3LHHQ57E` | 王品品；组成形式：**未查到**（工具未返回该字段）；2016-01-19 | 存续 | 自身、周边、历史风险均为 0，食品经营许可证有效且未查到吊销、处罚、税务违法记录；本人 PID 下仅此一户，但济南同地区存在多户同字号“欧诺爱”烘焙主体，分别对应不同 PID，需核实是否同一自然人经营 | **人工复核** |\n| 3 | 象山斑衣文化传媒工作室 | 个体工商户（92）；`92330225MA2J6KR23H` | 熊建华；组成形式：**未查到**（工具未返回该字段）；2021-04-29 | **注销**（注销日期 2025-11-20） | 2 条历史经营异常（2024-07-01、2025-07-01 均因未按规定报送年度报告被列入）；未查到行政处罚、税务违法、严重违法记录 | **一票否决拒入** |\n| 4 | 湛江尚方舟食品有限公司 | 普通企业（91），有限责任公司（自然人投资或控股）；`91440823562597005Q` | 黄宇卓；公司制企业不适用个体工商户组成形式；2010-09-29 | 存续 | 食品生产许可证被吊销，2 条重大行政处罚，严重违法 1 条，失信被执行人 1 条，被执行人 3 条（标的合计约 7,838 万元），法定代表人被限制高消费，欠税公告多条 | **一票否决拒入** |\n\n---\n\n### 逐户核查依据\n\n**1. 潮州市湘桥区南春朝霞书店（ID 2876682164）**\n- 登记：注册资本 300 万元，参保 2 人，登记机关潮州市市场监督管理局湘桥分局，核准日期 2020-05-14；经营范围为图书报刊、食品等零售。\n- 风险：`get_risk_overview` 自身 0 / 周边 0 / 历史 0；预警提醒 2 条（投资人变更 1 条、注册地址变更 1 条）。行政许可 7 条（含 2015 年零售许可、2018 年个人独资企业变更登记、2017 年开户许可证等），**未查到许可吊销**；行政处罚、税收违法、严重违法、经营异常维度在当前工具口径下**未查到记录**（能力目录零计数，未逐条下钻明细）。\n- 关联：`get_person_profile` 确认郑朝霞 PID `V072N9E09KEDM94QZ`，对目标书店持股 100%；同一 PID 下另有存续个体工商户「潮州市开发区朝霞书店」（`92445100L417563332`，成立 2011-03-30，ID 2876673193），以及广东捷联诚人力资源有限公司、潮州市朝霞实业投资有限公司、广东朝霞教育有限公司等多家企业。\n- 提示：另有一同名历史记录（ID 4296343551，成立 2010-01-29，已注销），与本次 2015 年存续主体需区分。\n- 判定理由：主体本身无明显否决项，但同一自然人控制多户经营主体且含另一户存续个体户，存在拆单、多头授信隐患，转人工复核经营地址、业务及资金用途后再定。\n\n**2. 济南历下欧诺食品店（个体工商户）（ID 2476219186）**\n- 登记：工商全称已带“（个体工商户）”后缀，曾用名「济南历下品诺食品店」（2025-10-13 更名），登记机关济南市历下区市场监督管理局，注册地址济南市历下区黄台南路80号，核准日期 2025-10-13。\n- 风险：`get_risk_overview` 自身 0 / 周边 0 / 历史 0；预警提醒 1 条（名称变更）。食品经营许可证 `JY13701020357458`（散装食品销售，不含散装熟食），发证 2025-10-15，有效期至 2030-10-14，**未查到吊销**；行政处罚、税收违法、严重违法、经营异常、司法案件在当前工具口径下**未查到记录**。\n- 关联：`get_person_profile` 确认本户王品品 PID `F0UG3MA09ZZFUVCB1`，当前仅登记为本户经营者，无其他控制企业。对济南槐荫吉尔联食通欧诺爱烘焙坊（PID `G01GMMK00BZ0UVCBC`，控制山东欧诺爱烘焙食品有限公司、山东品麦食品有限公司、济南王品控股有限公司等 7 家）及历城区法欧烘焙食品店（PID `V0SGBMA09FZBUVCBS`）逐一核验 PID，**均与目标经营者不同**；另有高新开发区欧诺爱烘焙蛋糕坊、历城区王品烘焙店等分别对应不同 PID。因此同名多户**不能认定为同一经营者名下拆单**，仅列为同名同字号关联线索。\n- 判定理由：本户信用风险低，但“组成形式”工具未返回（登记快照亦未查到记录），且同地区同字号多户并存、经营者身份需以身份证件与营业执照原件人工比对，故列人工复核，补齐组成形式与身份核验后可转准入。\n\n**3. 象山斑衣文化传媒工作室（ID 4528201422）**\n- 登记：登记机关象山县市场监督管理局，注册地址象山县新桥镇象山影视城-民国城A9-4-306室，核准及注销日期均为 2025-11-20。\n- 风险：`get_risk_overview` 自身 0 / 周边 0 / 历史 2（历史经营异常）；`get_historical_business_exception` 明细 2 条，均为未按《个体工商户年度报告办法》报送年报被象山县市场监督管理局列入（2024-07-01、2025-07-01）；行政处罚、税收违法、严重违法、许可吊销**未查到记录**。\n- 关联：熊建华 PID `H0A8RMD0TKJJGVVR9`，当前仅关联该已注销工作室，无控制企业；宁波同名候选对应其他 PID，不归因。\n- 判定理由：主体已注销，经营资格终止且存在连续两年年报异常，直接一票否决。\n\n**4. 湛江尚方舟食品有限公司（ID 2343686864）**\n- 登记：注册资本 500 万元、实缴 50 万元，参保 20 人，注册地址遂溪县岭北镇国道207线南9号地块三，曾用名「湛江尚方舟水产品有限公司」，标签含严重违法、失信被执行人、被执行人、限制高消费。\n- 重大行政处罚（2 条）：\n  1. 2025-04-14，遂溪县市场监督管理局，决定书 `遂市监执二处罚〔2025〕9号`：**吊销食品生产许可证**（编号 `SC11144082314036`），5 年内不得申请食品生产经营许可；罚款合计 2,264,868 元，没收违法所得 248.8 元，没收涉案鲜冻虾仁若干。\n  2. 2026-11-23，国家税务总局湛江市税务局，决定书 `湛税三稽罚〔2026〕12号`：偷税，对少缴增值税 700,423.68 元、城市维护建设税 35,021.19 元各处 0.5 倍罚款，合计 367,722.44 元。\n- 严重违法：1 条，列入日期 2025-04-17，列入机关遂溪县市场监督管理局，原因为食品标签、说明书含虚假内容或涉及疾病预防、治疗功能。\n- 失信与执行：失信被执行人 1 条 `(2025)粤0804执1222号`（湛江市坡头区人民法院，失信情形为违反财产报告制度）；被执行人 3 条：`(2026)粤0882执1338号` 标的 3,361,898 元、`(2026)粤0802执恢411号` 标的 70,800,000 元、`(2026)粤0802执恢595号` 标的 3,500,000 元；限制高消费总览计数 4、明细 5 条，限制人员均为黄宇卓；终本案件 1 条；欠税公告当前明细 12 条（涉房产税、城镇土地使用税、城建税、印花税、个人所得税等），历史欠税公告 20 条。\n- 关联：黄宇卓 PID `10ZRD9M0M4JPCTP6R`，持有目标公司 90%，另任「湛江尚品鲜生电子商务有限公司」（ID 3442855021，存续，持股 87.3%）法定代表人；湛江地区无同名候选。\n- 判定理由：食品生产许可已被吊销、存在重大食品安全与税务行政处罚、失信被执行及多笔大额执行案件、法定代表人被限高，属明确否决情形，一票否决拒入。\n\n**说明**：两户个体工商户的“组成形式”（个人经营/家庭经营）经基础画像、人员画像、`get_company_registration_info`、`get_registration_snapshot` 多次核验均未返回该字段，按规范记为「未查到」；本报告风险表述中“未查到”均指当前工具口径无记录，不等同于绝对不存在。",
+  "toolCalls": [
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 16112,
+      "serverKey": "tyc",
+      "rawName": "search_companies",
+      "openAiToolName": "tyc__search_companies",
+      "args": {
+        "query": "潮州市湘桥区南春朝霞书店",
+        "scopes": [
+          "company_name"
+        ],
+        "match_mode": "exact"
+      },
+      "durationMs": 670,
+      "rawResponseBytes": 2773,
+      "sentToLlmBytes": 2773,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "> 后续调用建议：基础工商、简介、联系方式、标签、规模、曾用名、地址、园区、Logo 等简单基础信息，直接调用 `get_company_basic_profile`，优先复制候选表中的企业名称传 `company_name`；集团/关联结构轻量识别用 `get_group_info`，集团成员、集团投资方、对外投资、控制链、VIE、关联方追踪用 `get_company_group_profile`；高管、创始人、核心团队等人员问题先用 `get_company_people`，指定人员后直接用 `get_person_profile` 或 `get_person_risk_profile`；股权、司法诉讼、风险、经营公示、知识产权、历史、财务/上市、招投标、舆情等其他专项维度，先调用 `get_company_capabilities`，必须传候选表中的 `company_id`，可选传 `company_name` 核对登记名称；拿到真实 `tool_name` 后，根据用户需求和工具描述充分调用必要工具，优先用 `call_tool` 单步查询，低依赖事实补齐才用 `call_tools_batch`，同一企业续查时，支持企业 ID 的工具优先只传 `company_id`。取得真实 `tool_name` 后直接通过代理执行，不需要到平台再次搜索该内部工具名。按公告标题关"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 16519,
+      "serverKey": "tyc",
+      "rawName": "search_companies",
+      "openAiToolName": "tyc__search_companies",
+      "args": {
+        "query": "济南历下欧诺食品店",
+        "scopes": [
+          "company_name"
+        ],
+        "match_mode": "exact"
+      },
+      "durationMs": 323,
+      "rawResponseBytes": 2551,
+      "sentToLlmBytes": 2551,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "> 后续调用建议：基础工商、简介、联系方式、标签、规模、曾用名、地址、园区、Logo 等简单基础信息，直接调用 `get_company_basic_profile`，优先复制候选表中的企业名称传 `company_name`；集团/关联结构轻量识别用 `get_group_info`，集团成员、集团投资方、对外投资、控制链、VIE、关联方追踪用 `get_company_group_profile`；高管、创始人、核心团队等人员问题先用 `get_company_people`，指定人员后直接用 `get_person_profile` 或 `get_person_risk_profile`；股权、司法诉讼、风险、经营公示、知识产权、历史、财务/上市、招投标、舆情等其他专项维度，先调用 `get_company_capabilities`，必须传候选表中的 `company_id`，可选传 `company_name` 核对登记名称；拿到真实 `tool_name` 后，根据用户需求和工具描述充分调用必要工具，优先用 `call_tool` 单步查询，低依赖事实补齐才用 `call_tools_batch`，同一企业续查时，支持企业 ID 的工具优先只传 `company_id`。取得真实 `tool_name` 后直接通过代理执行，不需要到平台再次搜索该内部工具名。按公告标题关"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 16994,
+      "serverKey": "tyc",
+      "rawName": "search_companies",
+      "openAiToolName": "tyc__search_companies",
+      "args": {
+        "query": "象山斑衣文化传媒工作室",
+        "scopes": [
+          "company_name"
+        ],
+        "match_mode": "exact"
+      },
+      "durationMs": 392,
+      "rawResponseBytes": 2527,
+      "sentToLlmBytes": 2527,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "> 后续调用建议：基础工商、简介、联系方式、标签、规模、曾用名、地址、园区、Logo 等简单基础信息，直接调用 `get_company_basic_profile`，优先复制候选表中的企业名称传 `company_name`；集团/关联结构轻量识别用 `get_group_info`，集团成员、集团投资方、对外投资、控制链、VIE、关联方追踪用 `get_company_group_profile`；高管、创始人、核心团队等人员问题先用 `get_company_people`，指定人员后直接用 `get_person_profile` 或 `get_person_risk_profile`；股权、司法诉讼、风险、经营公示、知识产权、历史、财务/上市、招投标、舆情等其他专项维度，先调用 `get_company_capabilities`，必须传候选表中的 `company_id`，可选传 `company_name` 核对登记名称；拿到真实 `tool_name` 后，根据用户需求和工具描述充分调用必要工具，优先用 `call_tool` 单步查询，低依赖事实补齐才用 `call_tools_batch`，同一企业续查时，支持企业 ID 的工具优先只传 `company_id`。取得真实 `tool_name` 后直接通过代理执行，不需要到平台再次搜索该内部工具名。按公告标题关"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 17399,
+      "serverKey": "tyc",
+      "rawName": "search_companies",
+      "openAiToolName": "tyc__search_companies",
+      "args": {
+        "query": "湛江尚方舟食品有限公司",
+        "scopes": [
+          "company_name"
+        ],
+        "match_mode": "exact"
+      },
+      "durationMs": 344,
+      "rawResponseBytes": 2564,
+      "sentToLlmBytes": 2564,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "> 后续调用建议：基础工商、简介、联系方式、标签、规模、曾用名、地址、园区、Logo 等简单基础信息，直接调用 `get_company_basic_profile`，优先复制候选表中的企业名称传 `company_name`；集团/关联结构轻量识别用 `get_group_info`，集团成员、集团投资方、对外投资、控制链、VIE、关联方追踪用 `get_company_group_profile`；高管、创始人、核心团队等人员问题先用 `get_company_people`，指定人员后直接用 `get_person_profile` 或 `get_person_risk_profile`；股权、司法诉讼、风险、经营公示、知识产权、历史、财务/上市、招投标、舆情等其他专项维度，先调用 `get_company_capabilities`，必须传候选表中的 `company_id`，可选传 `company_name` 核对登记名称；拿到真实 `tool_name` 后，根据用户需求和工具描述充分调用必要工具，优先用 `call_tool` 单步查询，低依赖事实补齐才用 `call_tools_batch`，同一企业续查时，支持企业 ID 的工具优先只传 `company_id`。取得真实 `tool_name` 后直接通过代理执行，不需要到平台再次搜索该内部工具名。按公告标题关"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 22330,
+      "serverKey": "tyc",
+      "rawName": "get_company_basic_profile",
+      "openAiToolName": "tyc__get_company_basic_profile",
+      "args": {
+        "company_id": "2876682164",
+        "company_name": "潮州市湘桥区南春朝霞书店"
+      },
+      "durationMs": 641,
+      "rawResponseBytes": 5926,
+      "sentToLlmBytes": 5926,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 公司基础画像：潮州市湘桥区南春朝霞书店 - company_name: `潮州市湘桥区南春朝霞书店` - company_id: `2876682164` ## 基础工商登记 > 字段口径：实缴资本未返回/未公示不代表未实缴或实缴为0；非工商照面必填项，可能见于年报或出资公示。 > 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。 ### 企业基本信息 #### 概览字段 | 字段 | 值 | |---|---| | 企业名称 | 潮州市湘桥区南春朝霞书店 | | 英文名 | Nanchun Chaoxia Bookstore, Xiangqiao District, Chaozhou City | | 统一社会信用代码 | 91445102351254002G | | 工商注册号 | 445102000013452 | | 登记状态 | 开业 | | 法定代表人 | 郑朝霞 | | 注册资本 | 300万人民币 | | 核准日期 | 2020-05-14 | | 经营范围 | 零售：图书、报刊，文具，玩具，饰品，办公用品，办公家具，电器，数码产品，洗涤用品，酒店用品，厨具，五金工具，文化、劳保用品，植物，预包装食品及散装食品；数码冲印；名片设计；办公设备的租赁、安装、调试、维修；数码设备维修；计算机系统集成，电脑耗材，复印纸，体育用品，日用百货，"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 23118,
+      "serverKey": "tyc",
+      "rawName": "get_company_basic_profile",
+      "openAiToolName": "tyc__get_company_basic_profile",
+      "args": {
+        "company_id": "2476219186",
+        "company_name": "济南历下欧诺食品店（个体工商户）"
+      },
+      "durationMs": 730,
+      "rawResponseBytes": 5053,
+      "sentToLlmBytes": 5053,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 公司基础画像：济南历下欧诺食品店（个体工商户） - company_name: `济南历下欧诺食品店（个体工商户）` - company_id: `2476219186` ## 基础工商登记 > 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。 ### 企业基本信息 #### 概览字段 | 字段 | 值 | |---|---| | 企业名称 | 济南历下欧诺食品店（个体工商户） | | 统一社会信用代码 | 92370102MA3LHHQ57E | | 工商注册号 | 370102600450332 | | 登记状态 | 存续 | | 法定代表人 | 王品品 | | 核准日期 | 2025-10-13 | | 经营范围 | 食品的批发、零售；食品加工（以上项目凭许可证经营）（依法须经批准的项目，经相关部门批准后方可开展经营活动） | | 城市 | 济南市 | | 企业类型 | 个体工商户 | | 区县 | 历下区 | | 成立日期 | 2016-01-19 | | 营业期限起 | 2016-01-19 | | 行业 | 批发业 | | 行业分类 | 类别=批发和零售业；categoryBig=批发业；categoryCodeFirst=F；categoryCodeFourth=5129；categoryCodeSecond=51 | | 是否小微企"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 23648,
+      "serverKey": "tyc",
+      "rawName": "get_company_basic_profile",
+      "openAiToolName": "tyc__get_company_basic_profile",
+      "args": {
+        "company_id": "4528201422",
+        "company_name": "象山斑衣文化传媒工作室"
+      },
+      "durationMs": 457,
+      "rawResponseBytes": 5054,
+      "sentToLlmBytes": 5054,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 公司基础画像：象山斑衣文化传媒工作室 - company_name: `象山斑衣文化传媒工作室` - company_id: `4528201422` ## 基础工商登记 > 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。 ### 企业基本信息 #### 概览字段 | 字段 | 值 | |---|---| | 企业名称 | 象山斑衣文化传媒工作室 | | 统一社会信用代码 | 92330225MA2J6KR23H | | 工商注册号 | 330225606107573 | | 登记状态 | 注销 | | 法定代表人 | 熊建华 | | 核准日期 | 2025-11-20 | | 经营范围 | 一般项目：组织文化艺术交流活动；文艺创作；摄像及视频制作服务；租借道具活动；文化用品设备出租；服装服饰出租；市场营销策划；企业形象策划；项目策划与公关服务；广告制作；广告设计、代理；广告发布（非广播电台、电视台、报刊出版单位）；图文设计制作；咨询策划服务；会议及展览服务；礼仪服务；专业设计服务；摄影扩印服务；影视美术道具置景服务；信息咨询服务（不含许可类信息咨询服务）；技术服务、技术开发、技术咨询、技术交流、技术转让、技术推广；广播影视设备销售；服装服饰批发；服装服饰零售(除依法须经批准的项目外，凭营业执照依法自主开展经营活动)。许可项目：演出经纪；营业性演"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 23997,
+      "serverKey": "tyc",
+      "rawName": "get_company_basic_profile",
+      "openAiToolName": "tyc__get_company_basic_profile",
+      "args": {
+        "company_id": "2343686864",
+        "company_name": "湛江尚方舟食品有限公司"
+      },
+      "durationMs": 280,
+      "rawResponseBytes": 6354,
+      "sentToLlmBytes": 6354,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 公司基础画像：湛江尚方舟食品有限公司 - company_name: `湛江尚方舟食品有限公司` - company_id: `2343686864` ## 基础工商登记 > 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。 ### 企业基本信息 #### 概览字段 | 字段 | 值 | |---|---| | 企业名称 | 湛江尚方舟食品有限公司 | | 英文名 | Zhanjiang Shang's Ark Food Co., Ltd. | | 统一社会信用代码 | 91440823562597005Q | | 工商注册号 | 440800000051706 | | 登记状态 | 存续 | | 法定代表人 | 黄宇卓 | | 注册资本 | 500万人民币 | | 实缴资本 | 50万人民币 | | 实缴资本币种 | 人民币 | | 核准日期 | 2024-12-16 | | 经营范围 | 许可项目：食品生产；食品销售。（依法须经批准的项目，经相关部门批准后方可开展经营活动，具体经营项目以相关部门批准文件或许可证件为准）一般项目：水产品批发；水产品零售；食用农产品初加工；食用农产品零售；食用农产品批发；仓储设备租赁服务；货物进出口。（除依法须经批准的项目外，凭营业执照依法自主开展经营活动） | | 城市 | 湛江市 | | 企业类型 | 有限责任"
+    },
+    {
+      "turn": 1,
+      "step": 9,
+      "tEndMs": 30851,
+      "serverKey": "tyc",
+      "rawName": "get_company_capabilities",
+      "openAiToolName": "tyc__get_company_capabilities",
+      "args": {
+        "company_id": "2876682164",
+        "company_name": "潮州市湘桥区南春朝霞书店"
+      },
+      "durationMs": 839,
+      "rawResponseBytes": 49387,
+      "sentToLlmBytes": 49387,
+      "truncated": false,
+      "contextBloatWarning": true,
+      "isError": false,
+      "responsePreview": "# 公司工具可用情况：潮州市湘桥区南春朝霞书店 ## 元信息 | 字段 | 值 | | --- | --- | | company_name | 潮州市湘桥区南春朝霞书店 | | company_id | `2876682164` | | generated_at | 2026-12-17 14:31:31 | | 权益阶段 | 正式期 | | 当前数据权益 | VIP | | 计数为正的工具数 | 25 | | 当前未查询到记录的维度数 | 86 | | 按需可调用工具数 | 19 | - 调用：探索式追踪优先用 `call_tool` 单步调用；同一公司下互相独立的低依赖事实补齐才用 `call_tools_batch`，每批最多 3 个。 - 工具名规则：`tool_name` 只能逐字复制下方 `tool_name` 列中的真实工具名；不要把中文维度翻译成英文工具名，不要使用其他系统的工具名，不要凭经验猜测同义工具名。 - 执行衔接：取得真实 `tool_name` 后，按本表参数直接通过 `call_tool` 执行，不需要到平台再次搜索该内部工具名。 - 主体参数规则：同一企业续查时，支持企业 ID 的工具优先只传顶层 `company_id`，翻页时沿用。要求名称的工具请使用已核验名称；其他特殊参数按表格填写。 - 投资机构类工具（get_invest_agency_"
+    },
+    {
+      "turn": 1,
+      "step": 10,
+      "tEndMs": 31432,
+      "serverKey": "tyc",
+      "rawName": "get_company_capabilities",
+      "openAiToolName": "tyc__get_company_capabilities",
+      "args": {
+        "company_id": "2476219186",
+        "company_name": "济南历下欧诺食品店（个体工商户）"
+      },
+      "durationMs": 515,
+      "rawResponseBytes": 43085,
+      "sentToLlmBytes": 43085,
+      "truncated": false,
+      "contextBloatWarning": true,
+      "isError": false,
+      "responsePreview": "# 公司工具可用情况：济南历下欧诺食品店（个体工商户） ## 元信息 | 字段 | 值 | | --- | --- | | company_name | 济南历下欧诺食品店（个体工商户） | | company_id | `2476219186` | | generated_at | 2026-12-17 14:31:31 | | 权益阶段 | 正式期 | | 当前数据权益 | VIP | | 计数为正的工具数 | 12 | | 当前未查询到记录的维度数 | 97 | | 按需可调用工具数 | 18 | - 调用：探索式追踪优先用 `call_tool` 单步调用；同一公司下互相独立的低依赖事实补齐才用 `call_tools_batch`，每批最多 3 个。 - 工具名规则：`tool_name` 只能逐字复制下方 `tool_name` 列中的真实工具名；不要把中文维度翻译成英文工具名，不要使用其他系统的工具名，不要凭经验猜测同义工具名。 - 执行衔接：取得真实 `tool_name` 后，按本表参数直接通过 `call_tool` 执行，不需要到平台再次搜索该内部工具名。 - 主体参数规则：同一企业续查时，支持企业 ID 的工具优先只传顶层 `company_id`，翻页时沿用。要求名称的工具请使用已核验名称；其他特殊参数按表格填写。 - 投资机构类工具（get_invest"
+    },
+    {
+      "turn": 1,
+      "step": 11,
+      "tEndMs": 31932,
+      "serverKey": "tyc",
+      "rawName": "get_company_capabilities",
+      "openAiToolName": "tyc__get_company_capabilities",
+      "args": {
+        "company_id": "4528201422",
+        "company_name": "象山斑衣文化传媒工作室"
+      },
+      "durationMs": 446,
+      "rawResponseBytes": 42578,
+      "sentToLlmBytes": 42578,
+      "truncated": false,
+      "contextBloatWarning": true,
+      "isError": false,
+      "responsePreview": "# 公司工具可用情况：象山斑衣文化传媒工作室 ## 元信息 | 字段 | 值 | | --- | --- | | company_name | 象山斑衣文化传媒工作室 | | company_id | `4528201422` | | generated_at | 2026-12-17 14:31:32 | | 权益阶段 | 正式期 | | 当前数据权益 | VIP | | 计数为正的工具数 | 9 | | 当前未查询到记录的维度数 | 99 | | 按需可调用工具数 | 19 | - 调用：探索式追踪优先用 `call_tool` 单步调用；同一公司下互相独立的低依赖事实补齐才用 `call_tools_batch`，每批最多 3 个。 - 工具名规则：`tool_name` 只能逐字复制下方 `tool_name` 列中的真实工具名；不要把中文维度翻译成英文工具名，不要使用其他系统的工具名，不要凭经验猜测同义工具名。 - 执行衔接：取得真实 `tool_name` 后，按本表参数直接通过 `call_tool` 执行，不需要到平台再次搜索该内部工具名。 - 主体参数规则：同一企业续查时，支持企业 ID 的工具优先只传顶层 `company_id`，翻页时沿用。要求名称的工具请使用已核验名称；其他特殊参数按表格填写。 - 投资机构类工具（get_invest_agency_*）须"
+    },
+    {
+      "turn": 1,
+      "step": 12,
+      "tEndMs": 32312,
+      "serverKey": "tyc",
+      "rawName": "get_company_capabilities",
+      "openAiToolName": "tyc__get_company_capabilities",
+      "args": {
+        "company_id": "2343686864",
+        "company_name": "湛江尚方舟食品有限公司"
+      },
+      "durationMs": 319,
+      "rawResponseBytes": 54243,
+      "sentToLlmBytes": 54243,
+      "truncated": false,
+      "contextBloatWarning": true,
+      "isError": false,
+      "responsePreview": "# 公司工具可用情况：湛江尚方舟食品有限公司 ## 元信息 | 字段 | 值 | | --- | --- | | company_name | 湛江尚方舟食品有限公司 | | company_id | `2343686864` | | generated_at | 2026-12-17 14:31:32 | | 权益阶段 | 正式期 | | 当前数据权益 | VIP | | 计数为正的工具数 | 58 | | 当前未查询到记录的维度数 | 54 | | 按需可调用工具数 | 18 | - 调用：探索式追踪优先用 `call_tool` 单步调用；同一公司下互相独立的低依赖事实补齐才用 `call_tools_batch`，每批最多 3 个。 - 工具名规则：`tool_name` 只能逐字复制下方 `tool_name` 列中的真实工具名；不要把中文维度翻译成英文工具名，不要使用其他系统的工具名，不要凭经验猜测同义工具名。 - 执行衔接：取得真实 `tool_name` 后，按本表参数直接通过 `call_tool` 执行，不需要到平台再次搜索该内部工具名。 - 主体参数规则：同一企业续查时，支持企业 ID 的工具优先只传顶层 `company_id`，翻页时沿用。要求名称的工具请使用已核验名称；其他特殊参数按表格填写。 - 投资机构类工具（get_invest_agency_*）"
+    },
+    {
+      "turn": 1,
+      "step": 13,
+      "tEndMs": 47729,
+      "serverKey": "tyc",
+      "rawName": "call_tools_batch",
+      "openAiToolName": "tyc__call_tools_batch",
+      "args": {
+        "company_id": "2343686864",
+        "calls": [
+          {
+            "tool_name": "get_serious_violation",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          },
+          {
+            "tool_name": "get_dishonest_info",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          },
+          {
+            "tool_name": "get_judgment_debtor_info",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          }
+        ]
+      },
+      "durationMs": 358,
+      "rawResponseBytes": 313,
+      "sentToLlmBytes": 313,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "\"insufficient_entitlement\""
+    },
+    {
+      "turn": 1,
+      "step": 14,
+      "tEndMs": 48071,
+      "serverKey": "tyc",
+      "rawName": "call_tools_batch",
+      "openAiToolName": "tyc__call_tools_batch",
+      "args": {
+        "company_id": "2343686864",
+        "calls": [
+          {
+            "tool_name": "get_high_consumption_restriction",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          },
+          {
+            "tool_name": "get_tax_arrears_notice",
+            "arguments": {
+              "isHistory": "0",
+              "page": 1,
+              "page_size": 20
+            }
+          },
+          {
+            "tool_name": "get_administrative_penalty",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          }
+        ]
+      },
+      "durationMs": 288,
+      "rawResponseBytes": 313,
+      "sentToLlmBytes": 313,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "\"insufficient_entitlement\""
+    },
+    {
+      "turn": 1,
+      "step": 15,
+      "tEndMs": 48209,
+      "serverKey": "tyc",
+      "rawName": "call_tools_batch",
+      "openAiToolName": "tyc__call_tools_batch",
+      "args": {
+        "company_id": "4528201422",
+        "calls": [
+          {
+            "tool_name": "get_risk_overview",
+            "arguments": {}
+          },
+          {
+            "tool_name": "get_historical_business_exception",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          },
+          {
+            "tool_name": "get_historical_overview",
+            "arguments": {}
+          }
+        ]
+      },
+      "durationMs": 85,
+      "rawResponseBytes": 313,
+      "sentToLlmBytes": 313,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "\"insufficient_entitlement\""
+    },
+    {
+      "turn": 1,
+      "step": 16,
+      "tEndMs": 48512,
+      "serverKey": "tyc",
+      "rawName": "call_tools_batch",
+      "openAiToolName": "tyc__call_tools_batch",
+      "args": {
+        "company_id": "2876682164",
+        "calls": [
+          {
+            "tool_name": "get_risk_overview",
+            "arguments": {}
+          },
+          {
+            "tool_name": "get_administrative_license",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          },
+          {
+            "tool_name": "get_annual_reports",
+            "arguments": {}
+          }
+        ]
+      },
+      "durationMs": 251,
+      "rawResponseBytes": 313,
+      "sentToLlmBytes": 313,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "\"insufficient_entitlement\""
+    },
+    {
+      "turn": 1,
+      "step": 17,
+      "tEndMs": 48828,
+      "serverKey": "tyc",
+      "rawName": "call_tools_batch",
+      "openAiToolName": "tyc__call_tools_batch",
+      "args": {
+        "company_id": "2476219186",
+        "calls": [
+          {
+            "tool_name": "get_risk_overview",
+            "arguments": {}
+          },
+          {
+            "tool_name": "get_administrative_license",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          },
+          {
+            "tool_name": "get_change_records",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          }
+        ]
+      },
+      "durationMs": 268,
+      "rawResponseBytes": 313,
+      "sentToLlmBytes": 313,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "\"insufficient_entitlement\""
+    },
+    {
+      "turn": 1,
+      "step": 18,
+      "tEndMs": 55373,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "company_id": "2343686864",
+        "tool_name": "get_serious_violation",
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        }
+      },
+      "durationMs": 484,
+      "rawResponseBytes": 551,
+      "sentToLlmBytes": 551,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 严重违法：2343686864 - tool: `get_serious_violation` > 摘要：该查询实体共有1条严重违法记录。 ### 严重违法（1 条） | # | 列入日期 | 列入机关 | 列入原因 | |---|---|---|---| | 1 | 2025-04-17 | 遂溪县市场监督管理局 | 生产经营的食品标签、说明书含有虚假内容，涉及疾病预防、治疗功能，或者生产经营保健食品之外的食品的标签、说明书声称具有保健功能 | "
+    },
+    {
+      "turn": 1,
+      "step": 19,
+      "tEndMs": 55664,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "company_id": "2343686864",
+        "tool_name": "get_dishonest_info",
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        }
+      },
+      "durationMs": 233,
+      "rawResponseBytes": 1517,
+      "sentToLlmBytes": 1517,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 失信信息：2343686864 - tool: `get_dishonest_info` > 摘要：该查询实体共有1条失信信息。 ### 失信信息（1 条） | # | 名称 | 案号 | 法院 | 发布日期 | 涉案金额 | 地区 | 执行依据文号 | 做出执行依据单位 | 证件号码（脱敏） | 失信行为具体情形 | 生效法律文书确定义务 | 立案日期 | |---|---|---|---|---|---|---|---|---|---|---|---|---| | 1 | 湛江尚方舟食品有限公司 | (2025)粤0804执1222号 | 湛江市坡头区人民法院 | 2026-06-30 | 0 | 广东 | (2025)粤0804民初978号 | 湛江市坡头区人民法院 | 56259700-5 | 违反财产报告制度 | 一、限被告湛江壮苗花卉有限公司于本判决发生法律效力之日起十日内向原告湛江农村商业银行股份有限公司坡头支行归还借款本金4760000元及利息（利息按以下方式分段计算：1.截至2025年2月20日止为28692.22元；2.自2025年2月21日起以未还本金为基数按年利率10.5%计至还清款之日止）；二、原告湛江农村商业银... | 2025-12-30 | ### 上游标识明细 > 原字段和值按来源路径保留；记录主键、局部图节点或同值 ID 不自动表示同一公司"
+    },
+    {
+      "turn": 1,
+      "step": 20,
+      "tEndMs": 55973,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "company_id": "2343686864",
+        "tool_name": "get_judgment_debtor_info",
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        }
+      },
+      "durationMs": 254,
+      "rawResponseBytes": 801,
+      "sentToLlmBytes": 801,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 被执行人：2343686864 - tool: `get_judgment_debtor_info` > 摘要：该查询实体共有3条被执行人记录。 ### 被执行人（3 条） | # | 被执行人名称 | 案号 | 立案时间 | 执行法院 | 执行标的 | 证件号码 | |---|---|---|---|---|---|---| | 1 | 湛江尚方舟食品有限公司 | (2026)粤0882执1338号 | 2026-07-01 | 雷州市人民法院 | 3361898 | 91440823562****005Q | | 2 | 湛江尚方舟食品有限公司 | (2026)粤0802执恢411号 | 2026-01-13 | 湛江市赤坎区人民法院 | 70800000.0 | 91440823562****005Q | | 3 | 湛江尚方舟食品有限公司 | (2026)粤0802执恢595号 | 2025-11-27 | 湛江市赤坎区人民法院 | 3500000.0 | 56259700-5 | "
+    },
+    {
+      "turn": 1,
+      "step": 21,
+      "tEndMs": 56522,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "company_id": "2343686864",
+        "tool_name": "get_high_consumption_restriction",
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        }
+      },
+      "durationMs": 488,
+      "rawResponseBytes": 3407,
+      "sentToLlmBytes": 3407,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 限制高消费：2343686864 - tool: `get_high_consumption_restriction` > 摘要：该查询实体共有5条限制高消费记录。 ### 限制高消费（5 条） | # | 企业名称 | 案号 | 发布日期 | 涉案金额 | 申请人 | 申请人企业ID | 立案时间 | 企业ID | 执行法院 | 关系图ID | ID | 限制人员 | |---|---|---|---|---|---|---|---|---|---|---|---|---| | 1 | 湛江尚方舟食品有限公司 | (2026)粤0891执425号 | 2026-10-22 | 0 | 遂溪县市场监督管理局 | 4454240576 | 2026-05-19 | 2343686864 | 湛江经济技术开发区人民法院 | 2296969564-c2343686864 | 89841395 | 黄宇卓 | | 2 | 湛江尚方舟食品有限公司 | (2026)粤0804执139号 | 2026-10-29 | 8300000 | 湛江农村商业银行股份有限公司坡头支行 | 3381764359 | 2026-03-03 | 2343686864 | - | 2296969564-c2343686864 | 90200240 | 黄宇卓 | | 3 | 湛江尚方舟食品有限公司 | (20"
+    },
+    {
+      "turn": 1,
+      "step": 22,
+      "tEndMs": 56843,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "company_id": "2343686864",
+        "tool_name": "get_tax_arrears_notice",
+        "arguments": {
+          "isHistory": "0",
+          "page": 1,
+          "page_size": 20
+        }
+      },
+      "durationMs": 263,
+      "rawResponseBytes": 6486,
+      "sentToLlmBytes": 6486,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 欠税公告：2343686864 - tool: `get_tax_arrears_notice` > 查询范围：current > 字段含义：`items[*].newOwnTaxBalance`：该公告披露的本期新发生欠税余额；缺失不等于零，不代表今天新增欠税。；`items[*].ownTaxAmount`：公告披露的欠税金额，保留上游口径。；`items[*].ownTaxBalance`：公告披露的欠税余额；不同公告余额不能累加为当前欠税。 > 摘要：当前欠税公告共 12 条，本页返回 12 条。 > 分页：第1页；请求每页20条；实际每页20条；本工具每页上限20条；本次返回12条；共12条。已到末页。 ### 概览字段 | 字段 | 值 | |---|---| | 总数 | 12 | | _tip | 金额为公告披露口径；零值与缺失值不同，不同公告余额不能累加为当前欠税。历史公告不证明当前仍欠税或已经缴清；明细金额合计不代表网站累计金额。 | | pageNum | 1 | | pageSize | 20 | ### 明细（12 条） | # | 纳税人名称 | 税种 | 欠税余额 | 本期新发生欠税余额 | 欠税金额 | 税务机关 | 发布日期 | |---|---|---|---|---|---|---|---| | 1 | 湛江尚方舟食品有限公司 | 房产税 "
+    },
+    {
+      "turn": 1,
+      "step": 23,
+      "tEndMs": 57297,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "company_id": "2343686864",
+        "tool_name": "get_administrative_penalty",
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        }
+      },
+      "durationMs": 405,
+      "rawResponseBytes": 2053,
+      "sentToLlmBytes": 2053,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 行政处罚：2343686864 - tool: `get_administrative_penalty` > 摘要：该查询实体共有2条行政处罚记录。 > 分页：第1页，每页20条。 ## 行政处罚（2 条） | # | 法定代表人 | 来源 | 处罚结果 | 决定日期 | 处罚机关 | 处罚金额（元，接口原值） | 决定书文号 | 处罚事由 | 备注 | |---|---|---|---|---|---|---|---|---|---| | 1 | - | 国家市场监督管理总局 | 对你公司上述偷税行为造成少缴的增值税700,423.68元、城市维护建设税35,021.19元，分别处以0.5倍的罚款，即增值税罚款350,211.84元，城市维护建设税罚款175,10.60元。 | 2026-11-23 | 国家税务总局湛江市税务局 | 367722.44 | 湛税三稽罚〔2026〕12号 | 市场违法行为 | 所报材料真实合法，一切责任由当事人自负。 | | 2 | 黄宇卓 | 国家市场监督管理总局 | 1、吊销当事人1的食品生产许可证（许可证编号：SC11144082314036，统一社会信用代码：91440823562597005Q）,自处罚决定作出之日起五年内不得申请食品生产经营许可。2、对当事人1违反《中华人民共和国食品安全法》第三十四条第四项、第六十七条第一款第九项规"
+    },
+    {
+      "turn": 1,
+      "step": 24,
+      "tEndMs": 58007,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "company_id": "2343686864",
+        "tool_name": "get_risk_overview",
+        "arguments": {}
+      },
+      "durationMs": 645,
+      "rawResponseBytes": 9670,
+      "sentToLlmBytes": 9670,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 风险总览：2343686864 - tool: `get_risk_overview` > 摘要：已返回风险总览摘要；摘要行数、上游计数与企业简介数字可能属于不同口径。 > 警告：risk_current_company_names: 部分关联主体的名称/展示标题未完整核验；逐行 companyNameState/companyNameReason 说明核验结果，原名称/标题保留在 sourceCompanyName/sourceTitle。已核名称来自工商基本信息源快照，不保证实时。 > 数据状态：ok；摘要及诊断行数：24；风险事件总数：未确认。 > 计数口径：total/displayRowCount 是本次返回的风险摘要及诊断行数，不是风险事件总数；上游各层计数单独保留，不跨类别相加，也不从示例推算全量。 > 示例展示：本工具返回的列表是风险统计信息（按关联企业统计、案由统计等），不含具体某一条风险的详细数据；查询某个维度的详细数据须使用对应维度工具。每大类从首页过滤后有有效示例的类型中按数量选取最多 3 个，每个示例列表最多 5 条；自身及历史风险按有效内容展示，周边及预警过滤 relation=unknown，空白行不展示，同数保持来源顺序，未知数量后置。示例不代表风险事件总数；指定风险维度后可分页读取当前快照中的示例。 ### 上游计数来源 | sourcePat"
+    },
+    {
+      "turn": 1,
+      "step": 25,
+      "tEndMs": 64444,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "company_id": "4528201422",
+        "tool_name": "get_risk_overview",
+        "arguments": {}
+      },
+      "durationMs": 550,
+      "rawResponseBytes": 3540,
+      "sentToLlmBytes": 3540,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 风险总览：4528201422 - tool: `get_risk_overview` > 摘要：已返回风险总览摘要；摘要行数、上游计数与企业简介数字可能属于不同口径。 > 数据状态：ok；摘要及诊断行数：1；风险事件总数：未确认。 > 计数口径：total/displayRowCount 是本次返回的风险摘要及诊断行数，不是风险事件总数；上游各层计数单独保留，不跨类别相加，也不从示例推算全量。 > 示例展示：本工具返回的列表是风险统计信息（按关联企业统计、案由统计等），不含具体某一条风险的详细数据；查询某个维度的详细数据须使用对应维度工具。每大类从首页过滤后有有效示例的类型中按数量选取最多 3 个，每个示例列表最多 5 条；自身及历史风险按有效内容展示，周边及预警过滤 relation=unknown，空白行不展示，同数保持来源顺序，未知数量后置。示例不代表风险事件总数；指定风险维度后可分页读取当前快照中的示例。 ### 上游计数来源 | sourcePath | value | |---|---| | riskList[0].count | 0 | | riskList[1].count | 0 | | riskList[2].count | 2 | | riskList[2].list[0].total | 2 | | riskList[3].count | 0 | ##"
+    },
+    {
+      "turn": 1,
+      "step": 26,
+      "tEndMs": 64705,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "company_id": "4528201422",
+        "tool_name": "get_historical_business_exception",
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        }
+      },
+      "durationMs": 214,
+      "rawResponseBytes": 1026,
+      "sentToLlmBytes": 1026,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 历史经营异常：4528201422 - tool: `get_historical_business_exception` > 摘要：该查询实体共有2条历史经营异常记录。 > 分页：第1页，每页20条。 ## 明细（2 条） | # | 创建时间 | ID | 列入日期 | 列入机关 | 列入原因 | |---|---|---|---|---|---| | 1 | 2025-07-28 | 597532201 | 2025-07-01 | 象山县市场监督管理局 | 2024年度未按照规定报送年度报告的 | | 2 | 2025-03-30 | 561330058 | 2024-07-01 | 象山县市场监督管理局 | 个体工商户未按照《个体工商户年度报告办法》规定报送年度报告的 | ## 上游标识明细 > 原字段和值按来源路径保留；记录主键、局部图节点或同值 ID 不自动表示同一公司或人员。空值不能作为关联键。 | 来源路径（原键） | 所属记录 | 原值（JSON） | |---|---|---| | items[0].id | | 597532201 | | items[1].id | | 561330058 | "
+    },
+    {
+      "turn": 1,
+      "step": 27,
+      "tEndMs": 65166,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "company_id": "2876682164",
+        "tool_name": "get_risk_overview",
+        "arguments": {}
+      },
+      "durationMs": 412,
+      "rawResponseBytes": 3625,
+      "sentToLlmBytes": 3625,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 风险总览：2876682164 - tool: `get_risk_overview` > 摘要：已返回风险总览摘要；摘要行数、上游计数与企业简介数字可能属于不同口径。 > 警告：risk_current_company_names: 部分关联主体的名称/展示标题未完整核验；逐行 companyNameState/companyNameReason 说明核验结果，原名称/标题保留在 sourceCompanyName/sourceTitle。已核名称来自工商基本信息源快照，不保证实时。 > 数据状态：ok；摘要及诊断行数：2；风险事件总数：未确认。 > 计数口径：total/displayRowCount 是本次返回的风险摘要及诊断行数，不是风险事件总数；上游各层计数单独保留，不跨类别相加，也不从示例推算全量。 > 示例展示：本工具返回的列表是风险统计信息（按关联企业统计、案由统计等），不含具体某一条风险的详细数据；查询某个维度的详细数据须使用对应维度工具。每大类从首页过滤后有有效示例的类型中按数量选取最多 3 个，每个示例列表最多 5 条；自身及历史风险按有效内容展示，周边及预警过滤 relation=unknown，空白行不展示，同数保持来源顺序，未知数量后置。示例不代表风险事件总数；指定风险维度后可分页读取当前快照中的示例。 ### 上游计数来源 | sourcePath"
+    },
+    {
+      "turn": 1,
+      "step": 28,
+      "tEndMs": 65631,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "company_id": "2876682164",
+        "tool_name": "get_administrative_license",
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        }
+      },
+      "durationMs": 405,
+      "rawResponseBytes": 5560,
+      "sentToLlmBytes": 5560,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 行政许可：2876682164 - tool: `get_administrative_license` > 摘要：该查询实体共有7条行政许可记录。 ### 行政许可 #### 概览字段 | 字段 | 值 | |---|---| | 总数 | 4 | | pageNum | 1 | | pageSize | 20 | | 状态 | ok | #### 明细（4 条） | # | 结束日期 | 来源 | 决定日期 | licenceContent | licenceDepartment | licenceName | 决定文书/许可编号 | |---|---|---|---|---|---|---|---| | 1 | 2099-12-31 | 国家市场监督管理总局 | 2018-03-22 | 零售：图书、报刊，文具，玩具，饰品，办公用品，办公家具，电器，数码产品，洗涤用品，酒店用品，厨具，五金工具，文化、劳保用品，植物，预包装食品及散装食品；数码冲印；名片设计；办公设备的租赁、安装、调试、维修；数码设备维修；计算机系统集成，电脑耗材，复印纸，体育用品，日用百货，办公设备，消防器材，体育器材，电器仪表，五金交... | 潮州市市场监督管理局 | 个人独资企业变更登记 | - | | 2 | - | 中国人民银行 | 2017-08-28 | 开立 | 中国人民银行潮州市中心支行"
+    },
+    {
+      "turn": 1,
+      "step": 29,
+      "tEndMs": 65956,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "company_id": "2476219186",
+        "tool_name": "get_risk_overview",
+        "arguments": {}
+      },
+      "durationMs": 277,
+      "rawResponseBytes": 3502,
+      "sentToLlmBytes": 3502,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 风险总览：2476219186 - tool: `get_risk_overview` > 摘要：已返回风险总览摘要；摘要行数、上游计数与企业简介数字可能属于不同口径。 > 警告：risk_current_company_names: 部分关联主体的名称/展示标题未完整核验；逐行 companyNameState/companyNameReason 说明核验结果，原名称/标题保留在 sourceCompanyName/sourceTitle。已核名称来自工商基本信息源快照，不保证实时。 > 数据状态：ok；摘要及诊断行数：1；风险事件总数：未确认。 > 计数口径：total/displayRowCount 是本次返回的风险摘要及诊断行数，不是风险事件总数；上游各层计数单独保留，不跨类别相加，也不从示例推算全量。 > 示例展示：本工具返回的列表是风险统计信息（按关联企业统计、案由统计等），不含具体某一条风险的详细数据；查询某个维度的详细数据须使用对应维度工具。每大类从首页过滤后有有效示例的类型中按数量选取最多 3 个，每个示例列表最多 5 条；自身及历史风险按有效内容展示，周边及预警过滤 relation=unknown，空白行不展示，同数保持来源顺序，未知数量后置。示例不代表风险事件总数；指定风险维度后可分页读取当前快照中的示例。 ### 上游计数来源 | sourcePath"
+    },
+    {
+      "turn": 1,
+      "step": 30,
+      "tEndMs": 66249,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "company_id": "2476219186",
+        "tool_name": "get_administrative_license",
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        }
+      },
+      "durationMs": 243,
+      "rawResponseBytes": 1478,
+      "sentToLlmBytes": 1478,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 行政许可：2476219186 - tool: `get_administrative_license` > 摘要：该查询实体共有3条行政许可记录。 ### 行政许可 #### 概览字段 | 字段 | 值 | |---|---| | 总数 | 2 | | pageNum | 1 | | pageSize | 20 | | 状态 | ok | #### 明细（2 条） | # | 结束日期 | 来源 | 决定日期 | licenceContent | licenceDepartment | licenceName | 决定文书/许可编号 | |---|---|---|---|---|---|---|---| | 1 | 2030-10-14 | 国家市场监督管理总局 | 2025-10-15 | 散装食品销售（不含散装熟食销售） | 济南市历下区行政审批服务局 | 食品经营许可证 | JY13701020357458 | | 2 | 2099-12-31 | 中国人民银行 | 2016-12-09 | 账户开立 | 中国人民银行济南分行营业管理部 | 基本存款账户开户许可证 | 451003337468 | ### 行政许可-其他来源 > 空结果：未发现行政许可-其他来源记录 ### 行政许可-工商局 #### 概览字段 | 字段 | 值 | |---|---| | 总数 | 1"
+    },
+    {
+      "turn": 1,
+      "step": 31,
+      "tEndMs": 66558,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "company_id": "2476219186",
+        "tool_name": "get_change_records",
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        }
+      },
+      "durationMs": 238,
+      "rawResponseBytes": 3998,
+      "sentToLlmBytes": 3998,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 变更记录：2476219186 - tool: `get_change_records` > 数据来源：ic/changeinfo/2.0；工商登记变更记录 > 来源时间口径：changeTime 是本来源的记录变更时间，不表示股东自身更名日期，也不与公司公示股权变更时间互相替换。 > 查询范围：当前页工商变更记录，包含高管等人员变更的时间、事项、变更前后人员及职务。 > 历史查询说明：高管变更也可能出现在其他事项备案等标题中；结合正文和人员解析判断，partial/unsupported 记录保留原文，不因解析不完整而丢弃。 > 历史查询说明：Markdown 仅按本次返回记录的 changeTime 日期倒序展示，同日保持原顺序，日期未知的记录置后；JSON 保留来源顺序。 > 历史查询说明：查询变更历程须结合分页提示逐页获取；已到末页不表示此前页已读取，也不保证覆盖网页全部档案。 > 时间口径：变更时间（changeTime）为上游定义的本条记录变更时间；业务变更时间线使用该字段，缺失时保持未知，不以 createTime 补齐；不能直接解释为登记核准日期或真实首次任职日期。 > 时间口径：创建时间（createTime）为上游定义的创建时间，与变更时间可能不同；上游未明确其为采集时间、入库时间或源记录创建时间，不能据此推断登记核准日期、任职日期或首次任职日期。 > 时间"
+    },
+    {
+      "turn": 1,
+      "step": 32,
+      "tEndMs": 74047,
+      "serverKey": "tyc",
+      "rawName": "search_companies",
+      "openAiToolName": "tyc__search_companies",
+      "args": {
+        "query": "郑朝霞",
+        "scopes": [
+          "legal_person"
+        ],
+        "regions": [
+          "潮州市"
+        ]
+      },
+      "durationMs": 361,
+      "rawResponseBytes": 4687,
+      "sentToLlmBytes": 4687,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "> 后续调用建议：基础工商、简介、联系方式、标签、规模、曾用名、地址、园区、Logo 等简单基础信息，直接调用 `get_company_basic_profile`，优先复制候选表中的企业名称传 `company_name`；集团/关联结构轻量识别用 `get_group_info`，集团成员、集团投资方、对外投资、控制链、VIE、关联方追踪用 `get_company_group_profile`；高管、创始人、核心团队等人员问题先用 `get_company_people`，指定人员后直接用 `get_person_profile` 或 `get_person_risk_profile`；股权、司法诉讼、风险、经营公示、知识产权、历史、财务/上市、招投标、舆情等其他专项维度，先调用 `get_company_capabilities`，必须传候选表中的 `company_id`，可选传 `company_name` 核对登记名称；拿到真实 `tool_name` 后，根据用户需求和工具描述充分调用必要工具，优先用 `call_tool` 单步查询，低依赖事实补齐才用 `call_tools_batch`，同一企业续查时，支持企业 ID 的工具优先只传 `company_id`。取得真实 `tool_name` 后直接通过代理执行，不需要到平台再次搜索该内部工具名。按公告标题关"
+    },
+    {
+      "turn": 1,
+      "step": 33,
+      "tEndMs": 74491,
+      "serverKey": "tyc",
+      "rawName": "search_companies",
+      "openAiToolName": "tyc__search_companies",
+      "args": {
+        "query": "王品品",
+        "scopes": [
+          "legal_person"
+        ],
+        "regions": [
+          "济南市"
+        ]
+      },
+      "durationMs": 399,
+      "rawResponseBytes": 4240,
+      "sentToLlmBytes": 4240,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "> 后续调用建议：基础工商、简介、联系方式、标签、规模、曾用名、地址、园区、Logo 等简单基础信息，直接调用 `get_company_basic_profile`，优先复制候选表中的企业名称传 `company_name`；集团/关联结构轻量识别用 `get_group_info`，集团成员、集团投资方、对外投资、控制链、VIE、关联方追踪用 `get_company_group_profile`；高管、创始人、核心团队等人员问题先用 `get_company_people`，指定人员后直接用 `get_person_profile` 或 `get_person_risk_profile`；股权、司法诉讼、风险、经营公示、知识产权、历史、财务/上市、招投标、舆情等其他专项维度，先调用 `get_company_capabilities`，必须传候选表中的 `company_id`，可选传 `company_name` 核对登记名称；拿到真实 `tool_name` 后，根据用户需求和工具描述充分调用必要工具，优先用 `call_tool` 单步查询，低依赖事实补齐才用 `call_tools_batch`，同一企业续查时，支持企业 ID 的工具优先只传 `company_id`。取得真实 `tool_name` 后直接通过代理执行，不需要到平台再次搜索该内部工具名。按公告标题关"
+    },
+    {
+      "turn": 1,
+      "step": 34,
+      "tEndMs": 74705,
+      "serverKey": "tyc",
+      "rawName": "search_companies",
+      "openAiToolName": "tyc__search_companies",
+      "args": {
+        "query": "熊建华",
+        "scopes": [
+          "legal_person"
+        ],
+        "regions": [
+          "宁波市"
+        ]
+      },
+      "durationMs": 168,
+      "rawResponseBytes": 4627,
+      "sentToLlmBytes": 4627,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "> 后续调用建议：基础工商、简介、联系方式、标签、规模、曾用名、地址、园区、Logo 等简单基础信息，直接调用 `get_company_basic_profile`，优先复制候选表中的企业名称传 `company_name`；集团/关联结构轻量识别用 `get_group_info`，集团成员、集团投资方、对外投资、控制链、VIE、关联方追踪用 `get_company_group_profile`；高管、创始人、核心团队等人员问题先用 `get_company_people`，指定人员后直接用 `get_person_profile` 或 `get_person_risk_profile`；股权、司法诉讼、风险、经营公示、知识产权、历史、财务/上市、招投标、舆情等其他专项维度，先调用 `get_company_capabilities`，必须传候选表中的 `company_id`，可选传 `company_name` 核对登记名称；拿到真实 `tool_name` 后，根据用户需求和工具描述充分调用必要工具，优先用 `call_tool` 单步查询，低依赖事实补齐才用 `call_tools_batch`，同一企业续查时，支持企业 ID 的工具优先只传 `company_id`。取得真实 `tool_name` 后直接通过代理执行，不需要到平台再次搜索该内部工具名。按公告标题关"
+    },
+    {
+      "turn": 1,
+      "step": 35,
+      "tEndMs": 75282,
+      "serverKey": "tyc",
+      "rawName": "get_company_people",
+      "openAiToolName": "tyc__get_company_people",
+      "args": {
+        "company_id": "2876682164",
+        "company_name": "潮州市湘桥区南春朝霞书店"
+      },
+      "durationMs": 525,
+      "rawResponseBytes": 1217,
+      "sentToLlmBytes": 1217,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 公司人员列表：潮州市湘桥区南春朝霞书店 - company_name: `潮州市湘桥区南春朝霞书店` ## 主要人员 > 摘要：当前工具口径未查询到主要人员记录，仅表示本次未返回记录，不代表实际不存在或无风险。 > 空结果：未发现该维度记录 > 空结果状态：当前数据源未查到记录（`no_record_in_source`） ## 上市公司董监高 > 空结果：未发现该维度记录 > 空结果状态：当前数据源未查到记录（`no_record_in_source`） ## 核心团队 > 空结果：未发现该维度记录 > 空结果状态：当前数据源未查到记录（`no_record_in_source`） ## 建筑注册人员 > 空结果：本页未返回记录 > 空结果状态：当前数据源未查到记录（`no_record_in_source`） > 分页：第1页；请求每页20条；实际每页20条；本次返回0条；共0条。已到末页。 ## 私募基金高管 > 空结果：未发现该维度记录 > 空结果状态：当前数据源未查到记录（`no_record_in_source`） "
+    },
+    {
+      "turn": 1,
+      "step": 36,
+      "tEndMs": 81590,
+      "serverKey": "tyc",
+      "rawName": "get_person_profile",
+      "openAiToolName": "tyc__get_person_profile",
+      "args": {
+        "company_id": "2476219186",
+        "company_name": "济南历下欧诺食品店（个体工商户）",
+        "person_name": "王品品"
+      },
+      "durationMs": 595,
+      "rawResponseBytes": 8675,
+      "sentToLlmBytes": 8675,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 人员基础画像（王品品）：济南历下欧诺食品店（个体工商户） - company_name: `济南历下欧诺食品店（个体工商户）` - person_name: `王品品` ## 人员画像 > 时间口径：当前角色（449）与历史角色（1057）的 rolePeriods 含 position、startDate、endDate、roleStatus。不返回顶层 startDate/endDate，本工具不以成立日补填起始日，无真实底表记录时 rolePeriods 为空数组 []。同一企业同角色在任（含复任及同企职务更迭）归属 449 并在其 rolePeriods 中包含该企历史段；当前已完全卸任归属 1057。449 法人复任缺少最新上任日时当前段 startDate 为空；部分兜底日期（含 1057 感知日及高管照面纠偏日）可能较工商变更核准日晚约 2~6 天。在任董监高的 startDate 与本行成立日（establishTime）相同时，不能据此认定自该日起持续任职。请对目标企业调用 get_change_records 核对本人该职务的变更前后记录，勿用变更日或法定代表人任期代填。精确核准日或缺失复任日也需核验。 > 字段口径：所查自然人的唯一 PID，取 449 或 1057 的 result.pid；两个有效来源冲突时不输出。来源与核验状态见 sources.id"
+    },
+    {
+      "turn": 1,
+      "step": 37,
+      "tEndMs": 82385,
+      "serverKey": "tyc",
+      "rawName": "get_person_profile",
+      "openAiToolName": "tyc__get_person_profile",
+      "args": {
+        "company_id": "2876682164",
+        "company_name": "潮州市湘桥区南春朝霞书店",
+        "person_name": "郑朝霞"
+      },
+      "durationMs": 741,
+      "rawResponseBytes": 36657,
+      "sentToLlmBytes": 36657,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 人员基础画像（郑朝霞）：潮州市湘桥区南春朝霞书店 - company_name: `潮州市湘桥区南春朝霞书店` - person_name: `郑朝霞` ## 人员画像 > 时间口径：当前角色（449）与历史角色（1057）的 rolePeriods 含 position、startDate、endDate、roleStatus。不返回顶层 startDate/endDate，本工具不以成立日补填起始日，无真实底表记录时 rolePeriods 为空数组 []。同一企业同角色在任（含复任及同企职务更迭）归属 449 并在其 rolePeriods 中包含该企历史段；当前已完全卸任归属 1057。449 法人复任缺少最新上任日时当前段 startDate 为空；部分兜底日期（含 1057 感知日及高管照面纠偏日）可能较工商变更核准日晚约 2~6 天。在任董监高的 startDate 与本行成立日（establishTime）相同时，不能据此认定自该日起持续任职。请对目标企业调用 get_change_records 核对本人该职务的变更前后记录，勿用变更日或法定代表人任期代填。精确核准日或缺失复任日也需核验。 > 字段口径：所查自然人的唯一 PID，取 449 或 1057 的 result.pid；两个有效来源冲突时不输出。来源与核验状态见 sources.identity。角"
+    },
+    {
+      "turn": 1,
+      "step": 38,
+      "tEndMs": 82925,
+      "serverKey": "tyc",
+      "rawName": "get_person_profile",
+      "openAiToolName": "tyc__get_person_profile",
+      "args": {
+        "company_id": "4528201422",
+        "company_name": "象山斑衣文化传媒工作室",
+        "person_name": "熊建华"
+      },
+      "durationMs": 491,
+      "rawResponseBytes": 11309,
+      "sentToLlmBytes": 11309,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 人员基础画像（熊建华）：象山斑衣文化传媒工作室 - company_name: `象山斑衣文化传媒工作室` - person_name: `熊建华` ## 人员画像 > 时间口径：当前角色（449）与历史角色（1057）的 rolePeriods 含 position、startDate、endDate、roleStatus。不返回顶层 startDate/endDate，本工具不以成立日补填起始日，无真实底表记录时 rolePeriods 为空数组 []。同一企业同角色在任（含复任及同企职务更迭）归属 449 并在其 rolePeriods 中包含该企历史段；当前已完全卸任归属 1057。449 法人复任缺少最新上任日时当前段 startDate 为空；部分兜底日期（含 1057 感知日及高管照面纠偏日）可能较工商变更核准日晚约 2~6 天。在任董监高的 startDate 与本行成立日（establishTime）相同时，不能据此认定自该日起持续任职。请对目标企业调用 get_change_records 核对本人该职务的变更前后记录，勿用变更日或法定代表人任期代填。精确核准日或缺失复任日也需核验。 > 字段口径：所查自然人的唯一 PID，取 449 或 1057 的 result.pid；两个有效来源冲突时不输出。来源与核验状态见 sources.identity。角色行"
+    },
+    {
+      "turn": 1,
+      "step": 39,
+      "tEndMs": 168834,
+      "serverKey": "tyc",
+      "rawName": "get_company_capabilities",
+      "openAiToolName": "tyc__get_company_capabilities",
+      "args": {
+        "company_id": "2476219186",
+        "company_name": "济南历下欧诺食品店（个体工商户）"
+      },
+      "durationMs": 841,
+      "rawResponseBytes": 43085,
+      "sentToLlmBytes": 43085,
+      "truncated": false,
+      "contextBloatWarning": true,
+      "isError": false,
+      "responsePreview": "# 公司工具可用情况：济南历下欧诺食品店（个体工商户） ## 元信息 | 字段 | 值 | | --- | --- | | company_name | 济南历下欧诺食品店（个体工商户） | | company_id | `2476219186` | | generated_at | 2026-12-17 14:33:49 | | 权益阶段 | 正式期 | | 当前数据权益 | VIP | | 计数为正的工具数 | 12 | | 当前未查询到记录的维度数 | 97 | | 按需可调用工具数 | 18 | - 调用：探索式追踪优先用 `call_tool` 单步调用；同一公司下互相独立的低依赖事实补齐才用 `call_tools_batch`，每批最多 3 个。 - 工具名规则：`tool_name` 只能逐字复制下方 `tool_name` 列中的真实工具名；不要把中文维度翻译成英文工具名，不要使用其他系统的工具名，不要凭经验猜测同义工具名。 - 执行衔接：取得真实 `tool_name` 后，按本表参数直接通过 `call_tool` 执行，不需要到平台再次搜索该内部工具名。 - 主体参数规则：同一企业续查时，支持企业 ID 的工具优先只传顶层 `company_id`，翻页时沿用。要求名称的工具请使用已核验名称；其他特殊参数按表格填写。 - 投资机构类工具（get_invest"
+    },
+    {
+      "turn": 1,
+      "step": 40,
+      "tEndMs": 169646,
+      "serverKey": "tyc",
+      "rawName": "get_person_profile",
+      "openAiToolName": "tyc__get_person_profile",
+      "args": {
+        "person_name": "王品品",
+        "company_name": "济南槐荫吉尔联食通欧诺爱烘焙坊"
+      },
+      "durationMs": 757,
+      "rawResponseBytes": 31042,
+      "sentToLlmBytes": 31042,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 人员基础画像（王品品）：济南槐荫吉尔联食通欧诺爱烘焙坊 - company_name: `济南槐荫吉尔联食通欧诺爱烘焙坊` - person_name: `王品品` ## 人员画像 > 时间口径：当前角色（449）与历史角色（1057）的 rolePeriods 含 position、startDate、endDate、roleStatus。不返回顶层 startDate/endDate，本工具不以成立日补填起始日，无真实底表记录时 rolePeriods 为空数组 []。同一企业同角色在任（含复任及同企职务更迭）归属 449 并在其 rolePeriods 中包含该企历史段；当前已完全卸任归属 1057。449 法人复任缺少最新上任日时当前段 startDate 为空；部分兜底日期（含 1057 感知日及高管照面纠偏日）可能较工商变更核准日晚约 2~6 天。在任董监高的 startDate 与本行成立日（establishTime）相同时，不能据此认定自该日起持续任职。请对目标企业调用 get_change_records 核对本人该职务的变更前后记录，勿用变更日或法定代表人任期代填。精确核准日或缺失复任日也需核验。 > 字段口径：所查自然人的唯一 PID，取 449 或 1057 的 result.pid；两个有效来源冲突时不输出。来源与核验状态见 sources.iden"
+    },
+    {
+      "turn": 1,
+      "step": 41,
+      "tEndMs": 170223,
+      "serverKey": "tyc",
+      "rawName": "get_person_profile",
+      "openAiToolName": "tyc__get_person_profile",
+      "args": {
+        "person_name": "王品品",
+        "company_name": "历城区法欧烘焙食品店"
+      },
+      "durationMs": 524,
+      "rawResponseBytes": 8591,
+      "sentToLlmBytes": 8591,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 人员基础画像（王品品）：历城区法欧烘焙食品店 - company_name: `历城区法欧烘焙食品店` - person_name: `王品品` ## 人员画像 > 时间口径：当前角色（449）与历史角色（1057）的 rolePeriods 含 position、startDate、endDate、roleStatus。不返回顶层 startDate/endDate，本工具不以成立日补填起始日，无真实底表记录时 rolePeriods 为空数组 []。同一企业同角色在任（含复任及同企职务更迭）归属 449 并在其 rolePeriods 中包含该企历史段；当前已完全卸任归属 1057。449 法人复任缺少最新上任日时当前段 startDate 为空；部分兜底日期（含 1057 感知日及高管照面纠偏日）可能较工商变更核准日晚约 2~6 天。在任董监高的 startDate 与本行成立日（establishTime）相同时，不能据此认定自该日起持续任职。请对目标企业调用 get_change_records 核对本人该职务的变更前后记录，勿用变更日或法定代表人任期代填。精确核准日或缺失复任日也需核验。 > 字段口径：所查自然人的唯一 PID，取 449 或 1057 的 result.pid；两个有效来源冲突时不输出。来源与核验状态见 sources.identity。角色行 l"
+    },
+    {
+      "turn": 1,
+      "step": 42,
+      "tEndMs": 175558,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "company_id": "2476219186",
+        "tool_name": "get_registration_snapshot",
+        "arguments": {}
+      },
+      "durationMs": 531,
+      "rawResponseBytes": 280,
+      "sentToLlmBytes": 280,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 企业基础信息：2476219186 - tool: `get_registration_snapshot` > 空结果：未发现该维度记录 > 空结果状态：当前数据源未查到记录（`no_record_in_source`） "
+    },
+    {
+      "turn": 1,
+      "step": 43,
+      "tEndMs": 175942,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "company_id": "4528201422",
+        "tool_name": "get_registration_snapshot",
+        "arguments": {}
+      },
+      "durationMs": 321,
+      "rawResponseBytes": 296,
+      "sentToLlmBytes": 296,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 企业基础信息：4528201422 - tool: `get_registration_snapshot` ### 概览字段 | 字段 | 值 | |---|---| | 快照 URL | https://image.tianyancha.com/snapshot/gj/7f7bca594605bca791041415389b950a.png | "
+    },
+    {
+      "turn": 1,
+      "step": 44,
+      "tEndMs": 176529,
+      "serverKey": "tyc",
+      "rawName": "get_person_profile",
+      "openAiToolName": "tyc__get_person_profile",
+      "args": {
+        "person_name": "黄宇卓",
+        "company_name": "湛江尚方舟食品有限公司"
+      },
+      "durationMs": 532,
+      "rawResponseBytes": 21436,
+      "sentToLlmBytes": 21436,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 人员基础画像（黄宇卓）：湛江尚方舟食品有限公司 - company_name: `湛江尚方舟食品有限公司` - person_name: `黄宇卓` ## 人员画像 > 时间口径：当前角色（449）与历史角色（1057）的 rolePeriods 含 position、startDate、endDate、roleStatus。不返回顶层 startDate/endDate，本工具不以成立日补填起始日，无真实底表记录时 rolePeriods 为空数组 []。同一企业同角色在任（含复任及同企职务更迭）归属 449 并在其 rolePeriods 中包含该企历史段；当前已完全卸任归属 1057。449 法人复任缺少最新上任日时当前段 startDate 为空；部分兜底日期（含 1057 感知日及高管照面纠偏日）可能较工商变更核准日晚约 2~6 天。在任董监高的 startDate 与本行成立日（establishTime）相同时，不能据此认定自该日起持续任职。请对目标企业调用 get_change_records 核对本人该职务的变更前后记录，勿用变更日或法定代表人任期代填。精确核准日或缺失复任日也需核验。 > 字段口径：所查自然人的唯一 PID，取 449 或 1057 的 result.pid；两个有效来源冲突时不输出。来源与核验状态见 sources.identity。角色行"
+    },
+    {
+      "turn": 1,
+      "step": 45,
+      "tEndMs": 182079,
+      "serverKey": "tyc",
+      "rawName": "get_company_basic_profile",
+      "openAiToolName": "tyc__get_company_basic_profile",
+      "args": {
+        "company_id": "2476219186",
+        "company_name": "济南历下欧诺食品店（个体工商户）"
+      },
+      "durationMs": 610,
+      "rawResponseBytes": 5054,
+      "sentToLlmBytes": 5054,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 公司基础画像：济南历下欧诺食品店（个体工商户） - company_name: `济南历下欧诺食品店（个体工商户）` - company_id: `2476219186` ## 基础工商登记 > 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。 ### 企业基本信息 #### 概览字段 | 字段 | 值 | |---|---| | 企业名称 | 济南历下欧诺食品店（个体工商户） | | 统一社会信用代码 | 92370102MA3LHHQ57E | | 工商注册号 | 370102600450332 | | 登记状态 | 存续 | | 法定代表人 | 王品品 | | 核准日期 | 2025-10-13 | | 经营范围 | 食品的批发、零售；食品加工（以上项目凭许可证经营）（依法须经批准的项目，经相关部门批准后方可开展经营活动） | | 城市 | 济南市 | | 企业类型 | 个体工商户 | | 区县 | 历下区 | | 成立日期 | 2016-01-19 | | 营业期限起 | 2016-01-19 | | 行业 | 批发业 | | 行业分类 | 类别=批发和零售业；categoryBig=批发业；categoryCodeFirst=F；categoryCodeFourth=5129；categoryCodeSecond=51 | | 是否小微企"
+    },
+    {
+      "turn": 1,
+      "step": 46,
+      "tEndMs": 182579,
+      "serverKey": "tyc",
+      "rawName": "get_company_basic_profile",
+      "openAiToolName": "tyc__get_company_basic_profile",
+      "args": {
+        "company_id": "4528201422",
+        "company_name": "象山斑衣文化传媒工作室"
+      },
+      "durationMs": 448,
+      "rawResponseBytes": 5055,
+      "sentToLlmBytes": 5055,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 公司基础画像：象山斑衣文化传媒工作室 - company_name: `象山斑衣文化传媒工作室` - company_id: `4528201422` ## 基础工商登记 > 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。 ### 企业基本信息 #### 概览字段 | 字段 | 值 | |---|---| | 企业名称 | 象山斑衣文化传媒工作室 | | 统一社会信用代码 | 92330225MA2J6KR23H | | 工商注册号 | 330225606107573 | | 登记状态 | 注销 | | 法定代表人 | 熊建华 | | 核准日期 | 2025-11-20 | | 经营范围 | 一般项目：组织文化艺术交流活动；文艺创作；摄像及视频制作服务；租借道具活动；文化用品设备出租；服装服饰出租；市场营销策划；企业形象策划；项目策划与公关服务；广告制作；广告设计、代理；广告发布（非广播电台、电视台、报刊出版单位）；图文设计制作；咨询策划服务；会议及展览服务；礼仪服务；专业设计服务；摄影扩印服务；影视美术道具置景服务；信息咨询服务（不含许可类信息咨询服务）；技术服务、技术开发、技术咨询、技术交流、技术转让、技术推广；广播影视设备销售；服装服饰批发；服装服饰零售(除依法须经批准的项目外，凭营业执照依法自主开展经营活动)。许可项目：演出经纪；营业性演"
+    },
+    {
+      "turn": 1,
+      "step": 47,
+      "tEndMs": 183010,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "company_id": "4528201422",
+        "tool_name": "get_company_registration_info",
+        "arguments": {}
+      },
+      "durationMs": 386,
+      "rawResponseBytes": 2639,
+      "sentToLlmBytes": 2639,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 基础工商登记：4528201422 - tool: `get_company_registration_info` > 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。 ### 企业基本信息 #### 概览字段 | 字段 | 值 | |---|---| | 企业名称 | 象山斑衣文化传媒工作室 | | 统一社会信用代码 | 92330225MA2J6KR23H | | 工商注册号 | 330225606107573 | | 登记状态 | 注销 | | 法定代表人 | 熊建华 | | 核准日期 | 2025-11-20 | | 经营范围 | 一般项目：组织文化艺术交流活动；文艺创作；摄像及视频制作服务；租借道具活动；文化用品设备出租；服装服饰出租；市场营销策划；企业形象策划；项目策划与公关服务；广告制作；广告设计、代理；广告发布（非广播电台、电视台、报刊出版单位）；图文设计制作；咨询策划服务；会议及展览服务；礼仪服务；专业设计服务；摄影扩印服务；影视美术道具置景服务；信息咨询服务（不含许可类信息咨询服务）；技术服务、技术开发、技术咨询、技术交流、技术转让、技术推广；广播影视设备销售；服装服饰批发；服装服饰零售(除依法须经批准的项目外，凭营业执照依法自主开展经营活动)。许可项目：演出经纪；营业性演出(依法须经批准的项目，经相关部门批准后方可开展经营活动"
+    },
+    {
+      "turn": 1,
+      "step": 48,
+      "tEndMs": 190867,
+      "serverKey": "tyc",
+      "rawName": "get_company_basic_profile",
+      "openAiToolName": "tyc__get_company_basic_profile",
+      "args": {
+        "company_id": "2876682164",
+        "company_name": "潮州市湘桥区南春朝霞书店"
+      },
+      "durationMs": 549,
+      "rawResponseBytes": 5927,
+      "sentToLlmBytes": 5927,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 公司基础画像：潮州市湘桥区南春朝霞书店 - company_name: `潮州市湘桥区南春朝霞书店` - company_id: `2876682164` ## 基础工商登记 > 字段口径：实缴资本未返回/未公示不代表未实缴或实缴为0；非工商照面必填项，可能见于年报或出资公示。 > 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。 ### 企业基本信息 #### 概览字段 | 字段 | 值 | |---|---| | 企业名称 | 潮州市湘桥区南春朝霞书店 | | 英文名 | Nanchun Chaoxia Bookstore, Xiangqiao District, Chaozhou City | | 统一社会信用代码 | 91445102351254002G | | 工商注册号 | 445102000013452 | | 登记状态 | 开业 | | 法定代表人 | 郑朝霞 | | 注册资本 | 300万人民币 | | 核准日期 | 2020-05-14 | | 经营范围 | 零售：图书、报刊，文具，玩具，饰品，办公用品，办公家具，电器，数码产品，洗涤用品，酒店用品，厨具，五金工具，文化、劳保用品，植物，预包装食品及散装食品；数码冲印；名片设计；办公设备的租赁、安装、调试、维修；数码设备维修；计算机系统集成，电脑耗材，复印纸，体育用品，日用百货，"
+    },
+    {
+      "turn": 1,
+      "step": 49,
+      "tEndMs": 191056,
+      "serverKey": "tyc",
+      "rawName": "get_company_basic_profile",
+      "openAiToolName": "tyc__get_company_basic_profile",
+      "args": {
+        "company_id": "2343686864",
+        "company_name": "湛江尚方舟食品有限公司"
+      },
+      "durationMs": 132,
+      "rawResponseBytes": 185,
+      "sentToLlmBytes": 185,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "\"quota_exhausted\""
+    }
+  ],
+  "events": [
+    {
+      "tMs": 0,
+      "type": "turn_start",
+      "turn": 1,
+      "promptPreview": "你现在是商业银行普惠金融部「个体户商户贷与小微经营贷」进件审核官。请调用工具对以下 4 个真实长尾进件主体逐一核查，严格输出：① 主体类型（普通企业91 / 个"
+    },
+    {
+      "tMs": 16112,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "tyc",
+      "tool": "search_companies",
+      "durationMs": 670,
+      "kb": 2.71,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 16519,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "tyc",
+      "tool": "search_companies",
+      "durationMs": 323,
+      "kb": 2.49,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 16994,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "tyc",
+      "tool": "search_companies",
+      "durationMs": 392,
+      "kb": 2.47,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 17399,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "tyc",
+      "tool": "search_companies",
+      "durationMs": 344,
+      "kb": 2.5,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 22330,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "tyc",
+      "tool": "get_company_basic_profile",
+      "durationMs": 641,
+      "kb": 5.79,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 23118,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "tyc",
+      "tool": "get_company_basic_profile",
+      "durationMs": 730,
+      "kb": 4.93,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 23648,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "tyc",
+      "tool": "get_company_basic_profile",
+      "durationMs": 457,
+      "kb": 4.94,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 23997,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "tyc",
+      "tool": "get_company_basic_profile",
+      "durationMs": 280,
+      "kb": 6.21,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 30851,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 9,
+      "serverKey": "tyc",
+      "tool": "get_company_capabilities",
+      "durationMs": 839,
+      "kb": 48.23,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": true
+    },
+    {
+      "tMs": 31432,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 10,
+      "serverKey": "tyc",
+      "tool": "get_company_capabilities",
+      "durationMs": 515,
+      "kb": 42.08,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": true
+    },
+    {
+      "tMs": 31932,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 11,
+      "serverKey": "tyc",
+      "tool": "get_company_capabilities",
+      "durationMs": 446,
+      "kb": 41.58,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": true
+    },
+    {
+      "tMs": 32312,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 12,
+      "serverKey": "tyc",
+      "tool": "get_company_capabilities",
+      "durationMs": 319,
+      "kb": 52.97,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": true
+    },
+    {
+      "tMs": 47729,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 13,
+      "serverKey": "tyc",
+      "tool": "call_tools_batch",
+      "durationMs": 358,
+      "kb": 0.31,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 48071,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 14,
+      "serverKey": "tyc",
+      "tool": "call_tools_batch",
+      "durationMs": 288,
+      "kb": 0.31,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 48209,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 15,
+      "serverKey": "tyc",
+      "tool": "call_tools_batch",
+      "durationMs": 85,
+      "kb": 0.31,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 48512,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 16,
+      "serverKey": "tyc",
+      "tool": "call_tools_batch",
+      "durationMs": 251,
+      "kb": 0.31,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 48828,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 17,
+      "serverKey": "tyc",
+      "tool": "call_tools_batch",
+      "durationMs": 268,
+      "kb": 0.31,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 55373,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 18,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 484,
+      "kb": 0.54,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 55664,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 19,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 233,
+      "kb": 1.48,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 55973,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 20,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 254,
+      "kb": 0.78,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 56522,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 21,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 488,
+      "kb": 3.33,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 56843,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 22,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 263,
+      "kb": 6.33,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 57297,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 23,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 405,
+      "kb": 2,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 58007,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 24,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 645,
+      "kb": 9.44,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 64444,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 25,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 550,
+      "kb": 3.46,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 64705,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 26,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 214,
+      "kb": 1,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 65166,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 27,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 412,
+      "kb": 3.54,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 65631,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 28,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 405,
+      "kb": 5.43,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 65956,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 29,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 277,
+      "kb": 3.42,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 66249,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 30,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 243,
+      "kb": 1.44,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 66558,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 31,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 238,
+      "kb": 3.9,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 74047,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 32,
+      "serverKey": "tyc",
+      "tool": "search_companies",
+      "durationMs": 361,
+      "kb": 4.58,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 74491,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 33,
+      "serverKey": "tyc",
+      "tool": "search_companies",
+      "durationMs": 399,
+      "kb": 4.14,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 74705,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 34,
+      "serverKey": "tyc",
+      "tool": "search_companies",
+      "durationMs": 168,
+      "kb": 4.52,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 75282,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 35,
+      "serverKey": "tyc",
+      "tool": "get_company_people",
+      "durationMs": 525,
+      "kb": 1.19,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 81590,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 36,
+      "serverKey": "tyc",
+      "tool": "get_person_profile",
+      "durationMs": 595,
+      "kb": 8.47,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 82385,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 37,
+      "serverKey": "tyc",
+      "tool": "get_person_profile",
+      "durationMs": 741,
+      "kb": 35.8,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 82925,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 38,
+      "serverKey": "tyc",
+      "tool": "get_person_profile",
+      "durationMs": 491,
+      "kb": 11.04,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 168834,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 39,
+      "serverKey": "tyc",
+      "tool": "get_company_capabilities",
+      "durationMs": 841,
+      "kb": 42.08,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": true
+    },
+    {
+      "tMs": 169646,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 40,
+      "serverKey": "tyc",
+      "tool": "get_person_profile",
+      "durationMs": 757,
+      "kb": 30.31,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 170223,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 41,
+      "serverKey": "tyc",
+      "tool": "get_person_profile",
+      "durationMs": 524,
+      "kb": 8.39,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 175558,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 42,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 531,
+      "kb": 0.27,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 175942,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 43,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 321,
+      "kb": 0.29,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 176529,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 44,
+      "serverKey": "tyc",
+      "tool": "get_person_profile",
+      "durationMs": 532,
+      "kb": 20.93,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 182079,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 45,
+      "serverKey": "tyc",
+      "tool": "get_company_basic_profile",
+      "durationMs": 610,
+      "kb": 4.94,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 182579,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 46,
+      "serverKey": "tyc",
+      "tool": "get_company_basic_profile",
+      "durationMs": 448,
+      "kb": 4.94,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 183010,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 47,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 386,
+      "kb": 2.58,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 190867,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 48,
+      "serverKey": "tyc",
+      "tool": "get_company_basic_profile",
+      "durationMs": 549,
+      "kb": 5.79,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 191056,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 49,
+      "serverKey": "tyc",
+      "tool": "get_company_basic_profile",
+      "durationMs": 132,
+      "kb": 0.18,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 208898,
+      "type": "turn_end",
+      "turn": 1,
+      "answerLength": 3901
+    }
+  ]
+}

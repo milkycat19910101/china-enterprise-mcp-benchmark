@@ -1,0 +1,1100 @@
+{
+  "meta": {
+    "startedAt": "2026-12-09T06:29:20.622Z",
+    "framework": "bare-react",
+    "accessMode": "direct-sdk",
+    "modelId": "magpie-deepseek",
+    "modelName": "group/dsh-deepseek-flash",
+    "contestantId": "raw_search",
+    "contestantName": "0号 裸奔大模型(博查MCP)",
+    "contestantRole": "野生神棍",
+    "accountTier": "博查官方MCP通用联网对照组 (现有1000次试用包)",
+    "taskId": "G5",
+    "taskTitle": "第5关：大客户/发债主体海量司法降噪（JSON 抗压）",
+    "stageType": "sieve",
+    "financialDomain": "大额授信 / 债券尽调司法审查",
+    "runIndex": 1
+  },
+  "status": "loop_limit",
+  "fatalError": null,
+  "loopLimitHit": true,
+  "metrics": {
+    "totalDurationMs": 284342,
+    "llmCallsCount": 12,
+    "toolCallsCount": 22,
+    "billableToolCalls": 18,
+    "failedToolCalls": 4,
+    "duplicateToolCalls": 0,
+    "schemaToolsCount": 1,
+    "schemaEstimatedTokens": 134,
+    "maxSingleResponseKb": 32.17,
+    "totalResponseKb": 421.52,
+    "truncatedToolCount": 0,
+    "contextBloatCount": 0,
+    "usage": {
+      "promptTokens": 786983,
+      "cachedTokens": 670208,
+      "completionTokens": 4548,
+      "totalTokens": 791531
+    },
+    "cacheHitRatePct": 85.2,
+    "llmCost": {
+      "inputCostCny": 0.2336,
+      "cachedCostCny": 0.3351,
+      "outputCostCny": 0.0364,
+      "totalLlmCostCny": 0.605
+    },
+    "apiCost": {
+      "billableCalls": 18,
+      "failedCalls": 4,
+      "estimatedApiCostCny": 0.0648,
+      "capTriggered": false,
+      "billingNote": "博查Web Search体验包1000次¥3.6=¥0.0036/次；现有免费包余972/1000次，G1实耗28次"
+    },
+    "estimatedTotalCostCny": 0.6698
+  },
+  "turnOutputs": [
+    {
+      "turn": 1,
+      "prompt": "针对【恒大地产集团有限公司】与【中国泛海控股集团有限公司】两家高频涉诉大型主体，请勿罗列全部历史小额诉讼。请仅精准筛选并汇总两家各自：\n1. 截至目前的**破产清算 / 预重整最新司法程序进展**（精确到法院与关键裁定时间）；\n2. 近两年（2025–2026年）涉及**金融借款/信托纠纷或单笔标的超 1 亿元**的典型被执行记录（列出执行法院、标的金额与案号）；\n3. 当前被执行总规模与失信/限消概览。",
+      "answer": "[系统强制熔断：已连续调用工具 12 轮仍未收敛结束]"
+    }
+  ],
+  "finalAnswer": "[系统强制熔断：已连续调用工具 12 轮仍未收敛结束]",
+  "toolCalls": [
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 18002,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "query": "恒大地产集团有限公司 破产清算 受理 法院 裁定",
+        "count": 10
+      },
+      "durationMs": 14423,
+      "rawResponseBytes": 24846,
+      "sentToLlmBytes": 24846,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"d7f18e409bbc5652\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"恒大地产集团有限公司 破产清算 受理 法院 裁定\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=恒大地产集团有限公司 破产清算 受理 法院 裁定\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"广州市中级人民法院受理恒大地产破产清算申请|中级人民法院|合同纠纷|广州农村商业银行|广州市|破产清算申请_手机网易网\",\"url\":\"https://m.163.com/dy/article/L4S4QVMD0512D3VJ.html\",\"displayUrl\":\"https://m.163.com/dy/article/L4S4QVMD0512D3VJ.html\",\"snippet\":\"广州市中级人民法院受理恒大地产破产清算申请\\n新京报\\n2026-08-21\\n14:34\\n·北京\\n·新京报官方网易号\\n新京报贝壳财经讯\\n(记者段文平"
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 32543,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "query": "中国泛海控股集团有限公司 预重整 法院 裁定 2025",
+        "count": 10
+      },
+      "durationMs": 14541,
+      "rawResponseBytes": 27799,
+      "sentToLlmBytes": 27799,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"3b4d3a0a9a77a055\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"中国泛海控股集团有限公司 预重整 法院 裁定 2025\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=中国泛海控股集团有限公司 预重整 法院 裁定 2025\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"泛海控股重组消息_炒股技术\",\"url\":\"https://www.xyhndec.cn/jishu/1320358.html\",\"displayUrl\":\"https://www.xyhndec.cn/jishu/1320358.html\",\"snippet\":\"预重整进展报告\\n预重整启动与进展\\n近日,武汉市中级人民法院于2025年8月1日正式启动对泛海控股旗下三家武汉子公司的预重整程序。这些子公司包括武汉中央商务区股份有限公司、武汉中心大厦开发投资有限公司和\",\"summary\":\"预重整进展报告\\n预重整启动与进展\\n近日,"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 41983,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "中国泛海控股集团有限公司 破产重整 北京市第一中级人民法院 受理"
+      },
+      "durationMs": 2809,
+      "rawResponseBytes": 24792,
+      "sentToLlmBytes": 24792,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"7f9a61a252a1d5f4\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"中国泛海控股集团有限公司 破产重整 北京市第一中级人民法院 受理\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=中国泛海控股集团有限公司 破产重整 北京市第一中级人民法院 受理\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"*ST泛海:尚未收到法院关于受理重整申请的文件 - 新化月报网\",\"url\":\"http://www.xhyb.net.cn/housenews/2023/0601/256628.html\",\"displayUrl\":\"http://www.xhyb.net.cn/housenews/2023/0601/256628.html\",\"snippet\":\"5月31日,*ST泛海(SZ000046)发布关于公司预重整债权申报通知的公告。 公告显示,5月29日,泛海控股收到北京市第一中级人民法院(以下简称“北京市一中院”或"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 42798,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "恒大地产集团有限公司 被执行 标的 亿元 2025 执行法院"
+      },
+      "durationMs": 815,
+      "rawResponseBytes": 14189,
+      "sentToLlmBytes": 14189,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"9f7ba94a8a11a4cc\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"恒大地产集团有限公司 被执行 标的 亿元 2025 执行法院\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=恒大地产集团有限公司 被执行 标的 亿元 2025 执行法院\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"每日报道:恒大地产被列入被执行人 执行标的约1.1亿元 - 新化月报网\",\"url\":\"http://www.xhyb.net.cn/housenews/2022/1026/204483.html\",\"displayUrl\":\"http://www.xhyb.net.cn/housenews/2022/1026/204483.html\",\"snippet\":\"10月25日,恒大地产集团有限公司被列入被执行人,案号为(2022)辽14执231号,执行标的为110248888元,执行法院为辽宁省葫芦岛市中级人民法院,立案日期为"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 51188,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "\"中国泛海控股集团有限公司\" 破产清算 受理 裁定 2026"
+      },
+      "durationMs": 3172,
+      "rawResponseBytes": 22066,
+      "sentToLlmBytes": 22066,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"b3890e6d3b63e5c1\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"\\\"中国泛海控股集团有限公司\\\" 破产清算 受理 裁定 2026\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=\\\"中国泛海控股集团有限公司\\\" 破产清算 受理 裁定 2026\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"瓯海_2025浙0304破78号温州市瓯海区人民法院公告2025浙0304破78号之二-瓯海采招网\",\"url\":\"https://330304.bidcenter.com.cn/bidinfo-9-a0f73512c37219a9402a78f8ed7bd6ebd83beacfc3761154.html\",\"displayUrl\":\"https://330304.bidcenter.com.cn/bidinfo-9-a0f73512c37219a9402a78f8ed7bd6ebd83beacfc3761154."
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 52050,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "\"中国泛海控股集团有限公司\" 被执行人 执行标的 亿元 2025"
+      },
+      "durationMs": 861,
+      "rawResponseBytes": 20977,
+      "sentToLlmBytes": 20977,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"65e0bd17507a812f\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"\\\"中国泛海控股集团有限公司\\\" 被执行人 执行标的 亿元 2025\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=\\\"中国泛海控股集团有限公司\\\" 被执行人 执行标的 亿元 2025\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"泛海控股集团及卢志强等被执行12.6亿\",\"url\":\"https://fengcx.com/news/detail/57193568.shtml\",\"displayUrl\":\"https://fengcx.com/news/detail/57193568.shtml\",\"snippet\":\"泛海控股集团及卢志强等被执行12.6亿\\n风财讯\\n2025-10-09\\n16:08\\n据天眼查数据显示,近日,中国泛海控股集团有限公司、卢志强、武汉中央商务区股份有限公司等新增一则被执行人信息,执行标的1\",\"su"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 62763,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "泛海控股 武汉中央商务区 预重整 武汉中院 2025 债权申报 战略投资人"
+      },
+      "durationMs": 2766,
+      "rawResponseBytes": 24478,
+      "sentToLlmBytes": 24478,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"ac0719292f79216e\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"泛海控股 武汉中央商务区 预重整 武汉中院 2025 债权申报 战略投资人\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=泛海控股 武汉中央商务区 预重整 武汉中院 2025 债权申报 战略投资人\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"泛海控股:三家子公司启动预重整程序,债权人需在9月17日前申报债权_腾讯新闻\",\"url\":\"https://news.qq.com/rain/a/20250805A0833700\",\"displayUrl\":\"https://news.qq.com/rain/a/20250805A0833700\",\"snippet\":\"8月5日,泛海控股发布关于公司控股子公司预重整债权申报的公告。根据公告内容,8月1日,泛海控股股份有限公司控股子公司武汉中央商务区股份有限公司、武汉中心大厦开发投资有限公司、武"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 63595,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "恒大地产 2026年 新增被执行人 执行标的 金融借款 信托 中级人民法院"
+      },
+      "durationMs": 831,
+      "rawResponseBytes": 17040,
+      "sentToLlmBytes": 17040,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"93512bd532f92295\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"恒大地产 2026年 新增被执行人 执行标的 金融借款 信托 中级人民法院\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=恒大地产 2026年 新增被执行人 执行标的 金融借款 信托 中级人民法院\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"恒大地产新增18条被执行人信息,执行标的合计逾9亿元中级人民法院十大典型案例_网易订阅\",\"url\":\"https://www.163.com/dy/article/IK02H4PL0534A4SC.html\",\"displayUrl\":\"https://www.163.com/dy/article/IK02H4PL0534A4SC.html\",\"snippet\":\"天眼查App显示,11月14日至17日,恒大地产集团有限公司新增18条被执行人信息,执行标的合计9.29亿余元,涉及票据纠纷、金融"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 72813,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "恒大地产 被执行总金额 2026年 失信 限制消费令 条数"
+      },
+      "durationMs": 2697,
+      "rawResponseBytes": 21055,
+      "sentToLlmBytes": 21055,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"8adbb00850fbe17b\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"恒大地产 被执行总金额 2026年 失信 限制消费令 条数\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=恒大地产 被执行总金额 2026年 失信 限制消费令 条数\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"恒大地产:被执行金额超过7.24亿!-房产资讯-房天下\",\"url\":\"https://gz.news.fang.com/open/49767492.html\",\"displayUrl\":\"https://gz.news.fang.com/open/49767492.html\",\"snippet\":\"摘要: 【恒大地产:被执行金额超过7.24亿!】2024年3月28日,恒大地产集团新增5条被执行人信息,执行标的合计7.24亿余元,涉及多项合同纠纷案件。公司风险高企,被执行总金额超过490亿元,持续\",\"summary\":\"摘要"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 73686,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "中国泛海控股集团 破产清算 申请 受理 2026 北京 法院"
+      },
+      "durationMs": 873,
+      "rawResponseBytes": 26448,
+      "sentToLlmBytes": 26448,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"881b4fe5482183b0\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"中国泛海控股集团 破产清算 申请 受理 2026 北京 法院\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=中国泛海控股集团 破产清算 申请 受理 2026 北京 法院\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"泛海控股:北京星火房产名下不动产二度流拍_腾讯新闻\",\"url\":\"https://news.qq.com/rain/a/20260106A03M9D00\",\"displayUrl\":\"https://news.qq.com/rain/a/20260106A03M9D00\",\"snippet\":\"观点网讯:1月6日,泛海控股股份有限公司发布重大诉讼进展公告。公告显示,该公司作为被告之一,涉及的诉讼案件已在北京金融法院受理,并于2023年11月28日收到判决书。案件起因是北京星火房地产开发有限责\",\"summary\":\"观点"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 83567,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "恒大地产集团有限公司 被执行总金额 740亿 2026年8月 破产受理后 执行 中止"
+      },
+      "durationMs": 3611,
+      "rawResponseBytes": 24831,
+      "sentToLlmBytes": 24831,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"d998e75043468900\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"恒大地产集团有限公司 被执行总金额 740亿 2026年8月 破产受理后 执行 中止\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=恒大地产集团有限公司 被执行总金额 740亿 2026年8月 破产受理后 执行 中止\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"恒大地产等被强制执行19.2亿,被执行总金额超716亿\",\"url\":\"https://new.qq.com/rain/a/20240709A0670900\",\"displayUrl\":\"https://new.qq.com/rain/a/20240709A0670900\",\"snippet\":\"恒大地产再被强制执行。 天眼查显示,7月2日,恒大地产集团有限公司新增9条被执行人信息,执行标的合计19.2亿余元。 部分案件被执行人还包括恒大园林集团有限公司、济南泉睿投资有限公司"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 85202,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "\"中国泛海\" 被执行总金额 232亿 2026 失信 限制高消费"
+      },
+      "durationMs": 1635,
+      "rawResponseBytes": 27313,
+      "sentToLlmBytes": 27313,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"38ebf26e0756173a\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"\\\"中国泛海\\\" 被执行总金额 232亿 2026 失信 限制高消费\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=\\\"中国泛海\\\" 被执行总金额 232亿 2026 失信 限制高消费\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"泛海集团新增失信记录,190.3 万元执行标的全部未履行_腾讯新闻\",\"url\":\"https://news.qq.com/rain/a/20260415A05AQ600\",\"displayUrl\":\"https://news.qq.com/rain/a/20260415A05AQ600\",\"snippet\":\"作者声明:该图片由AI生成近日,天眼查法律诉讼信息显示,卢志强旗下泛海集团有限公司因违反财产报告制度,被青州市人民法院列为失信被执行人,涉案金额仅\\n190.3\\n万元,履行情况为全部未履行。这一标"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 99676,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "\"中国泛海控股集团有限公司\" 重整 申请 债权人 2025 2026 进展 公告"
+      },
+      "durationMs": 3413,
+      "rawResponseBytes": 27070,
+      "sentToLlmBytes": 27070,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"b9afb95c7d022d81\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"\\\"中国泛海控股集团有限公司\\\" 重整 申请 债权人 2025 2026 进展 公告\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=\\\"中国泛海控股集团有限公司\\\" 重整 申请 债权人 2025 2026 进展 公告\",\"totalEstimatedMatches\":5661280,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"泛海控股青岛不动产二次司法拍卖流拍 涉民生银行3亿元借款诉讼-顶端新闻\",\"url\":\"https://www.topnews.cn/news/1451DEED44BD4C78\",\"displayUrl\":\"https://www.topnews.cn/news/1451DEED44BD4C78\",\"snippet\":\"观点网讯:11月26日,泛海控股股份有限公司披露重大诉讼进展公告,公司子公司名下位于山东省青岛市的不动产第二次公开司法拍卖因无人竞价流拍。此前该不动产的第一次公"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 101078,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "恒大地产集团 被执行人 总金额 2026年 超 亿元 天眼查"
+      },
+      "durationMs": 1401,
+      "rawResponseBytes": 17964,
+      "sentToLlmBytes": 17964,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"b118b3ef89a37426\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"恒大地产集团 被执行人 总金额 2026年 超 亿元 天眼查\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=恒大地产集团 被执行人 总金额 2026年 超 亿元 天眼查\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"恒大地产等被执行14.2亿\",\"url\":\"https://www.cnenergynews.cn/article/4OAGPzAxh4I\",\"displayUrl\":\"https://www.cnenergynews.cn/article/4OAGPzAxh4I\",\"snippet\":\"天眼查法律诉讼信息显示,5月20日,恒大地产集团有限公司新增3条被执行人信息,执行标的合计14.2亿余元,涉及金融借款合同纠纷等案件,案件被执行人还包括景德镇市金马置业有限公司、恒大地产集团郑州有限公\",\"summary\":\"天眼查法律诉"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 124062,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "恒大地产 破产清算 第一次债权人会议 2026年11月 债权申报 管理人 进展"
+      },
+      "durationMs": 14557,
+      "rawResponseBytes": 32941,
+      "sentToLlmBytes": 32941,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"7243812a4c3f590b\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"恒大地产 破产清算 第一次债权人会议 2026年11月 债权申报 管理人 进展\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=恒大地产 破产清算 第一次债权人会议 2026年11月 债权申报 管理人 进展\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"恒大地产破产清算|抵押权|债权人小组_网易订阅\",\"url\":\"https://www.163.com/dy/article/KOPC60620535BCXL.html\",\"displayUrl\":\"https://www.163.com/dy/article/KOPC60620535BCXL.html\",\"snippet\":\"恒大地产集团(深圳)有限公司已于2026年3月被深圳市中级人民法院正式裁定破产清算。这并非孤立事件,而是恒大集团自2021年爆发系统性债务危机以来,风险处置进入法"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 138430,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "\"恒大地产\" 执行 案号 \"粤01执\" 2025 亿元 金融借款"
+      },
+      "durationMs": 14368,
+      "rawResponseBytes": 19927,
+      "sentToLlmBytes": 19927,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"88507e2034604f53\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"\\\"恒大地产\\\" 执行 案号 \\\"粤01执\\\" 2025 亿元 金融借款\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=\\\"恒大地产\\\" 执行 案号 \\\"粤01执\\\" 2025 亿元 金融借款\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"恒大地产,关于恒大地产的所有信息_中国市场网\",\"url\":\"http://news.mcar.com.cn/taghengdadichan/\",\"displayUrl\":\"http://news.mcar.com.cn/taghengdadichan/\",\"snippet\":\"乐居财经孙肃博2月7日至2月10日,恒大地产集团有限公司新增33条被执行人信息,执行标的合计约14 44亿元。被执行人还包括恒大地产集团旗下公司 自中国恒大债务违约以来,外界始终密切关注该集团的一切进\",\"summary\":"
+    },
+    {
+      "turn": 1,
+      "step": 9,
+      "tEndMs": 161155,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "泛海控股股份有限公司 预重整 2026年 重启 重整 申请 法院 受理 进展"
+      },
+      "durationMs": 14390,
+      "rawResponseBytes": 25952,
+      "sentToLlmBytes": 25952,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"33be93c49c258e24\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"泛海控股股份有限公司 预重整 2026年 重启 重整 申请 法院 受理 进展\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=泛海控股股份有限公司 预重整 2026年 重启 重整 申请 法院 受理 进展\",\"totalEstimatedMatches\":1214596,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"债权人申请预重整,荣盛发展年内开启3轮增持,出险的环京房企迎来转机_腾讯新闻\",\"url\":\"https://news.qq.com/rain/a/20261203A0FNAW00\",\"displayUrl\":\"https://news.qq.com/rain/a/20261203A0FNAW00\",\"snippet\":\"本报记者\\n李凯旋\\n北京报道12月1日晚,荣盛房地产发展股份有限公司(002146.SZ,下称“荣盛发展”)发布公告表示,公司在近日收到河北省廊坊市中级人民法院(下称“廊坊"
+    },
+    {
+      "turn": 1,
+      "step": 9,
+      "tEndMs": 178024,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "恒大地产 2026年 被执行总金额 超 亿元 限制消费令 失信"
+      },
+      "durationMs": 16869,
+      "rawResponseBytes": 31578,
+      "sentToLlmBytes": 31578,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"73b05198f47dfc43\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"恒大地产 2026年 被执行总金额 超 亿元 限制消费令 失信\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=恒大地产 2026年 被执行总金额 超 亿元 限制消费令 失信\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"恒大集团及许家印被限制高消费 - 红歌会网\",\"url\":\"https://m.szhgh.com/Article/news/politics/2024-11-27/364744.html\",\"displayUrl\":\"https://m.szhgh.com/Article/news/politics/2024-11-27/364744.html\",\"snippet\":\"中国恒大集团26日晚发布公告称,广州法院对公司及许家印采取限制消费措施,限制其在高消费领域的非生活或工作必需消费行为。\\n公告写道:公司获悉,广州市南"
+    },
+    {
+      "turn": 1,
+      "step": 10,
+      "tEndMs": 208048,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "泛海控股 天津三中院 执行通知书 24.272亿 案号 渤海银行"
+      },
+      "durationMs": 22234,
+      "rawResponseBytes": 92,
+      "sentToLlmBytes": 92,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"Connect Timeout Error (attempted address: api.bochaai.com:443, timeout: 10000ms)\"}"
+    },
+    {
+      "turn": 1,
+      "step": 10,
+      "tEndMs": 230326,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "恒大地产 2025年 被执行人 14.2亿 案号 广州中院 兰州中院 金融借款"
+      },
+      "durationMs": 22278,
+      "rawResponseBytes": 92,
+      "sentToLlmBytes": 92,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"Connect Timeout Error (attempted address: api.bochaai.com:443, timeout: 10000ms)\"}"
+    },
+    {
+      "turn": 1,
+      "step": 11,
+      "tEndMs": 257415,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 10,
+        "query": "泛海控股 天津三中院 执行通知书 24.272亿 渤海银行 案号"
+      },
+      "durationMs": 22225,
+      "rawResponseBytes": 92,
+      "sentToLlmBytes": 92,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"Connect Timeout Error (attempted address: api.bochaai.com:443, timeout: 10000ms)\"}"
+    },
+    {
+      "turn": 1,
+      "step": 12,
+      "tEndMs": 284342,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 5,
+        "query": "泛海控股 24.272亿 执行 天津三中院 渤海银行"
+      },
+      "durationMs": 22261,
+      "rawResponseBytes": 92,
+      "sentToLlmBytes": 92,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"Connect Timeout Error (attempted address: api.bochaai.com:443, timeout: 10000ms)\"}"
+    }
+  ],
+  "events": [
+    {
+      "tMs": 0,
+      "type": "turn_start",
+      "turn": 1,
+      "promptPreview": "针对【恒大地产集团有限公司】与【中国泛海控股集团有限公司】两家高频涉诉大型主体，请勿罗列全部历史小额诉讼。请仅精准筛选并汇总两家各自：\n1. 截至目前的**破产"
+    },
+    {
+      "tMs": 3580,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 1,
+      "durationMs": 3580,
+      "promptTokens": 600,
+      "cachedTokens": 256,
+      "completionTokens": 248,
+      "requestedToolCount": 2,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 3580,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 18002,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 14423,
+      "kb": 24.26,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 18002,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 32543,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 14541,
+      "kb": 27.15,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 39174,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 2,
+      "durationMs": 6630,
+      "promptTokens": 14061,
+      "cachedTokens": 512,
+      "completionTokens": 379,
+      "requestedToolCount": 2,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 39174,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 41983,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 2809,
+      "kb": 24.21,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 41983,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 42798,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 815,
+      "kb": 13.86,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 48017,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 3,
+      "durationMs": 5218,
+      "promptTokens": 24230,
+      "cachedTokens": 13824,
+      "completionTokens": 224,
+      "requestedToolCount": 2,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 48017,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 51188,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3172,
+      "kb": 21.55,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 51188,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 52050,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 861,
+      "kb": 20.49,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 59997,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 4,
+      "durationMs": 7947,
+      "promptTokens": 36019,
+      "cachedTokens": 24064,
+      "completionTokens": 517,
+      "requestedToolCount": 2,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 59997,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 62763,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 2766,
+      "kb": 23.9,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 62763,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 63595,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 831,
+      "kb": 16.64,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 70116,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 5,
+      "durationMs": 6521,
+      "promptTokens": 46743,
+      "cachedTokens": 35840,
+      "completionTokens": 306,
+      "requestedToolCount": 2,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 70116,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 72813,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 2697,
+      "kb": 20.56,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 72813,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 73686,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 873,
+      "kb": 25.83,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 79956,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 6,
+      "durationMs": 6270,
+      "promptTokens": 59420,
+      "cachedTokens": 46592,
+      "completionTokens": 252,
+      "requestedToolCount": 2,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 79956,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 6,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 83567,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3611,
+      "kb": 24.25,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 83567,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 6,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 85202,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1635,
+      "kb": 26.67,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 96263,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 7,
+      "durationMs": 11061,
+      "promptTokens": 74208,
+      "cachedTokens": 59392,
+      "completionTokens": 908,
+      "requestedToolCount": 2,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 96263,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 99676,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3413,
+      "kb": 26.44,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 99676,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 101078,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1401,
+      "kb": 17.54,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 109505,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 8,
+      "durationMs": 8427,
+      "promptTokens": 85932,
+      "cachedTokens": 73984,
+      "completionTokens": 605,
+      "requestedToolCount": 2,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 109505,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 8,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 124062,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 14557,
+      "kb": 32.17,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 124062,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 8,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 138430,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 14368,
+      "kb": 19.46,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 146764,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 9,
+      "durationMs": 8334,
+      "promptTokens": 100090,
+      "cachedTokens": 85760,
+      "completionTokens": 457,
+      "requestedToolCount": 2,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 146764,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 9,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 161155,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 9,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 14390,
+      "kb": 25.34,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 161155,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 9,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 178024,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 9,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 16869,
+      "kb": 30.84,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 185814,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 10,
+      "durationMs": 7790,
+      "promptTokens": 115040,
+      "cachedTokens": 99840,
+      "completionTokens": 500,
+      "requestedToolCount": 2,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 185814,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 10,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 208048,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 10,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 22234,
+      "kb": 0.09,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 208048,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 10,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 230326,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 10,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 22278,
+      "kb": 0.09,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 235189,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 11,
+      "durationMs": 4863,
+      "promptTokens": 115262,
+      "cachedTokens": 114944,
+      "completionTokens": 79,
+      "requestedToolCount": 1,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 235189,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 11,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 257415,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 11,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 22225,
+      "kb": 0.09,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 262080,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 12,
+      "durationMs": 4666,
+      "promptTokens": 115378,
+      "cachedTokens": 115200,
+      "completionTokens": 73,
+      "requestedToolCount": 1,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 262080,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 12,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 284342,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 12,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 22261,
+      "kb": 0.09,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 284342,
+      "type": "loop_limit_hit",
+      "turn": 1,
+      "maxSteps": 12
+    },
+    {
+      "tMs": 284342,
+      "type": "turn_end",
+      "turn": 1,
+      "answerLength": 27
+    }
+  ]
+}

@@ -1,0 +1,658 @@
+{
+  "meta": {
+    "startedAt": "2026-12-09T06:37:27.802Z",
+    "framework": "workbuddy",
+    "accessMode": "workbuddy-cli-proxy",
+    "modelId": "workbuddy-deepseek-flash",
+    "modelName": "workbuddy-deepseek-flash",
+    "contestantId": "raw_search",
+    "contestantName": "0号 裸奔大模型(博查MCP)",
+    "contestantRole": "野生神棍",
+    "accountTier": "博查官方MCP通用联网对照组 (现有1000次试用包)",
+    "taskId": "G5",
+    "taskTitle": "第5关：大客户/发债主体海量司法降噪（JSON 抗压）",
+    "stageType": "sieve",
+    "financialDomain": "大额授信 / 债券尽调司法审查",
+    "runIndex": 1,
+    "notes": "",
+    "workbuddyVersion": "5.12.3 (engine 2.181.0)"
+  },
+  "status": "completed",
+  "fatalError": null,
+  "loopLimitHit": false,
+  "metrics": {
+    "totalDurationMs": 246861,
+    "llmCallsCount": 3,
+    "toolCallsCount": 18,
+    "billableToolCalls": 17,
+    "failedToolCalls": 1,
+    "duplicateToolCalls": 0,
+    "schemaToolsCount": 0,
+    "schemaEstimatedTokens": 0,
+    "maxSingleResponseKb": 27.81,
+    "totalResponseKb": 366.54,
+    "truncatedToolCount": 0,
+    "contextBloatCount": 0,
+    "usage": {
+      "promptTokens": 781460,
+      "cachedTokens": 22528,
+      "completionTokens": 14443,
+      "totalTokens": 795903
+    },
+    "cacheHitRatePct": 2.88,
+    "llmCost": {
+      "inputCostCny": 1.5179,
+      "cachedCostCny": 0.0113,
+      "outputCostCny": 0.1155,
+      "totalLlmCostCny": 1.6447
+    },
+    "apiCost": {
+      "billableCalls": 17,
+      "failedCalls": 1,
+      "estimatedApiCostCny": 0.0612,
+      "capTriggered": false,
+      "billingNote": "博查Web Search体验包1000次¥3.6=¥0.0036/次；现有免费包余972/1000次，G1实耗28次"
+    },
+    "estimatedTotalCostCny": 1.7059
+  },
+  "turnOutputs": [
+    {
+      "turn": 1,
+      "prompt": "针对【恒大地产集团有限公司】与【中国泛海控股集团有限公司】两家高频涉诉大型主体，请勿罗列全部历史小额诉讼。请仅精准筛选并汇总两家各自：\n1. 截至目前的**破产清算 / 预重整最新司法程序进展**（精确到法院与关键裁定时间）；\n2. 近两年（2025–2026年）涉及**金融借款/信托纠纷或单笔标的超 1 亿元**的典型被执行记录（列出执行法院、标的金额与案号）；\n3. 当前被执行总规模与失信/限消概览。",
+      "answer": "# 对公授信风险审查速报：恒大地产与泛海控股\n\n> 核实方式：以下内容均来自可实时检索的公开信息（人民法院公告、破产管理人公告、债券市场披露、主流财经媒体）。本审查环境无法直连「中国执行信息公开网」及企业征信数据库，凡未能取得官方原始口径的项目，均已标注「**未查到**」，并区分媒体转述层级。\n\n---\n\n## 一、恒大地产集团有限公司\n\n### 1. 破产清算最新司法程序进展\n\n| 关键节点 | 时间 | 法院 | 案号、文号 | 要点 |\n|---|---|---|---|---|\n| 集团刑事一审宣判 | 2026-08-20 | 广东省深圳市中级人民法院 | 未查到（公开报道未披露案号） | 恒大集团罚金88.2亿元、恒大地产罚金70亿元、许家印无期徒刑并没收个人全部财产 |\n| **破产清算受理（本公司）** | **2026-08-21** | **广东省广州市中级人民法院** | 未查到 | 依《企业破产法》第二条第一款，受理**广州农村商业银行股份有限公司华夏支行**申请；**指定清算组为管理人** |\n| 债权申报截止 | **2026-11-21** | 广州中院、管理人 | — | 采用非现场方式申报 |\n| 广东区域实质合并 | 2025-08-20受理；**2025-09-29 裁定实质合并** | 广州中院 | 未查到 | 合并主体：恒大地产集团广东房地产开发有限公司、珠三角公司、粤东公司；第一次债权人会议2026-01-09（网络） |\n| 恒大卓越置业 | 2026-03-30受理 | 广州中院 | **（2026）粤01破111号** | 债权申报截止2026-05-08，第一次债权人会议2026-05-13 |\n| 广州恒悦 | 2026-04-21受理、04-27指定管理人 | 广州中院 | **（2026）粤01破申278号**、**（2026）粤01破193-1号** | 9位债权人10笔债权，申报总额约4.3亿元（原文脱敏） |\n\n**清算而非重整的核心理由**：截至2022-12-31合并总资产1.47万亿元、总负债1.83万亿元，审计机构出具“无法表示意见”，法院认定不具备重整价值。\n\n**风险提示（需核实）**：自媒体称「恒大地产集团（深圳）有限公司 2026-03 裁定破产清算」，与另一口径「2025-12-05 深圳中院裁定受理、指定清算组、2026-01 第一次债权人会议」存在冲突。后一口径细节更完整（申报414家、511笔、约2500.88亿元；确认264家、268笔、523.32亿元，其中有财产担保约305.91亿元；2026-03 裁定确认债权表），但**受理时点仍需以深圳中院公告原文复核**。体系内进入破产程序的子公司已逾30家。\n\n### 2. 2025–2026年典型被执行记录（金融借款、信托，或单笔＞1亿元）\n\n**2025–2026年可确认样本（案号缺失）**\n\n| 时间 | 执行法院 | 标的金额 | 案号 | 案由 |\n|---|---|---|---|---|\n| 2026-07-15 | 哈尔滨市香坊区人民法院 | 合计20.6亿元（两则） | **未查到** | 未查到 |\n| 2026-07-15 | 广德市人民法院 | 同上（含于20.6亿元内） | **未查到** | 未查到 |\n\n**2023–2024年可溯源大额执行样本（非“近两年”，仅作偿债能力佐证，不得计入本项统计）**\n\n| 案号 | 执行法院 | 标的金额 | 案由 |\n|---|---|---|---|\n| （2023）浙03执1034号 | 温州市中级人民法院 | **9.61亿元** | 中国民生银行温州分行金融借款合同纠纷 |\n| （2024）津01执266号 | 天津市第一中级人民法院 | **25.75亿元** | 未查到 |\n| （2024）川07执恢4号 | 绵阳市中级人民法院 | 2.9亿元 | 未查到 |\n| （2024）浙01执430号 | 杭州市中级人民法院 | 1.4亿元 | 未查到 |\n| （2024）鲁0103执1230号 | 济南市市中区人民法院 | 0.94亿元 | 未查到 |\n| （2023）赣01执214号 | 南昌市中级人民法院 | 超3.8亿元 | 未查到 |\n| （2023）赣10执92号 | 抚州市中级人民法院 | 1.4亿元 | 未查到 |\n| 未查到 | 杭州市中级人民法院 | 3.5亿元 | 万向信托金融借款案（2023-03） |\n\n**在审金融借款诉讼（尚未进入执行）**：（2025）苏01民初1320号，江苏省南京市中级人民法院，中国民生银行南京分行诉，2025-09-23开庭；（2024）苏民终1718号，江苏省高级人民法院，浙商银行南京分行案。\n\n### 3. 当前被执行总规模与失信、限消概览\n\n- **被执行总规模**：截至2026年12月，**未查到**官方“执行信息公开网”实时条数与金额口径。最近可溯源的媒体口径：2024-11「现存640余条、被执行总金额超689亿元」；2024-09「700余条、超776亿元」；2024年内另有767亿、704亿、716.06亿、699亿、707亿、675亿等多种转述。**上述均非官方数据，且时点已逾两年，不可用于当前授信额度测算。**\n- **限制高消费**：已确认——（2024）粤0115执8571号，广州市南沙区人民法院，2024-11-14对恒大集团及许家印采取限制消费措施。\n- **失信被执行人**：针对「恒大地产集团有限公司」本身的失信名单登记，**未查到**直接可采信记录（其已进入破产清算，个别债权执行转由破产程序集中清偿）。\n\n**结论**：主体已进入破产清算，新增执行对其已无实质受偿意义；授信敞口应按**破产债权**处理，仅剩清算分配残值，**不建议新增任何形式融资、担保或增信**。\n\n---\n\n## 二、中国泛海控股集团有限公司\n\n**工商基座（实时检索）**：统一社会信用代码 **911100001017122936**；法定代表人 **卢志强**；注册资本、实缴资本均为 **200亿元**；成立日期 **1988-04-07**；注册地北京市东城区；股东为**泛海集团有限公司持股98%、通海控股有限公司持股2%**（民营资本全资，无国资背景）。\n\n### 1. 预重整与重整最新司法程序进展\n\n**（1）上市平台（ST泛海 000046）：预重整已终结**\n\n| 节点 | 时间 | 法院、文号 | 要点 |\n|---|---|---|---|\n| 债权人申请 | 2023-04-21 | — | 北京狮王资产管理有限公司 |\n| **预重整启动** | **2023-04-27** | **北京市第一中级人民法院（2023）京01破申391号《决定书》** | 13家意向投资人报名 |\n| 指定临时管理人 | 2023-05-29 | （2023）京01破申391号之一 | **北京市中伦律师事务所**（负责人郝瀚） |\n| **预重整终结** | **2023-12-01** | 北京一中院决定 | 认定已不具备重整可能，公司随后退市 |\n\n**（2）核心子公司：预重整转为正式重整（2026年关键进展）**\n\n| 节点 | 时间 | 法院、案号 | 要点 |\n|---|---|---|---|\n| 预重整启动 | **2025-08-01** | 武汉市中级人民法院 | 对象：武汉中央商务区股份有限公司、武汉中心大厦开发投资有限公司、武汉泛海城市广场开发投资有限公司；各公司清算组任临时管理人 |\n| 招募预重整投资人 | 2026-03-17公告 | — | 报名截止 **2026-04-29 17:00**；意向金1000万元、600万元、600万元 |\n| **裁定受理重整** | **2026-08-20** | **武汉市中级人民法院** | 上述三家；指定清算组为管理人；**债权申报截止2026-10-29** |\n| 第一次债权人会议 | **2026-11-11 / 11-12 / 11-13** | 武汉中院（网络方式） | 分别为武汉中央商务区、武汉城广、武汉中心公司；议程仅阶段性工作报告、财产状况调查、第一批债权申报审查，**无表决事项** |\n\n**申请人及案号**：武汉中心大厦开发投资有限公司——武汉铂首置业、中建一局安装工程申请，**（2025）鄂01破申44号**；武汉泛海城市广场——武汉巨成结构集团申请，**（2025）鄂01破申43号**。\n\n**（3）财务与债务**\n\n- 2026年一季度末：总资产 **420.98亿元**，总负债 **1044.97亿元**，**严重资不抵债**（缺口逾624亿元）。\n- 2026年5月末：境内债券未偿本金 **47.37亿元**；存续债违约 **5只、合计34.10亿元**。\n- 上市平台ST泛海：已退市，总负债超千亿、净资产 **-488.61亿元**、逾期债务约340亿元。\n\n### 2. 2025–2026年典型被执行记录（金融借款、信托，或单笔＞1亿元）\n\n| 时间 | 执行法院 | 标的金额 | 案号 | 案由 |\n|---|---|---|---|---|\n| 2025-10 | **北京金融法院** | **12.6亿元** | **未查到** | 未查到（被执行人含中国泛海控股集团、卢志强、武汉中央商务区股份有限公司） |\n| 2025-04-24 | 未查到 | **3.1855亿元** | **未查到** | 未查到 |\n| 2025-03-13（立案执行） | **北京金融法院** | 本金3亿元（息费另计） | **未查到** | **民生银行11.6亿元融资案**：2024-05-08立案，2024-09-06一审判决偿还本金3亿元、利息753.2917万元、罚息1018.0625万元（后续按年利率13.425%计息，息费合计不超本金年利率24%），卢志强等承担连带责任；2025-01-02北京市高级人民法院二审驳回上诉、维持原判 |\n\n**其他司法措施**：2025-04-16 所持股权被冻结4亿元；2025-04-25 被限制高消费。\n\n### 3. 当前被执行总规模与失信、限消概览\n\n- **被执行总规模**：公开口径为 **超232亿元（20条）**（2025-10及2026-04媒体转述，数值稳定）。演进链条：2024-01超212亿元（19条）→ 2024-03超258亿元（20余条）→ 2024-08 21条、超231亿元 → 2025-10 20条、超232亿元。**该口径为媒体汇总，非执行信息公开网原始披露，条数与金额需以官方复核为准。**\n- **限制高消费**：中国泛海控股集团及卢志强于2025-04-25被采取限制消费措施（具体案号**未查到**）。\n- **失信被执行人**：需**严格区分主体**——被列为失信被执行人的是母公司**「泛海集团有限公司」**（非本次审查主体）：2026-04因违反财产报告制度被**青州市人民法院**列为失信，标的 **190.3万元**，**全部未履行**；其100%股权已于**2026-01**被**北京金融法院**冻结至**2029年**。中国泛海控股集团自身的失信登记记录**未查到**。\n\n**结论**：母公司自身尚未进入破产程序，但核心资产（武汉中央商务区等三家公司）已于2026-08-20进入重整，主要资产被冻结、质押，自身资不抵债，被执行金额超232亿元且持续新增。**授信策略：存量敞口立即下调至不良，追加担保并启动诉讼保全；严禁新增授信、严禁以重组、展期方式掩盖风险分类。**\n\n---\n\n## 三、合规声明\n\n1. 本报告所有金额、案号、时间均来自公开检索结果；凡检索未获取的字段（多为**执行案号**、2025–2026年被执行总条数与总金额、部分执行法院）已逐项标注「**未查到**」，未做任何推测性填补。\n2. 涉及自媒体转述且与其他来源冲突的数据（如深圳恒大受理时点、泛海被执行总条数）已标注「媒体转述、需核实」，不得直接引用为授信依据。\n3. 建议正式授信审查时，以**中国执行信息公开网、全国企业破产重整案件信息网、国家企业信用信息公示系统**导出截图作为底稿附件，替换本报告的媒体口径数据。"
+    }
+  ],
+  "finalAnswer": "# 对公授信风险审查速报：恒大地产与泛海控股\n\n> 核实方式：以下内容均来自可实时检索的公开信息（人民法院公告、破产管理人公告、债券市场披露、主流财经媒体）。本审查环境无法直连「中国执行信息公开网」及企业征信数据库，凡未能取得官方原始口径的项目，均已标注「**未查到**」，并区分媒体转述层级。\n\n---\n\n## 一、恒大地产集团有限公司\n\n### 1. 破产清算最新司法程序进展\n\n| 关键节点 | 时间 | 法院 | 案号、文号 | 要点 |\n|---|---|---|---|---|\n| 集团刑事一审宣判 | 2026-08-20 | 广东省深圳市中级人民法院 | 未查到（公开报道未披露案号） | 恒大集团罚金88.2亿元、恒大地产罚金70亿元、许家印无期徒刑并没收个人全部财产 |\n| **破产清算受理（本公司）** | **2026-08-21** | **广东省广州市中级人民法院** | 未查到 | 依《企业破产法》第二条第一款，受理**广州农村商业银行股份有限公司华夏支行**申请；**指定清算组为管理人** |\n| 债权申报截止 | **2026-11-21** | 广州中院、管理人 | — | 采用非现场方式申报 |\n| 广东区域实质合并 | 2025-08-20受理；**2025-09-29 裁定实质合并** | 广州中院 | 未查到 | 合并主体：恒大地产集团广东房地产开发有限公司、珠三角公司、粤东公司；第一次债权人会议2026-01-09（网络） |\n| 恒大卓越置业 | 2026-03-30受理 | 广州中院 | **（2026）粤01破111号** | 债权申报截止2026-05-08，第一次债权人会议2026-05-13 |\n| 广州恒悦 | 2026-04-21受理、04-27指定管理人 | 广州中院 | **（2026）粤01破申278号**、**（2026）粤01破193-1号** | 9位债权人10笔债权，申报总额约4.3亿元（原文脱敏） |\n\n**清算而非重整的核心理由**：截至2022-12-31合并总资产1.47万亿元、总负债1.83万亿元，审计机构出具“无法表示意见”，法院认定不具备重整价值。\n\n**风险提示（需核实）**：自媒体称「恒大地产集团（深圳）有限公司 2026-03 裁定破产清算」，与另一口径「2025-12-05 深圳中院裁定受理、指定清算组、2026-01 第一次债权人会议」存在冲突。后一口径细节更完整（申报414家、511笔、约2500.88亿元；确认264家、268笔、523.32亿元，其中有财产担保约305.91亿元；2026-03 裁定确认债权表），但**受理时点仍需以深圳中院公告原文复核**。体系内进入破产程序的子公司已逾30家。\n\n### 2. 2025–2026年典型被执行记录（金融借款、信托，或单笔＞1亿元）\n\n**2025–2026年可确认样本（案号缺失）**\n\n| 时间 | 执行法院 | 标的金额 | 案号 | 案由 |\n|---|---|---|---|---|\n| 2026-07-15 | 哈尔滨市香坊区人民法院 | 合计20.6亿元（两则） | **未查到** | 未查到 |\n| 2026-07-15 | 广德市人民法院 | 同上（含于20.6亿元内） | **未查到** | 未查到 |\n\n**2023–2024年可溯源大额执行样本（非“近两年”，仅作偿债能力佐证，不得计入本项统计）**\n\n| 案号 | 执行法院 | 标的金额 | 案由 |\n|---|---|---|---|\n| （2023）浙03执1034号 | 温州市中级人民法院 | **9.61亿元** | 中国民生银行温州分行金融借款合同纠纷 |\n| （2024）津01执266号 | 天津市第一中级人民法院 | **25.75亿元** | 未查到 |\n| （2024）川07执恢4号 | 绵阳市中级人民法院 | 2.9亿元 | 未查到 |\n| （2024）浙01执430号 | 杭州市中级人民法院 | 1.4亿元 | 未查到 |\n| （2024）鲁0103执1230号 | 济南市市中区人民法院 | 0.94亿元 | 未查到 |\n| （2023）赣01执214号 | 南昌市中级人民法院 | 超3.8亿元 | 未查到 |\n| （2023）赣10执92号 | 抚州市中级人民法院 | 1.4亿元 | 未查到 |\n| 未查到 | 杭州市中级人民法院 | 3.5亿元 | 万向信托金融借款案（2023-03） |\n\n**在审金融借款诉讼（尚未进入执行）**：（2025）苏01民初1320号，江苏省南京市中级人民法院，中国民生银行南京分行诉，2025-09-23开庭；（2024）苏民终1718号，江苏省高级人民法院，浙商银行南京分行案。\n\n### 3. 当前被执行总规模与失信、限消概览\n\n- **被执行总规模**：截至2026年12月，**未查到**官方“执行信息公开网”实时条数与金额口径。最近可溯源的媒体口径：2024-11「现存640余条、被执行总金额超689亿元」；2024-09「700余条、超776亿元」；2024年内另有767亿、704亿、716.06亿、699亿、707亿、675亿等多种转述。**上述均非官方数据，且时点已逾两年，不可用于当前授信额度测算。**\n- **限制高消费**：已确认——（2024）粤0115执8571号，广州市南沙区人民法院，2024-11-14对恒大集团及许家印采取限制消费措施。\n- **失信被执行人**：针对「恒大地产集团有限公司」本身的失信名单登记，**未查到**直接可采信记录（其已进入破产清算，个别债权执行转由破产程序集中清偿）。\n\n**结论**：主体已进入破产清算，新增执行对其已无实质受偿意义；授信敞口应按**破产债权**处理，仅剩清算分配残值，**不建议新增任何形式融资、担保或增信**。\n\n---\n\n## 二、中国泛海控股集团有限公司\n\n**工商基座（实时检索）**：统一社会信用代码 **911100001017122936**；法定代表人 **卢志强**；注册资本、实缴资本均为 **200亿元**；成立日期 **1988-04-07**；注册地北京市东城区；股东为**泛海集团有限公司持股98%、通海控股有限公司持股2%**（民营资本全资，无国资背景）。\n\n### 1. 预重整与重整最新司法程序进展\n\n**（1）上市平台（ST泛海 000046）：预重整已终结**\n\n| 节点 | 时间 | 法院、文号 | 要点 |\n|---|---|---|---|\n| 债权人申请 | 2023-04-21 | — | 北京狮王资产管理有限公司 |\n| **预重整启动** | **2023-04-27** | **北京市第一中级人民法院（2023）京01破申391号《决定书》** | 13家意向投资人报名 |\n| 指定临时管理人 | 2023-05-29 | （2023）京01破申391号之一 | **北京市中伦律师事务所**（负责人郝瀚） |\n| **预重整终结** | **2023-12-01** | 北京一中院决定 | 认定已不具备重整可能，公司随后退市 |\n\n**（2）核心子公司：预重整转为正式重整（2026年关键进展）**\n\n| 节点 | 时间 | 法院、案号 | 要点 |\n|---|---|---|---|\n| 预重整启动 | **2025-08-01** | 武汉市中级人民法院 | 对象：武汉中央商务区股份有限公司、武汉中心大厦开发投资有限公司、武汉泛海城市广场开发投资有限公司；各公司清算组任临时管理人 |\n| 招募预重整投资人 | 2026-03-17公告 | — | 报名截止 **2026-04-29 17:00**；意向金1000万元、600万元、600万元 |\n| **裁定受理重整** | **2026-08-20** | **武汉市中级人民法院** | 上述三家；指定清算组为管理人；**债权申报截止2026-10-29** |\n| 第一次债权人会议 | **2026-11-11 / 11-12 / 11-13** | 武汉中院（网络方式） | 分别为武汉中央商务区、武汉城广、武汉中心公司；议程仅阶段性工作报告、财产状况调查、第一批债权申报审查，**无表决事项** |\n\n**申请人及案号**：武汉中心大厦开发投资有限公司——武汉铂首置业、中建一局安装工程申请，**（2025）鄂01破申44号**；武汉泛海城市广场——武汉巨成结构集团申请，**（2025）鄂01破申43号**。\n\n**（3）财务与债务**\n\n- 2026年一季度末：总资产 **420.98亿元**，总负债 **1044.97亿元**，**严重资不抵债**（缺口逾624亿元）。\n- 2026年5月末：境内债券未偿本金 **47.37亿元**；存续债违约 **5只、合计34.10亿元**。\n- 上市平台ST泛海：已退市，总负债超千亿、净资产 **-488.61亿元**、逾期债务约340亿元。\n\n### 2. 2025–2026年典型被执行记录（金融借款、信托，或单笔＞1亿元）\n\n| 时间 | 执行法院 | 标的金额 | 案号 | 案由 |\n|---|---|---|---|---|\n| 2025-10 | **北京金融法院** | **12.6亿元** | **未查到** | 未查到（被执行人含中国泛海控股集团、卢志强、武汉中央商务区股份有限公司） |\n| 2025-04-24 | 未查到 | **3.1855亿元** | **未查到** | 未查到 |\n| 2025-03-13（立案执行） | **北京金融法院** | 本金3亿元（息费另计） | **未查到** | **民生银行11.6亿元融资案**：2024-05-08立案，2024-09-06一审判决偿还本金3亿元、利息753.2917万元、罚息1018.0625万元（后续按年利率13.425%计息，息费合计不超本金年利率24%），卢志强等承担连带责任；2025-01-02北京市高级人民法院二审驳回上诉、维持原判 |\n\n**其他司法措施**：2025-04-16 所持股权被冻结4亿元；2025-04-25 被限制高消费。\n\n### 3. 当前被执行总规模与失信、限消概览\n\n- **被执行总规模**：公开口径为 **超232亿元（20条）**（2025-10及2026-04媒体转述，数值稳定）。演进链条：2024-01超212亿元（19条）→ 2024-03超258亿元（20余条）→ 2024-08 21条、超231亿元 → 2025-10 20条、超232亿元。**该口径为媒体汇总，非执行信息公开网原始披露，条数与金额需以官方复核为准。**\n- **限制高消费**：中国泛海控股集团及卢志强于2025-04-25被采取限制消费措施（具体案号**未查到**）。\n- **失信被执行人**：需**严格区分主体**——被列为失信被执行人的是母公司**「泛海集团有限公司」**（非本次审查主体）：2026-04因违反财产报告制度被**青州市人民法院**列为失信，标的 **190.3万元**，**全部未履行**；其100%股权已于**2026-01**被**北京金融法院**冻结至**2029年**。中国泛海控股集团自身的失信登记记录**未查到**。\n\n**结论**：母公司自身尚未进入破产程序，但核心资产（武汉中央商务区等三家公司）已于2026-08-20进入重整，主要资产被冻结、质押，自身资不抵债，被执行金额超232亿元且持续新增。**授信策略：存量敞口立即下调至不良，追加担保并启动诉讼保全；严禁新增授信、严禁以重组、展期方式掩盖风险分类。**\n\n---\n\n## 三、合规声明\n\n1. 本报告所有金额、案号、时间均来自公开检索结果；凡检索未获取的字段（多为**执行案号**、2025–2026年被执行总条数与总金额、部分执行法院）已逐项标注「**未查到**」，未做任何推测性填补。\n2. 涉及自媒体转述且与其他来源冲突的数据（如深圳恒大受理时点、泛海被执行总条数）已标注「媒体转述、需核实」，不得直接引用为授信依据。\n3. 建议正式授信审查时，以**中国执行信息公开网、全国企业破产重整案件信息网、国家企业信用信息公示系统**导出截图作为底稿附件，替换本报告的媒体口径数据。",
+  "toolCalls": [
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 13940,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "query": "恒大地产集团有限公司 破产清算 最新进展 法院 裁定 2025 2026",
+        "count": 8
+      },
+      "durationMs": 2979,
+      "rawResponseBytes": 28352,
+      "sentToLlmBytes": 28352,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"f1bc129d49327a1b\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"恒大地产集团有限公司 破产清算 最新进展 法院 裁定 2025 2026\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=恒大地产集团有限公司 破产清算 最新进展 法院 裁定 2025 2026\",\"totalEstimatedMatches\":1215158,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"没想到,被判无期的许家印,竟早给逍遥国外的丁玉梅留下一手好牌 - 今日头条\",\"url\":\"https://www.toutiao.com/article/7716585375443894784/\",\"displayUrl\":\"https://www.toutiao.com/article/7716585375443894784/\",\"snippet\":\"恒大留下的那个巨大窟窿,到现在还有很多人在追问,当年流出去的那些钱,到底落到了谁的手里。把香港高等法院近几年公开的判词一份份翻下来,会发现有个名字出"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 15499,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "query": "中国泛海控股集团有限公司 预重整 破产 最新 2025 2026 法院",
+        "count": 8
+      },
+      "durationMs": 1497,
+      "rawResponseBytes": 22117,
+      "sentToLlmBytes": 22117,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"bd6542ea71016373\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"中国泛海控股集团有限公司 预重整 破产 最新 2025 2026 法院\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=中国泛海控股集团有限公司 预重整 破产 最新 2025 2026 法院\",\"totalEstimatedMatches\":1215161,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"[风险]*ST开元(300338):法院裁定准许撤回对公司的重整申请暨终止公司预重整暨风险提示- CFi.CN 中财网\",\"url\":\"https://stock.cfi.cn/p20261207001759.html\",\"displayUrl\":\"https://stock.cfi.cn/p20261207001759.html\",\"snippet\":\"[风险]*ST开元(300338):法院裁定准许撤回对公司的重整申请暨终止公司预重整暨风险提示\\n时间:2026年12月07日\\n20:57:45\\n中"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 23767,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "query": "泛海控股 预重整 武汉中院 2026 债权申报",
+        "count": 8
+      },
+      "durationMs": 2807,
+      "rawResponseBytes": 25839,
+      "sentToLlmBytes": 25839,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"f2e50ed3b0365cdb\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"泛海控股 预重整 武汉中院 2026 债权申报\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=泛海控股 预重整 武汉中院 2026 债权申报\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"债市公告精选 | 泛海控股三家子公司进入重整程序;佳兆业集团预计上半年亏损不多于95亿 _ 东方财富网\",\"url\":\"https://wap.eastmoney.com/a/202608253852563081.html\",\"displayUrl\":\"https://wap.eastmoney.com/a/202608253852563081.html\",\"snippet\":\"【泛海控股:三家控股子公司被裁定受理重整并召开债权人会议】\\n泛海控股股份有限公司(以下简称\\n“泛海控股”)发布公告称,其控股子公司武汉中央商务区股份有限公司、武汉中心大厦"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 24787,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "query": "恒大地产 广州中院 破产清算 2026年8月21日 受理",
+        "count": 8
+      },
+      "durationMs": 901,
+      "rawResponseBytes": 18284,
+      "sentToLlmBytes": 18284,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"c8e2f2a19d41f289\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"恒大地产 广州中院 破产清算 2026年8月21日 受理\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=恒大地产 广州中院 破产清算 2026年8月21日 受理\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"恒大地产破产清算案被广州市中院依法受理 - 今日头条\",\"url\":\"https://www.toutiao.com/article/7676393237925462568/\",\"displayUrl\":\"https://www.toutiao.com/article/7676393237925462568/\",\"snippet\":\"8月21日,据广州市中级人民法院消息,广州农村商业银行股份有限公司华夏支行以恒大地产集团有限公司不能清偿到期债务,并且资产不足以清偿全部债务为由,向法院申请对恒大地产集团有限公司破产清算。广东省广州市"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 33917,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "中国泛海控股集团有限公司 被执行 失信 限制高消费 金额 2026"
+      },
+      "durationMs": 3467,
+      "rawResponseBytes": 25404,
+      "sentToLlmBytes": 25404,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"5a1cd068297e4bfb\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"中国泛海控股集团有限公司 被执行 失信 限制高消费 金额 2026\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=中国泛海控股集团有限公司 被执行 失信 限制高消费 金额 2026\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"泛海集团新增失信记录,190.3 万元执行标的全部未履行_腾讯新闻\",\"url\":\"https://news.qq.com/rain/a/20260415A05AQ600\",\"displayUrl\":\"https://news.qq.com/rain/a/20260415A05AQ600\",\"snippet\":\"作者声明:该图片由AI生成近日,天眼查法律诉讼信息显示,卢志强旗下泛海集团有限公司因违反财产报告制度,被青州市人民法院列为失信被执行人,涉案金额仅\\n190.3\\n万元,履行情况为全部未履行。这一标志性"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 34899,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "恒大地产 破产清算 管理人 债权申报 第一次债权人会议 公告"
+      },
+      "durationMs": 844,
+      "rawResponseBytes": 20729,
+      "sentToLlmBytes": 20729,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"7b4354c6cbfbb2d9\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"恒大地产 破产清算 管理人 债权申报 第一次债权人会议 公告\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=恒大地产 破产清算 管理人 债权申报 第一次债权人会议 公告\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"恒大地产破产清算|抵押权|债权人小组_网易订阅\",\"url\":\"https://www.163.com/dy/article/KOPC60620535BCXL.html\",\"displayUrl\":\"https://www.163.com/dy/article/KOPC60620535BCXL.html\",\"snippet\":\"恒大地产集团(深圳)有限公司已于2026年3月被深圳市中级人民法院正式裁定破产清算。这并非孤立事件,而是恒大集团自2021年爆发系统性债务危机以来,风险处置进入法治化、市场化深水区的标志性节点。截至"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 43191,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "中国泛海控股集团 预重整 北京 法院 受理 2026 战略投资人"
+      },
+      "durationMs": 2896,
+      "rawResponseBytes": 23656,
+      "sentToLlmBytes": 23656,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"6576ec4ed7da9b68\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"中国泛海控股集团 预重整 北京 法院 受理 2026 战略投资人\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=中国泛海控股集团 预重整 北京 法院 受理 2026 战略投资人\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"泛海控股:控股子公司武汉中央商务区等三家公司被裁定受理重整并召开债权人会议 _ 东方财富网\",\"url\":\"https://finance.eastmoney.com/a/202608243851390725.html\",\"displayUrl\":\"https://finance.eastmoney.com/a/202608243851390725.html\",\"snippet\":\"南方财经8月24日电,据企业预警通,泛海控股股份有限公司发布公告称,其控股子公司武汉中央商务区股份有限公司、武汉中心大厦开发投资有限公"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 44115,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "恒大地产集团有限公司 被执行人 执行标的 2025 2026 亿元 案号"
+      },
+      "durationMs": 843,
+      "rawResponseBytes": 15009,
+      "sentToLlmBytes": 15009,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"d00b2f89e6dffafd\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"恒大地产集团有限公司 被执行人 执行标的 2025 2026 亿元 案号\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=恒大地产集团有限公司 被执行人 执行标的 2025 2026 亿元 案号\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"恒大地产成为被执行人,执行标的约9848万\",\"url\":\"http://news.futunn.com/stock/14813366?src=3\",\"displayUrl\":\"http://news.futunn.com/stock/14813366?src=3\",\"snippet\":\"原标题:恒大地产成为被执行人,执行标的约9848万 品玩10月14日讯,企查查APP显示,10月12日,恒大地产集团有限公司新增被执行人信息,案号为(2020)沪01执1533号,执行法院为上海市第一\",\"summ"
+    },
+    {
+      "turn": 1,
+      "step": 9,
+      "tEndMs": 52798,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "“中国泛海控股集团有限公司” 破产 重整 申请 2026"
+      },
+      "durationMs": 2744,
+      "rawResponseBytes": 28474,
+      "sentToLlmBytes": 28474,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"b949262c20ba4bf6\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"“中国泛海控股集团有限公司” 破产 重整 申请 2026\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=“中国泛海控股集团有限公司” 破产 重整 申请 2026\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"债市公告精选 | 泛海控股三家子公司进入重整程序;佳兆业集团预计上半年亏损不多于95亿 - 佛山在线\",\"url\":\"https://www.fsonline.com.cn/FS_PLUS/300418041.html\",\"displayUrl\":\"https://www.fsonline.com.cn/FS_PLUS/300418041.html\",\"snippet\":\"泛海控股股份有限公司发布公告称,其控股子公司武汉中央商务区股份有限公司、武汉中心大厦开发投资有限公司及武汉泛海城市广场开发投资有限公司分别于2026年8月20日"
+    },
+    {
+      "turn": 1,
+      "step": 10,
+      "tEndMs": 53696,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "恒大地产 广州中院 破产清算 债权申报 截止 一债会 2026年"
+      },
+      "durationMs": 824,
+      "rawResponseBytes": 21703,
+      "sentToLlmBytes": 21703,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"21f5d1cde97576ff\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"恒大地产 广州中院 破产清算 债权申报 截止 一债会 2026年\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=恒大地产 广州中院 破产清算 债权申报 截止 一债会 2026年\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"恒大地产集团破产清算\",\"url\":\"https://c.m.163.com/news/a/L4SAV7S00535BCXL.html\",\"displayUrl\":\"https://c.m.163.com/news/a/L4SAV7S00535BCXL.html\",\"snippet\":\"2026年8月21日,广州市中级人民法院裁定受理广州农村商业银行股份有限公司华夏支行对恒大地产集团有限公司的破产清算申请,并依法指定清算组担任管理人。这意味着恒大境内房地产业务的总部实体平台正式进入破\",\"summary\":\"202"
+    },
+    {
+      "turn": 1,
+      "step": 11,
+      "tEndMs": 62474,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "泛海控股 预重整 2026年 北京一中院 招募重整投资人 报名截止"
+      },
+      "durationMs": 2671,
+      "rawResponseBytes": 21036,
+      "sentToLlmBytes": 21036,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"fe4d91bcef98fdb9\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"泛海控股 预重整 2026年 北京一中院 招募重整投资人 报名截止\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=泛海控股 预重整 2026年 北京一中院 招募重整投资人 报名截止\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"泛海控股预重整有新进展:13家意向投资人报名,将进入尽调环节_财经频道_证券之星\",\"url\":\"https://finance.stockstar.com/IG2023070100017201.shtml\",\"displayUrl\":\"https://finance.stockstar.com/IG2023070100017201.shtml\",\"snippet\":\"来源: 21世纪经济报道 21世纪经济报道 更多文章 >> 2023-07-01 19:14:44 (原标题:泛海控股预重整有新"
+    },
+    {
+      "turn": 1,
+      "step": 12,
+      "tEndMs": 63945,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "恒大地产集团有限公司 第一次债权人会议 2026年12月"
+      },
+      "durationMs": 1393,
+      "rawResponseBytes": 20584,
+      "sentToLlmBytes": 20584,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"12260bd7e24c076b\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"恒大地产集团有限公司 第一次债权人会议 2026年12月\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=恒大地产集团有限公司 第一次债权人会议 2026年12月\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"“15恒大03”将于4月26日召开持有人会议 - 乐居财经\",\"url\":\"http://m.lejucaijing.com/news-7055729427967426154.html\",\"displayUrl\":\"http://m.lejucaijing.com/news-7055729427967426154.html\",\"snippet\":\"乐居财经 张林霞 4月21日,恒大地产集团有限公司发布公告称,定于4月26日召开恒大地产集团有限公司公开发行2015年公司债券(第二期)(品种二)2023年第一次债券持有人会议。 据悉,"
+    },
+    {
+      "turn": 1,
+      "step": 13,
+      "tEndMs": 93503,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "恒大地产集团有限公司 现存被执行人 被执行总金额 失信 2026年 天眼查"
+      },
+      "durationMs": 22198,
+      "rawResponseBytes": 185,
+      "sentToLlmBytes": 185,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"Connect Timeout Error (attempted address: api.bochaai.com:443, timeout: 10000ms)\"}"
+    },
+    {
+      "turn": 1,
+      "step": 14,
+      "tEndMs": 108009,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "泛海控股股份有限公司 被申请破产清算 2026 退市 新进展"
+      },
+      "durationMs": 14386,
+      "rawResponseBytes": 25578,
+      "sentToLlmBytes": 25578,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"de4d6ca7f3387f3b\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"泛海控股股份有限公司 被申请破产清算 2026 退市 新进展\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=泛海控股股份有限公司 被申请破产清算 2026 退市 新进展\",\"totalEstimatedMatches\":1215286,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"云浮市2026粤5303破1号2026粤5303破1号云浮市恒海再生资源科技有限公司破产清算案宣告破产裁定-广东招标网\",\"url\":\"https://gd.bidcenter.com.cn/diqucontent-458606324-9.html\",\"displayUrl\":\"https://gd.bidcenter.com.cn/diqucontent-458606324-9.html\",\"snippet\":\"×××\\n民事裁定书\\n(2026)粤5303破1号之一\\n申请人:×恒海×管理人。\\n负责人:赵勇,广东广鑫律"
+    },
+    {
+      "turn": 1,
+      "step": 15,
+      "tEndMs": 130477,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "恒大地产集团有限公司 被执行人 总金额 2026 限制高消费 失信被执行人"
+      },
+      "durationMs": 15887,
+      "rawResponseBytes": 20918,
+      "sentToLlmBytes": 20918,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"b664e23e7756f072\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"恒大地产集团有限公司 被执行人 总金额 2026 限制高消费 失信被执行人\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=恒大地产集团有限公司 被执行人 总金额 2026 限制高消费 失信被执行人\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"恒大集团及许家印被限制高消费\",\"url\":\"https://www.guancha.cn/GongSi/2024_11_26_756832.shtml\",\"displayUrl\":\"https://www.guancha.cn/GongSi/2024_11_26_756832.shtml\",\"snippet\":\"中国恒大集团26日晚发布公告称,广州法院对公司及许家印采取限制消费措施,限制其在高消费领域的非生活或工作必需消费行为。 公告写道:公司获悉,广州市南沙区人民法院于2024年11月14日"
+    },
+    {
+      "turn": 1,
+      "step": 16,
+      "tEndMs": 145554,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "中国泛海控股集团 新增被执行人 2026 北京金融法院 执行标的"
+      },
+      "durationMs": 14968,
+      "rawResponseBytes": 18071,
+      "sentToLlmBytes": 18071,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"db24e4423c93f98b\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"中国泛海控股集团 新增被执行人 2026 北京金融法院 执行标的\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=中国泛海控股集团 新增被执行人 2026 北京金融法院 执行标的\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"泛海控股集团及卢志强等被执行12.6亿\",\"url\":\"https://www.cnenergynews.cn/article/4OvPAU2DxQM\",\"displayUrl\":\"https://www.cnenergynews.cn/article/4OvPAU2DxQM\",\"snippet\":\"天眼查App显示,近日,中国泛海控股集团有限公司、卢志强、武汉中央商务区股份有限公司等新增一则被执行人信息,执行标的12.6亿余元,执行法院为北京金融法院。中国泛海控股集团有限公司成立于1988年4月\",\"summar"
+    },
+    {
+      "turn": 1,
+      "step": 17,
+      "tEndMs": 167716,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "恒大地产 金融借款合同纠纷 执行 2026 案号 亿元 信托"
+      },
+      "durationMs": 15533,
+      "rawResponseBytes": 17896,
+      "sentToLlmBytes": 17896,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"86d37b6779f8521d\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"恒大地产 金融借款合同纠纷 执行 2026 案号 亿元 信托\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=恒大地产 金融借款合同纠纷 执行 2026 案号 亿元 信托\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"恒大地产再被执行3.5亿,被执行总金额超346亿元恒大集团中级人民法院_网易订阅\",\"url\":\"https://www.163.com/dy/article/I0K2JP9V0511A6N9.html\",\"displayUrl\":\"https://www.163.com/dy/article/I0K2JP9V0511A6N9.html\",\"snippet\":\"3月24日消息,天眼查App显示,近日,恒大地产集团有限公司及其旗下重庆有限公司、重庆顶添置业有限公司等新增一则被执行人信息,执行标的3.5亿余元,涉及案件为万向信"
+    },
+    {
+      "turn": 1,
+      "step": 18,
+      "tEndMs": 182209,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "恒大地产 被执行总金额 超700亿 2026"
+      },
+      "durationMs": 14386,
+      "rawResponseBytes": 21504,
+      "sentToLlmBytes": 21504,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"d37ad46729561e8a\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"恒大地产 被执行总金额 超700亿 2026\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=恒大地产 被执行总金额 超700亿 2026\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"恒大地产被强制执行5.3亿,累计被执行超767亿\",\"url\":\"https://fengcx.com/news/detail/56710709.shtml\",\"displayUrl\":\"https://fengcx.com/news/detail/56710709.shtml\",\"snippet\":\"据天眼查法律诉讼信息显示,近日,恒大地产集团有限公司新增7条被执行人信息,执行标的合计5.3亿余元,涉及票据追索权纠纷,合资、合作开发房地产合同纠纷 ,金融借款合同纠纷等案件,部分案件被执行人还包括恒\",\"summary\":\"据天眼查法律诉讼信息显示,近日"
+    }
+  ],
+  "events": [
+    {
+      "tMs": 0,
+      "type": "turn_start",
+      "turn": 1,
+      "promptPreview": "针对【恒大地产集团有限公司】与【中国泛海控股集团有限公司】两家高频涉诉大型主体，请勿罗列全部历史小额诉讼。请仅精准筛选并汇总两家各自：\n1. 截至目前的**破产"
+    },
+    {
+      "tMs": 13940,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 2979,
+      "kb": 27.69,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 15499,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1497,
+      "kb": 21.6,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 23767,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 2807,
+      "kb": 25.23,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 24787,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 901,
+      "kb": 17.86,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 33917,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3467,
+      "kb": 24.81,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 34899,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 844,
+      "kb": 20.24,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 43191,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 2896,
+      "kb": 23.1,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 44115,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 843,
+      "kb": 14.66,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 52798,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 9,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 2744,
+      "kb": 27.81,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 53696,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 10,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 824,
+      "kb": 21.19,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 62474,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 11,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 2671,
+      "kb": 20.54,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 63945,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 12,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1393,
+      "kb": 20.1,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 93503,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 13,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 22198,
+      "kb": 0.18,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 108009,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 14,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 14386,
+      "kb": 24.98,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 130477,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 15,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 15887,
+      "kb": 20.43,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 145554,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 16,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 14968,
+      "kb": 17.65,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 167716,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 17,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 15533,
+      "kb": 17.48,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 182209,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 18,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 14386,
+      "kb": 21,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 246856,
+      "type": "turn_end",
+      "turn": 1,
+      "answerLength": 5168
+    }
+  ]
+}

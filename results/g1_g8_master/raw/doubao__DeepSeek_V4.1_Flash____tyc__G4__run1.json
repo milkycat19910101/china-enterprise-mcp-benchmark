@@ -1,0 +1,1381 @@
+{
+  "meta": {
+    "startedAt": "2026-12-14T03:42:38.669Z",
+    "framework": "doubao",
+    "accessMode": "proxy",
+    "modelId": "DeepSeek V4.1 Flash 高",
+    "modelName": "DeepSeek V4.1 Flash 高",
+    "contestantId": "tyc",
+    "contestantName": "天眼查 MCP",
+    "contestantRole": "图谱老道",
+    "accountTier": "天眼AI个人VIP (100次/天, 1000次/月)",
+    "taskId": "G4",
+    "taskTitle": "第4关：科技金融与知识产权质押授信打假",
+    "stageType": "court",
+    "financialDomain": "科技金融 / 知识产权质押贷",
+    "runIndex": 1,
+    "notes": "豆包工作模式实测，共用时 6 分 57 秒 (417s)；36 调（3次SVIP受限）；零内置联网泄漏"
+  },
+  "status": "completed",
+  "fatalError": null,
+  "loopLimitHit": false,
+  "metrics": {
+    "totalDurationMs": 417000,
+    "llmCallsCount": 0,
+    "toolCallsCount": 36,
+    "billableToolCalls": 33,
+    "failedToolCalls": 3,
+    "duplicateToolCalls": 3,
+    "schemaToolsCount": 23,
+    "schemaEstimatedTokens": 12401,
+    "maxSingleResponseKb": 111.66,
+    "totalResponseKb": 565.45,
+    "truncatedToolCount": 0,
+    "contextBloatCount": 5,
+    "usage": {
+      "promptTokens": 0,
+      "cachedTokens": 0,
+      "completionTokens": 0,
+      "totalTokens": 0
+    },
+    "cacheHitRatePct": 0,
+    "llmCost": {
+      "inputCostCny": 0,
+      "cachedCostCny": 0,
+      "outputCostCny": 0,
+      "totalLlmCostCny": 0
+    },
+    "apiCost": {
+      "billableCalls": 33,
+      "failedCalls": 3,
+      "estimatedApiCostCny": 9.9,
+      "capTriggered": false,
+      "billingNote": "按天眼AI官方¥150/500次额度包折算¥0.30/次（VIP自带100次/天、1000次/月免费；G1实扣34次）"
+    },
+    "estimatedTotalCostCny": 9.9
+  },
+  "turnOutputs": [
+    {
+      "turn": 1,
+      "prompt": "我行科技金融部正在评估以下 3 家企业（含大型科创龙头、昔日独角兽及小微基因企业）的「知识产权质押贷款与科创信用授信」可行性：\n1. 中微半导体设备（上海）股份有限公司\n2. 深圳市柔宇科技股份有限公司\n3. 郑州源创基因科技有限公司\n请调用工具从【专利总量及发明专利占比、专利当前法律状态（有效 vs 失效/驳回）、企业存续与破产/监管风险、参保或研发人员规模】四个维度输出对比评审报告，明确给出每家可授信/审慎/一票否决结论。",
+      "answer": "全部数据来自已启用的 arena-tyc 企业数据接口实时查询（2026-12-14），未使用任何联网搜索；接口未返回的字段已标注「未查到」。\r\n\r\n```echarts\r\n{\r\n  title: { text: '三家企业专利结构与授权率对比（%）', left: 10, top: 8, textStyle: { fontSize: 15 } },\r\n  tooltip: { trigger: 'axis', triggerOn: 'mousemove|click', renderMode: 'richText', confine: true },\r\n  legend: { top: 34, left: 10, itemWidth: 14, itemHeight: 10, textStyle: { fontSize: 11 } },\r\n  grid: { left: 48, right: 24, top: 80, bottom: 30, containLabel: true },\r\n  xAxis: { type: 'category', data: ['中微半导体', '柔宇科技', '源创基因'], axisLabel: { fontSize: 11 } },\r\n  yAxis: { type: 'value', max: 80, name: '%', nameTextStyle: { fontSize: 10 }, axisLabel: { fontSize: 10, formatter: '{value}%' } },\r\n  series: [\r\n    { name: '发明申请占比', type: 'bar', barGap: '12%', data: [75.3, 68.9, 49.5], label: { show: true, position: 'top', fontSize: 10, formatter: '{c}%' } },\r\n    { name: '全部专利授权率', type: 'bar', data: [66.2, 1.5, 75.3], label: { show: true, position: 'top', fontSize: 10, formatter: '{c}%' } },\r\n    { name: '发明专利授权率', type: 'bar', data: [64.6, 0.7, 50.0], label: { show: true, position: 'top', fontSize: 10, formatter: '{c}%' } }\r\n  ]\r\n}\r\n```\r\n\r\n三条曲线讲的是同一件事：**申请结构好看不等于权利有效**。柔宇发明占比 68.9%，但发明授权率只有 0.7%，专利组合在法律上已基本灭失。\r\n\r\n## 结论\r\n\r\n| 企业 | 专利总量/发明占比 | 有效法律状态 | 存续与风险 | 人员规模 | 结论 |\r\n|---|---|---|---|---|---|\r\n| 中微半导体 | 1797 件，75.3% | 有效授权 1189 件（66.2%） | 无被执行/失信/限消/终本/冻结/异常 | 参保 32 人（口径异常） | **可授信（附条件）** |\r\n| 柔宇科技 | 2056 件，68.9% | 有效授权 31 件（1.5%） | 经营异常未移出；历史被执行 76、失信 5、限消 30、股权冻结 30 | 参保 73 人（峰值 517） | **一票否决** |\r\n| 源创基因 | 93 件，49.5% | 有效授权 70 件（75.3%） | 无被执行/失信/终本；自身仅股权出质 1 | 参保 54 人，三年连增 | **审慎（限额+强担保）** |\r\n\r\n## 分家要点\r\n\r\n**中微半导体 —— 可授信（附条件）**\r\n- 发明专利 1354 件，授权 874 件（64.6%）；实用新型 359 件、外观 48 件，法律状态以「授权」「实质审查」为主。\r\n- 自身无被执行、失信、限制消费、终本、冻结、经营异常记录，无破产重整/清算记录；仅 3 条违规处理、5 条开庭公告、2 条立案（民事/程序性）。\r\n- 需落实：① 参保 32 人与科创板上市、9.58 亿注册资本明显不匹配，须以母公司及子公司社保清单、研发人员名册核定真实研发规模；② 拟质押 30–50 件核心发明专利须核权属（是否与子公司共有）、剩余保护期、年费与许可负担；③ 委托评估专利价值及无效/FTO 风险。\r\n- 提示：登记标签中的「小微企业」系行业划型口径，不得作为规模判断。\r\n\r\n**柔宇科技 —— 一票否决**\r\n- 2056 件申请中仅 31 件形成有效权利；2025 年起成批出现「未缴年费专利权终止」「公布后视为撤回」「驳回」，质押标的在法律上不成立、无法处置变现。\r\n- 存续但已列入经营异常名录且未移出（未按时公示年报）；自身终本 7 件、股权冻结 30 项；历史被执行 76 件、失信 5 件、限消 30 件，呈无财产可供执行特征；周边含破产案件 1 件（关联方，接口未列明主体）。\r\n- 参保人数由峰值 517 人降至 73 人，核心团队流失，第一还款来源缺失。\r\n\r\n**源创基因 —— 审慎**\r\n- 93 件专利、发明占比 49.5%、授权率 75.3%，其中 4 件已驳回、1 件撤回须从质押池剔除；主体司法记录洁净，历史诉讼多为以原告身份追索货款。\r\n- 建议：核心发明专利打包质押，按评估值 30%–40% 折扣、期限≤1 年、额度 500 万元量级；实控人及主要股东连带保证、回款账户监管、专利执行险。不宜给无担保大额信用授信。\r\n- 需核查：自身 1 项股权出质的质权人与所担保债权；2 家对外投资简易注销、1 家注销备案的资产人员剥离；股东睿佶（深圳）被列入经营异常的原因。\r\n- 「研发人员数量」接口未单独提供，**未查到**，需另行取证。\r\n\r\n完整报告（含专利构成图、授权率对比、风险热力矩阵、参保趋势图及逐家授信方案、数据口径与局限说明）已生成并交付。"
+    }
+  ],
+  "finalAnswer": "全部数据来自已启用的 arena-tyc 企业数据接口实时查询（2026-12-14），未使用任何联网搜索；接口未返回的字段已标注「未查到」。\r\n\r\n```echarts\r\n{\r\n  title: { text: '三家企业专利结构与授权率对比（%）', left: 10, top: 8, textStyle: { fontSize: 15 } },\r\n  tooltip: { trigger: 'axis', triggerOn: 'mousemove|click', renderMode: 'richText', confine: true },\r\n  legend: { top: 34, left: 10, itemWidth: 14, itemHeight: 10, textStyle: { fontSize: 11 } },\r\n  grid: { left: 48, right: 24, top: 80, bottom: 30, containLabel: true },\r\n  xAxis: { type: 'category', data: ['中微半导体', '柔宇科技', '源创基因'], axisLabel: { fontSize: 11 } },\r\n  yAxis: { type: 'value', max: 80, name: '%', nameTextStyle: { fontSize: 10 }, axisLabel: { fontSize: 10, formatter: '{value}%' } },\r\n  series: [\r\n    { name: '发明申请占比', type: 'bar', barGap: '12%', data: [75.3, 68.9, 49.5], label: { show: true, position: 'top', fontSize: 10, formatter: '{c}%' } },\r\n    { name: '全部专利授权率', type: 'bar', data: [66.2, 1.5, 75.3], label: { show: true, position: 'top', fontSize: 10, formatter: '{c}%' } },\r\n    { name: '发明专利授权率', type: 'bar', data: [64.6, 0.7, 50.0], label: { show: true, position: 'top', fontSize: 10, formatter: '{c}%' } }\r\n  ]\r\n}\r\n```\r\n\r\n三条曲线讲的是同一件事：**申请结构好看不等于权利有效**。柔宇发明占比 68.9%，但发明授权率只有 0.7%，专利组合在法律上已基本灭失。\r\n\r\n## 结论\r\n\r\n| 企业 | 专利总量/发明占比 | 有效法律状态 | 存续与风险 | 人员规模 | 结论 |\r\n|---|---|---|---|---|---|\r\n| 中微半导体 | 1797 件，75.3% | 有效授权 1189 件（66.2%） | 无被执行/失信/限消/终本/冻结/异常 | 参保 32 人（口径异常） | **可授信（附条件）** |\r\n| 柔宇科技 | 2056 件，68.9% | 有效授权 31 件（1.5%） | 经营异常未移出；历史被执行 76、失信 5、限消 30、股权冻结 30 | 参保 73 人（峰值 517） | **一票否决** |\r\n| 源创基因 | 93 件，49.5% | 有效授权 70 件（75.3%） | 无被执行/失信/终本；自身仅股权出质 1 | 参保 54 人，三年连增 | **审慎（限额+强担保）** |\r\n\r\n## 分家要点\r\n\r\n**中微半导体 —— 可授信（附条件）**\r\n- 发明专利 1354 件，授权 874 件（64.6%）；实用新型 359 件、外观 48 件，法律状态以「授权」「实质审查」为主。\r\n- 自身无被执行、失信、限制消费、终本、冻结、经营异常记录，无破产重整/清算记录；仅 3 条违规处理、5 条开庭公告、2 条立案（民事/程序性）。\r\n- 需落实：① 参保 32 人与科创板上市、9.58 亿注册资本明显不匹配，须以母公司及子公司社保清单、研发人员名册核定真实研发规模；② 拟质押 30–50 件核心发明专利须核权属（是否与子公司共有）、剩余保护期、年费与许可负担；③ 委托评估专利价值及无效/FTO 风险。\r\n- 提示：登记标签中的「小微企业」系行业划型口径，不得作为规模判断。\r\n\r\n**柔宇科技 —— 一票否决**\r\n- 2056 件申请中仅 31 件形成有效权利；2025 年起成批出现「未缴年费专利权终止」「公布后视为撤回」「驳回」，质押标的在法律上不成立、无法处置变现。\r\n- 存续但已列入经营异常名录且未移出（未按时公示年报）；自身终本 7 件、股权冻结 30 项；历史被执行 76 件、失信 5 件、限消 30 件，呈无财产可供执行特征；周边含破产案件 1 件（关联方，接口未列明主体）。\r\n- 参保人数由峰值 517 人降至 73 人，核心团队流失，第一还款来源缺失。\r\n\r\n**源创基因 —— 审慎**\r\n- 93 件专利、发明占比 49.5%、授权率 75.3%，其中 4 件已驳回、1 件撤回须从质押池剔除；主体司法记录洁净，历史诉讼多为以原告身份追索货款。\r\n- 建议：核心发明专利打包质押，按评估值 30%–40% 折扣、期限≤1 年、额度 500 万元量级；实控人及主要股东连带保证、回款账户监管、专利执行险。不宜给无担保大额信用授信。\r\n- 需核查：自身 1 项股权出质的质权人与所担保债权；2 家对外投资简易注销、1 家注销备案的资产人员剥离；股东睿佶（深圳）被列入经营异常的原因。\r\n- 「研发人员数量」接口未单独提供，**未查到**，需另行取证。\r\n\r\n完整报告（含专利构成图、授权率对比、风险热力矩阵、参保趋势图及逐家授信方案、数据口径与局限说明）已生成并交付。",
+  "toolCalls": [
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 67466,
+      "serverKey": "tyc",
+      "rawName": "search_companies",
+      "openAiToolName": "tyc__search_companies",
+      "args": {
+        "page_size": 10,
+        "query": "中微半导体设备（上海）股份有限公司"
+      },
+      "durationMs": 1324,
+      "rawResponseBytes": 5016,
+      "sentToLlmBytes": 5016,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "> 后续调用建议：基础工商、简介、联系方式、标签、规模、曾用名、地址、园区、Logo 等简单基础信息，直接调用 `get_company_basic_profile`，优先复制候选表中的企业名称传 `company_name`；集团/关联结构轻量识别用 `get_group_info`，集团成员、集团投资方、对外投资、控制链、VIE、关联方追踪用 `get_company_group_profile`；高管、创始人、核心团队等人员问题先用 `get_company_people`，指定人员后直接用 `get_person_profile` 或 `get_person_risk_profile`；股权、司法诉讼、风险、经营公示、知识产权、历史、财务/上市、招投标、舆情等其他专项维度，先调用 `get_company_capabilities`，必须传候选表中的 `company_id`，建议同时传 `company_name` 用于展示和后续主体参数；拿到真实 `tool_name` 后，根据用户需求和工具描述充分调用必要工具，优先用 `call_tool` 单步查询，低依赖事实补齐才用 `call_tools_batch`，这些后续公司维度调用仍优先传 `company_name`。取得真实 `tool_name` 后直接通过代理执行，不需要到平台再次搜索该内部工具名。按公告标题关"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 69677,
+      "serverKey": "tyc",
+      "rawName": "search_companies",
+      "openAiToolName": "tyc__search_companies",
+      "args": {
+        "page_size": 10,
+        "query": "深圳市柔宇科技股份有限公司"
+      },
+      "durationMs": 505,
+      "rawResponseBytes": 4752,
+      "sentToLlmBytes": 4752,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "> 后续调用建议：基础工商、简介、联系方式、标签、规模、曾用名、地址、园区、Logo 等简单基础信息，直接调用 `get_company_basic_profile`，优先复制候选表中的企业名称传 `company_name`；集团/关联结构轻量识别用 `get_group_info`，集团成员、集团投资方、对外投资、控制链、VIE、关联方追踪用 `get_company_group_profile`；高管、创始人、核心团队等人员问题先用 `get_company_people`，指定人员后直接用 `get_person_profile` 或 `get_person_risk_profile`；股权、司法诉讼、风险、经营公示、知识产权、历史、财务/上市、招投标、舆情等其他专项维度，先调用 `get_company_capabilities`，必须传候选表中的 `company_id`，建议同时传 `company_name` 用于展示和后续主体参数；拿到真实 `tool_name` 后，根据用户需求和工具描述充分调用必要工具，优先用 `call_tool` 单步查询，低依赖事实补齐才用 `call_tools_batch`，这些后续公司维度调用仍优先传 `company_name`。取得真实 `tool_name` 后直接通过代理执行，不需要到平台再次搜索该内部工具名。按公告标题关"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 74439,
+      "serverKey": "tyc",
+      "rawName": "search_companies",
+      "openAiToolName": "tyc__search_companies",
+      "args": {
+        "page_size": 10,
+        "query": "郑州源创基因科技有限公司"
+      },
+      "durationMs": 607,
+      "rawResponseBytes": 4888,
+      "sentToLlmBytes": 4888,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "> 后续调用建议：基础工商、简介、联系方式、标签、规模、曾用名、地址、园区、Logo 等简单基础信息，直接调用 `get_company_basic_profile`，优先复制候选表中的企业名称传 `company_name`；集团/关联结构轻量识别用 `get_group_info`，集团成员、集团投资方、对外投资、控制链、VIE、关联方追踪用 `get_company_group_profile`；高管、创始人、核心团队等人员问题先用 `get_company_people`，指定人员后直接用 `get_person_profile` 或 `get_person_risk_profile`；股权、司法诉讼、风险、经营公示、知识产权、历史、财务/上市、招投标、舆情等其他专项维度，先调用 `get_company_capabilities`，必须传候选表中的 `company_id`，建议同时传 `company_name` 用于展示和后续主体参数；拿到真实 `tool_name` 后，根据用户需求和工具描述充分调用必要工具，优先用 `call_tool` 单步查询，低依赖事实补齐才用 `call_tools_batch`，这些后续公司维度调用仍优先传 `company_name`。取得真实 `tool_name` 后直接通过代理执行，不需要到平台再次搜索该内部工具名。按公告标题关"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 79286,
+      "serverKey": "tyc",
+      "rawName": "get_company_capabilities",
+      "openAiToolName": "tyc__get_company_capabilities",
+      "args": {
+        "company_id": "3285549672",
+        "company_name": "中微半导体设备（上海）股份有限公司"
+      },
+      "durationMs": 747,
+      "rawResponseBytes": 47143,
+      "sentToLlmBytes": 47143,
+      "truncated": false,
+      "contextBloatWarning": true,
+      "isError": false,
+      "responsePreview": "# 公司工具可用情况：中微半导体设备（上海）股份有限公司 ## 元信息 | 字段 | 值 | | --- | --- | | company_name | 中微半导体设备（上海）股份有限公司 | | company_id | `3285549672` | | generated_at | 2026-12-14 11:44:03 | | 权益阶段 | 正式期 | | 当前数据权益 | VIP | | 可调用工具数 | 84 | | 当前未查询到记录的维度数 | 44 | | 按需可调用工具数 | 14 | - 调用：探索式追踪优先用 `call_tool` 单步调用；同一公司下互相独立的低依赖事实补齐才用 `call_tools_batch`，每批最多 3 个。 - 工具名规则：`tool_name` 只能逐字复制下方 `tool_name` 列中的真实工具名；不要把中文维度翻译成英文工具名，不要使用其他系统的工具名，不要凭经验猜测同义工具名。 - 执行衔接：取得真实 `tool_name` 后，按本表参数直接通过 `call_tool` 执行，不需要到平台再次搜索该内部工具名。 - 主体参数规则：后续 `call_tool`/`call_tools_batch` 顶层优先使用 `company_name`；不要仅因为 `search_companies` 返回了 `id` 就改用 "
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 80107,
+      "serverKey": "tyc",
+      "rawName": "get_company_capabilities",
+      "openAiToolName": "tyc__get_company_capabilities",
+      "args": {
+        "company_id": "3451125588",
+        "company_name": "深圳市柔宇科技股份有限公司"
+      },
+      "durationMs": 189,
+      "rawResponseBytes": 48948,
+      "sentToLlmBytes": 48948,
+      "truncated": false,
+      "contextBloatWarning": true,
+      "isError": false,
+      "responsePreview": "# 公司工具可用情况：深圳市柔宇科技股份有限公司 ## 元信息 | 字段 | 值 | | --- | --- | | company_name | 深圳市柔宇科技股份有限公司 | | company_id | `3451125588` | | generated_at | 2026-12-14 11:44:04 | | 权益阶段 | 正式期 | | 当前数据权益 | VIP | | 可调用工具数 | 90 | | 当前未查询到记录的维度数 | 38 | | 按需可调用工具数 | 14 | - 调用：探索式追踪优先用 `call_tool` 单步调用；同一公司下互相独立的低依赖事实补齐才用 `call_tools_batch`，每批最多 3 个。 - 工具名规则：`tool_name` 只能逐字复制下方 `tool_name` 列中的真实工具名；不要把中文维度翻译成英文工具名，不要使用其他系统的工具名，不要凭经验猜测同义工具名。 - 执行衔接：取得真实 `tool_name` 后，按本表参数直接通过 `call_tool` 执行，不需要到平台再次搜索该内部工具名。 - 主体参数规则：后续 `call_tool`/`call_tools_batch` 顶层优先使用 `company_name`；不要仅因为 `search_companies` 返回了 `id` 就改用 `company"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 81235,
+      "serverKey": "tyc",
+      "rawName": "get_company_capabilities",
+      "openAiToolName": "tyc__get_company_capabilities",
+      "args": {
+        "company_id": "2354305490",
+        "company_name": "郑州源创基因科技有限公司"
+      },
+      "durationMs": 404,
+      "rawResponseBytes": 43135,
+      "sentToLlmBytes": 43135,
+      "truncated": false,
+      "contextBloatWarning": true,
+      "isError": false,
+      "responsePreview": "# 公司工具可用情况：郑州源创基因科技有限公司 ## 元信息 | 字段 | 值 | | --- | --- | | company_name | 郑州源创基因科技有限公司 | | company_id | `2354305490` | | generated_at | 2026-12-14 11:44:05 | | 权益阶段 | 正式期 | | 当前数据权益 | VIP | | 可调用工具数 | 66 | | 当前未查询到记录的维度数 | 62 | | 按需可调用工具数 | 14 | - 调用：探索式追踪优先用 `call_tool` 单步调用；同一公司下互相独立的低依赖事实补齐才用 `call_tools_batch`，每批最多 3 个。 - 工具名规则：`tool_name` 只能逐字复制下方 `tool_name` 列中的真实工具名；不要把中文维度翻译成英文工具名，不要使用其他系统的工具名，不要凭经验猜测同义工具名。 - 执行衔接：取得真实 `tool_name` 后，按本表参数直接通过 `call_tool` 执行，不需要到平台再次搜索该内部工具名。 - 主体参数规则：后续 `call_tool`/`call_tools_batch` 顶层优先使用 `company_name`；不要仅因为 `search_companies` 返回了 `id` 就改用 `company_i"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 93945,
+      "serverKey": "tyc",
+      "rawName": "call_tools_batch",
+      "openAiToolName": "tyc__call_tools_batch",
+      "args": {
+        "calls": [
+          {
+            "arguments": {},
+            "tool_name": "get_company_registration_info"
+          },
+          {
+            "arguments": {},
+            "tool_name": "get_annual_reports"
+          },
+          {
+            "arguments": {
+              "page": 1,
+              "page_size": 100
+            },
+            "tool_name": "get_patent_info"
+          }
+        ],
+        "company_id": "3285549672",
+        "company_name": "中微半导体设备（上海）股份有限公司"
+      },
+      "durationMs": 361,
+      "rawResponseBytes": 405,
+      "sentToLlmBytes": 405,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"Streamable HTTP error: Error POSTing to endpoint: {\\\"currentPlan\\\":\\\"vip\\\",\\\"error\\\":\\\"insufficient_entitlement\\\",\\\"error_description\\\":\\\"data entitlement and package unavailable\\\",\\\"message\\\":\\\"data entitlement and package unavailable\\\",\\\"requiredPlan\\\":\\\"svip\\\",\\\"tools\\\":null,\\\"upgradeUrl\\\":\\\"https://www.tianyancha.com/ai\\\",\\\"usageUrl\\\":\\\"https://www.tianyancha.com/ai/profile?tab=usage\\\"}\"}"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 94908,
+      "serverKey": "tyc",
+      "rawName": "call_tools_batch",
+      "openAiToolName": "tyc__call_tools_batch",
+      "args": {
+        "calls": [
+          {
+            "arguments": {},
+            "tool_name": "get_company_registration_info"
+          },
+          {
+            "arguments": {},
+            "tool_name": "get_annual_reports"
+          },
+          {
+            "arguments": {
+              "page": 1,
+              "page_size": 100
+            },
+            "tool_name": "get_patent_info"
+          }
+        ],
+        "company_id": "3451125588",
+        "company_name": "深圳市柔宇科技股份有限公司"
+      },
+      "durationMs": 255,
+      "rawResponseBytes": 405,
+      "sentToLlmBytes": 405,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"Streamable HTTP error: Error POSTing to endpoint: {\\\"currentPlan\\\":\\\"vip\\\",\\\"error\\\":\\\"insufficient_entitlement\\\",\\\"error_description\\\":\\\"data entitlement and package unavailable\\\",\\\"message\\\":\\\"data entitlement and package unavailable\\\",\\\"requiredPlan\\\":\\\"svip\\\",\\\"tools\\\":null,\\\"upgradeUrl\\\":\\\"https://www.tianyancha.com/ai\\\",\\\"usageUrl\\\":\\\"https://www.tianyancha.com/ai/profile?tab=usage\\\"}\"}"
+    },
+    {
+      "turn": 1,
+      "step": 9,
+      "tEndMs": 95914,
+      "serverKey": "tyc",
+      "rawName": "call_tools_batch",
+      "openAiToolName": "tyc__call_tools_batch",
+      "args": {
+        "calls": [
+          {
+            "arguments": {},
+            "tool_name": "get_company_registration_info"
+          },
+          {
+            "arguments": {},
+            "tool_name": "get_annual_reports"
+          },
+          {
+            "arguments": {
+              "page": 1,
+              "page_size": 100
+            },
+            "tool_name": "get_patent_info"
+          }
+        ],
+        "company_id": "2354305490",
+        "company_name": "郑州源创基因科技有限公司"
+      },
+      "durationMs": 278,
+      "rawResponseBytes": 405,
+      "sentToLlmBytes": 405,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"Streamable HTTP error: Error POSTing to endpoint: {\\\"currentPlan\\\":\\\"vip\\\",\\\"error\\\":\\\"insufficient_entitlement\\\",\\\"error_description\\\":\\\"data entitlement and package unavailable\\\",\\\"message\\\":\\\"data entitlement and package unavailable\\\",\\\"requiredPlan\\\":\\\"svip\\\",\\\"tools\\\":null,\\\"upgradeUrl\\\":\\\"https://www.tianyancha.com/ai\\\",\\\"usageUrl\\\":\\\"https://www.tianyancha.com/ai/profile?tab=usage\\\"}\"}"
+    },
+    {
+      "turn": 1,
+      "step": 10,
+      "tEndMs": 100898,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {},
+        "company_id": "3285549672",
+        "company_name": "中微半导体设备（上海）股份有限公司",
+        "tool_name": "get_company_registration_info"
+      },
+      "durationMs": 579,
+      "rawResponseBytes": 2611,
+      "sentToLlmBytes": 2611,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 基础工商登记：中微半导体设备（上海）股份有限公司 - tool: `get_company_registration_info` > 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。 ### 企业基本信息 #### 概览字段 | 字段 | 值 | |---|---| | 企业名称 | 中微半导体设备（上海）股份有限公司 | | 英文名 | Advanced Micro-Fabrication Equipment Inc.China | | 统一社会信用代码 | 913101157626272806 | | 工商注册号 | 310115400151472 | | 登记状态 | 存续 | | 法定代表人 | 尹志尧 | | 注册资本 | 95784.2348万人民币 | | 实缴资本 | 95784.2348万人民币 | | 实缴资本币种 | 人民币 | | 核准日期 | 2026-07-30 | | 经营范围 | 研发、组装集成电路设备、泛半导体设备和其他微观加工设备及环保设备，包括配套设备和零配件，销售自产产品。提供技术咨询、技术服务。【不涉及国营贸易管理商品，涉及配额、许可证管理商品的，按照国家有关规定办理申请；依法须经批准的项目，经相关部门批准后方可开展经营活动】。 | | 城市 | 上海市 | | 企业类型 | 股份有限公司(外商投资、上市)"
+    },
+    {
+      "turn": 1,
+      "step": 11,
+      "tEndMs": 101977,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {},
+        "company_id": "3451125588",
+        "company_name": "深圳市柔宇科技股份有限公司",
+        "tool_name": "get_company_registration_info"
+      },
+      "durationMs": 241,
+      "rawResponseBytes": 2601,
+      "sentToLlmBytes": 2601,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 基础工商登记：深圳市柔宇科技股份有限公司 - tool: `get_company_registration_info` > 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。 ### 企业基本信息 #### 概览字段 | 字段 | 值 | |---|---| | 企业名称 | 深圳市柔宇科技股份有限公司 | | 英文名 | Shenzhen Royole Technologies Co., Ltd. | | 统一社会信用代码 | 914403005956919384 | | 工商注册号 | 440307106215528 | | 登记状态 | 存续 | | 法定代表人 | 刘自鸿 | | 注册资本 | 36000万人民币 | | 实缴资本 | 36000万人民币 | | 实缴资本币种 | 人民币 | | 核准日期 | 2022-07-12 | | 经营范围 | 一般经营项目是：新型显示技术的开发；电子产品的技术开发；投资兴办实业（具体项目另行申报）；批发、佣金代理（拍卖除外）；进出口及相关配套业务（不涉及国营贸易管理商品，涉及配额、许可证管理及其它专项规定管理的商品，按国家有关规定办理）。，许可经营项目是：手机的研发、生产和销售；灯具的研发、生产和销售。 | | 城市 | 深圳市 | | 企业类型 | 股份有限公司（外商投资、未上市） | | 区县"
+    },
+    {
+      "turn": 1,
+      "step": 12,
+      "tEndMs": 103156,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {},
+        "company_id": "2354305490",
+        "company_name": "郑州源创基因科技有限公司",
+        "tool_name": "get_company_registration_info"
+      },
+      "durationMs": 472,
+      "rawResponseBytes": 3006,
+      "sentToLlmBytes": 3006,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 基础工商登记：郑州源创基因科技有限公司 - tool: `get_company_registration_info` > 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。 ### 企业基本信息 #### 概览字段 | 字段 | 值 | |---|---| | 企业名称 | 郑州源创基因科技有限公司 | | 英文名 | Zhengzhou Revogene Industrial Co., Ltd. | | 统一社会信用代码 | 91410100MA3X74Y912 | | 工商注册号 | 410195000027899 | | 登记状态 | 存续 | | 法定代表人 | 赵燕 | | 注册资本 | 2220万人民币 | | 实缴资本 | 2220万人民币 | | 实缴资本币种 | 人民币 | | 核准日期 | 2025-10-27 | | 经营范围 | 干细胞及免疫细胞采集、储存、制备及技术研发；干细胞及免疫细胞临床研究与转化应用（凭有效许可证经营）；健康咨询服务（诊疗除外）；生物技术、医药技术研究、技术开发、技术服务、技术咨询、技术转让；生物医药检测技术服务；体细胞制备质量检测、鉴定服务；一类、二类医疗器械生产及销售；口罩销售（国家限制类除外）；化妆品、保健食品、卫生材料及敷料的研发、生产及销售；生物制品、医疗器械的技术开发及销售（国家限制类除外"
+    },
+    {
+      "turn": 1,
+      "step": 13,
+      "tEndMs": 108647,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {},
+        "company_id": "3285549672",
+        "company_name": "中微半导体设备（上海）股份有限公司",
+        "tool_name": "get_annual_reports"
+      },
+      "durationMs": 678,
+      "rawResponseBytes": 76773,
+      "sentToLlmBytes": 76773,
+      "truncated": false,
+      "contextBloatWarning": true,
+      "isError": false,
+      "responsePreview": "# 企业年报：中微半导体设备（上海）股份有限公司 - tool: `get_annual_reports` > 字段口径：从业人数取自相应报告年度的年报披露。缺失或企业选择不公示时，无法确认该年度员工人数。参保人数、各险种参保人数及人员规模区间均须分别引用。 > 字段口径：OpenAPI 825 年报股东 toco 为拥有公司数量，类型 String；空字符串按来源保留，不转换为零，不解释为持股比例。 > 摘要：该查询实体共有13条企业年报。 ### 年报摘要（13 条） | # | 报告年度 | 企业名称 | 登记状态 | 营业总收入 | 主营业务收入 | 利润总额 | 净利润 | 总资产 | 所有者权益合计 | 负债总额 | 纳税总额 | 从业人数 | 各险种参保人数 | 通信地址 | 股东数 | 变更数 | |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---| | 1 | 2025 | 中微半导体设备（上海）股份有限公司 | 开业 | 企业选择不公示 | 企业选择不公示 | 企业选择不公示 | 企业选择不公示 | 企业选择不公示 | 企业选择不公示 | 企业选择不公示 | 企业选择不公示 | 企业选择不公示 | 工伤=32人；养老=32人；生育=32人；医疗=32人；失业=32人 | 上海市"
+    },
+    {
+      "turn": 1,
+      "step": 14,
+      "tEndMs": 110293,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {},
+        "company_id": "3451125588",
+        "company_name": "深圳市柔宇科技股份有限公司",
+        "tool_name": "get_annual_reports"
+      },
+      "durationMs": 615,
+      "rawResponseBytes": 114337,
+      "sentToLlmBytes": 114337,
+      "truncated": false,
+      "contextBloatWarning": true,
+      "isError": false,
+      "responsePreview": "# 企业年报：深圳市柔宇科技股份有限公司 - tool: `get_annual_reports` > 字段口径：从业人数取自相应报告年度的年报披露。缺失或企业选择不公示时，无法确认该年度员工人数。参保人数、各险种参保人数及人员规模区间均须分别引用。 > 字段口径：OpenAPI 825 年报股东 toco 为拥有公司数量，类型 String；空字符串按来源保留，不转换为零，不解释为持股比例。 > 摘要：该查询实体共有11条企业年报。 ### 年报摘要（11 条） | # | 报告年度 | 企业名称 | 登记状态 | 营业总收入 | 主营业务收入 | 利润总额 | 净利润 | 总资产 | 所有者权益合计 | 负债总额 | 纳税总额 | 从业人数 | 各险种参保人数 | 通信地址 | 股东数 | 变更数 | |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---| | 1 | 2023 | 深圳市柔宇科技股份有限公司 | 开业 | 企业选择不公示 | 企业选择不公示 | 企业选择不公示 | 企业选择不公示 | 企业选择不公示 | 企业选择不公示 | 企业选择不公示 | 企业选择不公示 | 企业选择不公示 | 工伤=73人；养老=73人；生育=73人；医疗=73人；失业=73人 | 深圳市龙岗区坪地街道丁"
+    },
+    {
+      "turn": 1,
+      "step": 15,
+      "tEndMs": 112054,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {},
+        "company_id": "2354305490",
+        "company_name": "郑州源创基因科技有限公司",
+        "tool_name": "get_annual_reports"
+      },
+      "durationMs": 873,
+      "rawResponseBytes": 23391,
+      "sentToLlmBytes": 23391,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 企业年报：郑州源创基因科技有限公司 - tool: `get_annual_reports` > 字段口径：从业人数取自相应报告年度的年报披露。缺失或企业选择不公示时，无法确认该年度员工人数。参保人数、各险种参保人数及人员规模区间均须分别引用。 > 字段口径：OpenAPI 825 年报股东 toco 为拥有公司数量，类型 String；空字符串按来源保留，不转换为零，不解释为持股比例。 > 摘要：该查询实体共有10条企业年报。 ### 年报摘要（10 条） | # | 报告年度 | 企业名称 | 登记状态 | 营业总收入 | 主营业务收入 | 利润总额 | 净利润 | 总资产 | 所有者权益合计 | 负债总额 | 纳税总额 | 从业人数 | 各险种参保人数 | 通信地址 | 股东数 | 变更数 | |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---| | 1 | 2025 | 郑州源创基因科技有限公司 | 开业 | 企业选择不公示 | 企业选择不公示 | 企业选择不公示 | 企业选择不公示 | 企业选择不公示 | 企业选择不公示 | 企业选择不公示 | 企业选择不公示 | 企业选择不公示 | 工伤=54人；养老=54人；生育=54人；医疗=54人；失业=54人 | 河南省郑州市航空港区黄海路"
+    },
+    {
+      "turn": 1,
+      "step": 16,
+      "tEndMs": 125792,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {},
+        "company_id": "3285549672",
+        "company_name": "中微半导体设备（上海）股份有限公司",
+        "tool_name": "get_ipr_score"
+      },
+      "durationMs": 451,
+      "rawResponseBytes": 1208,
+      "sentToLlmBytes": 1208,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 知识产权：中微半导体设备（上海）股份有限公司 - tool: `get_ipr_score` ### 概览字段 | 字段 | 值 | |---|---| | 企业名称 | 中微半导体设备（上海）股份有限公司 | | 外观设计数量 | 47 | | 成长能力评分 | 18 | | ID | 3285549672 | | 国标二级行业 | 专用设备制造业 | | 行业潜力评分 | 11 | | 创新能力评分 | 18 | | 发明公布数量 | 1354 | | 发明授权数量 | 874 | | 研发能力评分 | 16 | | 创新力等级 | 卓越 | | 创新力评分 | 99 | | 科技资质评分 | 18 | | 行业排名 | 99% | | 软件著作权数量 | 13 | | 实用新型数量 | 268 | ### profileTags（5 条） | # | 名称 | 状态 | |---|---|---| | 1 | 企业技术中心 | 国家级 | | 2 | 制造业单项冠军企业 | - | | 3 | 小微企业 | - | | 4 | 瞪羚企业 | - | | 5 | 高新技术企业 | 国家级 | ### 上游标识明细 > 原字段和值按来源路径保留；记录主键、局部图节点或同值 ID 不自动表示同一公司或人员。空值不能作为关联键。 | 来源路径（原键） | 所属记录 | 原值（JS"
+    },
+    {
+      "turn": 1,
+      "step": 17,
+      "tEndMs": 129119,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_id": "3285549672",
+        "company_name": "中微半导体设备（上海）股份有限公司",
+        "tool_name": "get_patent_info"
+      },
+      "durationMs": 1071,
+      "rawResponseBytes": 29582,
+      "sentToLlmBytes": 29582,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 专利：中微半导体设备（上海）股份有限公司 - tool: `get_patent_info` > 计数口径：total 为企业专利接口按查询主体返回的关联专利记录数，可包含申请人显示为曾用名的记录。与现名申请人检索出现差额时，应按申请号核对这些曾用名记录；来源的企业关联规则未在此接口展开。 > 摘要：该查询实体共有1797条专利记录。本次展示20条。 > 分页：第1页；请求每页20条；实际每页20条；本工具每页上限100条；本次返回20条；共1797条。还有下一页；通过 `call_tool` 调用 `get_patent_info`，沿用原企业及人员/筛选参数，传 `page=2`、`page_size=20`。 ### 专利信息（20 条） | # | 专利名称 | 专利类型 | 专利状态 | 公开（公告）号 | 申请号 | 申请日期 | 公布日期 | 授权日 | 授权号 | 发明人 | 主分类号 | 申请人 | |---|---|---|---|---|---|---|---|---|---|---|---|---| | 1 | 一种等离子体处理装置中移动部件的加热装置和加热方法 | 发明专利 | 实质审查 | CN122994952A | CN202611281266.7 | 2026-08-21 | 2026-10-27 | - | - | 张辉;周艳;姜银鑫 | H"
+    },
+    {
+      "turn": 1,
+      "step": 18,
+      "tEndMs": 141874,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {},
+        "company_id": "3451125588",
+        "company_name": "深圳市柔宇科技股份有限公司",
+        "tool_name": "get_ipr_score"
+      },
+      "durationMs": 636,
+      "rawResponseBytes": 985,
+      "sentToLlmBytes": 985,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 知识产权：深圳市柔宇科技股份有限公司 - tool: `get_ipr_score` ### 概览字段 | 字段 | 值 | |---|---| | 企业名称 | 深圳市柔宇科技股份有限公司 | | 外观设计数量 | 4 | | 成长能力评分 | 18 | | ID | 3451125588 | | 国标二级行业 | 计算机、通信和其他电子设备制造业 | | 行业潜力评分 | 8 | | 创新能力评分 | 18 | | 发明公布数量 | 1416 | | 发明授权数量 | 10 | | 企业资质标签 | - | | 研发能力评分 | 16 | | 创新力等级 | 卓越 | | 创新力评分 | 99 | | 科技资质评分 | 9 | | 行业排名 | 96% | | 软件著作权数量 | 3 | | 实用新型数量 | 17 | ### 上游标识明细 > 原字段和值按来源路径保留；记录主键、局部图节点或同值 ID 不自动表示同一公司或人员。空值不能作为关联键。 | 来源路径（原键） | 所属记录 | 原值（JSON） | |---|---|---| | id | 深圳市柔宇科技股份有限公司 | 3451125588 | "
+    },
+    {
+      "turn": 1,
+      "step": 19,
+      "tEndMs": 143087,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {},
+        "company_id": "2354305490",
+        "company_name": "郑州源创基因科技有限公司",
+        "tool_name": "get_ipr_score"
+      },
+      "durationMs": 445,
+      "rawResponseBytes": 1149,
+      "sentToLlmBytes": 1149,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 知识产权：郑州源创基因科技有限公司 - tool: `get_ipr_score` ### 概览字段 | 字段 | 值 | |---|---| | 企业名称 | 郑州源创基因科技有限公司 | | 外观设计数量 | 5 | | 成长能力评分 | 10 | | ID | 2354305490 | | 国标二级行业 | 研究和试验发展 | | 行业潜力评分 | 16 | | 创新能力评分 | 20 | | 发明公布数量 | 46 | | 发明授权数量 | 23 | | 研发能力评分 | 14 | | 创新力等级 | 卓越 | | 创新力评分 | 99 | | 科技资质评分 | 16 | | 行业排名 | 99% | | 软件著作权数量 | 27 | | 实用新型数量 | 42 | ### profileTags（5 条） | # | 名称 | 状态 | |---|---|---| | 1 | 企业技术中心 | - | | 2 | 创新型中小企业 | 省级 | | 3 | 小微企业 | - | | 4 | 雏鹰企业 | - | | 5 | 高新技术企业 | 国家级 | ### 上游标识明细 > 原字段和值按来源路径保留；记录主键、局部图节点或同值 ID 不自动表示同一公司或人员。空值不能作为关联键。 | 来源路径（原键） | 所属记录 | 原值（JSON） | |---|---|---"
+    },
+    {
+      "turn": 1,
+      "step": 20,
+      "tEndMs": 154429,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_id": "3451125588",
+        "company_name": "深圳市柔宇科技股份有限公司",
+        "tool_name": "get_patent_info"
+      },
+      "durationMs": 978,
+      "rawResponseBytes": 34182,
+      "sentToLlmBytes": 34182,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 专利：深圳市柔宇科技股份有限公司 - tool: `get_patent_info` > 计数口径：total 为企业专利接口按查询主体返回的关联专利记录数，可包含申请人显示为曾用名的记录。与现名申请人检索出现差额时，应按申请号核对这些曾用名记录；来源的企业关联规则未在此接口展开。 > 摘要：该查询实体共有2056条专利记录。本次展示20条。 > 分页：第1页；请求每页20条；实际每页20条；本工具每页上限100条；本次返回20条；共2056条。还有下一页；通过 `call_tool` 调用 `get_patent_info`，沿用原企业及人员/筛选参数，传 `page=2`、`page_size=20`。 ### 专利信息（20 条） | # | 专利名称 | 专利类型 | 专利状态 | 公开（公告）号 | 申请号 | 申请日期 | 公布日期 | 授权日 | 授权号 | 发明人 | 主分类号 | 申请人 | |---|---|---|---|---|---|---|---|---|---|---|---|---| | 1 | 汽车遮阳板及汽车 | 实用新型 | 专利权的终止 | - | CN202321340912.4 | 2023-05-30 | - | 2023-11-14 | CN220009404U | 夏新元 | B60J3/02 | 深圳市柔宇科技股份有限公司 |"
+    },
+    {
+      "turn": 1,
+      "step": 21,
+      "tEndMs": 155920,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_id": "2354305490",
+        "company_name": "郑州源创基因科技有限公司",
+        "tool_name": "get_patent_info"
+      },
+      "durationMs": 435,
+      "rawResponseBytes": 37772,
+      "sentToLlmBytes": 37772,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 专利：郑州源创基因科技有限公司 - tool: `get_patent_info` > 计数口径：total 为企业专利接口按查询主体返回的关联专利记录数，可包含申请人显示为曾用名的记录。与现名申请人检索出现差额时，应按申请号核对这些曾用名记录；来源的企业关联规则未在此接口展开。 > 摘要：该查询实体共有93条专利记录。本次展示20条。 > 分页：第1页；请求每页20条；实际每页20条；本工具每页上限100条；本次返回20条；共93条。还有下一页；通过 `call_tool` 调用 `get_patent_info`，沿用原企业及人员/筛选参数，传 `page=2`、`page_size=20`。 ### 专利信息（20 条） | # | 专利名称 | 专利类型 | 专利状态 | 公开（公告）号 | 申请号 | 申请日期 | 公布日期 | 授权日 | 授权号 | 发明人 | 主分类号 | 申请人 | |---|---|---|---|---|---|---|---|---|---|---|---|---| | 1 | 一种用于肉牛种质保存的间充质干细胞无血清规模化培养方法及其应用 | 发明专利 | 专利的公布 | CN123172413A | CN202611645180.8 | 2026-10-23 | 2026-11-27 | - | - | 赵辉;王三虎;白跃宇;白怡霖 "
+    },
+    {
+      "turn": 1,
+      "step": 22,
+      "tEndMs": 157738,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_id": "3451125588",
+        "company_name": "深圳市柔宇科技股份有限公司",
+        "tool_name": "get_business_exception"
+      },
+      "durationMs": 392,
+      "rawResponseBytes": 433,
+      "sentToLlmBytes": 433,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 经营异常：深圳市柔宇科技股份有限公司 - tool: `get_business_exception` > 摘要：该查询实体共有1条经营异常记录。 ### 经营异常（1 条） | # | 列入日期 | putDepartment | 列入原因 | 移除日期 | |---|---|---|---|---| | 1 | 2025-12-08 | 深圳市市场监督管理局龙岗监管局 | 未依照《企业信息公示暂行条例》第八条规定的期限公示年度报告的 | - | "
+    },
+    {
+      "turn": 1,
+      "step": 23,
+      "tEndMs": 169531,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_id": "3285549672",
+        "company_name": "中微半导体设备（上海）股份有限公司",
+        "tool_name": "get_ipr_pledge"
+      },
+      "durationMs": 467,
+      "rawResponseBytes": 348,
+      "sentToLlmBytes": 348,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 知产出质：中微半导体设备（上海）股份有限公司 - tool: `get_ipr_pledge` > 摘要：当前工具口径未查询到知产出质记录，仅表示本次未返回记录，不代表实际不存在或无风险。 > 空结果：未发现该维度记录 > 空结果状态：当前数据源未查到记录（`no_record_in_source`） "
+    },
+    {
+      "turn": 1,
+      "step": 24,
+      "tEndMs": 172886,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {},
+        "company_id": "3285549672",
+        "company_name": "中微半导体设备（上海）股份有限公司",
+        "tool_name": "get_risk_overview"
+      },
+      "durationMs": 1742,
+      "rawResponseBytes": 22613,
+      "sentToLlmBytes": 22613,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 风险总览：中微半导体设备（上海）股份有限公司 - tool: `get_risk_overview` > 摘要：已返回风险总览摘要；摘要行数、上游计数与企业简介数字可能属于不同口径。 > 警告：risk_current_company_names: 部分关联主体的名称/展示标题未完整核验；逐行 companyNameState/companyNameReason 说明核验结果，原名称/标题保留在 sourceCompanyName/sourceTitle。已核名称来自工商基本信息源快照，不保证实时。 > 数据状态：ok；摘要及诊断行数：38；风险事件总数：未确认。 > 计数口径：total/displayRowCount 是本次返回的风险摘要及诊断行数，不是风险事件总数；上游各层计数单独保留，不跨类别相加，也不从示例推算全量。 > 示例展示：本工具返回的列表是风险统计信息（按关联企业统计、案由统计等），不含具体某一条风险的详细数据；查询某个维度的详细数据须使用对应维度工具。每大类从首页过滤后有有效示例的类型中按数量选取最多 3 个，每个示例列表最多 5 条；自身及历史风险按有效内容展示，周边及预警过滤 relation=unknown，空白行不展示，同数保持来源顺序，未知数量后置。示例不代表风险事件总数；指定风险维度后可分页读取当前快照中的示例。 ### 上游计数来源 | so"
+    },
+    {
+      "turn": 1,
+      "step": 25,
+      "tEndMs": 175724,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {},
+        "company_id": "3451125588",
+        "company_name": "深圳市柔宇科技股份有限公司",
+        "tool_name": "get_risk_overview"
+      },
+      "durationMs": 1613,
+      "rawResponseBytes": 27345,
+      "sentToLlmBytes": 27345,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 风险总览：深圳市柔宇科技股份有限公司 - tool: `get_risk_overview` > 摘要：已返回风险总览摘要；摘要行数、上游计数与企业简介数字可能属于不同口径。 > 警告：risk_current_company_names: 部分关联主体的名称/展示标题未完整核验；逐行 companyNameState/companyNameReason 说明核验结果，原名称/标题保留在 sourceCompanyName/sourceTitle。已核名称来自工商基本信息源快照，不保证实时。 > 数据状态：ok；摘要及诊断行数：51；风险事件总数：未确认。 > 计数口径：total/displayRowCount 是本次返回的风险摘要及诊断行数，不是风险事件总数；上游各层计数单独保留，不跨类别相加，也不从示例推算全量。 > 示例展示：本工具返回的列表是风险统计信息（按关联企业统计、案由统计等），不含具体某一条风险的详细数据；查询某个维度的详细数据须使用对应维度工具。每大类从首页过滤后有有效示例的类型中按数量选取最多 3 个，每个示例列表最多 5 条；自身及历史风险按有效内容展示，周边及预警过滤 relation=unknown，空白行不展示，同数保持来源顺序，未知数量后置。示例不代表风险事件总数；指定风险维度后可分页读取当前快照中的示例。 ### 上游计数来源 | source"
+    },
+    {
+      "turn": 1,
+      "step": 26,
+      "tEndMs": 177644,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {},
+        "company_id": "2354305490",
+        "company_name": "郑州源创基因科技有限公司",
+        "tool_name": "get_risk_overview"
+      },
+      "durationMs": 755,
+      "rawResponseBytes": 16676,
+      "sentToLlmBytes": 16676,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 风险总览：郑州源创基因科技有限公司 - tool: `get_risk_overview` > 摘要：已返回风险总览摘要；摘要行数、上游计数与企业简介数字可能属于不同口径。 > 警告：risk_current_company_names: 部分关联主体的名称/展示标题未完整核验；逐行 companyNameState/companyNameReason 说明核验结果，原名称/标题保留在 sourceCompanyName/sourceTitle。已核名称来自工商基本信息源快照，不保证实时。 > 数据状态：ok；摘要及诊断行数：19；风险事件总数：未确认。 > 计数口径：total/displayRowCount 是本次返回的风险摘要及诊断行数，不是风险事件总数；上游各层计数单独保留，不跨类别相加，也不从示例推算全量。 > 示例展示：本工具返回的列表是风险统计信息（按关联企业统计、案由统计等），不含具体某一条风险的详细数据；查询某个维度的详细数据须使用对应维度工具。每大类从首页过滤后有有效示例的类型中按数量选取最多 3 个，每个示例列表最多 5 条；自身及历史风险按有效内容展示，周边及预警过滤 relation=unknown，空白行不展示，同数保持来源顺序，未知数量后置。示例不代表风险事件总数；指定风险维度后可分页读取当前快照中的示例。 ### 上游计数来源 | sourceP"
+    },
+    {
+      "turn": 1,
+      "step": 27,
+      "tEndMs": 199028,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 1,
+          "patent_type": 1
+        },
+        "company_id": "3285549672",
+        "company_name": "中微半导体设备（上海）股份有限公司",
+        "tool_name": "get_patent_info"
+      },
+      "durationMs": 609,
+      "rawResponseBytes": 3241,
+      "sentToLlmBytes": 3241,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 专利：中微半导体设备（上海）股份有限公司 - tool: `get_patent_info` > 计数口径：total 为企业专利接口按查询主体返回的关联专利记录数，可包含申请人显示为曾用名的记录。与现名申请人检索出现差额时，应按申请号核对这些曾用名记录；来源的企业关联规则未在此接口展开。 > 摘要：该查询实体共有1354条专利记录。本次展示1条。 > 分页：第1页；请求每页1条；实际每页1条；本工具每页上限100条；本次返回1条；共1354条。还有下一页；通过 `call_tool` 调用 `get_patent_info`，沿用原企业及人员/筛选参数，传 `page=2`、`page_size=1`。 ### 专利信息（1 条） | # | 专利名称 | 专利类型 | 专利状态 | 公开（公告）号 | 申请号 | 申请日期 | 公布日期 | 授权日 | 发明人 | 主分类号 | 申请人 | 地址 | |---|---|---|---|---|---|---|---|---|---|---|---|---| | 1 | 一种等离子体处理装置中移动部件的加热装置和加热方法 | 发明专利 | 实质审查 | CN122994952A | CN202611281266.7 | 2026-08-21 | 2026-10-27 | - | 张辉;周艳;姜银鑫 | H05B6/10 | 中"
+    },
+    {
+      "turn": 1,
+      "step": 28,
+      "tEndMs": 200727,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 1,
+          "patent_type": 2
+        },
+        "company_id": "3285549672",
+        "company_name": "中微半导体设备（上海）股份有限公司",
+        "tool_name": "get_patent_info"
+      },
+      "durationMs": 417,
+      "rawResponseBytes": 3116,
+      "sentToLlmBytes": 3116,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 专利：中微半导体设备（上海）股份有限公司 - tool: `get_patent_info` > 计数口径：total 为企业专利接口按查询主体返回的关联专利记录数，可包含申请人显示为曾用名的记录。与现名申请人检索出现差额时，应按申请号核对这些曾用名记录；来源的企业关联规则未在此接口展开。 > 摘要：该查询实体共有359条专利记录。本次展示1条。 > 分页：第1页；请求每页1条；实际每页1条；本工具每页上限100条；本次返回1条；共359条。还有下一页；通过 `call_tool` 调用 `get_patent_info`，沿用原企业及人员/筛选参数，传 `page=2`、`page_size=1`。 ### 专利信息（1 条） | # | 专利名称 | 专利类型 | 专利状态 | 申请号 | 申请日期 | 公布日期 | 授权日 | 授权号 | 发明人 | 主分类号 | 申请人 | 地址 | |---|---|---|---|---|---|---|---|---|---|---|---|---| | 1 | 集成供气系统及其歧管基座 | 实用新型 | 专利权的授权 | CN202522830989.5 | 2025-12-30 | - | 2026-12-11 | CN225084885U | 任方波;韩子迦;毛绪光;刘贵涵;袁崇越 | F16K11/00 | 中微半导体设备"
+    },
+    {
+      "turn": 1,
+      "step": 29,
+      "tEndMs": 203950,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 1,
+          "patent_type": 1
+        },
+        "company_id": "3451125588",
+        "company_name": "深圳市柔宇科技股份有限公司",
+        "tool_name": "get_patent_info"
+      },
+      "durationMs": 1250,
+      "rawResponseBytes": 3234,
+      "sentToLlmBytes": 3234,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 专利：深圳市柔宇科技股份有限公司 - tool: `get_patent_info` > 计数口径：total 为企业专利接口按查询主体返回的关联专利记录数，可包含申请人显示为曾用名的记录。与现名申请人检索出现差额时，应按申请号核对这些曾用名记录；来源的企业关联规则未在此接口展开。 > 摘要：该查询实体共有1416条专利记录。本次展示1条。 > 分页：第1页；请求每页1条；实际每页1条；本工具每页上限100条；本次返回1条；共1416条。还有下一页；通过 `call_tool` 调用 `get_patent_info`，沿用原企业及人员/筛选参数，传 `page=2`、`page_size=1`。 ### 专利信息（1 条） | # | 专利名称 | 专利类型 | 专利状态 | 公开（公告）号 | 申请号 | 申请日期 | 公布日期 | 授权日 | 发明人 | 主分类号 | 申请人 | 地址 | |---|---|---|---|---|---|---|---|---|---|---|---|---| | 1 | 一种支撑板及显示装置 | 发明专利 | 专利申请的撤回 | CN116469307A | CN202210031533.0 | 2022-01-12 | 2023-07-21 | - | 朱剑磊 | G09F9/30 | 深圳市柔宇科技股份有限公司 | 广东省深圳市龙"
+    },
+    {
+      "turn": 1,
+      "step": 30,
+      "tEndMs": 205191,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 1,
+          "patent_type": 1
+        },
+        "company_id": "2354305490",
+        "company_name": "郑州源创基因科技有限公司",
+        "tool_name": "get_patent_info"
+      },
+      "durationMs": 320,
+      "rawResponseBytes": 3180,
+      "sentToLlmBytes": 3180,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 专利：郑州源创基因科技有限公司 - tool: `get_patent_info` > 计数口径：total 为企业专利接口按查询主体返回的关联专利记录数，可包含申请人显示为曾用名的记录。与现名申请人检索出现差额时，应按申请号核对这些曾用名记录；来源的企业关联规则未在此接口展开。 > 摘要：该查询实体共有46条专利记录。本次展示1条。 > 分页：第1页；请求每页1条；实际每页1条；本工具每页上限100条；本次返回1条；共46条。还有下一页；通过 `call_tool` 调用 `get_patent_info`，沿用原企业及人员/筛选参数，传 `page=2`、`page_size=1`。 ### 专利信息（1 条） | # | 专利名称 | 专利类型 | 专利状态 | 公开（公告）号 | 申请号 | 申请日期 | 公布日期 | 授权日 | 发明人 | 主分类号 | 申请人 | 地址 | |---|---|---|---|---|---|---|---|---|---|---|---|---| | 1 | 一种用于肉牛种质保存的间充质干细胞无血清规模化培养方法及其应用 | 发明专利 | 专利的公布 | CN123172413A | CN202611645180.8 | 2026-10-23 | 2026-11-27 | - | 赵辉;王三虎;白跃宇;白怡霖 | C12N5/077"
+    },
+    {
+      "turn": 1,
+      "step": 31,
+      "tEndMs": 213106,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 1,
+          "patent_type": 3
+        },
+        "company_id": "3285549672",
+        "company_name": "中微半导体设备（上海）股份有限公司",
+        "tool_name": "get_patent_info"
+      },
+      "durationMs": 619,
+      "rawResponseBytes": 2333,
+      "sentToLlmBytes": 2333,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 专利：中微半导体设备（上海）股份有限公司 - tool: `get_patent_info` > 计数口径：total 为企业专利接口按查询主体返回的关联专利记录数，可包含申请人显示为曾用名的记录。与现名申请人检索出现差额时，应按申请号核对这些曾用名记录；来源的企业关联规则未在此接口展开。 > 摘要：该查询实体共有48条专利记录。本次展示1条。 > 分页：第1页；请求每页1条；实际每页1条；本工具每页上限100条；本次返回1条；共48条。还有下一页；通过 `call_tool` 调用 `get_patent_info`，沿用原企业及人员/筛选参数，传 `page=2`、`page_size=1`。 ### 专利信息（1 条） | # | 专利名称 | 专利类型 | 专利状态 | 申请号 | 申请日期 | 公布日期 | 授权日 | 授权号 | 发明人 | 主分类号 | 申请人 | 地址 | |---|---|---|---|---|---|---|---|---|---|---|---|---| | 1 | 顶盖 | 外观专利 | 专利权的授权 | CN202630240463.9 | 2026-05-15 | - | 2026-11-10 | CN310309721S | 刘志达;王家毅;王宝赋;陈耀 | 15-99(15) | 中微半导体设备（上海）股份有限公司 | 上海市浦"
+    },
+    {
+      "turn": 1,
+      "step": 32,
+      "tEndMs": 214980,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 1,
+          "patent_type": 2
+        },
+        "company_id": "3451125588",
+        "company_name": "深圳市柔宇科技股份有限公司",
+        "tool_name": "get_patent_info"
+      },
+      "durationMs": 461,
+      "rawResponseBytes": 2965,
+      "sentToLlmBytes": 2965,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 专利：深圳市柔宇科技股份有限公司 - tool: `get_patent_info` > 计数口径：total 为企业专利接口按查询主体返回的关联专利记录数，可包含申请人显示为曾用名的记录。与现名申请人检索出现差额时，应按申请号核对这些曾用名记录；来源的企业关联规则未在此接口展开。 > 摘要：该查询实体共有438条专利记录。本次展示1条。 > 分页：第1页；请求每页1条；实际每页1条；本工具每页上限100条；本次返回1条；共438条。还有下一页；通过 `call_tool` 调用 `get_patent_info`，沿用原企业及人员/筛选参数，传 `page=2`、`page_size=1`。 ### 专利信息（1 条） | # | 专利名称 | 专利类型 | 专利状态 | 申请号 | 申请日期 | 公布日期 | 授权日 | 授权号 | 发明人 | 主分类号 | 申请人 | 地址 | |---|---|---|---|---|---|---|---|---|---|---|---|---| | 1 | 汽车遮阳板及汽车 | 实用新型 | 专利权的终止 | CN202321340912.4 | 2023-05-30 | - | 2023-11-14 | CN220009404U | 夏新元 | B60J3/02 | 深圳市柔宇科技股份有限公司 | 广东省深圳市龙岗区坪地街道丁山河"
+    },
+    {
+      "turn": 1,
+      "step": 33,
+      "tEndMs": 216935,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 1,
+          "patent_type": 3
+        },
+        "company_id": "3451125588",
+        "company_name": "深圳市柔宇科技股份有限公司",
+        "tool_name": "get_patent_info"
+      },
+      "durationMs": 585,
+      "rawResponseBytes": 2626,
+      "sentToLlmBytes": 2626,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 专利：深圳市柔宇科技股份有限公司 - tool: `get_patent_info` > 计数口径：total 为企业专利接口按查询主体返回的关联专利记录数，可包含申请人显示为曾用名的记录。与现名申请人检索出现差额时，应按申请号核对这些曾用名记录；来源的企业关联规则未在此接口展开。 > 摘要：该查询实体共有193条专利记录。本次展示1条。 > 分页：第1页；请求每页1条；实际每页1条；本工具每页上限100条；本次返回1条；共193条。还有下一页；通过 `call_tool` 调用 `get_patent_info`，沿用原企业及人员/筛选参数，传 `page=2`、`page_size=1`。 ### 专利信息（1 条） | # | 专利名称 | 专利类型 | 专利状态 | 申请号 | 申请日期 | 公布日期 | 授权日 | 授权号 | 发明人 | 主分类号 | 申请人 | 地址 | |---|---|---|---|---|---|---|---|---|---|---|---|---| | 1 | 智能胸卡 | 外观专利 | 专利权的终止 | CN202130445591.4 | 2021-07-14 | - | 2022-02-15 | CN307113458S | 谢晓茵;谭安军;刘水龙;王朝纲;张强 | 19-08(13) | 深圳市柔宇科技股份有限公司 | 广东省深"
+    },
+    {
+      "turn": 1,
+      "step": 34,
+      "tEndMs": 271120,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {},
+        "company_id": "3285549672",
+        "company_name": "中微半导体设备（上海）股份有限公司",
+        "tool_name": "get_company_registration_info"
+      },
+      "durationMs": 595,
+      "rawResponseBytes": 2611,
+      "sentToLlmBytes": 2611,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 基础工商登记：中微半导体设备（上海）股份有限公司 - tool: `get_company_registration_info` > 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。 ### 企业基本信息 #### 概览字段 | 字段 | 值 | |---|---| | 企业名称 | 中微半导体设备（上海）股份有限公司 | | 英文名 | Advanced Micro-Fabrication Equipment Inc.China | | 统一社会信用代码 | 913101157626272806 | | 工商注册号 | 310115400151472 | | 登记状态 | 存续 | | 法定代表人 | 尹志尧 | | 注册资本 | 95784.2348万人民币 | | 实缴资本 | 95784.2348万人民币 | | 实缴资本币种 | 人民币 | | 核准日期 | 2026-07-30 | | 经营范围 | 研发、组装集成电路设备、泛半导体设备和其他微观加工设备及环保设备，包括配套设备和零配件，销售自产产品。提供技术咨询、技术服务。【不涉及国营贸易管理商品，涉及配额、许可证管理商品的，按照国家有关规定办理申请；依法须经批准的项目，经相关部门批准后方可开展经营活动】。 | | 城市 | 上海市 | | 企业类型 | 股份有限公司(外商投资、上市)"
+    },
+    {
+      "turn": 1,
+      "step": 35,
+      "tEndMs": 272231,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {},
+        "company_id": "3451125588",
+        "company_name": "深圳市柔宇科技股份有限公司",
+        "tool_name": "get_company_registration_info"
+      },
+      "durationMs": 213,
+      "rawResponseBytes": 2601,
+      "sentToLlmBytes": 2601,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 基础工商登记：深圳市柔宇科技股份有限公司 - tool: `get_company_registration_info` > 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。 ### 企业基本信息 #### 概览字段 | 字段 | 值 | |---|---| | 企业名称 | 深圳市柔宇科技股份有限公司 | | 英文名 | Shenzhen Royole Technologies Co., Ltd. | | 统一社会信用代码 | 914403005956919384 | | 工商注册号 | 440307106215528 | | 登记状态 | 存续 | | 法定代表人 | 刘自鸿 | | 注册资本 | 36000万人民币 | | 实缴资本 | 36000万人民币 | | 实缴资本币种 | 人民币 | | 核准日期 | 2022-07-12 | | 经营范围 | 一般经营项目是：新型显示技术的开发；电子产品的技术开发；投资兴办实业（具体项目另行申报）；批发、佣金代理（拍卖除外）；进出口及相关配套业务（不涉及国营贸易管理商品，涉及配额、许可证管理及其它专项规定管理的商品，按国家有关规定办理）。，许可经营项目是：手机的研发、生产和销售；灯具的研发、生产和销售。 | | 城市 | 深圳市 | | 企业类型 | 股份有限公司（外商投资、未上市） | | 区县"
+    },
+    {
+      "turn": 1,
+      "step": 36,
+      "tEndMs": 273675,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {},
+        "company_id": "2354305490",
+        "company_name": "郑州源创基因科技有限公司",
+        "tool_name": "get_company_registration_info"
+      },
+      "durationMs": 410,
+      "rawResponseBytes": 3006,
+      "sentToLlmBytes": 3006,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 基础工商登记：郑州源创基因科技有限公司 - tool: `get_company_registration_info` > 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。 ### 企业基本信息 #### 概览字段 | 字段 | 值 | |---|---| | 企业名称 | 郑州源创基因科技有限公司 | | 英文名 | Zhengzhou Revogene Industrial Co., Ltd. | | 统一社会信用代码 | 91410100MA3X74Y912 | | 工商注册号 | 410195000027899 | | 登记状态 | 存续 | | 法定代表人 | 赵燕 | | 注册资本 | 2220万人民币 | | 实缴资本 | 2220万人民币 | | 实缴资本币种 | 人民币 | | 核准日期 | 2025-10-27 | | 经营范围 | 干细胞及免疫细胞采集、储存、制备及技术研发；干细胞及免疫细胞临床研究与转化应用（凭有效许可证经营）；健康咨询服务（诊疗除外）；生物技术、医药技术研究、技术开发、技术服务、技术咨询、技术转让；生物医药检测技术服务；体细胞制备质量检测、鉴定服务；一类、二类医疗器械生产及销售；口罩销售（国家限制类除外）；化妆品、保健食品、卫生材料及敷料的研发、生产及销售；生物制品、医疗器械的技术开发及销售（国家限制类除外"
+    }
+  ],
+  "events": [
+    {
+      "tMs": 0,
+      "type": "turn_start",
+      "turn": 1,
+      "promptPreview": "我行科技金融部正在评估以下 3 家企业（含大型科创龙头、昔日独角兽及小微基因企业）的「知识产权质押贷款与科创信用授信」可行性：\n1. 中微半导体设备（上海）股份"
+    },
+    {
+      "tMs": 67466,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "tyc",
+      "tool": "search_companies",
+      "durationMs": 1324,
+      "kb": 4.9,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 69677,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "tyc",
+      "tool": "search_companies",
+      "durationMs": 505,
+      "kb": 4.64,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 74439,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "tyc",
+      "tool": "search_companies",
+      "durationMs": 607,
+      "kb": 4.77,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 79286,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "tyc",
+      "tool": "get_company_capabilities",
+      "durationMs": 747,
+      "kb": 46.04,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": true
+    },
+    {
+      "tMs": 80107,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "tyc",
+      "tool": "get_company_capabilities",
+      "durationMs": 189,
+      "kb": 47.8,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": true
+    },
+    {
+      "tMs": 81235,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "tyc",
+      "tool": "get_company_capabilities",
+      "durationMs": 404,
+      "kb": 42.12,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": true
+    },
+    {
+      "tMs": 93945,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "tyc",
+      "tool": "call_tools_batch",
+      "durationMs": 361,
+      "kb": 0.4,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 94908,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "tyc",
+      "tool": "call_tools_batch",
+      "durationMs": 255,
+      "kb": 0.4,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 95914,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 9,
+      "serverKey": "tyc",
+      "tool": "call_tools_batch",
+      "durationMs": 278,
+      "kb": 0.4,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 100898,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 10,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 579,
+      "kb": 2.55,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 101977,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 11,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 241,
+      "kb": 2.54,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 103156,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 12,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 472,
+      "kb": 2.94,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 108647,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 13,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 678,
+      "kb": 74.97,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": true
+    },
+    {
+      "tMs": 110293,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 14,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 615,
+      "kb": 111.66,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": true
+    },
+    {
+      "tMs": 112054,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 15,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 873,
+      "kb": 22.84,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 125792,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 16,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 451,
+      "kb": 1.18,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 129119,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 17,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 1071,
+      "kb": 28.89,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 141874,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 18,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 636,
+      "kb": 0.96,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 143087,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 19,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 445,
+      "kb": 1.12,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 154429,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 20,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 978,
+      "kb": 33.38,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 155920,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 21,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 435,
+      "kb": 36.89,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 157738,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 22,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 392,
+      "kb": 0.42,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 169531,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 23,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 467,
+      "kb": 0.34,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 172886,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 24,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 1742,
+      "kb": 22.08,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 175724,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 25,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 1613,
+      "kb": 26.7,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 177644,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 26,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 755,
+      "kb": 16.29,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 199028,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 27,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 609,
+      "kb": 3.17,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 200727,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 28,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 417,
+      "kb": 3.04,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 203950,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 29,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 1250,
+      "kb": 3.16,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 205191,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 30,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 320,
+      "kb": 3.11,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 213106,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 31,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 619,
+      "kb": 2.28,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 214980,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 32,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 461,
+      "kb": 2.9,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 216935,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 33,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 585,
+      "kb": 2.56,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 271120,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 34,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 595,
+      "kb": 2.55,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 272231,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 35,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 213,
+      "kb": 2.54,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 273675,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 36,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 410,
+      "kb": 2.94,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 526098,
+      "type": "turn_end",
+      "turn": 1,
+      "answerLength": 2560
+    }
+  ]
+}

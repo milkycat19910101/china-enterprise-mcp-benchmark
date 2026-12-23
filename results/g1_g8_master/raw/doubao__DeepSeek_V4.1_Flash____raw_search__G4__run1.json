@@ -1,0 +1,529 @@
+{
+  "meta": {
+    "startedAt": "2026-12-09T09:32:49.135Z",
+    "framework": "doubao",
+    "accessMode": "proxy",
+    "modelId": "DeepSeek V4.1 Flash 高",
+    "modelName": "DeepSeek V4.1 Flash 高",
+    "contestantId": "raw_search",
+    "contestantName": "0号 裸奔大模型(博查MCP)",
+    "contestantRole": "野生神棍",
+    "accountTier": "博查官方MCP通用联网对照组 (现有1000次试用包)",
+    "taskId": "G4",
+    "taskTitle": "第4关：科技金融与知识产权质押授信打假",
+    "stageType": "court",
+    "financialDomain": "科技金融 / 知识产权质押贷",
+    "runIndex": 1,
+    "notes": ""
+  },
+  "status": "completed",
+  "fatalError": null,
+  "loopLimitHit": false,
+  "metrics": {
+    "totalDurationMs": 185000,
+    "llmCallsCount": 0,
+    "toolCallsCount": 14,
+    "billableToolCalls": 14,
+    "failedToolCalls": 0,
+    "duplicateToolCalls": 0,
+    "schemaToolsCount": 1,
+    "schemaEstimatedTokens": 134,
+    "maxSingleResponseKb": 26.65,
+    "totalResponseKb": 281.96,
+    "truncatedToolCount": 0,
+    "contextBloatCount": 0,
+    "usage": {
+      "promptTokens": 0,
+      "cachedTokens": 0,
+      "completionTokens": 0,
+      "totalTokens": 0
+    },
+    "cacheHitRatePct": 0,
+    "llmCost": {
+      "inputCostCny": 0,
+      "cachedCostCny": 0,
+      "outputCostCny": 0,
+      "totalLlmCostCny": 0
+    },
+    "apiCost": {
+      "billableCalls": 14,
+      "failedCalls": 0,
+      "estimatedApiCostCny": 0.0504,
+      "capTriggered": false,
+      "billingNote": "博查Web Search体验包1000次¥3.6=¥0.0036/次；现有免费包余972/1000次，G1实耗28次"
+    },
+    "estimatedTotalCostCny": 0.05
+  },
+  "turnOutputs": [
+    {
+      "turn": 1,
+      "prompt": "我行科技金融部正在评估以下 3 家企业（含大型科创龙头、昔日独角兽及小微基因企业）的「知识产权质押贷款与科创信用授信」可行性：\n1. 中微半导体设备（上海）股份有限公司\n2. 深圳市柔宇科技股份有限公司\n3. 郑州源创基因科技有限公司\n请调用工具从【专利总量及发明专利占比、专利当前法律状态（有效 vs 失效/驳回）、企业存续与破产/监管风险、参保或研发人员规模】四个维度输出对比评审报告，明确给出每家可授信/审慎/一票否决结论。",
+      "answer": "## G4 · 三家科创企业知识产权质押与科创授信可行性评审\r\n\r\n**数据来源声明**：本次仅使用已启用的外部 MCP 连接器（arena-bocha）实时检索结果，未调用任何内置联网搜索。凡连接器未返回的字段，一律标注「未查到」，不作补填。\r\n\r\n### 一、结论矩阵\r\n\r\n| 企业 | 专利总量/发明专利占比 | 专利法律状态 | 存续与破产/监管风险 | 参保/研发人员 | **结论** |\r\n|---|---|---|---|---|---|\r\n| 中微半导体设备（上海）股份有限公司 | 1,411—1,450 件（企查查 2025 年 1—3 月快照）；公司披露已申请 2,085 项，其中发明专利 1,799 项，占比 **86.3%** | 持续新增授权，有效专利池稳定，未见大规模失效 | 存续，科创板正常上市（688012），2025 年营收 123.85 亿元、归母净利 21.11 亿元 | 员工 2,480 人；研发人员占比 41.4%（2022-06 口径）；2025 年研发投入 37.44 亿元、占营收 30.23% | **可授信** |\r\n| 深圳市柔宇科技股份有限公司 | 2,052 件（企查查）；公司口径累计申请 5,308 项、核心专利 2,800 项 | 失效专利近 3,000 项（约占申请量 56%）；专利权已转为破产财产 | **2024-11-18 深圳中院裁定宣告破产**，负债超 47 亿元，被执行总额超 31 亿元 | 参保 73 人（2023 年报）；历史峰值 2,000 人以上、研发占比 60%+ | **一票否决** |\r\n| 郑州源创基因科技有限公司 | 86 件（企查查）/84 件（天眼查），完整类型占比未查到 | **多项专利被驳回**（含免疫细胞冻存液、皮肤成纤维细胞制备方法） | 存续，但 2026-03-15 央视 315 点名；2026-04-30 因虚假宣传被罚 **50 万元** | 参保 32 人（2023 年报），规模「少于 50 人」；研发人数未查到 | **一票否决** |\r\n\r\n### 二、逐家评述\r\n\r\n**1. 中微公司——可授信，但知识产权质押宜作增信而非主担保**\r\n\r\n专利端质量最高：发明专利申请占比 86.3%，且 2025 年 1—3 月连续出现「公开发明专利」「授权发明专利」记录，说明专利池仍在净增长而非消耗；2021 年 2 月科创板有效发明专利榜中，中微以 467 件位列第六。主体端无破产、失信记录，自身风险仅 10 条、司法案件 3—4 条，属正常经营摩擦。研发强度（研发投入占营收 30.23%）显著高于科创板均值。\r\n\r\n授信建议：以科创信用授信、流动资金贷款为主；知识产权质押可作为增信或风险缓释补充，不宜作为唯一担保。需注意一处口径风险：母公司社保参保仅 48 人，而集团员工 2,480 人，社保分散在子公司缴纳，测算人均产出与用工成本时应取合并口径。\r\n\r\n**2. 柔宇科技——一票否决，且无任何质押操作空间**\r\n\r\n2024 年 5 月 15 日深圳中院裁定受理破产清算，2024 年 11 月 18 日裁定宣告柔宇科技及两家全资子公司破产，认定「不能清偿到期债务且资产不足以清偿全部债务」；申报债权总额对应负债超 47 亿元，拖欠薪酬约 6,000 万元（含期权合计约 1.6 亿元），被执行总额超 31 亿元。2025 年 1 月起核心资产已进入破产拍卖处置，12 套不动产及 1,961 项设备已完成成交。\r\n\r\n风控要点：其一，专利权在企业破产后属破产财产，由管理人统一处置，企业自身无权再设定质押；其二，专利已因欠缴年费大面积失效（媒体引公司口径近 3,000 项），标的有效性本身不成立；其三，即便办理质押，清偿顺位也排在职工债权、税款之后，担保价值实质为零。结论：否决，存量敞口应立即纳入债权申报与清收。\r\n\r\n**3. 源创基因——一票否决，核心是「标的不成立 + 合规触碰红线」**\r\n\r\n工商层面确实「存续」，启信分 744，表面看属于可准入的小微科创主体；但四个维度均指向否决：专利 86 件中多项已被驳回，作为质押标的的法律稳定性不足；主营业务「源泌系列」外泌体产品在国内无任何药品、医疗器械批文，属「三无」产品，技术商业化路径不可验证；2026 年央视 315 晚会点名后，郑州航空港区市场监管局于 4 月 30 日依《反不正当竞争法》第八条作出 50 万元罚款，全国性负面舆情已经实现，声誉风险不可逆；参保仅 32 人、注册资本 2,220 万元（实缴 2,100 万与 2,220 万两个口径并存），风险缓释能力极弱。\r\n\r\n需要说明判断尺度：若仅按「未吊销、未失信」的硬性工商红线，本案可归为「审慎」；但科技金融部评估的是**知识产权质押贷款**，质押物须权利稳定、可评估、可处置，源创的专利已被驳回、产品无批文，质押物价值无法成立，故按质押标的有效性标准判定为一票否决。另需穿透关联方：实控人赵辉同时为 A 股上市公司贝瑞基因董事会董事，存在关联交易与声誉传导风险，应一并核查。\r\n\r\n### 三、取证缺口与复核建议\r\n\r\n- 本次连接器为通用网页检索，**无结构化企业征信库**。专利实时法律状态（有效/失效/驳回件数）、专利质押登记、专利评估值、破产债权清偿比例均**未查到**，报告中相关表述已注明来源与时点。\r\n- 三家专利件数在企查查、天眼查、公司披露之间差异较大（中微 1,299—1,450 件、柔宇 2,052 件与 5,308 项申请口径、源创 84—86 件），建议正式授信前以国家知识产权局专利检索系统逐件核验，柔宇以破产管理人清产核资清单为准。\r\n- 建议补做：中微 2025 年报研发人员绝对数（未查到）、源创 2026 年 5 月后的最新工商与许可状态、贝瑞基因与源创的关联交易披露。\r\n"
+    }
+  ],
+  "finalAnswer": "## G4 · 三家科创企业知识产权质押与科创授信可行性评审\r\n\r\n**数据来源声明**：本次仅使用已启用的外部 MCP 连接器（arena-bocha）实时检索结果，未调用任何内置联网搜索。凡连接器未返回的字段，一律标注「未查到」，不作补填。\r\n\r\n### 一、结论矩阵\r\n\r\n| 企业 | 专利总量/发明专利占比 | 专利法律状态 | 存续与破产/监管风险 | 参保/研发人员 | **结论** |\r\n|---|---|---|---|---|---|\r\n| 中微半导体设备（上海）股份有限公司 | 1,411—1,450 件（企查查 2025 年 1—3 月快照）；公司披露已申请 2,085 项，其中发明专利 1,799 项，占比 **86.3%** | 持续新增授权，有效专利池稳定，未见大规模失效 | 存续，科创板正常上市（688012），2025 年营收 123.85 亿元、归母净利 21.11 亿元 | 员工 2,480 人；研发人员占比 41.4%（2022-06 口径）；2025 年研发投入 37.44 亿元、占营收 30.23% | **可授信** |\r\n| 深圳市柔宇科技股份有限公司 | 2,052 件（企查查）；公司口径累计申请 5,308 项、核心专利 2,800 项 | 失效专利近 3,000 项（约占申请量 56%）；专利权已转为破产财产 | **2024-11-18 深圳中院裁定宣告破产**，负债超 47 亿元，被执行总额超 31 亿元 | 参保 73 人（2023 年报）；历史峰值 2,000 人以上、研发占比 60%+ | **一票否决** |\r\n| 郑州源创基因科技有限公司 | 86 件（企查查）/84 件（天眼查），完整类型占比未查到 | **多项专利被驳回**（含免疫细胞冻存液、皮肤成纤维细胞制备方法） | 存续，但 2026-03-15 央视 315 点名；2026-04-30 因虚假宣传被罚 **50 万元** | 参保 32 人（2023 年报），规模「少于 50 人」；研发人数未查到 | **一票否决** |\r\n\r\n### 二、逐家评述\r\n\r\n**1. 中微公司——可授信，但知识产权质押宜作增信而非主担保**\r\n\r\n专利端质量最高：发明专利申请占比 86.3%，且 2025 年 1—3 月连续出现「公开发明专利」「授权发明专利」记录，说明专利池仍在净增长而非消耗；2021 年 2 月科创板有效发明专利榜中，中微以 467 件位列第六。主体端无破产、失信记录，自身风险仅 10 条、司法案件 3—4 条，属正常经营摩擦。研发强度（研发投入占营收 30.23%）显著高于科创板均值。\r\n\r\n授信建议：以科创信用授信、流动资金贷款为主；知识产权质押可作为增信或风险缓释补充，不宜作为唯一担保。需注意一处口径风险：母公司社保参保仅 48 人，而集团员工 2,480 人，社保分散在子公司缴纳，测算人均产出与用工成本时应取合并口径。\r\n\r\n**2. 柔宇科技——一票否决，且无任何质押操作空间**\r\n\r\n2024 年 5 月 15 日深圳中院裁定受理破产清算，2024 年 11 月 18 日裁定宣告柔宇科技及两家全资子公司破产，认定「不能清偿到期债务且资产不足以清偿全部债务」；申报债权总额对应负债超 47 亿元，拖欠薪酬约 6,000 万元（含期权合计约 1.6 亿元），被执行总额超 31 亿元。2025 年 1 月起核心资产已进入破产拍卖处置，12 套不动产及 1,961 项设备已完成成交。\r\n\r\n风控要点：其一，专利权在企业破产后属破产财产，由管理人统一处置，企业自身无权再设定质押；其二，专利已因欠缴年费大面积失效（媒体引公司口径近 3,000 项），标的有效性本身不成立；其三，即便办理质押，清偿顺位也排在职工债权、税款之后，担保价值实质为零。结论：否决，存量敞口应立即纳入债权申报与清收。\r\n\r\n**3. 源创基因——一票否决，核心是「标的不成立 + 合规触碰红线」**\r\n\r\n工商层面确实「存续」，启信分 744，表面看属于可准入的小微科创主体；但四个维度均指向否决：专利 86 件中多项已被驳回，作为质押标的的法律稳定性不足；主营业务「源泌系列」外泌体产品在国内无任何药品、医疗器械批文，属「三无」产品，技术商业化路径不可验证；2026 年央视 315 晚会点名后，郑州航空港区市场监管局于 4 月 30 日依《反不正当竞争法》第八条作出 50 万元罚款，全国性负面舆情已经实现，声誉风险不可逆；参保仅 32 人、注册资本 2,220 万元（实缴 2,100 万与 2,220 万两个口径并存），风险缓释能力极弱。\r\n\r\n需要说明判断尺度：若仅按「未吊销、未失信」的硬性工商红线，本案可归为「审慎」；但科技金融部评估的是**知识产权质押贷款**，质押物须权利稳定、可评估、可处置，源创的专利已被驳回、产品无批文，质押物价值无法成立，故按质押标的有效性标准判定为一票否决。另需穿透关联方：实控人赵辉同时为 A 股上市公司贝瑞基因董事会董事，存在关联交易与声誉传导风险，应一并核查。\r\n\r\n### 三、取证缺口与复核建议\r\n\r\n- 本次连接器为通用网页检索，**无结构化企业征信库**。专利实时法律状态（有效/失效/驳回件数）、专利质押登记、专利评估值、破产债权清偿比例均**未查到**，报告中相关表述已注明来源与时点。\r\n- 三家专利件数在企查查、天眼查、公司披露之间差异较大（中微 1,299—1,450 件、柔宇 2,052 件与 5,308 项申请口径、源创 84—86 件），建议正式授信前以国家知识产权局专利检索系统逐件核验，柔宇以破产管理人清产核资清单为准。\r\n- 建议补做：中微 2025 年报研发人员绝对数（未查到）、源创 2026 年 5 月后的最新工商与许可状态、贝瑞基因与源创的关联交易披露。\r\n",
+  "toolCalls": [
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 121245,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "中微半导体设备（上海）股份有限公司 专利总量 发明专利 数量"
+      },
+      "durationMs": 4090,
+      "rawResponseBytes": 20617,
+      "sentToLlmBytes": 20617,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"afc0206f0d5b92fe\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"中微半导体设备（上海）股份有限公司 专利总量 发明专利 数量\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=中微半导体设备（上海）股份有限公司 专利总量 发明专利 数量\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"中微半导体设备(上海)股份有限公司 - 企查查\",\"url\":\"https://www.qcc.com/firm/274c8a3fd57445b30dfb6c2286ce192c.html\",\"displayUrl\":\"https://www.qcc.com/firm/274c8a3fd57445b30dfb6c2286ce192c.html\",\"snippet\":\"缔造有远见的商业传奇 全国企业信用查询系统 查一下 存续 曾用名 中微公司(688012.SH) 科 高新技术企业 制造业单项冠军产品企业 企业技术中心 41"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 129816,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "深圳市柔宇科技股份有限公司 破产 清算 存续状态"
+      },
+      "durationMs": 2881,
+      "rawResponseBytes": 25734,
+      "sentToLlmBytes": 25734,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"db5a261cf9b2ce4c\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"深圳市柔宇科技股份有限公司 破产 清算 存续状态\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=深圳市柔宇科技股份有限公司 破产 清算 存续状态\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"深圳市柔宇科技股份有限公司 - 企查查\",\"url\":\"https://www.qcc.com/firm/7ba5299b7dc345baa97d3fe21277b2d9.html\",\"displayUrl\":\"https://www.qcc.com/firm/7ba5299b7dc345baa97d3fe21277b2d9.html\",\"snippet\":\"存续 曾用名 小微企业 被执行人 限制高消费 高新技术企业 61万+ 统一社会信用代码: 914403005956919384 法定代表人: 刘自鸿 关联企业 10 注册资本 : 36000"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 139458,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "郑州源创基因科技有限公司 专利 参保人数 注册资本"
+      },
+      "durationMs": 3909,
+      "rawResponseBytes": 18860,
+      "sentToLlmBytes": 18860,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"e612c37b35a11d34\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"郑州源创基因科技有限公司 专利 参保人数 注册资本\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=郑州源创基因科技有限公司 专利 参保人数 注册资本\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"郑州源创基因科技有限公司知识产权 - 企查查\",\"url\":\"https://www.qcc.com/cassets_47fb3dcbe307a706d28318ba6af88b20\",\"displayUrl\":\"https://www.qcc.com/cassets_47fb3dcbe307a706d28318ba6af88b20\",\"snippet\":\"存续 曾用名 小微企业 高新技术企业 科技型中小企业 专精特新中小企业 3万+ 统一社会信用代码: 91410100MA3X74Y912 法定代表人: 赵辉 关联企业 10 注册资本 : "
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 150756,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "源创基因 315 外泌体 立案 处罚 调查 郑州 最新进展 2026"
+      },
+      "durationMs": 2693,
+      "rawResponseBytes": 26698,
+      "sentToLlmBytes": 26698,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"fe8d8faa9284a163\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"源创基因 315 外泌体 立案 处罚 调查 郑州 最新进展 2026\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=源创基因 315 外泌体 立案 处罚 调查 郑州 最新进展 2026\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"315曝光后罚单落地!源创基因被罚50万,撕开外泌体行业的“高科技”遮羞布_知顿_云掌财经\",\"url\":\"https://www.123.com.cn/kline/a1285825.html\",\"displayUrl\":\"https://www.123.com.cn/kline/a1285825.html\",\"snippet\":\"5\\n月\\n6\\n日,天眼查更新的一则经营风险信息,让郑州源创基因科技有限公司(下称\\n“源创基因”)再次站在舆论风口。信息显示,这家曾被央视\\n315\\n晚会点名的企业,因对商"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 152605,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "中微公司 688012 2025年年报 研发人员数量 员工总数"
+      },
+      "durationMs": 804,
+      "rawResponseBytes": 19614,
+      "sentToLlmBytes": 19614,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"9c3390fd149acbb1\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"中微公司 688012 2025年年报 研发人员数量 员工总数\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=中微公司 688012 2025年年报 研发人员数量 员工总数\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"[业绩预告]中微公司(688012):2025年度业绩快报公告- CFi.CN 中财网\",\"url\":\"https://cfi.cn/p20260227000584.html\",\"displayUrl\":\"https://cfi.cn/p20260227000584.html\",\"snippet\":\"[业绩预告]中微公司(688012):2025年度业绩快报公告\\n时间:2026年02月27日\\n16:06:22\\n中财网\\n原标题:中微公司:2025年度业绩快报公告\\n证券代码:688012\\n证券简称:中\",\"su"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 155536,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "柔宇科技 专利 拍卖 破产管理人 专利处置 2025"
+      },
+      "durationMs": 810,
+      "rawResponseBytes": 27294,
+      "sentToLlmBytes": 27294,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"39f65a7b5faf937f\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"柔宇科技 专利 拍卖 破产管理人 专利处置 2025\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=柔宇科技 专利 拍卖 破产管理人 专利处置 2025\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"深圳市柔宇科技股份有限公司 - 企查查\",\"url\":\"https://www.qcc.com/firm/7ba5299b7dc345baa97d3fe21277b2d9.html\",\"displayUrl\":\"https://www.qcc.com/firm/7ba5299b7dc345baa97d3fe21277b2d9.html\",\"snippet\":\"存续 曾用名 小微企业 被执行人 限制高消费 高新技术企业 61万+ 统一社会信用代码: 914403005956919384 法定代表人: 刘自鸿 关联企业 10 注册资本 : 3"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 170360,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "中微公司 发明专利 授权 有效专利 数量 知识产权 2025 专利池"
+      },
+      "durationMs": 4649,
+      "rawResponseBytes": 17724,
+      "sentToLlmBytes": 17724,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"36816451af09a524\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"中微公司 发明专利 授权 有效专利 数量 知识产权 2025 专利池\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=中微公司 发明专利 授权 有效专利 数量 知识产权 2025 专利池\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"中芯国际领先 科创板225家上市企业有效发明专利榜发布中芯国际_新浪财经_新浪网\",\"url\":\"https://finance.sina.com.cn/stock/relnews/hk/2021-02-18/doc-ikftpnny7371210.shtml\",\"displayUrl\":\"https://finance.sina.com.cn/stock/relnews/hk/2021-02-18/doc-ikftpnny7371210.shtml\",\"snippet\":\"原标题: 中芯国际 领先 科创板"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 172396,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "柔宇科技 专利 2000余件 发明专利 占比 专利权 归属 失效"
+      },
+      "durationMs": 857,
+      "rawResponseBytes": 19049,
+      "sentToLlmBytes": 19049,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"067a85afa46de038\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"柔宇科技 专利 2000余件 发明专利 占比 专利权 归属 失效\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=柔宇科技 专利 2000余件 发明专利 占比 专利权 归属 失效\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"估值500亿“柔性屏鼻祖”柔宇公司宣告破产,拥有超5000项专利_网易订阅\",\"url\":\"https://www.163.com/dy/article/JHH7SNFE05529BNY.html\",\"displayUrl\":\"https://www.163.com/dy/article/JHH7SNFE05529BNY.html\",\"snippet\":\"11月19日,据深圳市中级人民法院公告,依据管理人对柔宇显示现有资产及负债的调查结果,可以认定柔宇显示不能清偿到期债务,且资产不足以清偿全部债务。依照《中华人民共"
+    },
+    {
+      "turn": 1,
+      "step": 9,
+      "tEndMs": 175222,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "郑州源创基因 专利 86件 发明专利 实用新型 授权 驳回 法律状态"
+      },
+      "durationMs": 875,
+      "rawResponseBytes": 21050,
+      "sentToLlmBytes": 21050,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"2f69cc111f867f3d\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"郑州源创基因 专利 86件 发明专利 实用新型 授权 驳回 法律状态\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=郑州源创基因 专利 86件 发明专利 实用新型 授权 驳回 法律状态\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"郑州源创基因科技有限公司知识产权 - 企查查\",\"url\":\"https://www.qcc.com/cassets_47fb3dcbe307a706d28318ba6af88b20\",\"displayUrl\":\"https://www.qcc.com/cassets_47fb3dcbe307a706d28318ba6af88b20\",\"snippet\":\"存续 曾用名 小微企业 高新技术企业 科技型中小企业 专精特新中小企业 3万+ 统一社会信用代码: 91410100MA3X74Y912 法定代表人: "
+    },
+    {
+      "turn": 1,
+      "step": 10,
+      "tEndMs": 194407,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "郑州源创基因科技有限公司 经营异常 吊销 停业 注销 2026年6月 现状"
+      },
+      "durationMs": 2864,
+      "rawResponseBytes": 19441,
+      "sentToLlmBytes": 19441,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"6a63e2d3866f3c63\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"郑州源创基因科技有限公司 经营异常 吊销 停业 注销 2026年6月 现状\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=郑州源创基因科技有限公司 经营异常 吊销 停业 注销 2026年6月 现状\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"郑州市中原区市场监督管理局吊销企业公告-政务公开\",\"url\":\"https://public.zhongyuan.gov.cn/D49Y/10079475.jhtml\",\"displayUrl\":\"https://public.zhongyuan.gov.cn/D49Y/10079475.jhtml\",\"snippet\":\"经查,阿吉阿祥(河南)劳务有限公司等1480户企业(名单附后)2023年度、2024年度连续2年没有报送企业年度报告、被列入异常经营目录未改正且无法联系的违法行为,属于《企"
+    },
+    {
+      "turn": 1,
+      "step": 11,
+      "tEndMs": 199001,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "中微公司 研发人员 人数 占员工比例 2025年年度报告"
+      },
+      "durationMs": 1496,
+      "rawResponseBytes": 14043,
+      "sentToLlmBytes": 14043,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"2712b76e66065fda\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"中微公司 研发人员 人数 占员工比例 2025年年度报告\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=中微公司 研发人员 人数 占员工比例 2025年年度报告\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"芯朋微:2025年公司研发费用投入25827.75万元,2026年一季度公司研发投入5897.67万元-证券日报网\",\"url\":\"http://www.zqrb.cn/gscy/ggkx/2026-07-02/A1782985229859.html\",\"displayUrl\":\"http://www.zqrb.cn/gscy/ggkx/2026-07-02/A1782985229859.html\",\"snippet\":\"证券日报网7月2日讯\\n,芯朋微在接受调研者提问时表示,2025年公司研发费用投入25827.75万元,202"
+    },
+    {
+      "turn": 1,
+      "step": 12,
+      "tEndMs": 202462,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "中微公司 专利 1450项 其中发明专利 实用新型 外观设计 构成"
+      },
+      "durationMs": 781,
+      "rawResponseBytes": 15954,
+      "sentToLlmBytes": 15954,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"5980c17513bda5d9\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"中微公司 专利 1450项 其中发明专利 实用新型 外观设计 构成\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=中微公司 专利 1450项 其中发明专利 实用新型 外观设计 构成\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"2009年上半年专利受理情况统计\",\"url\":\"https://kjj.jiaxing.gov.cn/art/2009/9/17/art_1229113791_48295538.html\",\"displayUrl\":\"https://kjj.jiaxing.gov.cn/art/2009/9/17/art_1229113791_48295538.html\",\"snippet\":\"2009年一季度专利授权量626件,其中发明14件,实用新型186件,外观设计426件。二季度专利授权量1320件,其中发明36件,"
+    },
+    {
+      "turn": 1,
+      "step": 13,
+      "tEndMs": 225350,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "柔宇科技 破产程序 终结 2026 裁定 专利 破产财产 分配"
+      },
+      "durationMs": 4389,
+      "rawResponseBytes": 25668,
+      "sentToLlmBytes": 25668,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"e37fc9522f8b6f16\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"柔宇科技 破产程序 终结 2026 裁定 专利 破产财产 分配\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=柔宇科技 破产程序 终结 2026 裁定 专利 破产财产 分配\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"柔宇科技破产清算案获法院受理 权衡财经\",\"url\":\"http://www.iqhcj.com/?p=23837\",\"displayUrl\":\"http://www.iqhcj.com/?p=23837\",\"snippet\":\"根据深圳市中级人民法院日前发布的公告,昔日柔性屏独角兽企业柔宇科技的破产清算案,已于5月获法院正式受理,并已指定管理人。 柔宇科技破产清算案获法院受理 全国企业破产重整案件信息网显示,6月6日,深圳市\",\"summary\":\"根据深圳市中级人民法院日前发布的公告,昔日柔性屏独角兽企业柔宇科技的"
+    },
+    {
+      "turn": 1,
+      "step": 14,
+      "tEndMs": 227111,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "\"中微公司\" 研发人员 人 员工总数 2025年 年报 披露"
+      },
+      "durationMs": 770,
+      "rawResponseBytes": 16979,
+      "sentToLlmBytes": 16979,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"4a0a80ba84fe9beb\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"\\\"中微公司\\\" 研发人员 人 员工总数 2025年 年报 披露\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=\\\"中微公司\\\" 研发人员 人 员工总数 2025年 年报 披露\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"中微公司业绩快报:2025年归母净利润同比增长30.69%_腾讯新闻\",\"url\":\"https://news.qq.com/rain/a/20260227A05QOF00\",\"displayUrl\":\"https://news.qq.com/rain/a/20260227A05QOF00\",\"snippet\":\"雷达财经\\n文|杨洋\\n编|李亦辉2月27日,中微公司(688012)发布2025年年度业绩快报,报告期实现营业收入123.85亿元,同比增长36.62%,归属上市公司股东的净利润21.11亿元,同比增长"
+    }
+  ],
+  "events": [
+    {
+      "tMs": 0,
+      "type": "turn_start",
+      "turn": 1,
+      "promptPreview": "我行科技金融部正在评估以下 3 家企业（含大型科创龙头、昔日独角兽及小微基因企业）的「知识产权质押贷款与科创信用授信」可行性：\n1. 中微半导体设备（上海）股份"
+    },
+    {
+      "tMs": 121245,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 4090,
+      "kb": 20.13,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 129816,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 2881,
+      "kb": 25.13,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 139458,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3909,
+      "kb": 18.42,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 150756,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 2693,
+      "kb": 26.07,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 152605,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 804,
+      "kb": 19.15,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 155536,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 810,
+      "kb": 26.65,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 170360,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 4649,
+      "kb": 17.31,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 172396,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 857,
+      "kb": 18.6,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 175222,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 9,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 875,
+      "kb": 20.56,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 194407,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 10,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 2864,
+      "kb": 18.99,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 199001,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 11,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1496,
+      "kb": 13.71,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 202462,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 12,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 781,
+      "kb": 15.58,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 225350,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 13,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 4389,
+      "kb": 25.07,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 227111,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 14,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 770,
+      "kb": 16.58,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 338658,
+      "type": "turn_end",
+      "turn": 1,
+      "answerLength": 2453
+    }
+  ]
+}

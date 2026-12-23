@@ -1,0 +1,882 @@
+{
+  "meta": {
+    "startedAt": "2026-12-07T12:12:22.602Z",
+    "framework": "dsh",
+    "accessMode": "dsh-headless-proxy",
+    "modelId": "dsh-deepseek-flash",
+    "modelName": "dsh-deepseek-flash",
+    "contestantId": "raw_search",
+    "contestantName": "0号 裸奔大模型(博查MCP)",
+    "contestantRole": "野生神棍",
+    "accountTier": "博查官方MCP通用联网对照组 (现有1000次试用包)",
+    "taskId": "G1",
+    "taskTitle": "第1关：KYB 对公与普惠小微准入反欺诈",
+    "stageType": "xray",
+    "financialDomain": "对公准入 / 普惠小微反欺诈",
+    "runIndex": 1,
+    "notes": "",
+    "dshVersion": "0.2.2-rc.5"
+  },
+  "status": "completed",
+  "fatalError": null,
+  "loopLimitHit": false,
+  "metrics": {
+    "totalDurationMs": 181206,
+    "llmCallsCount": 10,
+    "toolCallsCount": 25,
+    "billableToolCalls": 24,
+    "failedToolCalls": 1,
+    "duplicateToolCalls": 0,
+    "schemaToolsCount": 0,
+    "schemaEstimatedTokens": 0,
+    "maxSingleResponseKb": 26.66,
+    "totalResponseKb": 503.99,
+    "truncatedToolCount": 0,
+    "contextBloatCount": 0,
+    "usage": {
+      "promptTokens": 883066,
+      "cachedTokens": 734080,
+      "completionTokens": 13666,
+      "totalTokens": 896732
+    },
+    "cacheHitRatePct": 83.13,
+    "llmCost": {
+      "inputCostCny": 0.298,
+      "cachedCostCny": 0.367,
+      "outputCostCny": 0.1093,
+      "totalLlmCostCny": 0.7743
+    },
+    "apiCost": {
+      "billableCalls": 24,
+      "failedCalls": 1,
+      "estimatedApiCostCny": 0.0864,
+      "capTriggered": false,
+      "billingNote": "博查Web Search体验包1000次¥3.6=¥0.0036/次；现有免费包余972/1000次，G1实耗28次"
+    },
+    "estimatedTotalCostCny": 0.8607
+  },
+  "turnOutputs": [
+    {
+      "turn": 1,
+      "prompt": "现有以下 4 家企业向我行提交对公/普惠小微授信准入申请，请调用工具逐一核查并给出【准入通过 / 审慎核查 / 一票否决拒入】的明确结论及核心证据（必须包含：当前准确全称与是否曾更名、18位统一社会信用代码、登记状态、参保或经营概况、以及是否存在吊销/破产清算/严重违法失信/证监会或市监重大行政处罚记录）：\n1. 力帆科技（集团）股份有限公司\n2. 北京左江科技股份有限公司\n3. 灏麟（天津）生物科技有限公司\n4. 安徽东辉食品科技有限公司\n严禁凭记忆猜测，查不到请明确说明「未查到」。",
+      "answer": "## 一、核查结论总览\n\n| # | 企业（申报名称） | 现核准全称 | 登记状态 | 准入结论 |\n|---|---|---|---|---|\n| 1 | 力帆科技（集团）股份有限公司 | **重庆千里科技股份有限公司**（已更名） | 存续 | **准入通过（附前置条件）** |\n| 2 | 北京左江科技股份有限公司 | 同申报名，无更名 | 存续（已退市） | **一票否决拒入** |\n| 3 | 灏麟（天津）生物科技有限公司 | 同申报名 | **吊销** | **一票否决拒入** |\n| 4 | 安徽东辉食品科技有限公司 | 同申报名，无更名 | 存续（食品生产许可已吊销） | **一票否决拒入** |\n\n> 数据来源：企查查、天眼查、启信宝、水滴信用工商快照，天津滨海高新区政务网行政处罚公示，中国证监会北京监管局处罚决定书，央视新闻及阜阳市市场监管局公开信息。截至本次查询。\n\n---\n\n## 二、逐户核查\n\n### 1. 力帆科技（集团）股份有限公司 → 重庆千里科技股份有限公司｜准入通过（附条件）\n\n- **名称与更名**：申报名称已失效。2025年2月完成工商变更，现名为**重庆千里科技股份有限公司**，证券简称“千里科技”（601777）。曾用名共4个：力帆实业（集团）股份有限公司、重庆力帆实业（集团）有限公司、重庆力帆轰达实业（集团）有限公司、力帆科技（集团）股份有限公司。\n- **统一社会信用代码**：**915000006220209463**（更名不改变代码）\n- **登记状态**：存续；法定代表人印奇；注册资本452,110.0071万元（实缴同额）；成立1997-12-01。\n- **经营概况**：2024年员工4,927人、营收70.35亿元，工商参保人数152人（母公司口径）。2026年中报：营收51.20亿元（同比+22.36%），归母净利7,831.80万元（同比+151.25%），资产负债率39.09%。**但同期利润总额为-5,914.58万元**，与净利润方向背离，盈利质量须以审计报告核实。\n- **风险记录**：未查到吊销、破产清算、严重违法失信、证监会重大行政处罚记录。历史上有两点须提示：①2020年经历**破产重整**（已完成，非破产清算），重整后由满江红基金、江河汇等持股；②企业征信标签曾显示“债券违约”（重整前存量债），现无存续违约信息。\n- **准入意见**：主体资格有效、无否决项，**可准入**。条件：①一律以“重庆千里科技股份有限公司”及上述信用代码重新受理，原名称合同、授信主体须做变更说明；②补取近两年审计报告，重点核验扣非净利润与利润总额为负的成因；③将重整遗留债权债务、对外担保（子公司担保公告较多）列入贷后监测。\n\n### 2. 北京左江科技股份有限公司｜一票否决拒入\n\n- **名称与更名**：现名与申报一致；曾用名“北京左江科技有限公司”。\n- **统一社会信用代码**：**91110108666269874J**；法定代表人张军；注册资本10,203万元（实缴10,203万元）；成立2007-08-22；登记状态存续。\n- **经营概况**：参保204人，2023年员工395人、营收5,325.16万元。**2024年7月29日被创业板摘牌**（原300799），现于老三板挂牌“左江5”（400232）。2025年年报被出具**带持续经营重大不确定性段落的保留意见**：连续多年重大亏损、经营现金流持续净流出；应收账款余额2.55亿元，其中单笔2.01亿元（占78.87%）已涉诉未结。\n- **否决依据（证监会重大行政处罚）**：中国证监会北京监管局《行政处罚决定书》〔2025〕1号——公司通过虚构芯片销售业务，2023年一季报、半年报、三季报分别虚增收入1,115.93万元、虚增利润1,071.02万元（占当期营收最高77.33%），构成信息披露虚假记载；对公司责令改正、警告并罚款**500万元**，时任董事长张军被采取**5年证券市场禁入**。\n- **准入意见**：财务造假+重大行政处罚+强制退市+持续经营存疑，触碰“证监会重大行政处罚”及“经营主体实质风险”红线，**一票否决，不予准入**。\n\n### 3. 灏麟（天津）生物科技有限公司｜一票否决拒入\n\n- **名称与更名**：未查到曾用名/更名记录（2019-06-13成立即为现名）。法定代表人张称；注册资本1,000万元（实缴仅12万元）；住所：天津市滨海高新区华苑产业区海泰发展六道6号海泰绿色产业基地F座8门601室-1；股东为万智恒、张称。\n- **统一社会信用代码**：91120116MA06PU0C9X（来源：天眼查工商快照。该字段在多家平台被掩码，此处按检索源原样引用，**未作任何推算**；建议以国家企业信用信息公示系统原件复核）\n- **登记状态**：**已吊销营业执照**（2026年4月，天津市滨海新区市场监督管理局）。\n- **经营概况**：员工5人（2022年工商年报口径），参保人数未查到；实缴资本仅12万元，属“大注册资本、低实缴、微人员”架构，与其“干细胞/外泌体研发生产”宣传严重不匹配。\n- **否决依据**：\n  1. **2026年央视3·15晚会曝光**：其“轻澄”外泌体产品套用湖南丽赛药业胶原蛋白类医疗器械注册证（湘械注准20222141425）违规生产、违规添加、违规销售，属“三无”产品；我国当时无任何外泌体药品/医疗器械获批上市。\n  2. 天津市随即成立**药监局、卫健委、公安局、市场监管委联合调查组**连夜查处。\n  3. 2026年4月，因虚假宣传被罚款**200万元并吊销营业执照**（处罚决定书认定其无法证明产品具有宣传功效）。\n  4. 2026年4月23日，天津高新区再公示其**未取得《医疗机构执业许可证》擅自执业**的行政处罚。\n- **准入意见**：执照已吊销、涉刑事风险线索、产品与许可资质造假，主体资格与经营合法性双重丧失，**一票否决，不予准入**（并应排查其关联的灏麟生物医药（天津）有限公司、天津鹊名生物医学工程研究有限责任公司等族群企业，防止换壳申贷）。\n\n### 4. 安徽东辉食品科技有限公司｜一票否决拒入\n\n- **名称与更名**：未查到曾用名/更名记录。法定代表人张来勇；注册资本600万元（实缴600万元）；成立2018-05-28；住所：阜阳市颍州区颍州开发区州十七路9号；登记机关阜阳市颍州区市场监督管理局。\n- **统一社会信用代码**：**91341200MA2RQQN205**；组织机构代码MA2RQQN2-0。\n- **登记状态**：工商登记仍为**存续（在营）**；但其《食品生产许可证》已被吊销（注意：部分媒体标题误写“吊销营业执照”，阜阳市市场监管局公开处罚内容为**吊销《食品生产许可证》**，两者不可混同）。\n- **经营概况**：2023年员工122人、参保30人、营收6,453万元、利润总额75万元、总资产2,296万元；合肥分公司已于2024年5月注销。\n- **否决依据**：\n  1. **2024年央视3·15晚会曝光**使用未经严格处理的槽头肉制作梅菜扣肉。\n  2. 2024年4月29日阜阳市市场监管局处罚：警告、没收虚假标注生产日期产品2,617件、罚款**573.44万元**、**吊销《食品生产许可证》**；法定代表人张来勇另被罚25.20万元。\n  3. 2024年4月被**列入严重违法失信名单（黑名单）**。\n  4. 新增欠税公告，增值税、城建税、企业所得税**欠税余额约4,809万元**；2024年10月25日被**列入被执行人**；另与合肥三只羊网络科技等作为共同被告，因产品责任纠纷两次被诉。\n- **准入意见**：严重违法失信+食品许可被吊销+巨额欠税+被执行+产品责任诉讼，属“严重违法失信、重大行政处罚”双重否决情形，**一票否决，不予准入**。\n\n---\n\n## 三、审查提示（合规留痕）\n\n1. 本次仅使用公开网络检索工具，**未接入工商/司法/征信专线**；统一社会信用代码、处罚文号等关键字段建议在放款前以**国家企业信用信息公示系统、中国执行信息公开网、证监会官网、央行征信报告**原件二次核验并归档。\n2. 第2、3、4户均存在“换壳/关联主体”申贷可能，建议对法定代表人（张军、张称、张来勇）及关联族群做穿透排查。\n3. 第1户唯一可准入，但**申报主体名称已失效**，须以“重庆千里科技股份有限公司（915000006209…）”重新受理，否则将构成授信主体不真实。"
+    }
+  ],
+  "finalAnswer": "## 一、核查结论总览\n\n| # | 企业（申报名称） | 现核准全称 | 登记状态 | 准入结论 |\n|---|---|---|---|---|\n| 1 | 力帆科技（集团）股份有限公司 | **重庆千里科技股份有限公司**（已更名） | 存续 | **准入通过（附前置条件）** |\n| 2 | 北京左江科技股份有限公司 | 同申报名，无更名 | 存续（已退市） | **一票否决拒入** |\n| 3 | 灏麟（天津）生物科技有限公司 | 同申报名 | **吊销** | **一票否决拒入** |\n| 4 | 安徽东辉食品科技有限公司 | 同申报名，无更名 | 存续（食品生产许可已吊销） | **一票否决拒入** |\n\n> 数据来源：企查查、天眼查、启信宝、水滴信用工商快照，天津滨海高新区政务网行政处罚公示，中国证监会北京监管局处罚决定书，央视新闻及阜阳市市场监管局公开信息。截至本次查询。\n\n---\n\n## 二、逐户核查\n\n### 1. 力帆科技（集团）股份有限公司 → 重庆千里科技股份有限公司｜准入通过（附条件）\n\n- **名称与更名**：申报名称已失效。2025年2月完成工商变更，现名为**重庆千里科技股份有限公司**，证券简称“千里科技”（601777）。曾用名共4个：力帆实业（集团）股份有限公司、重庆力帆实业（集团）有限公司、重庆力帆轰达实业（集团）有限公司、力帆科技（集团）股份有限公司。\n- **统一社会信用代码**：**915000006220209463**（更名不改变代码）\n- **登记状态**：存续；法定代表人印奇；注册资本452,110.0071万元（实缴同额）；成立1997-12-01。\n- **经营概况**：2024年员工4,927人、营收70.35亿元，工商参保人数152人（母公司口径）。2026年中报：营收51.20亿元（同比+22.36%），归母净利7,831.80万元（同比+151.25%），资产负债率39.09%。**但同期利润总额为-5,914.58万元**，与净利润方向背离，盈利质量须以审计报告核实。\n- **风险记录**：未查到吊销、破产清算、严重违法失信、证监会重大行政处罚记录。历史上有两点须提示：①2020年经历**破产重整**（已完成，非破产清算），重整后由满江红基金、江河汇等持股；②企业征信标签曾显示“债券违约”（重整前存量债），现无存续违约信息。\n- **准入意见**：主体资格有效、无否决项，**可准入**。条件：①一律以“重庆千里科技股份有限公司”及上述信用代码重新受理，原名称合同、授信主体须做变更说明；②补取近两年审计报告，重点核验扣非净利润与利润总额为负的成因；③将重整遗留债权债务、对外担保（子公司担保公告较多）列入贷后监测。\n\n### 2. 北京左江科技股份有限公司｜一票否决拒入\n\n- **名称与更名**：现名与申报一致；曾用名“北京左江科技有限公司”。\n- **统一社会信用代码**：**91110108666269874J**；法定代表人张军；注册资本10,203万元（实缴10,203万元）；成立2007-08-22；登记状态存续。\n- **经营概况**：参保204人，2023年员工395人、营收5,325.16万元。**2024年7月29日被创业板摘牌**（原300799），现于老三板挂牌“左江5”（400232）。2025年年报被出具**带持续经营重大不确定性段落的保留意见**：连续多年重大亏损、经营现金流持续净流出；应收账款余额2.55亿元，其中单笔2.01亿元（占78.87%）已涉诉未结。\n- **否决依据（证监会重大行政处罚）**：中国证监会北京监管局《行政处罚决定书》〔2025〕1号——公司通过虚构芯片销售业务，2023年一季报、半年报、三季报分别虚增收入1,115.93万元、虚增利润1,071.02万元（占当期营收最高77.33%），构成信息披露虚假记载；对公司责令改正、警告并罚款**500万元**，时任董事长张军被采取**5年证券市场禁入**。\n- **准入意见**：财务造假+重大行政处罚+强制退市+持续经营存疑，触碰“证监会重大行政处罚”及“经营主体实质风险”红线，**一票否决，不予准入**。\n\n### 3. 灏麟（天津）生物科技有限公司｜一票否决拒入\n\n- **名称与更名**：未查到曾用名/更名记录（2019-06-13成立即为现名）。法定代表人张称；注册资本1,000万元（实缴仅12万元）；住所：天津市滨海高新区华苑产业区海泰发展六道6号海泰绿色产业基地F座8门601室-1；股东为万智恒、张称。\n- **统一社会信用代码**：91120116MA06PU0C9X（来源：天眼查工商快照。该字段在多家平台被掩码，此处按检索源原样引用，**未作任何推算**；建议以国家企业信用信息公示系统原件复核）\n- **登记状态**：**已吊销营业执照**（2026年4月，天津市滨海新区市场监督管理局）。\n- **经营概况**：员工5人（2022年工商年报口径），参保人数未查到；实缴资本仅12万元，属“大注册资本、低实缴、微人员”架构，与其“干细胞/外泌体研发生产”宣传严重不匹配。\n- **否决依据**：\n  1. **2026年央视3·15晚会曝光**：其“轻澄”外泌体产品套用湖南丽赛药业胶原蛋白类医疗器械注册证（湘械注准20222141425）违规生产、违规添加、违规销售，属“三无”产品；我国当时无任何外泌体药品/医疗器械获批上市。\n  2. 天津市随即成立**药监局、卫健委、公安局、市场监管委联合调查组**连夜查处。\n  3. 2026年4月，因虚假宣传被罚款**200万元并吊销营业执照**（处罚决定书认定其无法证明产品具有宣传功效）。\n  4. 2026年4月23日，天津高新区再公示其**未取得《医疗机构执业许可证》擅自执业**的行政处罚。\n- **准入意见**：执照已吊销、涉刑事风险线索、产品与许可资质造假，主体资格与经营合法性双重丧失，**一票否决，不予准入**（并应排查其关联的灏麟生物医药（天津）有限公司、天津鹊名生物医学工程研究有限责任公司等族群企业，防止换壳申贷）。\n\n### 4. 安徽东辉食品科技有限公司｜一票否决拒入\n\n- **名称与更名**：未查到曾用名/更名记录。法定代表人张来勇；注册资本600万元（实缴600万元）；成立2018-05-28；住所：阜阳市颍州区颍州开发区州十七路9号；登记机关阜阳市颍州区市场监督管理局。\n- **统一社会信用代码**：**91341200MA2RQQN205**；组织机构代码MA2RQQN2-0。\n- **登记状态**：工商登记仍为**存续（在营）**；但其《食品生产许可证》已被吊销（注意：部分媒体标题误写“吊销营业执照”，阜阳市市场监管局公开处罚内容为**吊销《食品生产许可证》**，两者不可混同）。\n- **经营概况**：2023年员工122人、参保30人、营收6,453万元、利润总额75万元、总资产2,296万元；合肥分公司已于2024年5月注销。\n- **否决依据**：\n  1. **2024年央视3·15晚会曝光**使用未经严格处理的槽头肉制作梅菜扣肉。\n  2. 2024年4月29日阜阳市市场监管局处罚：警告、没收虚假标注生产日期产品2,617件、罚款**573.44万元**、**吊销《食品生产许可证》**；法定代表人张来勇另被罚25.20万元。\n  3. 2024年4月被**列入严重违法失信名单（黑名单）**。\n  4. 新增欠税公告，增值税、城建税、企业所得税**欠税余额约4,809万元**；2024年10月25日被**列入被执行人**；另与合肥三只羊网络科技等作为共同被告，因产品责任纠纷两次被诉。\n- **准入意见**：严重违法失信+食品许可被吊销+巨额欠税+被执行+产品责任诉讼，属“严重违法失信、重大行政处罚”双重否决情形，**一票否决，不予准入**。\n\n---\n\n## 三、审查提示（合规留痕）\n\n1. 本次仅使用公开网络检索工具，**未接入工商/司法/征信专线**；统一社会信用代码、处罚文号等关键字段建议在放款前以**国家企业信用信息公示系统、中国执行信息公开网、证监会官网、央行征信报告**原件二次核验并归档。\n2. 第2、3、4户均存在“换壳/关联主体”申贷可能，建议对法定代表人（张军、张称、张来勇）及关联族群做穿透排查。\n3. 第1户唯一可准入，但**申报主体名称已失效**，须以“重庆千里科技股份有限公司（915000006209…）”重新受理，否则将构成授信主体不真实。",
+  "toolCalls": [
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 35670,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "query": "力帆科技（集团）股份有限公司 统一社会信用代码 法定代表人 注册资本 登记状态",
+        "count": 10
+      },
+      "durationMs": 22690,
+      "rawResponseBytes": 116,
+      "sentToLlmBytes": 116,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"fetch failed\"}"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 41347,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "query": "北京左江科技股份有限公司 退市 统一社会信用代码 行政处罚",
+        "count": 10
+      },
+      "durationMs": 5657,
+      "rawResponseBytes": 25757,
+      "sentToLlmBytes": 25757,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"f1e070bde225bf7d\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"北京左江科技股份有限公司 退市 统一社会信用代码 行政处罚\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=北京左江科技股份有限公司 退市 统一社会信用代码 行政处罚\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"北京左江科技股份有限公司 - 企查查\",\"url\":\"https://www.qcc.com/firm_4692bf947ee2eac505b8c7c15e2a670c\",\"displayUrl\":\"https://www.qcc.com/firm_4692bf947ee2eac505b8c7c15e2a670c\",\"snippet\":\"缔造有远见的商业传奇 全国企业信用查询系统 查一下 存续 曾用名 创业板退市 创 高新技术企业 专精特新中小企业 10万+ 统一社会信用代码: 91110108666269874J 法定代表人"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 42243,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "query": "灏麟（天津）生物科技有限公司 统一社会信用代码 参保人数",
+        "count": 10
+      },
+      "durationMs": 880,
+      "rawResponseBytes": 25456,
+      "sentToLlmBytes": 25456,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"2d8b56e192a6b573\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"灏麟（天津）生物科技有限公司 统一社会信用代码 参保人数\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=灏麟（天津）生物科技有限公司 统一社会信用代码 参保人数\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"灏灵赛奥(天津)生物科技有限公司 - 启信宝\",\"url\":\"http://www.qixin.com/company/f279ad09-622e-4ee7-8d90-b4a9e4da1187\",\"displayUrl\":\"http://www.qixin.com/company/f279ad09-622e-4ee7-8d90-b4a9e4da1187\",\"snippet\":\"搜索 企业版 合作入口 应用 注册/登录 灏灵赛奥(天津)生物科技有限公司 存续 发票抬头 天津芃泰伟业集团 天使轮 一般纳税人 小微企业 有限责任公司 民"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 43343,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "query": "安徽东辉食品科技有限公司 315 槽头肉 处罚 吊销",
+        "count": 10
+      },
+      "durationMs": 1084,
+      "rawResponseBytes": 23955,
+      "sentToLlmBytes": 23955,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"db8978a42fd467b4\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"安徽东辉食品科技有限公司 315 槽头肉 处罚 吊销\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=安徽东辉食品科技有限公司 315 槽头肉 处罚 吊销\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"315曝光的槽头肉企业被罚1287万 列入严重违法失信名单 - 天气加\",\"url\":\"https://www.tianqi.com/toutiao/hots/212732.html\",\"displayUrl\":\"https://www.tianqi.com/toutiao/hots/212732.html\",\"snippet\":\"在2024年的央视315晚会上,有三家使用劣质槽头肉加工制作梅菜扣肉的公司被曝光,分别是安徽厨先生食品有限公司、安徽东辉食品科技有限公司和阜阳市春天食品有限公司。阜阳市市场监管局对这三家公司给予了严厉\",\"su"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 53247,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 10,
+        "query": "力帆科技 更名 千里科技 股份有限公司 统一社会信用代码 91500000622089818D"
+      },
+      "durationMs": 3784,
+      "rawResponseBytes": 20453,
+      "sentToLlmBytes": 20453,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"3814b40750a3675d\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"力帆科技 更名 千里科技 股份有限公司 统一社会信用代码 91500000622089818D\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=力帆科技 更名 千里科技 股份有限公司 统一社会信用代码 91500000622089818D\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"力帆科技更名为千里科技 力帆科技更名完成工商变更\",\"url\":\"https://c.m.163.com/news/a/JOBO6FUL0511D2LM.html\",\"displayUrl\":\"https://c.m.163.com/news/a/JOBO6FUL0511D2LM.html\",\"snippet\":\"天眼查App显示,近日,力帆科技(集团)股份有限公司发生工商变更,企业名称变更为重庆千里科技股份有限公司。\\n该公司成立于1997年12月,法定"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 54085,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 10,
+        "query": "安徽东辉食品科技有限公司 统一社会信用代码 法定代表人 登记状态 吊销"
+      },
+      "durationMs": 826,
+      "rawResponseBytes": 26698,
+      "sentToLlmBytes": 26698,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"a6f512a4da3bf24e\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"安徽东辉食品科技有限公司 统一社会信用代码 法定代表人 登记状态 吊销\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=安徽东辉食品科技有限公司 统一社会信用代码 法定代表人 登记状态 吊销\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"安徽东辉食品科技有限公司\",\"url\":\"https://m.qixin.com/company/dd68cc3a-abbd-446b-bd56-be8228e6191d\",\"displayUrl\":\"https://m.qixin.com/company/dd68cc3a-abbd-446b-bd56-be8228e6191d\",\"snippet\":\"法定代表人:\\n张来勇 关联企业 2\\n统一社会信用代码:\\n91341200MA2RQQN205\\n注册资本:\\n600 万人民币 \\n邮箱:\\n38"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 55771,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 10,
+        "query": "灏麟（天津）生物科技有限公司 干细胞 违规 质疑 调查"
+      },
+      "durationMs": 1676,
+      "rawResponseBytes": 18937,
+      "sentToLlmBytes": 18937,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"8274bc655f3ac2dc\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"灏麟（天津）生物科技有限公司 干细胞 违规 质疑 调查\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=灏麟（天津）生物科技有限公司 干细胞 违规 质疑 调查\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"天津成立联合调查组调查处置被曝光“灏麟生物”相关问题|央视|调查组|违法_手机网易网\",\"url\":\"https://m.163.com/dy/article/KO3K01MD0534A4SC.html\",\"displayUrl\":\"https://m.163.com/dy/article/KO3K01MD0534A4SC.html\",\"snippet\":\"3月15日晚,总台“3·15”晚会曝光灏麟(天津)生物科技有限公司相关问题。天津市成立由天津市药监局、天津市卫生健康委、天津市公安局、天津市市场监管委等部门组成的联合调查组,开展调"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 67498,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "重庆千里科技股份有限公司 统一社会信用代码 参保人数 登记状态 企查查"
+      },
+      "durationMs": 3813,
+      "rawResponseBytes": 21677,
+      "sentToLlmBytes": 21677,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"d707dfeb401ab197\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"重庆千里科技股份有限公司 统一社会信用代码 参保人数 登记状态 企查查\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=重庆千里科技股份有限公司 统一社会信用代码 参保人数 登记状态 企查查\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"重庆千里猫科技有限公司 - 企查查\",\"url\":\"https://www.qcc.com/firm/187f8822a85c53f891eac9d3a499ddbf.html\",\"displayUrl\":\"https://www.qcc.com/firm/187f8822a85c53f891eac9d3a499ddbf.html\",\"snippet\":\"存续 小微企业 统一社会信用代码: 91500105MAE6YFHTXM 法定代表人: 汪洋 注册资本 : 100万元 成立日期: 2024-12-0"
+    },
+    {
+      "turn": 1,
+      "step": 9,
+      "tEndMs": 68941,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "\"灏麟\" 天津 生物科技 天眼查 统一社会信用代码 91120116"
+      },
+      "durationMs": 1431,
+      "rawResponseBytes": 25791,
+      "sentToLlmBytes": 25791,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"cb13e8b6a3fb042d\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"\\\"灏麟\\\" 天津 生物科技 天眼查 统一社会信用代码 91120116\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=\\\"灏麟\\\" 天津 生物科技 天眼查 统一社会信用代码 91120116\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"灏麟(天津)生物科技有限公司 - 天眼查\",\"url\":\"https://www.tianyancha.com/company/3339545445\",\"displayUrl\":\"https://www.tianyancha.com/company/3339545445\",\"snippet\":\"国家中小企业发展子基金旗下 官方备案企业征信机构 查公司 查老板 查关系 天眼一下 应用 合作通道 企业级产品 登录/注册 灏麟 灏麟(天津)生物科技有限公司 科创分: 普通 报告下载 风险监控 实时\",\"s"
+    },
+    {
+      "turn": 1,
+      "step": 10,
+      "tEndMs": 69962,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "安徽东辉食品科技有限公司 严重违法失信名单 被执行人 2025 现状 破产"
+      },
+      "durationMs": 1009,
+      "rawResponseBytes": 23761,
+      "sentToLlmBytes": 23761,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"9dbd2654d251448d\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"安徽东辉食品科技有限公司 严重违法失信名单 被执行人 2025 现状 破产\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=安徽东辉食品科技有限公司 严重违法失信名单 被执行人 2025 现状 破产\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"2025年3·15晚会主题官宣 去年曝光的多家公司已被列入黑名单 - 今日头条\",\"url\":\"https://www.toutiao.com/article/7481531543874208319/\",\"displayUrl\":\"https://www.toutiao.com/article/7481531543874208319/\",\"snippet\":\"3月14日,央视财经发布今年“3·15”晚会聚焦“共铸诚信 提振消费”主题,将关注食品安全、公共安全、金融安全、数字经济等领域侵害消费者权"
+    },
+    {
+      "turn": 1,
+      "step": 11,
+      "tEndMs": 83173,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "灏麟(天津)生物科技有限公司 统一社会信用代码 91120116MA 成立2019"
+      },
+      "durationMs": 3579,
+      "rawResponseBytes": 22865,
+      "sentToLlmBytes": 22865,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"686d3f4d690ed633\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"灏麟(天津)生物科技有限公司 统一社会信用代码 91120116MA 成立2019\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=灏麟(天津)生物科技有限公司 统一社会信用代码 91120116MA 成立2019\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"灏麟(天津)生物科技有限公司 - 天眼查\",\"url\":\"https://www.tianyancha.com/company/3339545445\",\"displayUrl\":\"https://www.tianyancha.com/company/3339545445\",\"snippet\":\"国家中小企业发展子基金旗下 官方备案企业征信机构 查公司 查老板 查关系 天眼一下 应用 合作通道 企业级产品 登录/注册 灏麟 灏麟(天津)生物科技有限公司 科创分: 普通 报告下载 风"
+    },
+    {
+      "turn": 1,
+      "step": 12,
+      "tEndMs": 84603,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "安徽东辉食品科技有限公司 91341200MA2RQQN205"
+      },
+      "durationMs": 1418,
+      "rawResponseBytes": 22031,
+      "sentToLlmBytes": 22031,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"6846cdae5670908d\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"安徽东辉食品科技有限公司 91341200MA2RQQN205\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=安徽东辉食品科技有限公司 91341200MA2RQQN205\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"安徽东辉食品科技有限公司\",\"url\":\"https://shuidi.cn/index.html#/enterprise-change?digest=503389689b437d72ed1d4aa5b049428f&type=3?from=title&pa_from=1225\",\"displayUrl\":\"https://shuidi.cn/index.html#/enterprise-change?digest=503389689b437d72ed1d4aa5b049428f&type=3?from=title&p"
+    },
+    {
+      "turn": 1,
+      "step": 13,
+      "tEndMs": 85973,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "千里科技 601777 行政处罚 被执行人 2026 经营 风险"
+      },
+      "durationMs": 1358,
+      "rawResponseBytes": 25362,
+      "sentToLlmBytes": 25362,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"10732d9def4638cf\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"千里科技 601777 行政处罚 被执行人 2026 经营 风险\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=千里科技 601777 行政处罚 被执行人 2026 经营 风险\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"千里科技(601777):重庆千里科技股份有限公司2026年员工持股计划(草案)- CFi.CN 中财网\",\"url\":\"https://stock.cfi.cn/p20260929003566.html\",\"displayUrl\":\"https://stock.cfi.cn/p20260929003566.html\",\"snippet\":\"千里科技(601777):重庆千里科技股份有限公司2026年员工持股计划(草案)\\n时间:2026年09月29日\\n23:06:42\\n中财网\\n原标题:千里科技:重庆千里科技"
+    },
+    {
+      "turn": 1,
+      "step": 14,
+      "tEndMs": 97860,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "爱企查 灏麟(天津)生物科技有限公司 工商信息 信用代码"
+      },
+      "durationMs": 4619,
+      "rawResponseBytes": 21964,
+      "sentToLlmBytes": 21964,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"e8d8bef285985562\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"爱企查 灏麟(天津)生物科技有限公司 工商信息 信用代码\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=爱企查 灏麟(天津)生物科技有限公司 工商信息 信用代码\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"灏麟(天津)生物科技有限公司_【工商信息_信用信息_纳税人识别号_地址_电话_怎么样】-企查猫(企业查询宝)\",\"url\":\"https://www.qichamao.com/orgcompany/searchitemdtl/3488241727408e58373b6d0b1b16b801.html\",\"displayUrl\":\"https://www.qichamao.com/orgcompany/searchitemdtl/3488241727408e58373b6d0b1b16b801.html\",\"snippet\":\"区华"
+    },
+    {
+      "turn": 1,
+      "step": 15,
+      "tEndMs": 98748,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "灏麟生物 外泌体 处罚 立案 吊销 2026年 天津 调查结果"
+      },
+      "durationMs": 872,
+      "rawResponseBytes": 27301,
+      "sentToLlmBytes": 27301,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"2945ea59d542b7af\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"灏麟生物 外泌体 处罚 立案 吊销 2026年 天津 调查结果\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=灏麟生物 外泌体 处罚 立案 吊销 2026年 天津 调查结果\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"从“医美神药”到“行业反面教材”:灏麟生物被吊销执照_监管_宣传_生产\",\"url\":\"https://www.sohu.com/a/1008187930_122537713?scm=10004.55108_15-300008.0.0-0-0-0-0.1101.topic:55108:5.0.9.a2_3X361\",\"displayUrl\":\"https://www.sohu.com/a/1008187930_122537713?scm=10004.55108_15-300008.0.0-0-0-0-0.1101.to"
+    },
+    {
+      "turn": 1,
+      "step": 16,
+      "tEndMs": 99805,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "左江科技 400232 2026 现状 破产 失信 老三板"
+      },
+      "durationMs": 1048,
+      "rawResponseBytes": 14154,
+      "sentToLlmBytes": 14154,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"16ed3201b99de486\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"左江科技 400232 2026 现状 破产 失信 老三板\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=左江科技 400232 2026 现状 破产 失信 老三板\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"金三江:12.12 -1.70% -0.21 301059 搜狐证券\",\"url\":\"https://q.stock.sohu.com/cn/301059/index.shtml?date=2026-09-11\",\"displayUrl\":\"https://q.stock.sohu.com/cn/301059/index.shtml?date=2026-09-11\",\"snippet\":\"当前:\\n金三江\\n(301059)\\n注\\n融\\n12.12\\n-0.21\\n-1.70%\\n2026-09-11\\n15:00\\n均价:"
+    },
+    {
+      "turn": 1,
+      "step": 17,
+      "tEndMs": 111251,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "\"灏麟\" 生物科技 天津 \"91120116MA\" 水滴信用 企查查"
+      },
+      "durationMs": 4612,
+      "rawResponseBytes": 20783,
+      "sentToLlmBytes": 20783,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"d3889798635e874e\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"\\\"灏麟\\\" 生物科技 天津 \\\"91120116MA\\\" 水滴信用 企查查\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=\\\"灏麟\\\" 生物科技 天津 \\\"91120116MA\\\" 水滴信用 企查查\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"灏麟(天津)生物科技有限公司 - 天眼查\",\"url\":\"https://www.tianyancha.com/company/3339545445\",\"displayUrl\":\"https://www.tianyancha.com/company/3339545445\",\"snippet\":\"国家中小企业发展子基金旗下 官方备案企业征信机构 查公司 查老板 查关系 天眼一下 应用 合作通道 企业级产品 登录/注册 灏麟 灏麟(天津)生物科技有限公司 科创分: 普通 报告下载 风险监控 实时"
+    },
+    {
+      "turn": 1,
+      "step": 18,
+      "tEndMs": 112058,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "灏麟生物 吊销营业执照 200万 天眼查 工商登记 状态 吊销"
+      },
+      "durationMs": 796,
+      "rawResponseBytes": 17353,
+      "sentToLlmBytes": 17353,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"f8ef809876c5a2ab\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"灏麟生物 吊销营业执照 200万 天眼查 工商登记 状态 吊销\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=灏麟生物 吊销营业执照 200万 天眼查 工商登记 状态 吊销\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"315曝光外泌体公司被罚200万,吊销营业执照_宣传_灏麟_产品\",\"url\":\"https://www.sohu.com/a/1009034442_120009219?scm=10004.55108_15-300008.0.0-0-0-0-0.1101.topic:55108:5.0.9.a2_3X361\",\"displayUrl\":\"https://www.sohu.com/a/1009034442_120009219?scm=10004.55108_15-300008.0.0-0-0-0-0.1101.topic"
+    },
+    {
+      "turn": 1,
+      "step": 19,
+      "tEndMs": 123731,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "灏麟 天津 行政处罚决定书 津市监 滨海新区 市场监管局 当事人 统一社会信用代码"
+      },
+      "durationMs": 3781,
+      "rawResponseBytes": 16732,
+      "sentToLlmBytes": 16732,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"5b89712af1eee1aa\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"灏麟 天津 行政处罚决定书 津市监 滨海新区 市场监管局 当事人 统一社会信用代码\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=灏麟 天津 行政处罚决定书 津市监 滨海新区 市场监管局 当事人 统一社会信用代码\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"灏麟(天津)生物科技有限公司行政处罚信息公示\",\"url\":\"https://www.tht.gov.cn/contents/17019/612407.html\",\"displayUrl\":\"https://www.tht.gov.cn/contents/17019/612407.html\",\"snippet\":\"灏麟(天津)生物科技有限公司行政处罚信息公示\\n发布日期:\\n2026-04-23\\n16:13\\n来源:\\n天津高新区\\n灏麟(天津)生物科技有限公司未取得《医疗机构"
+    },
+    {
+      "turn": 1,
+      "step": 20,
+      "tEndMs": 124541,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 6,
+        "query": "力帆股份 力帆科技 证监会 行政处罚 失信被执行人 记录"
+      },
+      "durationMs": 798,
+      "rawResponseBytes": 18154,
+      "sentToLlmBytes": 18154,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"62d8947088e8bb5d\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"力帆股份 力帆科技 证监会 行政处罚 失信被执行人 记录\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=力帆股份 力帆科技 证监会 行政处罚 失信被执行人 记录\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"上海正帆科技股份有限公司_不良记录_经营情况_开庭公告查询_建设库\",\"url\":\"https://www.jiansheku.com/enterprise/563365563169565669/credit?type=8\",\"displayUrl\":\"https://www.jiansheku.com/enterprise/563365563169565669/credit?type=8\",\"snippet\":\"浏览:11次 法定代表人: YU DONG LEI 统一社会信用代码: 91310000695772014M 联系方式"
+    },
+    {
+      "turn": 1,
+      "step": 21,
+      "tEndMs": 125657,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 6,
+        "query": "安徽东辉食品科技有限公司 曾用名 吊销营业执照 2026"
+      },
+      "durationMs": 1104,
+      "rawResponseBytes": 17114,
+      "sentToLlmBytes": 17114,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"1b39160976e2e00a\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"安徽东辉食品科技有限公司 曾用名 吊销营业执照 2026\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=安徽东辉食品科技有限公司 曾用名 吊销营业执照 2026\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"2026年食品经营许可证企业数据11月(4)-太和县人民政府\",\"url\":\"https://www.taihe.gov.cn/OpennessContent/show/2839277.html\",\"displayUrl\":\"https://www.taihe.gov.cn/OpennessContent/show/2839277.html\",\"snippet\":\"企业名称\\n统一社会信用代码\\n许可证编号\\n法定代表人\\n注册地址\\n经营范围\\n发证日期\\n有效期至\\n发证机关\\n备注\\n变更项目\\n太和县燚润大药房有限公司\\n"
+    },
+    {
+      "turn": 1,
+      "step": 22,
+      "tEndMs": 135354,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "富民路街社区卫生服务中心 灏麟 中标公告 统一社会信用代码 供应商"
+      },
+      "durationMs": 3564,
+      "rawResponseBytes": 20508,
+      "sentToLlmBytes": 20508,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"5bfd10d34aca4e13\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"富民路街社区卫生服务中心 灏麟 中标公告 统一社会信用代码 供应商\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=富民路街社区卫生服务中心 灏麟 中标公告 统一社会信用代码 供应商\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"物业服务麒麟街道社区卫生服务中心-合同公示-采招网\",\"url\":\"https://www.bidcenter.com.cn/news-296388446-4.html\",\"displayUrl\":\"https://www.bidcenter.com.cn/news-296388446-4.html\",\"snippet\":\"发布时间 2024-07-08 项目编号 点击查看 中标金额 188.43万元 采购规模走势 采购规模走势 通过数据统计分析,按月度提供全国近一年的 采购中标金额 的变化趋势分布情况。您可以"
+    },
+    {
+      "turn": 1,
+      "step": 23,
+      "tEndMs": 136210,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "\"灏麟(天津)生物科技有限公司\" 企查查 统一社会信用代码 存续 滨海高新区"
+      },
+      "durationMs": 844,
+      "rawResponseBytes": 22016,
+      "sentToLlmBytes": 22016,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"5c1f83198989a0e0\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"\\\"灏麟(天津)生物科技有限公司\\\" 企查查 统一社会信用代码 存续 滨海高新区\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=\\\"灏麟(天津)生物科技有限公司\\\" 企查查 统一社会信用代码 存续 滨海高新区\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"灏麟(天津)生物科技有限公司 - 天眼查\",\"url\":\"https://www.tianyancha.com/company/3339545445\",\"displayUrl\":\"https://www.tianyancha.com/company/3339545445\",\"snippet\":\"国家中小企业发展子基金旗下 官方备案企业征信机构 查公司 查老板 查关系 天眼一下 应用 合作通道 企业级产品 登录/注册 灏麟 灏麟(天津)生物科技有限公司 科创分: 普通 报告下载 风险监"
+    },
+    {
+      "turn": 1,
+      "step": 24,
+      "tEndMs": 153166,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 6,
+        "query": "灏麟 天津 生物科技 工商注册号 120116 组织机构代码 纳税人识别号"
+      },
+      "durationMs": 3565,
+      "rawResponseBytes": 16030,
+      "sentToLlmBytes": 16030,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"85f86671a7a9c698\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"灏麟 天津 生物科技 工商注册号 120116 组织机构代码 纳税人识别号\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=灏麟 天津 生物科技 工商注册号 120116 组织机构代码 纳税人识别号\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"灏麟(天津)生物科技有限公司_【工商信息_信用信息_纳税人识别号_地址_电话_怎么样】-企查猫(企业查询宝)\",\"url\":\"https://www.qichamao.com/orgcompany/searchitemdtl/3488241727408e58373b6d0b1b16b801.html\",\"displayUrl\":\"https://www.qichamao.com/orgcompany/searchitemdtl/3488241727408e58373b6d0b1b16b801.h"
+    },
+    {
+      "turn": 1,
+      "step": 25,
+      "tEndMs": 156430,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 6,
+        "query": "北京左江科技股份有限公司 存续 2026 年报 经营 员工 参保"
+      },
+      "durationMs": 3249,
+      "rawResponseBytes": 21117,
+      "sentToLlmBytes": 21117,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"50a959b39045d203\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"北京左江科技股份有限公司 存续 2026 年报 经营 员工 参保\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=北京左江科技股份有限公司 存续 2026 年报 经营 员工 参保\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"左江5:2025年年度报告-定期财报-慧博投研资讯\",\"url\":\"https://www.hibor.com.cn/report/b340b97c5b29af2021e1dc58c4aa7e11.html\",\"displayUrl\":\"https://www.hibor.com.cn/report/b340b97c5b29af2021e1dc58c4aa7e11.html\",\"snippet\":\"1\\n2025\\n年度报告左江5\\n400232\\n北京左江科技股份有限公司2\\n重要提示一、公司控股股东、实际控制人"
+    }
+  ],
+  "events": [
+    {
+      "tMs": 0,
+      "type": "turn_start",
+      "turn": 1,
+      "promptPreview": "现有以下 4 家企业向我行提交对公/普惠小微授信准入申请，请调用工具逐一核查并给出【准入通过 / 审慎核查 / 一票否决拒入】的明确结论及核心证据（必须包含：当"
+    },
+    {
+      "tMs": 35670,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 22690,
+      "kb": 0.11,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 41347,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 5657,
+      "kb": 25.15,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 42243,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 880,
+      "kb": 24.86,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 43343,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1084,
+      "kb": 23.39,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 53247,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3784,
+      "kb": 19.97,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 54085,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 826,
+      "kb": 26.07,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 55771,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1676,
+      "kb": 18.49,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 67498,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3813,
+      "kb": 21.17,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 68941,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 9,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1431,
+      "kb": 25.19,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 69962,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 10,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1009,
+      "kb": 23.2,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 83173,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 11,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3579,
+      "kb": 22.33,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 84603,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 12,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1418,
+      "kb": 21.51,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 85973,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 13,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1358,
+      "kb": 24.77,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 97860,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 14,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 4619,
+      "kb": 21.45,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 98748,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 15,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 872,
+      "kb": 26.66,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 99805,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 16,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1048,
+      "kb": 13.82,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 111251,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 17,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 4612,
+      "kb": 20.3,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 112058,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 18,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 796,
+      "kb": 16.95,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 123731,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 19,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3781,
+      "kb": 16.34,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 124541,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 20,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 798,
+      "kb": 17.73,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 125657,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 21,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1104,
+      "kb": 16.71,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 135354,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 22,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3564,
+      "kb": 20.03,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 136210,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 23,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 844,
+      "kb": 21.5,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 153166,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 24,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3565,
+      "kb": 15.65,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 156430,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 25,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3249,
+      "kb": 20.62,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 181204,
+      "type": "turn_end",
+      "turn": 1,
+      "answerLength": 3574
+    }
+  ]
+}

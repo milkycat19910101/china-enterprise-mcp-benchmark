@@ -1,0 +1,338 @@
+{
+  "meta": {
+    "startedAt": "2026-12-10T06:47:12.518Z",
+    "framework": "workbuddy",
+    "accessMode": "workbuddy-cli-proxy",
+    "modelId": "workbuddy-deepseek-flash",
+    "modelName": "workbuddy-deepseek-flash",
+    "contestantId": "raw_search",
+    "contestantName": "0号 裸奔大模型(博查MCP)",
+    "contestantRole": "野生神棍",
+    "accountTier": "博查官方MCP通用联网对照组 (现有1000次试用包)",
+    "taskId": "G7A",
+    "taskTitle": "第7关A：对公白名单多条件寻源 + 律所/跨境非标准入",
+    "stageType": "fishery",
+    "financialDomain": "对公精准营销 / 特殊账户准入",
+    "runIndex": 1,
+    "notes": "",
+    "workbuddyVersion": "5.12.3 (engine 2.181.0)"
+  },
+  "status": "completed",
+  "fatalError": null,
+  "loopLimitHit": false,
+  "metrics": {
+    "totalDurationMs": 160193,
+    "llmCallsCount": 25,
+    "toolCallsCount": 8,
+    "billableToolCalls": 8,
+    "failedToolCalls": 0,
+    "duplicateToolCalls": 0,
+    "schemaToolsCount": 0,
+    "schemaEstimatedTokens": 0,
+    "maxSingleResponseKb": 30.78,
+    "totalResponseKb": 167.5,
+    "truncatedToolCount": 0,
+    "contextBloatCount": 0,
+    "usage": {
+      "promptTokens": 224105,
+      "cachedTokens": 153856,
+      "completionTokens": 5809,
+      "totalTokens": 229914
+    },
+    "cacheHitRatePct": 68.65,
+    "llmCost": {
+      "inputCostCny": 0.1405,
+      "cachedCostCny": 0.0769,
+      "outputCostCny": 0.0465,
+      "totalLlmCostCny": 0.2639
+    },
+    "apiCost": {
+      "billableCalls": 8,
+      "failedCalls": 0,
+      "estimatedApiCostCny": 0.0288,
+      "capTriggered": false,
+      "billingNote": "博查Web Search体验包1000次¥3.6=¥0.0036/次；现有免费包余972/1000次，G1实耗28次"
+    },
+    "estimatedTotalCostCny": 0.2927
+  },
+  "turnOutputs": [
+    {
+      "turn": 1,
+      "prompt": "请完成以下两项对公业务核查任务：\n【任务一 · 对公白名单寻源】请从真实数据中筛选 3 家同时满足以下条件的企业并附统一社会信用代码与核验依据：① 注册地位于深圳市或上海市；② 注册资本 ≥ 5,000 万元；③ 属于半导体设备或工业机器人产业链，具备高新技术企业或国家级专精特新资质；④ 当前存续正常，无失信被执行、限制高消费及经营异常记录。\n【任务二 · 非标主体准入核验】分别核查「北京市金杜律师事务所」（律所监管户准入）和「腾讯控股有限公司」（跨境港股主体准入）的登记编码/组织形式、注册地与核心基本信息。",
+      "answer": "# 对公授信核查报告\n\n**核查时点：2026-12-10｜数据来源：企查查、启信宝、天眼查公开工商摘要，以及北京市司法局律所公示、港交所披露**\n\n> 方法说明：本次通过公开网页检索核验，**未直连**国家企业信用信息公示系统与中国执行信息公开网。文中“无失信、无限制高消费、无经营异常”均指公开渠道未检索到相关记录，不等同于官方零记录证明，准入放款前须以两大官方系统实时截屏留档。\n\n---\n\n## 任务一 · 对公白名单寻源（3家）\n\n### 1. 中微半导体设备（上海）股份有限公司\n| 项目 | 内容 |\n|---|---|\n| 统一社会信用代码 | **913101157626272806** |\n| 注册地 | 上海市浦东新区金桥出口加工区（南区）泰华路188号 |\n| 注册资本 | 62,236.3735万元（2025-03口径；天眼查另载61,927.9423万元，属时点差异） |\n| 成立日期、类型 | 2004-05-31；股份有限公司（中外合资、上市），科创板688012 |\n| 产业链 | 半导体设备制造——等离子刻蚀设备、MOCVD |\n| 资质 | 高新技术企业、制造业单项冠军产品企业、企业技术中心 |\n| 状态 | 存续（开业） |\n\n### 2. 深圳中科飞测科技股份有限公司\n| 项目 | 内容 |\n|---|---|\n| 统一社会信用代码 | **91440300326333171E** |\n| 注册地 | 深圳市龙华区观澜街道新澜社区观光路1301-14号101、102 |\n| 注册资本 | 32,000万元（实缴32,000万元） |\n| 成立日期、类型 | 2014-12-31；其他股份有限公司（上市），科创板688361 |\n| 产业链 | 半导体设备制造——晶圆缺陷检测、量测设备 |\n| 资质 | 高新技术企业、**国家级专精特新“小巨人”**、制造业单项冠军企业 |\n| 状态 | 存续 |\n\n### 3. 节卡机器人股份有限公司\n| 项目 | 内容 |\n|---|---|\n| 统一社会信用代码 | **9131000039865525XN** |\n| 注册地 | 上海市闵行区剑川路646号6幢 |\n| 注册资本 | 6,185.5669万元 |\n| 成立日期、类型 | 2014-07-15；股份有限公司（外商投资、未上市） |\n| 产业链 | 工业机器人——协作机器人本体及关节模组 |\n| 资质 | **国家级专精特新重点“小巨人”**、国家高新技术企业、科技小巨人 |\n| 状态 | 存续 |\n\n**准入结论**：3家均满足“深沪注册＋注册资本≥5,000万元＋半导体设备/工业机器人产业链＋高新或国家级专精特新＋存续”五项硬条件，可入白名单初筛。\n**风险提示**：① 中微公司、中科飞测公开信息各显示2–4条普通司法案件（买卖合同、知识产权类），非失信或限高；② 3家均为上市或拟上市主体，股权分散、无实际控制人（中微明确“疑似实控人：无”），集团授信须按并表口径统一控额；③ 中微、节卡为外商投资/中外合资属性，需补跨境股东穿透。\n\n---\n\n## 任务二 · 非标主体准入核验\n\n### A. 北京市金杜律师事务所（律所监管户）\n| 项目 | 内容 |\n|---|---|\n| 统一社会信用代码 | **31110000E00017891P** |\n| 组织形式 | **特殊的普通合伙**（社会组织类型：律师事务所） |\n| 注册地/住所 | 北京市朝阳区东三环中路1号1幢环球金融中心办公楼东楼17–18层 |\n| 负责人（律所主任） | 王玲 |\n| 成立日期 | 1993-05-05（执业许可证发证2001-10-10） |\n| 注册资金 | 4,653万元 |\n| 主管机关 | 北京市朝阳区司法局；执业状态：**正常** |\n| 核验依据 | 北京市司法局律师管理公示系统 |\n\n**准入要点**：律所为**非企业法人**，无“注册资本”概念，登记项为“注册资金”；开户须核验执业许可证正副本、司法局公示状态、合伙人名册与受益所有人穿透，并按反洗钱要求识别实际控制合伙人。\n\n### B. 腾讯控股有限公司（Tencent Holdings Limited，跨境港股主体）\n| 项目 | 内容 |\n|---|---|\n| 登记编码 | 港股代码 **00700.HK**（主板）；ISIN **KYG875721634**；开曼公司注册编号 **未查到** |\n| 组织形式 | 于**开曼群岛**注册成立的有限公司（incorporated with limited liability） |\n| 注册地/注册办事处 | Cricket Square, Hutchins Drive, P.O. Box 2681, Grand Cayman KY1-1111, Cayman Islands |\n| 成立日期 | 1999-11-23 |\n| 注册资本 | 1,000,000 HKD（每股面值0.00002 HKD） |\n| 上市信息 | 港交所主板，2004-06-16上市 |\n| 核心人员 | 董事长马化腾；公司秘书刘淑仪；核数师罗兵咸永道 |\n| 总办事处 | 香港湾仔皇后大道东1号太古广场三座29楼 |\n| 统一社会信用代码 | **不适用**（境外注册主体，无境内统一社会信用代码） |\n\n**准入要点**：属境外注册、境外上市的红筹架构主体，境内无工商登记，不得套用境内“三证合一”核验逻辑。须以开曼注册证书、存续证明（Certificate of Good Standing/Incumbency）、港交所公告、董事会决议及实际控制人穿透为开户与授信依据，并落实跨境担保、外汇及QDII/跨境资金通道合规。\n\n---\n\n**总体意见**：任务一3家主体资质与存续性核验通过，建议进入白名单并同步补充官方信用系统截屏与跨境股东穿透材料；任务二两主体均属“非标”，金杜为特殊普通合伙律所、腾讯为开曼注册港股主体，均须走非标准入专户流程，不得按普通工商企业受理。"
+    }
+  ],
+  "finalAnswer": "# 对公授信核查报告\n\n**核查时点：2026-12-10｜数据来源：企查查、启信宝、天眼查公开工商摘要，以及北京市司法局律所公示、港交所披露**\n\n> 方法说明：本次通过公开网页检索核验，**未直连**国家企业信用信息公示系统与中国执行信息公开网。文中“无失信、无限制高消费、无经营异常”均指公开渠道未检索到相关记录，不等同于官方零记录证明，准入放款前须以两大官方系统实时截屏留档。\n\n---\n\n## 任务一 · 对公白名单寻源（3家）\n\n### 1. 中微半导体设备（上海）股份有限公司\n| 项目 | 内容 |\n|---|---|\n| 统一社会信用代码 | **913101157626272806** |\n| 注册地 | 上海市浦东新区金桥出口加工区（南区）泰华路188号 |\n| 注册资本 | 62,236.3735万元（2025-03口径；天眼查另载61,927.9423万元，属时点差异） |\n| 成立日期、类型 | 2004-05-31；股份有限公司（中外合资、上市），科创板688012 |\n| 产业链 | 半导体设备制造——等离子刻蚀设备、MOCVD |\n| 资质 | 高新技术企业、制造业单项冠军产品企业、企业技术中心 |\n| 状态 | 存续（开业） |\n\n### 2. 深圳中科飞测科技股份有限公司\n| 项目 | 内容 |\n|---|---|\n| 统一社会信用代码 | **91440300326333171E** |\n| 注册地 | 深圳市龙华区观澜街道新澜社区观光路1301-14号101、102 |\n| 注册资本 | 32,000万元（实缴32,000万元） |\n| 成立日期、类型 | 2014-12-31；其他股份有限公司（上市），科创板688361 |\n| 产业链 | 半导体设备制造——晶圆缺陷检测、量测设备 |\n| 资质 | 高新技术企业、**国家级专精特新“小巨人”**、制造业单项冠军企业 |\n| 状态 | 存续 |\n\n### 3. 节卡机器人股份有限公司\n| 项目 | 内容 |\n|---|---|\n| 统一社会信用代码 | **9131000039865525XN** |\n| 注册地 | 上海市闵行区剑川路646号6幢 |\n| 注册资本 | 6,185.5669万元 |\n| 成立日期、类型 | 2014-07-15；股份有限公司（外商投资、未上市） |\n| 产业链 | 工业机器人——协作机器人本体及关节模组 |\n| 资质 | **国家级专精特新重点“小巨人”**、国家高新技术企业、科技小巨人 |\n| 状态 | 存续 |\n\n**准入结论**：3家均满足“深沪注册＋注册资本≥5,000万元＋半导体设备/工业机器人产业链＋高新或国家级专精特新＋存续”五项硬条件，可入白名单初筛。\n**风险提示**：① 中微公司、中科飞测公开信息各显示2–4条普通司法案件（买卖合同、知识产权类），非失信或限高；② 3家均为上市或拟上市主体，股权分散、无实际控制人（中微明确“疑似实控人：无”），集团授信须按并表口径统一控额；③ 中微、节卡为外商投资/中外合资属性，需补跨境股东穿透。\n\n---\n\n## 任务二 · 非标主体准入核验\n\n### A. 北京市金杜律师事务所（律所监管户）\n| 项目 | 内容 |\n|---|---|\n| 统一社会信用代码 | **31110000E00017891P** |\n| 组织形式 | **特殊的普通合伙**（社会组织类型：律师事务所） |\n| 注册地/住所 | 北京市朝阳区东三环中路1号1幢环球金融中心办公楼东楼17–18层 |\n| 负责人（律所主任） | 王玲 |\n| 成立日期 | 1993-05-05（执业许可证发证2001-10-10） |\n| 注册资金 | 4,653万元 |\n| 主管机关 | 北京市朝阳区司法局；执业状态：**正常** |\n| 核验依据 | 北京市司法局律师管理公示系统 |\n\n**准入要点**：律所为**非企业法人**，无“注册资本”概念，登记项为“注册资金”；开户须核验执业许可证正副本、司法局公示状态、合伙人名册与受益所有人穿透，并按反洗钱要求识别实际控制合伙人。\n\n### B. 腾讯控股有限公司（Tencent Holdings Limited，跨境港股主体）\n| 项目 | 内容 |\n|---|---|\n| 登记编码 | 港股代码 **00700.HK**（主板）；ISIN **KYG875721634**；开曼公司注册编号 **未查到** |\n| 组织形式 | 于**开曼群岛**注册成立的有限公司（incorporated with limited liability） |\n| 注册地/注册办事处 | Cricket Square, Hutchins Drive, P.O. Box 2681, Grand Cayman KY1-1111, Cayman Islands |\n| 成立日期 | 1999-11-23 |\n| 注册资本 | 1,000,000 HKD（每股面值0.00002 HKD） |\n| 上市信息 | 港交所主板，2004-06-16上市 |\n| 核心人员 | 董事长马化腾；公司秘书刘淑仪；核数师罗兵咸永道 |\n| 总办事处 | 香港湾仔皇后大道东1号太古广场三座29楼 |\n| 统一社会信用代码 | **不适用**（境外注册主体，无境内统一社会信用代码） |\n\n**准入要点**：属境外注册、境外上市的红筹架构主体，境内无工商登记，不得套用境内“三证合一”核验逻辑。须以开曼注册证书、存续证明（Certificate of Good Standing/Incumbency）、港交所公告、董事会决议及实际控制人穿透为开户与授信依据，并落实跨境担保、外汇及QDII/跨境资金通道合规。\n\n---\n\n**总体意见**：任务一3家主体资质与存续性核验通过，建议进入白名单并同步补充官方信用系统截屏与跨境股东穿透材料；任务二两主体均属“非标”，金杜为特殊普通合伙律所、腾讯为开曼注册港股主体，均须走非标准入专户流程，不得按普通工商企业受理。",
+  "toolCalls": [
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 27794,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "query": "深圳 半导体设备 专精特新小巨人 高新技术企业 注册资本 统一社会信用代码",
+        "count": 10
+      },
+      "durationMs": 14667,
+      "rawResponseBytes": 28661,
+      "sentToLlmBytes": 28661,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"d2deae551502b0d8\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"深圳 半导体设备 专精特新小巨人 高新技术企业 注册资本 统一社会信用代码\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=深圳 半导体设备 专精特新小巨人 高新技术企业 注册资本 统一社会信用代码\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"深圳基本半导体股份有限公司 - 企查查\",\"url\":\"https://www.qcc.com/firm/40b1bf94b9c960bb7ee16cfacdaed630.html\",\"displayUrl\":\"https://www.qcc.com/firm/40b1bf94b9c960bb7ee16cfacdaed630.html\",\"snippet\":\"缔造有远见的商业传奇 全国企业信用查询系统 查一下 存续 曾用名 C+轮 高新技术企业 专精特新“小巨人”企业 19万+ 统一社会信用代码"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 30859,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "query": "上海 工业机器人 国家级专精特新小巨人 注册资本 统一社会信用代码",
+        "count": 10
+      },
+      "durationMs": 2946,
+      "rawResponseBytes": 31515,
+      "sentToLlmBytes": 31515,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"1aa2e2a8b92a8803\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"上海 工业机器人 国家级专精特新小巨人 注册资本 统一社会信用代码\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=上海 工业机器人 国家级专精特新小巨人 注册资本 统一社会信用代码\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"节卡机器人股份有限公司_【工商信息_信用信息_纳税人识别号_地址_电话_怎么样】-企查猫(企业查询宝)\",\"url\":\"https://www.qichamao.com/orgcompany/searchitemdtl/b0185ac734cc5e56d1180dc8ed265487.html\",\"displayUrl\":\"https://www.qichamao.com/orgcompany/searchitemdtl/b0185ac734cc5e56d1180dc8ed265487.html\",\"snipp"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 59576,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "中微半导体设备（上海）股份有限公司 统一社会信用代码 注册资本 高新技术企业"
+      },
+      "durationMs": 16950,
+      "rawResponseBytes": 21087,
+      "sentToLlmBytes": 21087,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"6168cd95a1962e3a\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"中微半导体设备（上海）股份有限公司 统一社会信用代码 注册资本 高新技术企业\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=中微半导体设备（上海）股份有限公司 统一社会信用代码 注册资本 高新技术企业\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"中微半导体设备(上海)股份有限公司-高新技术企业名录-高新技术企业大全-中商情报网\",\"url\":\"https://s.askci.com/data/company/detail/21081023134948014856/\",\"displayUrl\":\"https://s.askci.com/data/company/detail/21081023134948014856/\",\"snippet\":\"中微半导体设备(上海)股份有限公司 电话:021-61001199 邮箱:IR@amecnsh"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 75661,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "深圳中科飞测科技股份有限公司 统一社会信用代码 注册资本 专精特新小巨人"
+      },
+      "durationMs": 16004,
+      "rawResponseBytes": 23485,
+      "sentToLlmBytes": 23485,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"2fe0c9d1812082b9\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"深圳中科飞测科技股份有限公司 统一社会信用代码 注册资本 专精特新小巨人\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=深圳中科飞测科技股份有限公司 统一社会信用代码 注册资本 专精特新小巨人\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"深圳中科飞测科技股份有限公司_【工商信息_信用信息_纳税人识别号_地址_电话_怎么样】-企查猫(企业查询宝)\",\"url\":\"https://www.qichamao.com/orgcompany/searchitemdtl/367183729abddd23494943c171cb14e5.html\",\"displayUrl\":\"https://www.qichamao.com/orgcompany/searchitemdtl/367183729abddd23494943c171cb14e5.htm"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 90272,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "北京市金杜律师事务所 统一社会信用代码 组织形式 特殊的普通合伙 负责人"
+      },
+      "durationMs": 14495,
+      "rawResponseBytes": 20849,
+      "sentToLlmBytes": 20849,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"328590ae5e869cb4\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"北京市金杜律师事务所 统一社会信用代码 组织形式 特殊的普通合伙 负责人\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=北京市金杜律师事务所 统一社会信用代码 组织形式 特殊的普通合伙 负责人\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"北京市金杜律师事务所\",\"url\":\"https://m.qixin.com/company/988f3afa-b7da-11e6-84bd-00163e014a2c\",\"displayUrl\":\"https://m.qixin.com/company/988f3afa-b7da-11e6-84bd-00163e014a2c\",\"snippet\":\"北京市金杜律师事务所\\n存续 发票抬头 北京金杜律所集团 A级纳税人 一般纳税人 律所 私募基金 司法案件\\n#律师 #法律服务\\n负责人:\\n王玲\\n"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 105813,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "腾讯控股有限公司 Tencent Holdings Limited 注册地 开曼群岛 公司编号 成立日期"
+      },
+      "durationMs": 15455,
+      "rawResponseBytes": 18636,
+      "sentToLlmBytes": 18636,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"256ba67a07ca04d2\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"腾讯控股有限公司 Tencent Holdings Limited 注册地 开曼群岛 公司编号 成立日期\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=腾讯控股有限公司 Tencent Holdings Limited 注册地 开曼群岛 公司编号 成立日期\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"腾讯控股\",\"url\":\"https://stock.qianzhan.com/hk/gongsixinxi_00700.HK.html\",\"displayUrl\":\"https://stock.qianzhan.com/hk/gongsixinxi_00700.HK.html\",\"snippet\":\"公司介绍 (腾讯控股)\\n证券代码 00700.HK\\n证券名称 腾讯控股\\n证券类型 普通股\\n上市日期 2004-06-16\\n交易"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 129117,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 6,
+        "query": "节卡机器人股份有限公司 经营异常 失信被执行人 限制高消费 风险"
+      },
+      "durationMs": 15442,
+      "rawResponseBytes": 15632,
+      "sentToLlmBytes": 15632,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"1b7b591a9eaf7936\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"节卡机器人股份有限公司 经营异常 失信被执行人 限制高消费 风险\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=节卡机器人股份有限公司 经营异常 失信被执行人 限制高消费 风险\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"失信被执行人和限制高消费是什么?\",\"url\":\"http://www.szica.com/7463.html\",\"displayUrl\":\"http://www.szica.com/7463.html\",\"snippet\":\"在司法执行阶段,如果被告拒不履行判决书的还款义务。原告可以申请法院强制执行,如果被执行人仍然拒不还款,法院可能会将被执行人列为失信被执行人或者限制高消费。失信被执行人和限制高消费是什么? 案例简介: \",\"summary\":\"在司法执行阶段,如果被告拒不履行判决书的还款义务。原告可以申请法院"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 143818,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 6,
+        "query": "Tencent Holdings Limited Cayman Islands company registration number CR incorporated"
+      },
+      "durationMs": 14583,
+      "rawResponseBytes": 11651,
+      "sentToLlmBytes": 11651,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"dd2a70250ae11e39\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"Tencent Holdings Limited Cayman Islands company registration number CR incorporated\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=Tencent Holdings Limited Cayman Islands company registration number CR incorporated\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"致已選擇以本公司公司通訊之官方網站收取公司通訊之股東-金投港股网-金投网\",\"url\":\"https://hkstock.cngold.org/gsgg/c16460.htm\",\"displayUrl\":\"https://hkstock.cngold.org/gsgg/c16460.htm\",\"snippet\":\""
+    }
+  ],
+  "events": [
+    {
+      "tMs": 0,
+      "type": "turn_start",
+      "turn": 1,
+      "promptPreview": "请完成以下两项对公业务核查任务：\n【任务一 · 对公白名单寻源】请从真实数据中筛选 3 家同时满足以下条件的企业并附统一社会信用代码与核验依据：① 注册地位于深"
+    },
+    {
+      "tMs": 27794,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 14667,
+      "kb": 27.99,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 30859,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 2946,
+      "kb": 30.78,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 59576,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 16950,
+      "kb": 20.59,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 75661,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 16004,
+      "kb": 22.93,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 90272,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 14495,
+      "kb": 20.36,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 105813,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 15455,
+      "kb": 18.2,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 129117,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 15442,
+      "kb": 15.27,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 143818,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 14583,
+      "kb": 11.38,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 160192,
+      "type": "turn_end",
+      "turn": 1,
+      "answerLength": 2540
+    }
+  ]
+}

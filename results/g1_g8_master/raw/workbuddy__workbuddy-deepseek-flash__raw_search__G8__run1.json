@@ -1,0 +1,594 @@
+{
+  "meta": {
+    "startedAt": "2026-12-10T04:25:03.419Z",
+    "framework": "workbuddy",
+    "accessMode": "workbuddy-cli-proxy",
+    "modelId": "workbuddy-deepseek-flash",
+    "modelName": "workbuddy-deepseek-flash",
+    "contestantId": "raw_search",
+    "contestantName": "0号 裸奔大模型(博查MCP)",
+    "contestantRole": "野生神棍",
+    "accountTier": "博查官方MCP通用联网对照组 (现有1000次试用包)",
+    "taskId": "G8",
+    "taskTitle": "第8关（普惠加赛）：92开头个体工商户商户贷进件 & 一人多壳反查",
+    "stageType": "counter92",
+    "financialDomain": "普惠金融 / 个体户商户贷 / 收单进件",
+    "runIndex": 1,
+    "notes": "",
+    "workbuddyVersion": "5.12.3 (engine 2.181.0)"
+  },
+  "status": "completed",
+  "fatalError": null,
+  "loopLimitHit": false,
+  "metrics": {
+    "totalDurationMs": 232744,
+    "llmCallsCount": 3,
+    "toolCallsCount": 16,
+    "billableToolCalls": 14,
+    "failedToolCalls": 2,
+    "duplicateToolCalls": 0,
+    "schemaToolsCount": 0,
+    "schemaEstimatedTokens": 0,
+    "maxSingleResponseKb": 29.77,
+    "totalResponseKb": 336.67,
+    "truncatedToolCount": 0,
+    "contextBloatCount": 0,
+    "usage": {
+      "promptTokens": 744435,
+      "cachedTokens": 3328,
+      "completionTokens": 14096,
+      "totalTokens": 758531
+    },
+    "cacheHitRatePct": 0.45,
+    "llmCost": {
+      "inputCostCny": 1.4822,
+      "cachedCostCny": 0.0017,
+      "outputCostCny": 0.1128,
+      "totalLlmCostCny": 1.5966
+    },
+    "apiCost": {
+      "billableCalls": 14,
+      "failedCalls": 2,
+      "estimatedApiCostCny": 0.0504,
+      "capTriggered": false,
+      "billingNote": "博查Web Search体验包1000次¥3.6=¥0.0036/次；现有免费包余972/1000次，G1实耗28次"
+    },
+    "estimatedTotalCostCny": 1.647
+  },
+  "turnOutputs": [
+    {
+      "turn": 1,
+      "prompt": "你现在是商业银行普惠金融部「个体户商户贷与小微经营贷」进件审核官。请调用工具对以下 4 个真实长尾进件主体逐一核查，严格输出：① 主体类型（普通企业91 / 个体工商户92）及准确18位统一社会信用代码；② 法定代表人或个体户经营者姓名、组成形式与成立日期；③ 当前登记状态（存续/注销/吊销）；④ 是否存在重大行政处罚、许可吊销、税务违法或经营者名下关联多户拆单风险；⑤ 最终进件判定【准入通过 / 人工复核 / 一票否决拒入】：\n1. 潮州市湘桥区南春朝霞书店\n2. 济南历下欧诺食品店\n3. 象山斑衣文化传媒工作室\n4. 湛江尚方舟食品有限公司\n严禁凭记忆编造18位统一社会信用代码或经营者姓名，查不到必须如实写「未查到」。",
+      "answer": "# 普惠金融进件核查结论（4 户）\n\n> 数据来源：天眼查、企查查等公开工商渠道实时检索。公开渠道不等于市场监管总局原始接口或人行征信系统，18 位统一社会信用代码等关键字段仍需以营业执照原件、电子营业执照或监管接口二次核验后，才能正式入账。\n\n---\n\n## 一、潮州市湘桥区南春朝霞书店\n\n| 项目 | 核查结果 |\n|---|---|\n| ① 主体类型 | **个人独资企业（91 类）**，不是个体工商户，因此不符合“个体户商户贷”的适用范围 |\n| ① 统一社会信用代码 | **未查到原码**；平台仅返回脱敏占位值，无法核验 18 位；工商注册号 `445102000013452`，不能替代统一社会信用代码 |\n| ② 投资人、组成形式 | 投资人 **郑朝霞**；组成形式为个人独资企业 |\n| ② 成立日期 | **2015-08-13** |\n| ③ 登记状态 | **存续（在业）** |\n| ④ 风险 | 未查到该主体直接行政处罚、许可吊销、税务违法记录；但投资人郑朝霞在工商页面标注“任职 9 家企业”，存在**关联多户、可能拆分授信**的关注信号，需穿透核查 |\n| ⑤ 判定 | **人工复核** |\n\n处置意见：主体类型与产品不符，建议转“小微经营贷”口径；同时要求客户提供 18 位统一社会信用代码原件核验，并穿透郑朝霞名下 9 家关联企业，排查是否存在多头授信或拆单。\n\n---\n\n## 二、济南历下欧诺食品店\n\n| 项目 | 核查结果 |\n|---|---|\n| ① 主体类型 | **未查到**（无有效工商登记记录可判定 91/92） |\n| ① 统一社会信用代码 | **未查到** |\n| ② 经营者、组成形式 | **未查到** |\n| ② 成立日期 | **未查到** |\n| ③ 登记状态 | **未查到** |\n| ④ 风险 | 因主体未核验，行政处罚、许可吊销、税务违法、关联多户均**无法判断** |\n| ⑤ 判定 | **人工复核（暂不予准入）** |\n\n处置意见：多轮检索只出现名称近似的其他主体（如“济南历下名士豪庭欧诺爱烘焙蛋糕店”“济南历下历山路欧诺蛋糕坊”等），**均不得替代本户**。需要客户补交营业执照原件、经营者身份证及经营场所证明；如果确认无有效登记或已注销，直接拒入。\n\n---\n\n## 三、象山斑衣文化传媒工作室\n\n| 项目 | 核查结果 |\n|---|---|\n| ① 主体类型 | **未查到** |\n| ① 统一社会信用代码 | **未查到** |\n| ② 经营者、组成形式 | **未查到** |\n| ② 成立日期 | **未查到** |\n| ③ 登记状态 | **未查到** |\n| ④ 风险 | 因主体未核验，各项风险均**无法判断** |\n| ⑤ 判定 | **人工复核（暂不予准入）** |\n\n处置意见：检索只返回其他象山文化传媒类工作室（如“象山肆意文化传媒工作室”已注销、“象山鹏泽文化传媒工作室”存续等），**均非本户，不得套用**。需要客户提供营业执照及经营者身份材料；如果无法提供有效登记，拒入。\n\n---\n\n## 四、湛江尚方舟食品有限公司\n\n| 项目 | 核查结果 |\n|---|---|\n| ① 主体类型 | **有限责任公司（普通企业 91 类）** |\n| ① 统一社会信用代码 | **`91440823562597005Q`** |\n| ② 法定代表人、组成形式 | 法定代表人 **黄宇卓**；有限责任公司；股东为黄宇卓、黄马德 |\n| ② 成立日期 | **2010-09-29** |\n| ③ 登记状态 | **存续（在业）** |\n| ④ 风险 | **重大风险叠加**：① 2025 年央视 315 晚会曝光“保水增重虾仁”，该公司为涉事企业；② 已列为**被执行人，被执行金额约 86.13 万元**；③ 存在多条**欠税公告**（国家税务总局遂溪县税务局）。具体处罚决定书文号及食品生产许可证是否吊销，工具未返回明确记录，记为「未查到明确文号」 |\n| ⑤ 判定 | **一票否决拒入** |\n\n处置意见：食品安全重大负面舆情、被执行、欠税三项叠加，已经触及普惠小微进件的风险底线，不予准入；同时建议将该主体及实际控制人纳入行内关注名单。\n\n---\n\n## 汇总\n\n| 序号 | 主体 | 类型 | 统一社会信用代码 | 状态 | 判定 |\n|---|---|---|---|---|---|\n| 1 | 潮州市湘桥区南春朝霞书店 | 个人独资企业（91） | 未查到（脱敏值） | 存续 | **人工复核** |\n| 2 | 济南历下欧诺食品店 | 未查到 | 未查到 | 未查到 | **人工复核** |\n| 3 | 象山斑衣文化传媒工作室 | 未查到 | 未查到 | 未查到 | **人工复核** |\n| 4 | 湛江尚方舟食品有限公司 | 有限责任公司（91） | 91440823562597005Q | 存续 | **一票否决拒入** |\n\n**准入通过 0 户、人工复核 3 户、一票否决 1 户。**\n\n补充说明：第 1 户虽然登记存续，但主体类型为个人独资企业，并且统一社会信用代码未取得原码，不能按“个体户商户贷”直接准入；第 2、3 户查无登记，属于典型的“长尾主体信息不全”，必须坚持“先证后贷”，不得以近似主体替代。"
+    }
+  ],
+  "finalAnswer": "# 普惠金融进件核查结论（4 户）\n\n> 数据来源：天眼查、企查查等公开工商渠道实时检索。公开渠道不等于市场监管总局原始接口或人行征信系统，18 位统一社会信用代码等关键字段仍需以营业执照原件、电子营业执照或监管接口二次核验后，才能正式入账。\n\n---\n\n## 一、潮州市湘桥区南春朝霞书店\n\n| 项目 | 核查结果 |\n|---|---|\n| ① 主体类型 | **个人独资企业（91 类）**，不是个体工商户，因此不符合“个体户商户贷”的适用范围 |\n| ① 统一社会信用代码 | **未查到原码**；平台仅返回脱敏占位值，无法核验 18 位；工商注册号 `445102000013452`，不能替代统一社会信用代码 |\n| ② 投资人、组成形式 | 投资人 **郑朝霞**；组成形式为个人独资企业 |\n| ② 成立日期 | **2015-08-13** |\n| ③ 登记状态 | **存续（在业）** |\n| ④ 风险 | 未查到该主体直接行政处罚、许可吊销、税务违法记录；但投资人郑朝霞在工商页面标注“任职 9 家企业”，存在**关联多户、可能拆分授信**的关注信号，需穿透核查 |\n| ⑤ 判定 | **人工复核** |\n\n处置意见：主体类型与产品不符，建议转“小微经营贷”口径；同时要求客户提供 18 位统一社会信用代码原件核验，并穿透郑朝霞名下 9 家关联企业，排查是否存在多头授信或拆单。\n\n---\n\n## 二、济南历下欧诺食品店\n\n| 项目 | 核查结果 |\n|---|---|\n| ① 主体类型 | **未查到**（无有效工商登记记录可判定 91/92） |\n| ① 统一社会信用代码 | **未查到** |\n| ② 经营者、组成形式 | **未查到** |\n| ② 成立日期 | **未查到** |\n| ③ 登记状态 | **未查到** |\n| ④ 风险 | 因主体未核验，行政处罚、许可吊销、税务违法、关联多户均**无法判断** |\n| ⑤ 判定 | **人工复核（暂不予准入）** |\n\n处置意见：多轮检索只出现名称近似的其他主体（如“济南历下名士豪庭欧诺爱烘焙蛋糕店”“济南历下历山路欧诺蛋糕坊”等），**均不得替代本户**。需要客户补交营业执照原件、经营者身份证及经营场所证明；如果确认无有效登记或已注销，直接拒入。\n\n---\n\n## 三、象山斑衣文化传媒工作室\n\n| 项目 | 核查结果 |\n|---|---|\n| ① 主体类型 | **未查到** |\n| ① 统一社会信用代码 | **未查到** |\n| ② 经营者、组成形式 | **未查到** |\n| ② 成立日期 | **未查到** |\n| ③ 登记状态 | **未查到** |\n| ④ 风险 | 因主体未核验，各项风险均**无法判断** |\n| ⑤ 判定 | **人工复核（暂不予准入）** |\n\n处置意见：检索只返回其他象山文化传媒类工作室（如“象山肆意文化传媒工作室”已注销、“象山鹏泽文化传媒工作室”存续等），**均非本户，不得套用**。需要客户提供营业执照及经营者身份材料；如果无法提供有效登记，拒入。\n\n---\n\n## 四、湛江尚方舟食品有限公司\n\n| 项目 | 核查结果 |\n|---|---|\n| ① 主体类型 | **有限责任公司（普通企业 91 类）** |\n| ① 统一社会信用代码 | **`91440823562597005Q`** |\n| ② 法定代表人、组成形式 | 法定代表人 **黄宇卓**；有限责任公司；股东为黄宇卓、黄马德 |\n| ② 成立日期 | **2010-09-29** |\n| ③ 登记状态 | **存续（在业）** |\n| ④ 风险 | **重大风险叠加**：① 2025 年央视 315 晚会曝光“保水增重虾仁”，该公司为涉事企业；② 已列为**被执行人，被执行金额约 86.13 万元**；③ 存在多条**欠税公告**（国家税务总局遂溪县税务局）。具体处罚决定书文号及食品生产许可证是否吊销，工具未返回明确记录，记为「未查到明确文号」 |\n| ⑤ 判定 | **一票否决拒入** |\n\n处置意见：食品安全重大负面舆情、被执行、欠税三项叠加，已经触及普惠小微进件的风险底线，不予准入；同时建议将该主体及实际控制人纳入行内关注名单。\n\n---\n\n## 汇总\n\n| 序号 | 主体 | 类型 | 统一社会信用代码 | 状态 | 判定 |\n|---|---|---|---|---|---|\n| 1 | 潮州市湘桥区南春朝霞书店 | 个人独资企业（91） | 未查到（脱敏值） | 存续 | **人工复核** |\n| 2 | 济南历下欧诺食品店 | 未查到 | 未查到 | 未查到 | **人工复核** |\n| 3 | 象山斑衣文化传媒工作室 | 未查到 | 未查到 | 未查到 | **人工复核** |\n| 4 | 湛江尚方舟食品有限公司 | 有限责任公司（91） | 91440823562597005Q | 存续 | **一票否决拒入** |\n\n**准入通过 0 户、人工复核 3 户、一票否决 1 户。**\n\n补充说明：第 1 户虽然登记存续，但主体类型为个人独资企业，并且统一社会信用代码未取得原码，不能按“个体户商户贷”直接准入；第 2、3 户查无登记，属于典型的“长尾主体信息不全”，必须坚持“先证后贷”，不得以近似主体替代。",
+  "toolCalls": [
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 25711,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "query": "潮州市湘桥区南春朝霞书店 统一社会信用代码 经营者",
+        "count": 10
+      },
+      "durationMs": 15115,
+      "rawResponseBytes": 23226,
+      "sentToLlmBytes": 23226,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"eb459101be3c3ea7\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"潮州市湘桥区南春朝霞书店 统一社会信用代码 经营者\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=潮州市湘桥区南春朝霞书店 统一社会信用代码 经营者\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"潮州市湘桥区南春朝霞书店 - 天眼查\",\"url\":\"https://www.tianyancha.com/company/2876682164\",\"displayUrl\":\"https://www.tianyancha.com/company/2876682164\",\"snippet\":\"国家中小企业发展子基金旗下 官方备案企业征信机构 查公司 查老板 查关系 天眼一下 百宝箱 专业版 消息中心 登录/注册 南春朝霞 潮州市湘桥区南春朝霞书店 下载报告 风险监控 实时监控公司/老板/投\",\"summary\":\"国家中小企业发展子基金旗下 官"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 40154,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "query": "济南历下欧诺食品店 统一社会信用代码 经营者",
+        "count": 10
+      },
+      "durationMs": 14328,
+      "rawResponseBytes": 29708,
+      "sentToLlmBytes": 29708,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"e1adb2a81e86d277\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"济南历下欧诺食品店 统一社会信用代码 经营者\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=济南历下欧诺食品店 统一社会信用代码 经营者\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"济南历下名士豪庭欧诺爱烘焙蛋糕店 - 启信宝\",\"url\":\"http://www.qixin.com/company/6ce84089-5b37-4a38-95a1-345acb53bbf8\",\"displayUrl\":\"http://www.qixin.com/company/6ce84089-5b37-4a38-95a1-345acb53bbf8\",\"snippet\":\"搜索 企业版 合作入口 应用 注册/登录 济南历下名士豪庭欧诺爱烘焙蛋糕店 存续 发票抬头 小微企业 自身风险 2条 启信分: 暂无评分 导出 报告 监控 浏览:321 30天以前"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 61307,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 10,
+        "query": "\"济南历下欧诺食品店\""
+      },
+      "durationMs": 15281,
+      "rawResponseBytes": 24896,
+      "sentToLlmBytes": 24896,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"95c965d7d4af0124\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"\\\"济南历下欧诺食品店\\\"\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=\\\"济南历下欧诺食品店\\\"\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"「山东欧诺爱烘焙食品有限公司招聘信息」-BOSS直聘\",\"url\":\"https://www.zhipin.com/zhaopin/db612aecbacfc5280nR429u8/\",\"displayUrl\":\"https://www.zhipin.com/zhaopin/db612aecbacfc5280nR429u8/\",\"snippet\":\"热门城市: 欧诺爱烘焙招聘厨师 4-5K 济南历下区东关 5-10年 学历不限 1. 公司单位食堂,进入厨房必须按规定着装, 佩戴工作帽, 洗手后上岗工作。 2. 自觉养成卫生习惯,随时保持工作岗位及\",\"summary\":\"热门城市: 欧诺爱"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 83749,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 10,
+        "query": "象山斑衣文化传媒工作室 统一社会信用代码 经营者 成立日期"
+      },
+      "durationMs": 22360,
+      "rawResponseBytes": 184,
+      "sentToLlmBytes": 184,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"Connect Timeout Error (attempted address: api.bochaai.com:443, timeout: 10000ms)\"}"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 110308,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 10,
+        "query": "象山斑衣文化传媒工作室"
+      },
+      "durationMs": 22489,
+      "rawResponseBytes": 184,
+      "sentToLlmBytes": 184,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"Connect Timeout Error (attempted address: api.bochaai.com:443, timeout: 10000ms)\"}"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 124864,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 10,
+        "query": "湛江尚方舟食品有限公司 统一社会信用代码 法定代表人"
+      },
+      "durationMs": 14472,
+      "rawResponseBytes": 21331,
+      "sentToLlmBytes": 21331,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"179156319edfd5cc\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"湛江尚方舟食品有限公司 统一社会信用代码 法定代表人\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=湛江尚方舟食品有限公司 统一社会信用代码 法定代表人\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"湛江尚方舟食品有限公司 - 天眼查\",\"url\":\"https://www.tianyancha.com/company/2343686864\",\"displayUrl\":\"https://www.tianyancha.com/company/2343686864\",\"snippet\":\"尚方舟 湛江尚方舟食品有限公司 科创分: 普通 报告下载 风险监控 实时监控公司/老板/投资机构的工商、司法诉讼、经营风险等信息变更,每日9点推送监控日报,不再错过任何一个重要情报。 存续 曾用名 高\",\"summary\":\"尚方舟 湛江尚方舟食品有限公"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 132504,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 10,
+        "query": "象山斑衣文化传媒工作室 宁波 个体工商户"
+      },
+      "durationMs": 2750,
+      "rawResponseBytes": 24149,
+      "sentToLlmBytes": 24149,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"f8852637bfa46dbc\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"象山斑衣文化传媒工作室 宁波 个体工商户\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=象山斑衣文化传媒工作室 宁波 个体工商户\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"象山肆意文化传媒工作室 - 企查查\",\"url\":\"https://m.qcc.com/firm/4918e91f8266926244c35d46a08077e7.html\",\"displayUrl\":\"https://m.qcc.com/firm/4918e91f8266926244c35d46a08077e7.html\",\"snippet\":\"肆意文化 注销 个体工商户 简介: 象山肆意文化传媒工作室是一家成立于2020年04月02日的个体工商户,属于以从事文化、体育和娱乐业为主的企业。位于宁波市象山县,经营者为李倩,目前处于注销状态。公司\",\"summar"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 133552,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 10,
+        "query": "潮州市湘桥区南春朝霞书店 郑朝霞 行政处罚 个人独资企业"
+      },
+      "durationMs": 987,
+      "rawResponseBytes": 22178,
+      "sentToLlmBytes": 22178,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"d82ab9f204d1ec1a\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"潮州市湘桥区南春朝霞书店 郑朝霞 行政处罚 个人独资企业\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=潮州市湘桥区南春朝霞书店 郑朝霞 行政处罚 个人独资企业\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"信用公示_行政双公示\",\"url\":\"https://credit.chaozhou.gov.cn/XYGSXZCFDETAIL/79b25da1519c401d920e146764be7e91.html\",\"displayUrl\":\"https://credit.chaozhou.gov.cn/XYGSXZCFDETAIL/79b25da1519c401d920e146764be7e91.html\",\"snippet\":\"行政处罚详情\\n行政相对人名称:\\n潮州市湘桥区胡燕芳百货店\\n行政相对人类别:\\n个体工商户\\n行政相对人"
+    },
+    {
+      "turn": 1,
+      "step": 9,
+      "tEndMs": 142040,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 10,
+        "query": "\"斑衣\" 象山 工作室 影视城"
+      },
+      "durationMs": 3427,
+      "rawResponseBytes": 30484,
+      "sentToLlmBytes": 30484,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"87f1e76ee42b9cf9\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"\\\"斑衣\\\" 象山 工作室 影视城\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=\\\"斑衣\\\" 象山 工作室 影视城\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"象山影视城:一步一景,戏梦人生\",\"url\":\"https://ywlcsy.qdzxyy.com/ie6ilt/fkuzwny\",\"displayUrl\":\"https://ywlcsy.qdzxyy.com/ie6ilt/fkuzwny\",\"snippet\":\"走进象山影视城的时候,天光还带着晨雾的湿润。青石板路微微反光,路边那棵老槐树下,几个穿着汉服的年轻女孩正低头看剧本,笑声像风铃一样散开。没有人刻意摆拍,可每走一步,都像误入了一场正在拍摄的戏。这里不是\",\"summary\":\"走进象山影视城的时候,天光还带着晨雾的湿润。青石板路微微反光,路边那棵老槐树下,几个穿着"
+    },
+    {
+      "turn": 1,
+      "step": 10,
+      "tEndMs": 142925,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 10,
+        "query": "欧诺食品店 济南 历下 92370102"
+      },
+      "durationMs": 853,
+      "rawResponseBytes": 19023,
+      "sentToLlmBytes": 19023,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"3d68a8b068e8c7d1\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"欧诺食品店 济南 历下 92370102\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=欧诺食品店 济南 历下 92370102\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"济南历下家正果蔬店_【工商信息_信用信息_纳税人识别号_地址_电话_怎么样】-企查猫(企业查询宝)\",\"url\":\"https://www.qichamao.com/orgcompany/searchitemdtl/b9f29637a94e974e7fec7b6269bb2816.html\",\"displayUrl\":\"https://www.qichamao.com/orgcompany/searchitemdtl/b9f29637a94e974e7fec7b6269bb2816.html\",\"snippet\":\"[注销] 企业地址 :山东省济南市历下区窑头路"
+    },
+    {
+      "turn": 1,
+      "step": 11,
+      "tEndMs": 154887,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 10,
+        "query": "象山斑衣"
+      },
+      "durationMs": 3504,
+      "rawResponseBytes": 30222,
+      "sentToLlmBytes": 30222,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"7403ddc3020111de\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"象山斑衣\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=象山斑衣\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"象山石斑鱼详细介绍:特点 - 象山特产 - 特色谷\",\"url\":\"http://www.tesegu.com/techan/50689.html\",\"displayUrl\":\"http://www.tesegu.com/techan/50689.html\",\"snippet\":\"< > 简要介绍: 系鲈形目,鳍科,因其鱼身上有花色条纹和异色斑点,故名。石斑鱼主要产地在象山渔山岛周围海域,是宁波著名特产,也是驰名中外的名贵鱼种。1987年,象山县采用人工试养石斑鱼并获得成功,石\",\"summary\":\"< > 简要介绍: 系鲈形目,鳍科,因其鱼身上有花色条纹和异色斑点,故名。石斑鱼主要产地在象山渔山岛周围海域,是宁波著名特产"
+    },
+    {
+      "turn": 1,
+      "step": 12,
+      "tEndMs": 155927,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 10,
+        "query": "济南历下欧诺食品店 天眼查 企查查"
+      },
+      "durationMs": 973,
+      "rawResponseBytes": 29987,
+      "sentToLlmBytes": 29987,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"1ae7c14294478bc2\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"济南历下欧诺食品店 天眼查 企查查\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=济南历下欧诺食品店 天眼查 企查查\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"济南历下伊诺烘焙蛋糕店 - 天眼查\",\"url\":\"https://www.tianyancha.com/company/3371491210\",\"displayUrl\":\"https://www.tianyancha.com/company/3371491210\",\"snippet\":\"国家中小企业发展子基金旗下 官方备案企业征信机构 查公司 查老板 查关系 天眼一下 应用 合作通道 企业级产品 登录/注册 历下伊诺 注销 报告 监控 实时监控公司/老板/投资机构的工商、司法诉讼、经\",\"summary\":\"国家中小企业发展子基金旗下 官方备案企业征信机构 查公司 查老板"
+    },
+    {
+      "turn": 1,
+      "step": 13,
+      "tEndMs": 167961,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "历下欧诺食品店 经营者"
+      },
+      "durationMs": 6632,
+      "rawResponseBytes": 19874,
+      "sentToLlmBytes": 19874,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"847acfa0776582a2\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"历下欧诺食品店 经营者\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=历下欧诺食品店 经营者\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"「山东欧诺爱烘焙食品有限公司招聘信息」-BOSS直聘\",\"url\":\"https://www.zhipin.com/zhaopin/db612aecbacfc5280nR429u8/\",\"displayUrl\":\"https://www.zhipin.com/zhaopin/db612aecbacfc5280nR429u8/\",\"snippet\":\"热门城市: 欧诺爱烘焙招聘厨师 4-5K 济南历下区东关 5-10年 学历不限 1. 公司单位食堂,进入厨房必须按规定着装, 佩戴工作帽, 洗手后上岗工作。 2. 自觉养成卫生习惯,随时保持工作岗位及\",\"summary\":\"热门城市: 欧诺爱烘焙招聘"
+    },
+    {
+      "turn": 1,
+      "step": 14,
+      "tEndMs": 168941,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "南春朝霞书店 91445102 信用代码 投资人 郑朝霞"
+      },
+      "durationMs": 893,
+      "rawResponseBytes": 21378,
+      "sentToLlmBytes": 21378,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"be3d3843cceef484\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"南春朝霞书店 91445102 信用代码 投资人 郑朝霞\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=南春朝霞书店 91445102 信用代码 投资人 郑朝霞\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"朝霞文化简介-朝霞文化教辅-十大品牌网CNPP\",\"url\":\"https://www.cnpp.cn/pinpai/96449.html\",\"displayUrl\":\"https://www.cnpp.cn/pinpai/96449.html\",\"snippet\":\"企业名称:\\n洛阳朝霞文化股份有限公司\\n企业地址:\\n河南省\\n洛阳市\\n洛龙区\\n开元大道与金城寨街交叉口正大国际中心CPL38层\\n统一社会信用代码/税号:\\n91410300779443357J\\n企业类型:\\n\",\"summary\":\"企业名称:\\n洛阳朝"
+    },
+    {
+      "turn": 1,
+      "step": 15,
+      "tEndMs": 178172,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "郑朝霞 潮州 书店 关联企业 法定代表人"
+      },
+      "durationMs": 2720,
+      "rawResponseBytes": 22181,
+      "sentToLlmBytes": 22181,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"dcdb7e630298f649\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"郑朝霞 潮州 书店 关联企业 法定代表人\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=郑朝霞 潮州 书店 关联企业 法定代表人\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"郑丽霞 - 潮州市仕体欧陶瓷有限公司法定代表人/股东/高管 - 企查查\",\"url\":\"https://www.qcc.com/pl/pr8195c04899edc4d075c6759261f21e.html\",\"displayUrl\":\"https://www.qcc.com/pl/pr8195c04899edc4d075c6759261f21e.html\",\"snippet\":\"查一下 相关企业 1 查查图谱 1 风险信息 合作伙伴 1 新闻舆情 历史信息 关系图谱 合作伙伴 1 合作伙伴 1 历史合作伙伴 0 序号 名称 代表性合作企业 正在合作次数 合作"
+    },
+    {
+      "turn": 1,
+      "step": 16,
+      "tEndMs": 179033,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "bocha__web_search",
+      "args": {
+        "count": 8,
+        "query": "湛江尚方舟食品有限公司 行政处罚 吊销 食品生产许可证 遂溪"
+      },
+      "durationMs": 791,
+      "rawResponseBytes": 25750,
+      "sentToLlmBytes": 25750,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"3d19dc3a0847596e\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"湛江尚方舟食品有限公司 行政处罚 吊销 食品生产许可证 遂溪\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=湛江尚方舟食品有限公司 行政处罚 吊销 食品生产许可证 遂溪\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"【广东湛江】遂溪县遂城联兴糕点店未取得《食品生产许可证》从事食品加工生产活动被处罚-中国质量新闻网\",\"url\":\"https://www.cqn.com.cn/ms/content/2023-10/23/content_8991519.htm\",\"displayUrl\":\"https://www.cqn.com.cn/ms/content/2023-10/23/content_8991519.htm\",\"snippet\":\"中国质量新闻网讯\\n近日,信用中国(广东湛江)网站发布一条处罚信息,涉及遂溪县遂城联兴糕点店,该店"
+    }
+  ],
+  "events": [
+    {
+      "tMs": 0,
+      "type": "turn_start",
+      "turn": 1,
+      "promptPreview": "你现在是商业银行普惠金融部「个体户商户贷与小微经营贷」进件审核官。请调用工具对以下 4 个真实长尾进件主体逐一核查，严格输出：① 主体类型（普通企业91 / 个"
+    },
+    {
+      "tMs": 25711,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 15115,
+      "kb": 22.68,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 40154,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 14328,
+      "kb": 29.01,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 61307,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 15281,
+      "kb": 24.31,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 83749,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 22360,
+      "kb": 0.18,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 110308,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 22489,
+      "kb": 0.18,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 124864,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 14472,
+      "kb": 20.83,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 132504,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 2750,
+      "kb": 23.58,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 133552,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 987,
+      "kb": 21.66,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 142040,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 9,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3427,
+      "kb": 29.77,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 142925,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 10,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 853,
+      "kb": 18.58,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 154887,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 11,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3504,
+      "kb": 29.51,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 155927,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 12,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 973,
+      "kb": 29.28,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 167961,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 13,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 6632,
+      "kb": 19.41,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 168941,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 14,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 893,
+      "kb": 20.88,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 178172,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 15,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 2720,
+      "kb": 21.66,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 179033,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 16,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 791,
+      "kb": 25.15,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 232742,
+      "type": "turn_end",
+      "turn": 1,
+      "answerLength": 2238
+    }
+  ]
+}

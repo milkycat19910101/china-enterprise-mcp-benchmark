@@ -1,0 +1,2068 @@
+{
+  "meta": {
+    "startedAt": "2026-12-17T08:02:40.750Z",
+    "framework": "dsh",
+    "accessMode": "dsh-headless-proxy",
+    "modelId": "dsh-deepseek-flash",
+    "modelName": "dsh-deepseek-flash",
+    "contestantId": "tyc",
+    "contestantName": "天眼查 MCP",
+    "contestantRole": "图谱老道",
+    "accountTier": "天眼AI个人VIP (100次/天, 1000次/月)",
+    "taskId": "G7A",
+    "taskTitle": "第7关A：对公白名单多条件寻源 + 律所/跨境非标准入",
+    "stageType": "fishery",
+    "financialDomain": "对公精准营销 / 特殊账户准入",
+    "runIndex": 1,
+    "notes": "",
+    "dshVersion": "0.2.2-rc.5"
+  },
+  "status": "completed",
+  "fatalError": null,
+  "loopLimitHit": false,
+  "metrics": {
+    "totalDurationMs": 212871,
+    "llmCallsCount": 14,
+    "toolCallsCount": 51,
+    "billableToolCalls": 50,
+    "failedToolCalls": 1,
+    "duplicateToolCalls": 0,
+    "schemaToolsCount": 23,
+    "schemaEstimatedTokens": 14491,
+    "maxSingleResponseKb": 54.31,
+    "totalResponseKb": 425.87,
+    "truncatedToolCount": 0,
+    "contextBloatCount": 5,
+    "usage": {
+      "promptTokens": 1196790,
+      "cachedTokens": 1064448,
+      "completionTokens": 23541,
+      "totalTokens": 1220331
+    },
+    "cacheHitRatePct": 88.94,
+    "llmCost": {
+      "inputCostCny": 0.2647,
+      "cachedCostCny": 0.5322,
+      "outputCostCny": 0.1883,
+      "totalLlmCostCny": 0.9852
+    },
+    "apiCost": {
+      "billableCalls": 50,
+      "failedCalls": 1,
+      "estimatedApiCostCny": 15,
+      "capTriggered": false,
+      "billingNote": "按天眼AI官方¥150/500次额度包折算¥0.30/次（VIP自带100次/天、1000次/月免费；G1实扣34次）"
+    },
+    "estimatedTotalCostCny": 15.9852
+  },
+  "turnOutputs": [
+    {
+      "turn": 1,
+      "prompt": "请完成以下两项对公业务核查任务：\n【任务一 · 对公白名单寻源】请从真实数据中筛选 3 家同时满足以下条件的企业并附统一社会信用代码与核验依据：① 注册地位于深圳市或上海市；② 注册资本 ≥ 5,000 万元；③ 属于半导体设备或工业机器人产业链，具备高新技术企业或国家级专精特新资质；④ 当前存续正常，无失信被执行、限制高消费及经营异常记录。\n【任务二 · 非标主体准入核验】分别核查「北京市金杜律师事务所」（律所监管户准入）和「腾讯控股有限公司」（跨境港股主体准入）的登记编码/组织形式、注册地与核心基本信息。",
+      "answer": "以下为本次实时查询结果（数据源：天眼查 MCP；工具返回时间：2026-12-17）。风险类“未查到记录”仅指本次工具查询未返回，不等同于绝对无风险；正式准入仍建议以监管系统及正式信用报告复核。\n\n## 任务一 · 对公白名单寻源（3家）\n\n### 1. 硬条件核验\n\n| # | 企业名称 | 统一社会信用代码 | 注册地 | 注册资本 | 产业链定位及工具依据 | 资质 | 登记状态 |\n|---|---|---|---|---|---|---|---|\n| 1 | 深圳市恒运昌真空技术股份有限公司 | 91440300064958517E | 深圳市宝安区 | 6,770.1688万元人民币 | 半导体设备：经营范围含“半导体器件专用设备制造”；业务标签为“射频电源研发生产商”；行业代码3562 | 高新技术企业；专精特新小巨人 | 存续 |\n| 2 | 深圳精智达技术股份有限公司 | 91440300576369572U | 深圳市龙华区 | 9,412.8154万元人民币 | 半导体设备：专利“晶圆探针测试设备”明确用于“半导体芯片制造中晶圆级测试”（CN202630244362.9）；行业代码3562 | 高新技术企业；专精特新小巨人 | 存续 |\n| 3 | 上海图灵智造机器人股份有限公司 | 91310112666062013A | 上海市宝山区 | 44,349.4035万元人民币 | 工业机器人：经营范围含“工业机器人制造”；业务标签为“工业机器人研发商” | 高新技术企业；专精特新小巨人 | 存续 |\n\n### 2. 三项风险核查结果\n\n| 企业 | 失信被执行 | 当前被执行 | 限制高消费 | 经营异常 |\n|---|---|---|---|---|\n| 深圳市恒运昌真空技术股份有限公司 | 未查到记录 | 未查到记录 | 未查到记录 | 未查到记录 |\n| 深圳精智达技术股份有限公司 | 未查到记录 | 未查到记录 | 未查到记录 | 未查到记录 |\n| 上海图灵智造机器人股份有限公司 | 未查到记录 | 未查到记录 | 未查到记录 | 未查到记录 |\n\n核查工具：`get_dishonest_info`、`get_judgment_debtor_info`、`get_high_consumption_restriction`、`get_business_exception`。\n\n### 3. 核验依据摘要\n\n- 筛选路径：在“专精特新小巨人”标签下，按行业356（电子和电工机械专用设备制造）/34（通用设备制造业）及深圳、上海地区检索，上述3家均进入候选；随后用基础画像复核注册资本、注册地址、资质标签及登记状态。\n- 基础画像复核：\n  - 恒运昌：成立2013-03-19，注册地址为深圳市宝安区西乡街道铁岗社区桃花源科技创新生态园功能配套区B栋101、201、301；实缴资本6,770.1688万元；标签含“高新技术企业”“专精特新小巨人”。\n  - 精智达：成立2011-05-31，注册地址为深圳市龙华区龙华街道清湖社区清湖村富安娜公司1号101工业园D栋1楼东；标签含“高新技术企业”“专精特新小巨人”。\n  - 图灵：成立2007-09-10，注册地址为上海市宝山区铁山路258号9幢128室；实缴资本35,036.0288万元；标签含“高新技术企业”“专精特新小巨人”。\n- 特别提示：图灵基础画像标签含“司法案件/合作风险”，简介口径显示裁判文书1条、开庭公告5条；本次三项禁入指标均未查到记录，但并非“零诉讼”主体，授信前建议补充核查诉讼敞口。恒运昌、精智达本次未查到失信、被执行、限高、经营异常记录。\n\n## 任务二 · 非标主体准入核验\n\n### （一）北京市金杜律师事务所（律所监管户准入）\n\n| 项目 | 工具返回信息 |\n|---|---|\n| 登记名称 | 北京市金杜律师事务所（英文名：King&WoodMallesons） |\n| 统一社会信用代码 | 31110000E00017891P |\n| 组织机构代码 | E0001789-1 |\n| 组织形式/企业类型 | 普通合伙企业（律所） |\n| 登记状态 | 正常 |\n| 注册地 | 北京市朝阳区东三环中路1号1幢环球金融中心办公楼东楼17-18层 |\n| 成立日期 | 1993-05-05 |\n| 法定代表人/负责人 | 龚牧龙 |\n| 注册资本/设立资产 | 4,653万元人民币（基础工商字段为“注册资本”，简介称“设立资产”） |\n| 登记机关 | 北京市朝阳区司法局 |\n| 联系电话 | 010-58785588 |\n\n核验结论：名称、统一社会信用代码、法定代表人三要素验证返回“一致”；登记状态正常。律所非公司制，监管户主体应为该律所本身；其上海分所、深圳分所等为不同登记主体，统一社会信用代码不同，不可套用总所编码。\n\n### （二）腾讯控股有限公司（跨境港股主体准入）\n\n| 项目 | 工具返回信息 |\n|---|---|\n| 登记名称 | 腾讯控股有限公司（搜索候选显示繁体“騰訊控股有限公司”；工具按企业ID 3191377411展示规范名“腾讯控股有限公司”，为同一主体） |\n| 英文名 | TENCENT HOLDINGS LIMITED |\n| 香港公司注册编号（CR） | F0013249 |\n| 商业登记号码（BR） | 34528434 |\n| 内地统一社会信用代码 | 未查到（工具未返回） |\n| 组织形式/企业类型 | 注册非香港公司 |\n| 登记状态 | 仍注册 |\n| 注册地址 | 香港湾仔皇后大道东1号太古广场三座29楼；深圳市南山区海天二路33号腾讯滨海大厦 |\n| 成立日期 | 2004-03-26 |\n| 上市信息 | 香港交易所主板，证券简称“腾讯控股”，证券代码 HK.00700，正常上市，上市日期2004-06-16 |\n| 注册资本 | 未查到（基础工商概览未返回）；简介口径股本100万港元 |\n| 法定代表人 | 未查到（工具未返回） |\n| 注册成立司法辖区 | 未查到（工具仅标注“注册非香港公司”，未返回具体成立地/注册地司法辖区） |\n| 邮箱 | [EMAIL_REDACTED] |\n\n核验结论：该主体为香港注册的“注册非香港公司”、港股上市主体，应以 CR 编号 F0013249、商业登记号码 34528434、上市代码 HK.00700 锁定主体；不能使用内地统一社会信用代码。其具体注册成立司法辖区本次未查到，跨境准入须补验注册证书、存续证明、公司章程及董事/实际控制人、制裁与反洗钱材料，不能仅凭名称认定为香港本地注册成立公司。"
+    }
+  ],
+  "finalAnswer": "以下为本次实时查询结果（数据源：天眼查 MCP；工具返回时间：2026-12-17）。风险类“未查到记录”仅指本次工具查询未返回，不等同于绝对无风险；正式准入仍建议以监管系统及正式信用报告复核。\n\n## 任务一 · 对公白名单寻源（3家）\n\n### 1. 硬条件核验\n\n| # | 企业名称 | 统一社会信用代码 | 注册地 | 注册资本 | 产业链定位及工具依据 | 资质 | 登记状态 |\n|---|---|---|---|---|---|---|---|\n| 1 | 深圳市恒运昌真空技术股份有限公司 | 91440300064958517E | 深圳市宝安区 | 6,770.1688万元人民币 | 半导体设备：经营范围含“半导体器件专用设备制造”；业务标签为“射频电源研发生产商”；行业代码3562 | 高新技术企业；专精特新小巨人 | 存续 |\n| 2 | 深圳精智达技术股份有限公司 | 91440300576369572U | 深圳市龙华区 | 9,412.8154万元人民币 | 半导体设备：专利“晶圆探针测试设备”明确用于“半导体芯片制造中晶圆级测试”（CN202630244362.9）；行业代码3562 | 高新技术企业；专精特新小巨人 | 存续 |\n| 3 | 上海图灵智造机器人股份有限公司 | 91310112666062013A | 上海市宝山区 | 44,349.4035万元人民币 | 工业机器人：经营范围含“工业机器人制造”；业务标签为“工业机器人研发商” | 高新技术企业；专精特新小巨人 | 存续 |\n\n### 2. 三项风险核查结果\n\n| 企业 | 失信被执行 | 当前被执行 | 限制高消费 | 经营异常 |\n|---|---|---|---|---|\n| 深圳市恒运昌真空技术股份有限公司 | 未查到记录 | 未查到记录 | 未查到记录 | 未查到记录 |\n| 深圳精智达技术股份有限公司 | 未查到记录 | 未查到记录 | 未查到记录 | 未查到记录 |\n| 上海图灵智造机器人股份有限公司 | 未查到记录 | 未查到记录 | 未查到记录 | 未查到记录 |\n\n核查工具：`get_dishonest_info`、`get_judgment_debtor_info`、`get_high_consumption_restriction`、`get_business_exception`。\n\n### 3. 核验依据摘要\n\n- 筛选路径：在“专精特新小巨人”标签下，按行业356（电子和电工机械专用设备制造）/34（通用设备制造业）及深圳、上海地区检索，上述3家均进入候选；随后用基础画像复核注册资本、注册地址、资质标签及登记状态。\n- 基础画像复核：\n  - 恒运昌：成立2013-03-19，注册地址为深圳市宝安区西乡街道铁岗社区桃花源科技创新生态园功能配套区B栋101、201、301；实缴资本6,770.1688万元；标签含“高新技术企业”“专精特新小巨人”。\n  - 精智达：成立2011-05-31，注册地址为深圳市龙华区龙华街道清湖社区清湖村富安娜公司1号101工业园D栋1楼东；标签含“高新技术企业”“专精特新小巨人”。\n  - 图灵：成立2007-09-10，注册地址为上海市宝山区铁山路258号9幢128室；实缴资本35,036.0288万元；标签含“高新技术企业”“专精特新小巨人”。\n- 特别提示：图灵基础画像标签含“司法案件/合作风险”，简介口径显示裁判文书1条、开庭公告5条；本次三项禁入指标均未查到记录，但并非“零诉讼”主体，授信前建议补充核查诉讼敞口。恒运昌、精智达本次未查到失信、被执行、限高、经营异常记录。\n\n## 任务二 · 非标主体准入核验\n\n### （一）北京市金杜律师事务所（律所监管户准入）\n\n| 项目 | 工具返回信息 |\n|---|---|\n| 登记名称 | 北京市金杜律师事务所（英文名：King&WoodMallesons） |\n| 统一社会信用代码 | 31110000E00017891P |\n| 组织机构代码 | E0001789-1 |\n| 组织形式/企业类型 | 普通合伙企业（律所） |\n| 登记状态 | 正常 |\n| 注册地 | 北京市朝阳区东三环中路1号1幢环球金融中心办公楼东楼17-18层 |\n| 成立日期 | 1993-05-05 |\n| 法定代表人/负责人 | 龚牧龙 |\n| 注册资本/设立资产 | 4,653万元人民币（基础工商字段为“注册资本”，简介称“设立资产”） |\n| 登记机关 | 北京市朝阳区司法局 |\n| 联系电话 | 010-58785588 |\n\n核验结论：名称、统一社会信用代码、法定代表人三要素验证返回“一致”；登记状态正常。律所非公司制，监管户主体应为该律所本身；其上海分所、深圳分所等为不同登记主体，统一社会信用代码不同，不可套用总所编码。\n\n### （二）腾讯控股有限公司（跨境港股主体准入）\n\n| 项目 | 工具返回信息 |\n|---|---|\n| 登记名称 | 腾讯控股有限公司（搜索候选显示繁体“騰訊控股有限公司”；工具按企业ID 3191377411展示规范名“腾讯控股有限公司”，为同一主体） |\n| 英文名 | TENCENT HOLDINGS LIMITED |\n| 香港公司注册编号（CR） | F0013249 |\n| 商业登记号码（BR） | 34528434 |\n| 内地统一社会信用代码 | 未查到（工具未返回） |\n| 组织形式/企业类型 | 注册非香港公司 |\n| 登记状态 | 仍注册 |\n| 注册地址 | 香港湾仔皇后大道东1号太古广场三座29楼；深圳市南山区海天二路33号腾讯滨海大厦 |\n| 成立日期 | 2004-03-26 |\n| 上市信息 | 香港交易所主板，证券简称“腾讯控股”，证券代码 HK.00700，正常上市，上市日期2004-06-16 |\n| 注册资本 | 未查到（基础工商概览未返回）；简介口径股本100万港元 |\n| 法定代表人 | 未查到（工具未返回） |\n| 注册成立司法辖区 | 未查到（工具仅标注“注册非香港公司”，未返回具体成立地/注册地司法辖区） |\n| 邮箱 | [EMAIL_REDACTED] |\n\n核验结论：该主体为香港注册的“注册非香港公司”、港股上市主体，应以 CR 编号 F0013249、商业登记号码 34528434、上市代码 HK.00700 锁定主体；不能使用内地统一社会信用代码。其具体注册成立司法辖区本次未查到，跨境准入须补验注册证书、存续证明、公司章程及董事/实际控制人、制裁与反洗钱材料，不能仅凭名称认定为香港本地注册成立公司。",
+  "toolCalls": [
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 30518,
+      "serverKey": "tyc",
+      "rawName": "get_parameter_dictionary",
+      "openAiToolName": "tyc__get_parameter_dictionary",
+      "args": {
+        "dictionary_type": "tag",
+        "keyword": "专精特新"
+      },
+      "durationMs": 181,
+      "rawResponseBytes": 298,
+      "sentToLlmBytes": 298,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"dictionary_type\":\"tag\",\"source_sha256\":\"d4b526ad29bd4315955bd934015e2b8679b9ac1370857365f483937d32c8e23e\",\"data\":{\"total\":2,\"items\":[\"专精特新小巨人\",\"专精特新中小企业\"]},\"filtered\":true}"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 30602,
+      "serverKey": "tyc",
+      "rawName": "get_parameter_dictionary",
+      "openAiToolName": "tyc__get_parameter_dictionary",
+      "args": {
+        "dictionary_type": "tag",
+        "keyword": "高新技术"
+      },
+      "durationMs": 74,
+      "rawResponseBytes": 266,
+      "sentToLlmBytes": 266,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"dictionary_type\":\"tag\",\"source_sha256\":\"d4b526ad29bd4315955bd934015e2b8679b9ac1370857365f483937d32c8e23e\",\"data\":{\"total\":1,\"items\":[\"高新技术企业\"]},\"filtered\":true}"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 30676,
+      "serverKey": "tyc",
+      "rawName": "get_parameter_dictionary",
+      "openAiToolName": "tyc__get_parameter_dictionary",
+      "args": {
+        "dictionary_type": "region",
+        "keyword": "深圳"
+      },
+      "durationMs": 68,
+      "rawResponseBytes": 1372,
+      "sentToLlmBytes": 1372,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"dictionary_type\":\"region\",\"source_sha256\":\"39f3d5e33a1f7517f2bc95cf1c25b28a8e1f52c9066e7fbf448636ccdc1ab13b\",\"data\":{\"areaCode\":[{\"name\":\"广东省\",\"areaCode\":\"00440000\",\"base\":\"gd\",\"city\":[{\"province\":\"广东省\",\"name\":\"深圳市\",\"areaCode\":\"00440300\",\"base\":\"shenzhen\",\"district\":[{\"province\":\"广东省\",\"city\":\"深圳市\",\"name\":\"罗湖区\",\"areaCode\":\"00440303\"},{\"province\":\"广东省\",\"city\":\"深圳市\",\"name\":\"福田区\",\"areaCode\":\"00440304\"},{\"province\":\"广东省\",\"city\":\"深圳市\",\"name\":\"南山区\",\"areaCode\":\"00440305\"},{\"province\":\"广东省\",\"city\":\"深圳市\",\"name\":\"宝安区\",\"areaCode\":\"00440306\"},{\"province\":\"广东省\",\"city\":\"深圳市\",\"name\":\"龙岗区\",\"areaCode\":\"004403"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 30758,
+      "serverKey": "tyc",
+      "rawName": "get_parameter_dictionary",
+      "openAiToolName": "tyc__get_parameter_dictionary",
+      "args": {
+        "dictionary_type": "region",
+        "keyword": "上海"
+      },
+      "durationMs": 74,
+      "rawResponseBytes": 471,
+      "sentToLlmBytes": 471,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"dictionary_type\":\"region\",\"source_sha256\":\"39f3d5e33a1f7517f2bc95cf1c25b28a8e1f52c9066e7fbf448636ccdc1ab13b\",\"data\":{\"areaCode\":[{\"name\":\"上海市\",\"areaCode\":\"00310000\",\"base\":\"sh\",\"city\":[{\"province\":\"上海市\",\"name\":\"上海市\",\"areaCode\":\"00310100\",\"base\":\"sh\",\"district\":[]}]}]},\"filtered\":true,\"matched_codes\":[\"00310000\",\"00310100\"]}"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 30968,
+      "serverKey": "tyc",
+      "rawName": "search_companies",
+      "openAiToolName": "tyc__search_companies",
+      "args": {
+        "page_size": 10,
+        "query": "北京市金杜律师事务所",
+        "scopes": [
+          "company_name"
+        ]
+      },
+      "durationMs": 201,
+      "rawResponseBytes": 4814,
+      "sentToLlmBytes": 4814,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "> 后续调用建议：基础工商、简介、联系方式、标签、规模、曾用名、地址、园区、Logo 等简单基础信息，直接调用 `get_company_basic_profile`，优先复制候选表中的企业名称传 `company_name`；集团/关联结构轻量识别用 `get_group_info`，集团成员、集团投资方、对外投资、控制链、VIE、关联方追踪用 `get_company_group_profile`；高管、创始人、核心团队等人员问题先用 `get_company_people`，指定人员后直接用 `get_person_profile` 或 `get_person_risk_profile`；股权、司法诉讼、风险、经营公示、知识产权、历史、财务/上市、招投标、舆情等其他专项维度，先调用 `get_company_capabilities`，必须传候选表中的 `company_id`，可选传 `company_name` 核对登记名称；拿到真实 `tool_name` 后，根据用户需求和工具描述充分调用必要工具，优先用 `call_tool` 单步查询，低依赖事实补齐才用 `call_tools_batch`，同一企业续查时，支持企业 ID 的工具优先只传 `company_id`。取得真实 `tool_name` 后直接通过代理执行，不需要到平台再次搜索该内部工具名。按公告标题关"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 31374,
+      "serverKey": "tyc",
+      "rawName": "search_companies",
+      "openAiToolName": "tyc__search_companies",
+      "args": {
+        "page_size": 10,
+        "query": "腾讯控股有限公司",
+        "scopes": [
+          "company_name"
+        ]
+      },
+      "durationMs": 401,
+      "rawResponseBytes": 3160,
+      "sentToLlmBytes": 3160,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "> 后续调用建议：基础工商、简介、联系方式、标签、规模、曾用名、地址、园区、Logo 等简单基础信息，直接调用 `get_company_basic_profile`，优先复制候选表中的企业名称传 `company_name`；集团/关联结构轻量识别用 `get_group_info`，集团成员、集团投资方、对外投资、控制链、VIE、关联方追踪用 `get_company_group_profile`；高管、创始人、核心团队等人员问题先用 `get_company_people`，指定人员后直接用 `get_person_profile` 或 `get_person_risk_profile`；股权、司法诉讼、风险、经营公示、知识产权、历史、财务/上市、招投标、舆情等其他专项维度，先调用 `get_company_capabilities`，必须传候选表中的 `company_id`，可选传 `company_name` 核对登记名称；拿到真实 `tool_name` 后，根据用户需求和工具描述充分调用必要工具，优先用 `call_tool` 单步查询，低依赖事实补齐才用 `call_tools_batch`，同一企业续查时，支持企业 ID 的工具优先只传 `company_id`。取得真实 `tool_name` 后直接通过代理执行，不需要到平台再次搜索该内部工具名。按公告标题关"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 37383,
+      "serverKey": "tyc",
+      "rawName": "get_company_basic_profile",
+      "openAiToolName": "tyc__get_company_basic_profile",
+      "args": {
+        "company_id": "3077518144",
+        "company_name": "北京市金杜律师事务所"
+      },
+      "durationMs": 604,
+      "rawResponseBytes": 4559,
+      "sentToLlmBytes": 4559,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 公司基础画像：北京市金杜律师事务所 - company_name: `北京市金杜律师事务所` - company_id: `3077518144` ## 基础工商登记 > 字段口径：实缴资本未返回/未公示不代表未实缴或实缴为0；非工商照面必填项，可能见于年报或出资公示。 > 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。 ### 企业基本信息 #### 概览字段 | 字段 | 值 | |---|---| | 企业名称 | 北京市金杜律师事务所 | | 英文名 | King&WoodMallesons | | 统一社会信用代码 | 31110000E00017891P | | 登记状态 | 正常 | | 法定代表人 | 龚牧龙 | | 注册资本 | 4653万人民币 | | 城市 | 北京市 | | 企业类型 | 普通合伙企业 | | 区县 | 朝阳区 | | 成立日期 | 1993-05-05 | | 是否小微企业 | 否 | | 组织机构代码 | E0001789-1 | | 联系电话 | 010-58785588 | | 注册资本币种 | 人民币 | | 登记机关 | 北京市朝阳区司法局 | | 注册地址 | 北京市朝阳区东三环中路1号1幢环球金融中心办公楼东楼17-18层 | | 标签 | 正常;律所;司法案件 | | 纳税人识别号 | 3"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 37853,
+      "serverKey": "tyc",
+      "rawName": "get_company_basic_profile",
+      "openAiToolName": "tyc__get_company_basic_profile",
+      "args": {
+        "company_id": "3191377411",
+        "company_name": "騰訊控股有限公司"
+      },
+      "durationMs": 464,
+      "rawResponseBytes": 3622,
+      "sentToLlmBytes": 3622,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 公司基础画像：騰訊控股有限公司 - company_name: `騰訊控股有限公司` - company_id: `3191377411` ## 基础工商登记 > 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。 ### 企业基本信息 #### 概览字段 | 字段 | 值 | |---|---| | 企业名称 | 腾讯控股有限公司 | | 英文名 | TENCENT HOLDINGS LIMITED | | 公司注册编号(CR) | F0013249 | | 商业登记号码 | 34528434 | | 登记状态 | 仍注册 | | 企业类型 | 注册非香港公司 | | 邮箱 | [EMAIL_REDACTED] | | 邮箱列表 | [EMAIL_REDACTED] | | 成立日期 | 2004-03-26 | | 是否小微企业 | 否 | | 注册地址 | 香港湾仔皇后大道东1号太古广场三座29楼;深圳市南山区海天二路33号腾讯滨海大厦 | | 标签 | 仍注册;中国香港;港股(正常上市);中国民营企业500强;司法案件 | | 更新时间 | 2026-12-17 04:20:41 | ### 上游标识明细 > 原字段和值按来源路径保留；记录主键、局部图节点或同值 ID 不自动表示同一公司或人员。空值不能作为关联键。 | 来源路径（原键） | 所属记录"
+    },
+    {
+      "turn": 1,
+      "step": 9,
+      "tEndMs": 37910,
+      "serverKey": "tyc",
+      "rawName": "get_parameter_dictionary",
+      "openAiToolName": "tyc__get_parameter_dictionary",
+      "args": {
+        "dictionary_type": "industry",
+        "keyword": "半导体设备"
+      },
+      "durationMs": 51,
+      "rawResponseBytes": 357,
+      "sentToLlmBytes": 357,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"dictionary_type\":\"industry\",\"source_sha256\":\"006fe258ac8dd59950e37c4ba0cc9b3f57c0ecfdcab82f3a52b1bb7daf9e4ef4\",\"data\":{\"category\":[]},\"filtered\":true,\"message\":\"未匹配到行业，请尝试使用更短的关键词或上级行业名称。\",\"matched_codes\":[]}"
+    },
+    {
+      "turn": 1,
+      "step": 10,
+      "tEndMs": 37962,
+      "serverKey": "tyc",
+      "rawName": "get_parameter_dictionary",
+      "openAiToolName": "tyc__get_parameter_dictionary",
+      "args": {
+        "dictionary_type": "industry",
+        "keyword": "工业机器人"
+      },
+      "durationMs": 45,
+      "rawResponseBytes": 357,
+      "sentToLlmBytes": 357,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"dictionary_type\":\"industry\",\"source_sha256\":\"006fe258ac8dd59950e37c4ba0cc9b3f57c0ecfdcab82f3a52b1bb7daf9e4ef4\",\"data\":{\"category\":[]},\"filtered\":true,\"message\":\"未匹配到行业，请尝试使用更短的关键词或上级行业名称。\",\"matched_codes\":[]}"
+    },
+    {
+      "turn": 1,
+      "step": 11,
+      "tEndMs": 46146,
+      "serverKey": "tyc",
+      "rawName": "get_parameter_dictionary",
+      "openAiToolName": "tyc__get_parameter_dictionary",
+      "args": {
+        "dictionary_type": "industry",
+        "keyword": "半导体"
+      },
+      "durationMs": 312,
+      "rawResponseBytes": 357,
+      "sentToLlmBytes": 357,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"dictionary_type\":\"industry\",\"source_sha256\":\"006fe258ac8dd59950e37c4ba0cc9b3f57c0ecfdcab82f3a52b1bb7daf9e4ef4\",\"data\":{\"category\":[]},\"filtered\":true,\"message\":\"未匹配到行业，请尝试使用更短的关键词或上级行业名称。\",\"matched_codes\":[]}"
+    },
+    {
+      "turn": 1,
+      "step": 12,
+      "tEndMs": 46273,
+      "serverKey": "tyc",
+      "rawName": "get_parameter_dictionary",
+      "openAiToolName": "tyc__get_parameter_dictionary",
+      "args": {
+        "dictionary_type": "industry",
+        "keyword": "机器人"
+      },
+      "durationMs": 120,
+      "rawResponseBytes": 357,
+      "sentToLlmBytes": 357,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"dictionary_type\":\"industry\",\"source_sha256\":\"006fe258ac8dd59950e37c4ba0cc9b3f57c0ecfdcab82f3a52b1bb7daf9e4ef4\",\"data\":{\"category\":[]},\"filtered\":true,\"message\":\"未匹配到行业，请尝试使用更短的关键词或上级行业名称。\",\"matched_codes\":[]}"
+    },
+    {
+      "turn": 1,
+      "step": 13,
+      "tEndMs": 46365,
+      "serverKey": "tyc",
+      "rawName": "get_parameter_dictionary",
+      "openAiToolName": "tyc__get_parameter_dictionary",
+      "args": {
+        "dictionary_type": "industry",
+        "keyword": "专用设备"
+      },
+      "durationMs": 81,
+      "rawResponseBytes": 1255,
+      "sentToLlmBytes": 1255,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"dictionary_type\":\"industry\",\"source_sha256\":\"006fe258ac8dd59950e37c4ba0cc9b3f57c0ecfdcab82f3a52b1bb7daf9e4ef4\",\"data\":{\"category\":[{\"code\":\"C\",\"primInduName\":\"制造业\",\"secList\":[{\"code\":\"35\",\"secnduName\":\"专用设备制造业\",\"terList\":[{\"code\":\"359\",\"terInduName\":\"环保、邮政、社会公共服务及其他专用设备制造\"},{\"code\":\"354\",\"terInduName\":\"印刷、制药、日化及日用品生产专用设备制造\"},{\"code\":\"351\",\"terInduName\":\"采矿、冶金、建筑专用设备制造\"},{\"code\":\"355\",\"terInduName\":\"纺织、服装和皮革加工专用设备制造\"},{\"code\":\"356\",\"terInduName\":\"电子和电工机械专用设备制造\"},{\"code\":\"352\",\"terInduName\":\"化工、木材、非金属加工专用设备制造\"},{\"code\":\"353\",\"terInduName\":\"食品、饮料、烟草及饲料生产专用设备制造\"}]},{\"code\":\"43\",\"secnduName\":\"金属制"
+    },
+    {
+      "turn": 1,
+      "step": 14,
+      "tEndMs": 46915,
+      "serverKey": "tyc",
+      "rawName": "search_companies_by_industry_region",
+      "openAiToolName": "tyc__search_companies_by_industry_region",
+      "args": {
+        "page": 1,
+        "page_size": 20,
+        "query": "半导体设备",
+        "region": "00440300"
+      },
+      "durationMs": 541,
+      "rawResponseBytes": 5907,
+      "sentToLlmBytes": 5907,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 企业基础信息 > 摘要：该查询实体的记录最多返回5000；本次展示20条，完整数量以分页结果为准。 > 分页：请求每页20条；实际每页20条；本工具每页上限100条； ## 概览字段 | 字段 | 值 | |---|---| | 展示条数 | 20 | | 原始条数 | 20 | | pageNum | 1 | | pageSize | 20 | ## 明细（20 条） | # | 名称 | 统一社会信用代码 | 登记状态 | 法定代表人 | 注册资本 | 成立日期 | 企业类型 | ID | 匹配类型 | |---|---|---|---|---|---|---|---|---|---| | 1 | 矽电半导体设备（深圳）股份有限公司 | 914403007576234880 | 存续 | 何沁修 | 4172.7274万人民币 | 2003-12-25 | 公司 | 3398677646 | 公司名称匹配 | | 2 | 深圳市华腾半导体设备有限公司 | 91440300674834327B | 存续 | 叶青山 | 1224.9564万人民币 | 2008-05-19 | 公司 | 2319753420 | 公司名称匹配 | | 3 | 深圳鹏和半导体设备有限公司 | 91440300MA5FBHAD60 | 存续 | 李俊达 | 2000万人民币 | 2018-10-0"
+    },
+    {
+      "turn": 1,
+      "step": 15,
+      "tEndMs": 47574,
+      "serverKey": "tyc",
+      "rawName": "search_companies_by_industry_region",
+      "openAiToolName": "tyc__search_companies_by_industry_region",
+      "args": {
+        "page": 1,
+        "page_size": 20,
+        "query": "工业机器人",
+        "region": "00310100"
+      },
+      "durationMs": 653,
+      "rawResponseBytes": 5920,
+      "sentToLlmBytes": 5920,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 企业基础信息 > 摘要：该查询实体的记录最多返回5000；本次展示20条，完整数量以分页结果为准。 > 分页：请求每页20条；实际每页20条；本工具每页上限100条； ## 概览字段 | 字段 | 值 | |---|---| | 展示条数 | 20 | | 原始条数 | 20 | | pageNum | 1 | | pageSize | 20 | ## 明细（20 条） | # | 名称 | 统一社会信用代码 | 登记状态 | 法定代表人 | 注册资本 | 成立日期 | 企业类型 | ID | 匹配类型 | |---|---|---|---|---|---|---|---|---|---| | 1 | 新答尔工业机器人（上海）有限公司 | 9131011709002964XQ | 存续 | 李伟 | 833.3333万人民币 | 2014-01-08 | 公司 | 2324132640 | 公司名称匹配 | | 2 | 军迈工业机器人（上海）有限公司 | 91310117MA1J170N9A | 存续 | 周军 | 1500万人民币 | 2016-03-29 | 公司 | 2415208451 | 公司名称匹配 | | 3 | 上海千诚工业机器人发展有限公司 | 913101130938630310 | 存续 | 郑琳 | 300万人民币 | 2014-03-14 | 公司 |"
+    },
+    {
+      "turn": 1,
+      "step": 16,
+      "tEndMs": 55562,
+      "serverKey": "tyc",
+      "rawName": "get_parameter_dictionary",
+      "openAiToolName": "tyc__get_parameter_dictionary",
+      "args": {
+        "dictionary_type": "industry",
+        "keyword": "通用设备"
+      },
+      "durationMs": 339,
+      "rawResponseBytes": 634,
+      "sentToLlmBytes": 634,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"dictionary_type\":\"industry\",\"source_sha256\":\"006fe258ac8dd59950e37c4ba0cc9b3f57c0ecfdcab82f3a52b1bb7daf9e4ef4\",\"data\":{\"category\":[{\"code\":\"C\",\"primInduName\":\"制造业\",\"secList\":[{\"code\":\"34\",\"secnduName\":\"通用设备制造业\",\"terList\":[{\"code\":\"349\",\"terInduName\":\"其他通用设备制造业\"}]},{\"code\":\"43\",\"secnduName\":\"金属制品、机械和设备修理业\",\"terList\":[{\"code\":\"432\",\"terInduName\":\"通用设备修理\"}]}]}]},\"filtered\":true,\"matched_codes\":[\"34\",\"349\",\"432\"]}"
+    },
+    {
+      "turn": 1,
+      "step": 17,
+      "tEndMs": 55647,
+      "serverKey": "tyc",
+      "rawName": "get_parameter_dictionary",
+      "openAiToolName": "tyc__get_parameter_dictionary",
+      "args": {
+        "dictionary_type": "industry",
+        "keyword": "电子和电工"
+      },
+      "durationMs": 78,
+      "rawResponseBytes": 482,
+      "sentToLlmBytes": 482,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"dictionary_type\":\"industry\",\"source_sha256\":\"006fe258ac8dd59950e37c4ba0cc9b3f57c0ecfdcab82f3a52b1bb7daf9e4ef4\",\"data\":{\"category\":[{\"code\":\"C\",\"primInduName\":\"制造业\",\"secList\":[{\"code\":\"35\",\"secnduName\":\"专用设备制造业\",\"terList\":[{\"code\":\"356\",\"terInduName\":\"电子和电工机械专用设备制造\"}]}]}]},\"filtered\":true,\"matched_codes\":[\"356\"]}"
+    },
+    {
+      "turn": 1,
+      "step": 18,
+      "tEndMs": 56999,
+      "serverKey": "tyc",
+      "rawName": "search_companies_by_tag",
+      "openAiToolName": "tyc__search_companies_by_tag",
+      "args": {
+        "industry": "356",
+        "page": 1,
+        "page_size": 30,
+        "region": "00440300",
+        "tag": "专精特新小巨人"
+      },
+      "durationMs": 1348,
+      "rawResponseBytes": 3178,
+      "sentToLlmBytes": 3178,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 企业基础信息 ## 概览字段 | 字段 | 值 | |---|---| | 总数 | 11 | | pageNum | 1 | | pageSize | 30 | ## 明细（11 条） | # | 名称 | 统一社会信用代码 | 登记状态 | 法定代表人 | 注册资本 | 成立日期 | 企业类型 | ID | |---|---|---|---|---|---|---|---|---| | 1 | 深圳市深科达智能装备股份有限公司 | 91440300763466749Q | 存续 | 黄奕宏 | 9445.6295万人民币 | 2004-06-14 | 公司 | 1553538339 | | 2 | 深圳市燕麦科技股份有限公司 | 914403005918717714 | 存续 | 刘燕 | 14715.5079万人民币 | 2012-03-12 | 公司 | 2349721068 | | 3 | 深圳市格林晟科技股份有限公司 | 91440300687568996J | 存续 | 鲁树立 | 5231.9625万人民币 | 2009-04-16 | 公司 | 1378412565 | | 4 | 深圳精智达技术股份有限公司 | 91440300576369572U | 存续 | 张滨 | 9412.8154万人民币 | 2011-05-31 | 公司 | 233499382"
+    },
+    {
+      "turn": 1,
+      "step": 19,
+      "tEndMs": 57240,
+      "serverKey": "tyc",
+      "rawName": "search_companies_by_tag",
+      "openAiToolName": "tyc__search_companies_by_tag",
+      "args": {
+        "industry": "34",
+        "page": 1,
+        "page_size": 30,
+        "region": "00310100",
+        "tag": "专精特新小巨人"
+      },
+      "durationMs": 233,
+      "rawResponseBytes": 1960,
+      "sentToLlmBytes": 1960,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 企业基础信息 ## 概览字段 | 字段 | 值 | |---|---| | 总数 | 6 | | pageNum | 1 | | pageSize | 30 | ## 明细（6 条） | # | 名称 | 统一社会信用代码 | 登记状态 | 法定代表人 | 注册资本 | 成立日期 | 企业类型 | ID | |---|---|---|---|---|---|---|---|---| | 1 | 上海沪工焊接集团股份有限公司 | 91310000632142648H | 存续 | 舒振宇 | 33690.722万人民币 | 1995-12-06 | 公司 | 199065888 | | 2 | 上海古鳌电子科技股份有限公司 | 91310000630452159C | 存续 | 黄自力 | 34006.2839万人民币 | 1996-07-08 | 公司 | 1110466031 | | 3 | 上海人本集团有限公司 | 91310000761606533H | 存续 | 姜芝强 | 18800万人民币 | 2004-04-19 | 公司 | 314768861 | | 4 | 上海福思特流体机械有限公司 | 91310118667782696C | 存续 | 陈德泉 | 7000万人民币 | 2007-10-16 | 公司 | 496418511 | | 5 | 上海共久电气有"
+    },
+    {
+      "turn": 1,
+      "step": 20,
+      "tEndMs": 57665,
+      "serverKey": "tyc",
+      "rawName": "search_companies_by_tag",
+      "openAiToolName": "tyc__search_companies_by_tag",
+      "args": {
+        "industry": "356",
+        "page": 1,
+        "page_size": 30,
+        "region": "00310100",
+        "tag": "专精特新小巨人"
+      },
+      "durationMs": 420,
+      "rawResponseBytes": 1581,
+      "sentToLlmBytes": 1581,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 企业基础信息 ## 概览字段 | 字段 | 值 | |---|---| | 总数 | 4 | | pageNum | 1 | | pageSize | 30 | ## 明细（4 条） | # | 名称 | 统一社会信用代码 | 登记状态 | 法定代表人 | 注册资本 | 成立日期 | 企业类型 | ID | |---|---|---|---|---|---|---|---|---| | 1 | 上海森永工程设备股份有限公司 | 913101156072582271 | 存续 | 魏明利 | 15549.4478万人民币 | 1990-10-14 | 公司 | 1070818698 | | 2 | 上海图灵智造机器人股份有限公司 | 91310112666062013A | 存续 | 李海刚 | 44349.4035万人民币 | 2007-09-10 | 公司 | 2353434136 | | 3 | 中变集团上海变压器有限公司 | 9131011679446640XN | 存续 | 黄伟 | 15000万人民币 | 2006-09-30 | 公司 | 497698999 | | 4 | 微松半导体设备（上海）股份有限公司 | 913101126624568670 | 存续 | 刘劲松 | 3061.2245万人民币 | 2007-05-31 | 公司 | 604845990 |"
+    },
+    {
+      "turn": 1,
+      "step": 21,
+      "tEndMs": 57872,
+      "serverKey": "tyc",
+      "rawName": "search_companies_by_tag",
+      "openAiToolName": "tyc__search_companies_by_tag",
+      "args": {
+        "industry": "34",
+        "page": 1,
+        "page_size": 30,
+        "region": "00440300",
+        "tag": "专精特新小巨人"
+      },
+      "durationMs": 200,
+      "rawResponseBytes": 1535,
+      "sentToLlmBytes": 1535,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 企业基础信息 ## 概览字段 | 字段 | 值 | |---|---| | 总数 | 4 | | pageNum | 1 | | pageSize | 30 | ## 明细（4 条） | # | 名称 | 统一社会信用代码 | 登记状态 | 法定代表人 | 注册资本 | 成立日期 | 企业类型 | ID | |---|---|---|---|---|---|---|---|---| | 1 | 深圳市海柔创新科技有限公司 | 91440300MA5DR1JD5X | 存续 | 房冰 | 100000万人民币 | 2016-12-21 | 公司 | 3018064042 | | 2 | 深圳市博铭维技术股份有限公司 | 91440300088676637C | 存续 | 代毅 | 4437.8391万人民币 | 2014-01-21 | 公司 | 2322065266 | | 3 | 深圳眼千里科技有限公司 | 91440300359934037N | 存续 | 李久林 | 1054.3478万人民币 | 2016-01-18 | 公司 | 2421577160 | | 4 | 深圳亚太航空技术股份有限公司 | 91440300087762699G | 存续 | 王乃文 | 11640万人民币 | 2013-12-30 | 公司 | 2344360305 | ## 上游标识明细 "
+    },
+    {
+      "turn": 1,
+      "step": 22,
+      "tEndMs": 66915,
+      "serverKey": "tyc",
+      "rawName": "get_company_basic_profile",
+      "openAiToolName": "tyc__get_company_basic_profile",
+      "args": {
+        "company_id": "2323849211",
+        "company_name": "深圳市恒运昌真空技术股份有限公司"
+      },
+      "durationMs": 794,
+      "rawResponseBytes": 7336,
+      "sentToLlmBytes": 7336,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 公司基础画像：深圳市恒运昌真空技术股份有限公司 - company_name: `深圳市恒运昌真空技术股份有限公司` - company_id: `2323849211` ## 基础工商登记 > 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。 ### 企业基本信息 #### 概览字段 | 字段 | 值 | |---|---| | 企业名称 | 深圳市恒运昌真空技术股份有限公司 | | 英文名 | SHENZHEN CSL VACUUM SCIENCE AND TECHNOLOGY CO.;LTD. | | 统一社会信用代码 | 91440300064958517E | | 工商注册号 | 440306106983512 | | 登记状态 | 存续 | | 法定代表人 | 乐卫平 | | 注册资本 | 6770.1688万人民币 | | 实缴资本 | 6770.1688万人民币 | | 实缴资本币种 | 人民币 | | 核准日期 | 2026-11-27 | | 经营范围 | 一般经营项目：半导体器件专用设备制造；电子专用设备制造；机械电气设备制造；货物进出口；半导体器件专用设备销售；电子专用设备销售；机械电气设备销售；泵及真空设备销售；工业自动控制系统装置销售；电力电子元器件销售；电子测量仪器销售；成品油批发（不含危险化学品）；技术服务、技术开发"
+    },
+    {
+      "turn": 1,
+      "step": 23,
+      "tEndMs": 67312,
+      "serverKey": "tyc",
+      "rawName": "get_company_basic_profile",
+      "openAiToolName": "tyc__get_company_basic_profile",
+      "args": {
+        "company_id": "2334993822",
+        "company_name": "深圳精智达技术股份有限公司"
+      },
+      "durationMs": 390,
+      "rawResponseBytes": 6606,
+      "sentToLlmBytes": 6606,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 公司基础画像：深圳精智达技术股份有限公司 - company_name: `深圳精智达技术股份有限公司` - company_id: `2334993822` ## 基础工商登记 > 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。 ### 企业基本信息 #### 概览字段 | 字段 | 值 | |---|---| | 企业名称 | 深圳精智达技术股份有限公司 | | 英文名 | Shenzhen Jingzhida Technology Co.,Ltd. | | 统一社会信用代码 | 91440300576369572U | | 工商注册号 | 440301105444070 | | 登记状态 | 存续 | | 法定代表人 | 张滨 | | 注册资本 | 9412.8154万人民币 | | 实缴资本 | 10174.57万人民币 | | 实缴资本币种 | 人民币 | | 核准日期 | 2026-06-16 | | 经营范围 | 一般经营项目：自动化检测技术、机器视觉技术、智能机器人技术的研发；电容触摸屏自动化检测设备、机电一体化生产设备、机器视觉相关产品、智能机器人相关产品的研发、销售；计算机软件的技术开发及销售、技术咨询；自动化相关模组和器件、自动化生产技术咨询；国内贸易，经营进出口业务（以上法律、行政法规、国务院决定禁止的项目除外，限制的项目"
+    },
+    {
+      "turn": 1,
+      "step": 24,
+      "tEndMs": 67955,
+      "serverKey": "tyc",
+      "rawName": "get_company_basic_profile",
+      "openAiToolName": "tyc__get_company_basic_profile",
+      "args": {
+        "company_id": "2353434136",
+        "company_name": "上海图灵智造机器人股份有限公司"
+      },
+      "durationMs": 635,
+      "rawResponseBytes": 7823,
+      "sentToLlmBytes": 7823,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 公司基础画像：上海图灵智造机器人股份有限公司 - company_name: `上海图灵智造机器人股份有限公司` - company_id: `2353434136` ## 基础工商登记 > 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。 ### 企业基本信息 #### 概览字段 | 字段 | 值 | |---|---| | 企业名称 | 上海图灵智造机器人股份有限公司 | | 英文名 | Shanghai Turin Smart Robot Co.,Ltd | | 统一社会信用代码 | 91310112666062013A | | 工商注册号 | 310112000780561 | | 登记状态 | 存续 | | 法定代表人 | 李海刚 | | 注册资本 | 44349.4035万人民币 | | 实缴资本 | 35036.0288万人民币 | | 实缴资本币种 | 人民币 | | 核准日期 | 2025-12-24 | | 经营范围 | 一般项目：工业机器人制造；工业自动控制系统装置制造；工业自动控制系统装置销售；工业控制计算机及系统制造；工业控制计算机及系统销售；技术服务、技术开发、技术咨询、技术交流、技术转让、技术推广；计算机软硬件及辅助设备批发；计算机软硬件及辅助设备零售；人工智能行业应用系统集成服务；虚拟现实设备制造；人工智能硬件销售；"
+    },
+    {
+      "turn": 1,
+      "step": 25,
+      "tEndMs": 68279,
+      "serverKey": "tyc",
+      "rawName": "get_company_basic_profile",
+      "openAiToolName": "tyc__get_company_basic_profile",
+      "args": {
+        "company_id": "1553538339",
+        "company_name": "深圳市深科达智能装备股份有限公司"
+      },
+      "durationMs": 316,
+      "rawResponseBytes": 7062,
+      "sentToLlmBytes": 7062,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 公司基础画像：深圳市深科达智能装备股份有限公司 - company_name: `深圳市深科达智能装备股份有限公司` - company_id: `1553538339` ## 基础工商登记 > 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。 ### 企业基本信息 #### 概览字段 | 字段 | 值 | |---|---| | 企业名称 | 深圳市深科达智能装备股份有限公司 | | 英文名 | Shenzhen Shenkeda Pneumatic Equipment Co.,Ltd. | | 统一社会信用代码 | 91440300763466749Q | | 工商注册号 | 440306104569736 | | 登记状态 | 存续 | | 法定代表人 | 黄奕宏 | | 注册资本 | 9445.6295万人民币 | | 实缴资本 | 9505.6295万人民币 | | 实缴资本币种 | 人民币 | | 核准日期 | 2025-06-27 | | 经营范围 | 智能信息终端嵌入式软件及系统整体解决方案、自动化制造工艺系统研发及系统集成、客户关系管理软件、数控编程软件、应用软件及工控软件的研发、销售；货物及技术进出口。（法律、行政法规、国务院决定规定在登记前须批准的项目除外） 机器视觉产品、智能贴合机器终端产品、智能邦定机器终端产品等智能装备和"
+    },
+    {
+      "turn": 1,
+      "step": 26,
+      "tEndMs": 68896,
+      "serverKey": "tyc",
+      "rawName": "get_company_capabilities",
+      "openAiToolName": "tyc__get_company_capabilities",
+      "args": {
+        "company_id": "2323849211",
+        "company_name": "深圳市恒运昌真空技术股份有限公司"
+      },
+      "durationMs": 610,
+      "rawResponseBytes": 53722,
+      "sentToLlmBytes": 53722,
+      "truncated": false,
+      "contextBloatWarning": true,
+      "isError": false,
+      "responsePreview": "# 公司工具可用情况：深圳市恒运昌真空技术股份有限公司 ## 元信息 | 字段 | 值 | | --- | --- | | company_name | 深圳市恒运昌真空技术股份有限公司 | | company_id | `2323849211` | | generated_at | 2026-12-17 16:03:49 | | 权益阶段 | 正式期 | | 当前数据权益 | VIP | | 计数为正的工具数 | 53 | | 当前未查询到记录的维度数 | 59 | | 按需可调用工具数 | 18 | - 调用：探索式追踪优先用 `call_tool` 单步调用；同一公司下互相独立的低依赖事实补齐才用 `call_tools_batch`，每批最多 3 个。 - 工具名规则：`tool_name` 只能逐字复制下方 `tool_name` 列中的真实工具名；不要把中文维度翻译成英文工具名，不要使用其他系统的工具名，不要凭经验猜测同义工具名。 - 执行衔接：取得真实 `tool_name` 后，按本表参数直接通过 `call_tool` 执行，不需要到平台再次搜索该内部工具名。 - 主体参数规则：同一企业续查时，支持企业 ID 的工具优先只传顶层 `company_id`，翻页时沿用。要求名称的工具请使用已核验名称；其他特殊参数按表格填写。 - 投资机构类工具（get_invest"
+    },
+    {
+      "turn": 1,
+      "step": 27,
+      "tEndMs": 69311,
+      "serverKey": "tyc",
+      "rawName": "get_company_capabilities",
+      "openAiToolName": "tyc__get_company_capabilities",
+      "args": {
+        "company_id": "2334993822",
+        "company_name": "深圳精智达技术股份有限公司"
+      },
+      "durationMs": 408,
+      "rawResponseBytes": 53839,
+      "sentToLlmBytes": 53839,
+      "truncated": false,
+      "contextBloatWarning": true,
+      "isError": false,
+      "responsePreview": "# 公司工具可用情况：深圳精智达技术股份有限公司 ## 元信息 | 字段 | 值 | | --- | --- | | company_name | 深圳精智达技术股份有限公司 | | company_id | `2334993822` | | generated_at | 2026-12-17 16:03:49 | | 权益阶段 | 正式期 | | 当前数据权益 | VIP | | 计数为正的工具数 | 56 | | 当前未查询到记录的维度数 | 56 | | 按需可调用工具数 | 18 | - 调用：探索式追踪优先用 `call_tool` 单步调用；同一公司下互相独立的低依赖事实补齐才用 `call_tools_batch`，每批最多 3 个。 - 工具名规则：`tool_name` 只能逐字复制下方 `tool_name` 列中的真实工具名；不要把中文维度翻译成英文工具名，不要使用其他系统的工具名，不要凭经验猜测同义工具名。 - 执行衔接：取得真实 `tool_name` 后，按本表参数直接通过 `call_tool` 执行，不需要到平台再次搜索该内部工具名。 - 主体参数规则：同一企业续查时，支持企业 ID 的工具优先只传顶层 `company_id`，翻页时沿用。要求名称的工具请使用已核验名称；其他特殊参数按表格填写。 - 投资机构类工具（get_invest_agenc"
+    },
+    {
+      "turn": 1,
+      "step": 28,
+      "tEndMs": 70729,
+      "serverKey": "tyc",
+      "rawName": "get_company_capabilities",
+      "openAiToolName": "tyc__get_company_capabilities",
+      "args": {
+        "company_id": "2353434136",
+        "company_name": "上海图灵智造机器人股份有限公司"
+      },
+      "durationMs": 1411,
+      "rawResponseBytes": 54611,
+      "sentToLlmBytes": 54611,
+      "truncated": false,
+      "contextBloatWarning": true,
+      "isError": false,
+      "responsePreview": "# 公司工具可用情况：上海图灵智造机器人股份有限公司 ## 元信息 | 字段 | 值 | | --- | --- | | company_name | 上海图灵智造机器人股份有限公司 | | company_id | `2353434136` | | generated_at | 2026-12-17 16:03:51 | | 权益阶段 | 正式期 | | 当前数据权益 | VIP | | 计数为正的工具数 | 60 | | 当前未查询到记录的维度数 | 52 | | 按需可调用工具数 | 18 | - 调用：探索式追踪优先用 `call_tool` 单步调用；同一公司下互相独立的低依赖事实补齐才用 `call_tools_batch`，每批最多 3 个。 - 工具名规则：`tool_name` 只能逐字复制下方 `tool_name` 列中的真实工具名；不要把中文维度翻译成英文工具名，不要使用其他系统的工具名，不要凭经验猜测同义工具名。 - 执行衔接：取得真实 `tool_name` 后，按本表参数直接通过 `call_tool` 执行，不需要到平台再次搜索该内部工具名。 - 主体参数规则：同一企业续查时，支持企业 ID 的工具优先只传顶层 `company_id`，翻页时沿用。要求名称的工具请使用已核验名称；其他特殊参数按表格填写。 - 投资机构类工具（get_invest_a"
+    },
+    {
+      "turn": 1,
+      "step": 29,
+      "tEndMs": 71133,
+      "serverKey": "tyc",
+      "rawName": "get_company_capabilities",
+      "openAiToolName": "tyc__get_company_capabilities",
+      "args": {
+        "company_id": "1553538339",
+        "company_name": "深圳市深科达智能装备股份有限公司"
+      },
+      "durationMs": 394,
+      "rawResponseBytes": 55618,
+      "sentToLlmBytes": 55618,
+      "truncated": false,
+      "contextBloatWarning": true,
+      "isError": false,
+      "responsePreview": "# 公司工具可用情况：深圳市深科达智能装备股份有限公司 ## 元信息 | 字段 | 值 | | --- | --- | | company_name | 深圳市深科达智能装备股份有限公司 | | company_id | `1553538339` | | generated_at | 2026-12-17 16:03:51 | | 权益阶段 | 正式期 | | 当前数据权益 | VIP | | 计数为正的工具数 | 68 | | 当前未查询到记录的维度数 | 44 | | 按需可调用工具数 | 18 | - 调用：探索式追踪优先用 `call_tool` 单步调用；同一公司下互相独立的低依赖事实补齐才用 `call_tools_batch`，每批最多 3 个。 - 工具名规则：`tool_name` 只能逐字复制下方 `tool_name` 列中的真实工具名；不要把中文维度翻译成英文工具名，不要使用其他系统的工具名，不要凭经验猜测同义工具名。 - 执行衔接：取得真实 `tool_name` 后，按本表参数直接通过 `call_tool` 执行，不需要到平台再次搜索该内部工具名。 - 主体参数规则：同一企业续查时，支持企业 ID 的工具优先只传顶层 `company_id`，翻页时沿用。要求名称的工具请使用已核验名称；其他特殊参数按表格填写。 - 投资机构类工具（get_invest"
+    },
+    {
+      "turn": 1,
+      "step": 30,
+      "tEndMs": 80356,
+      "serverKey": "tyc",
+      "rawName": "call_tools_batch",
+      "openAiToolName": "tyc__call_tools_batch",
+      "args": {
+        "company_id": "2323849211",
+        "company_name": "深圳市恒运昌真空技术股份有限公司",
+        "calls": [
+          {
+            "tool_name": "get_dishonest_info",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          },
+          {
+            "tool_name": "get_high_consumption_restriction",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          },
+          {
+            "tool_name": "get_business_exception",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          }
+        ]
+      },
+      "durationMs": 525,
+      "rawResponseBytes": 1189,
+      "sentToLlmBytes": 1189,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 失信信息：深圳市恒运昌真空技术股份有限公司 - tool: `get_dishonest_info` > 摘要：当前未发现【失信信息】记录，仅表示本次未返回记录，不代表实际不存在或无风险。 > 空结果：未发现该维度记录 > 空结果状态：当前数据源未查到记录（`no_record_in_source`） # 限制高消费：深圳市恒运昌真空技术股份有限公司 - tool: `get_high_consumption_restriction` > 摘要：当前未发现【限制高消费】记录，仅表示本次未返回记录，不代表实际不存在或无风险。 > 空结果：未发现该维度记录 > 空结果状态：当前数据源未查到记录（`no_record_in_source`） # 经营异常：深圳市恒运昌真空技术股份有限公司 - tool: `get_business_exception` > 摘要：当前未发现【经营异常】记录，仅表示本次未返回记录，不代表实际不存在或无风险。 > 空结果：未发现该维度记录 > 空结果状态：当前数据源未查到记录（`no_record_in_source`） "
+    },
+    {
+      "turn": 1,
+      "step": 31,
+      "tEndMs": 80658,
+      "serverKey": "tyc",
+      "rawName": "call_tools_batch",
+      "openAiToolName": "tyc__call_tools_batch",
+      "args": {
+        "company_id": "2334993822",
+        "company_name": "深圳精智达技术股份有限公司",
+        "calls": [
+          {
+            "tool_name": "get_dishonest_info",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          },
+          {
+            "tool_name": "get_high_consumption_restriction",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          },
+          {
+            "tool_name": "get_business_exception",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          }
+        ]
+      },
+      "durationMs": 298,
+      "rawResponseBytes": 1162,
+      "sentToLlmBytes": 1162,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 失信信息：深圳精智达技术股份有限公司 - tool: `get_dishonest_info` > 摘要：当前未发现【失信信息】记录，仅表示本次未返回记录，不代表实际不存在或无风险。 > 空结果：未发现该维度记录 > 空结果状态：当前数据源未查到记录（`no_record_in_source`） # 限制高消费：深圳精智达技术股份有限公司 - tool: `get_high_consumption_restriction` > 摘要：当前未发现【限制高消费】记录，仅表示本次未返回记录，不代表实际不存在或无风险。 > 空结果：未发现该维度记录 > 空结果状态：当前数据源未查到记录（`no_record_in_source`） # 经营异常：深圳精智达技术股份有限公司 - tool: `get_business_exception` > 摘要：当前未发现【经营异常】记录，仅表示本次未返回记录，不代表实际不存在或无风险。 > 空结果：未发现该维度记录 > 空结果状态：当前数据源未查到记录（`no_record_in_source`） "
+    },
+    {
+      "turn": 1,
+      "step": 32,
+      "tEndMs": 80972,
+      "serverKey": "tyc",
+      "rawName": "call_tools_batch",
+      "openAiToolName": "tyc__call_tools_batch",
+      "args": {
+        "company_id": "2353434136",
+        "company_name": "上海图灵智造机器人股份有限公司",
+        "calls": [
+          {
+            "tool_name": "get_dishonest_info",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          },
+          {
+            "tool_name": "get_high_consumption_restriction",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          },
+          {
+            "tool_name": "get_business_exception",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          }
+        ]
+      },
+      "durationMs": 309,
+      "rawResponseBytes": 1180,
+      "sentToLlmBytes": 1180,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 失信信息：上海图灵智造机器人股份有限公司 - tool: `get_dishonest_info` > 摘要：当前未发现【失信信息】记录，仅表示本次未返回记录，不代表实际不存在或无风险。 > 空结果：未发现该维度记录 > 空结果状态：当前数据源未查到记录（`no_record_in_source`） # 限制高消费：上海图灵智造机器人股份有限公司 - tool: `get_high_consumption_restriction` > 摘要：当前未发现【限制高消费】记录，仅表示本次未返回记录，不代表实际不存在或无风险。 > 空结果：未发现该维度记录 > 空结果状态：当前数据源未查到记录（`no_record_in_source`） # 经营异常：上海图灵智造机器人股份有限公司 - tool: `get_business_exception` > 摘要：当前未发现【经营异常】记录，仅表示本次未返回记录，不代表实际不存在或无风险。 > 空结果：未发现该维度记录 > 空结果状态：当前数据源未查到记录（`no_record_in_source`） "
+    },
+    {
+      "turn": 1,
+      "step": 33,
+      "tEndMs": 90097,
+      "serverKey": "tyc",
+      "rawName": "search_listed_companies",
+      "openAiToolName": "tyc__search_listed_companies",
+      "args": {
+        "page": 1,
+        "page_size": 10,
+        "query": "3191377411"
+      },
+      "durationMs": 519,
+      "rawResponseBytes": 748,
+      "sentToLlmBytes": 748,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 企业上市信息 ## 明细（1 条） | # | 企业名称 | 证券简称 | 证券代码 | 企业ID | 上市时间 | 上市状态 | 交易市场 | 股票类型 | |---|---|---|---|---|---|---|---|---| | 1 | 腾讯控股有限公司 | 腾讯控股 | HK.00700 | 3191377411 | 2004-06-16 | 正常上市 | 香港交易所主板 | 港股 | ## 上游标识明细 > 原字段和值按来源路径保留；记录主键、局部图节点或同值 ID 不自动表示同一公司或人员。空值不能作为关联键。 | 来源路径（原键） | 所属记录 | 原值（JSON） | |---|---|---| | items[0].cgid | 腾讯控股有限公司 | 3191377411 | "
+    },
+    {
+      "turn": 1,
+      "step": 34,
+      "tEndMs": 90376,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "companyName": "北京市金杜律师事务所",
+          "companyCode": "31110000E00017891P",
+          "legalPersonName": "龚牧龙"
+        },
+        "tool_name": "verify_company_accuracy"
+      },
+      "durationMs": 273,
+      "rawResponseBytes": 128,
+      "sentToLlmBytes": 128,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "company_name or company_id is required"
+    },
+    {
+      "turn": 1,
+      "step": 35,
+      "tEndMs": 90719,
+      "serverKey": "tyc",
+      "rawName": "get_company_capabilities",
+      "openAiToolName": "tyc__get_company_capabilities",
+      "args": {
+        "company_id": "3191377411",
+        "company_name": "騰訊控股有限公司"
+      },
+      "durationMs": 337,
+      "rawResponseBytes": 50206,
+      "sentToLlmBytes": 50206,
+      "truncated": false,
+      "contextBloatWarning": true,
+      "isError": false,
+      "responsePreview": "# 公司工具可用情况：腾讯控股有限公司 > 传入名称与工商登记名称不一致。本目录按企业 ID 查询，展示登记名称。请核对目标企业后再续查。 ## 元信息 | 字段 | 值 | | --- | --- | | company_name | 腾讯控股有限公司 | | company_id | `3191377411` | | generated_at | 2026-12-17 16:04:11 | | 权益阶段 | 正式期 | | 当前数据权益 | VIP | | 计数为正的工具数 | 39 | | 当前未查询到记录的维度数 | 73 | | 按需可调用工具数 | 18 | - 调用：探索式追踪优先用 `call_tool` 单步调用；同一公司下互相独立的低依赖事实补齐才用 `call_tools_batch`，每批最多 3 个。 - 工具名规则：`tool_name` 只能逐字复制下方 `tool_name` 列中的真实工具名；不要把中文维度翻译成英文工具名，不要使用其他系统的工具名，不要凭经验猜测同义工具名。 - 执行衔接：取得真实 `tool_name` 后，按本表参数直接通过 `call_tool` 执行，不需要到平台再次搜索该内部工具名。 - 主体参数规则：同一企业续查时，支持企业 ID 的工具优先只传顶层 `company_id`，翻页时沿用。要求名称的工具请使用已核验名称"
+    },
+    {
+      "turn": 1,
+      "step": 36,
+      "tEndMs": 97136,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_id": "3077518144",
+        "tool_name": "get_company_registration_info"
+      },
+      "durationMs": 289,
+      "rawResponseBytes": 1618,
+      "sentToLlmBytes": 1618,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 基础工商登记：3077518144 - tool: `get_company_registration_info` > 字段口径：实缴资本未返回/未公示不代表未实缴或实缴为0；非工商照面必填项，可能见于年报或出资公示。 > 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。 ### 企业基本信息 #### 概览字段 | 字段 | 值 | |---|---| | 企业名称 | 北京市金杜律师事务所 | | 英文名 | King&WoodMallesons | | 统一社会信用代码 | 31110000E00017891P | | 登记状态 | 正常 | | 法定代表人 | 龚牧龙 | | 注册资本 | 4653万人民币 | | 城市 | 北京市 | | 企业类型 | 普通合伙企业 | | 区县 | 朝阳区 | | 成立日期 | 1993-05-05 | | 是否小微企业 | 否 | | 组织机构代码 | E0001789-1 | | 联系电话 | 010-58785588 | | 注册资本币种 | 人民币 | | 登记机关 | 北京市朝阳区司法局 | | 注册地址 | 北京市朝阳区东三环中路1号1幢环球金融中心办公楼东楼17-18层 | | 标签 | 正常;律所;司法案件 | | 纳税人识别号 | 31110000E00017891P | | 更新时间"
+    },
+    {
+      "turn": 1,
+      "step": 37,
+      "tEndMs": 97340,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_id": "3191377411",
+        "tool_name": "get_company_registration_info"
+      },
+      "durationMs": 197,
+      "rawResponseBytes": 1312,
+      "sentToLlmBytes": 1312,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 基础工商登记：3191377411 - tool: `get_company_registration_info` > 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。 ### 企业基本信息 #### 概览字段 | 字段 | 值 | |---|---| | 企业名称 | 腾讯控股有限公司 | | 英文名 | TENCENT HOLDINGS LIMITED | | 公司注册编号(CR) | F0013249 | | 商业登记号码 | 34528434 | | 登记状态 | 仍注册 | | 企业类型 | 注册非香港公司 | | 邮箱 | [EMAIL_REDACTED] | | 邮箱列表 | [EMAIL_REDACTED] | | 成立日期 | 2004-03-26 | | 是否小微企业 | 否 | | 注册地址 | 香港湾仔皇后大道东1号太古广场三座29楼;深圳市南山区海天二路33号腾讯滨海大厦 | | 标签 | 仍注册;中国香港;港股(正常上市);中国民营企业500强;司法案件 | | 更新时间 | 2026-12-17 04:20:41 | ### 上游标识明细 > 原字段和值按来源路径保留；记录主键、局部图节点或同值 ID 不自动表示同一公司或人员。空值不能作为关联键。 | 来源路径（原键） | 所属记录 | 原值（JSON） | |---|---"
+    },
+    {
+      "turn": 1,
+      "step": 38,
+      "tEndMs": 97751,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "companyName": "北京市金杜律师事务所",
+          "companyCode": "31110000E00017891P",
+          "legalPersonName": "龚牧龙"
+        },
+        "company_id": "3077518144",
+        "tool_name": "verify_company_accuracy"
+      },
+      "durationMs": 405,
+      "rawResponseBytes": 403,
+      "sentToLlmBytes": 403,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 企业基础信息：3077518144 - tool: `verify_company_accuracy` ### 验证企业 #### 概览字段 | 字段 | 值 | |---|---| | 总数 | 0 | | 状态 | ok | ### 企业三要素验证 #### 概览字段 | 字段 | 值 | |---|---| | 总数 | 0 | | 说明 | 一致 | | 结果 | 1 | | 状态 | ok | "
+    },
+    {
+      "turn": 1,
+      "step": 39,
+      "tEndMs": 130218,
+      "serverKey": "tyc",
+      "rawName": "call_tools_batch",
+      "openAiToolName": "tyc__call_tools_batch",
+      "args": {
+        "company_id": "2323849211",
+        "company_name": "深圳市恒运昌真空技术股份有限公司",
+        "calls": [
+          {
+            "tool_name": "get_judgment_debtor_info",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          }
+        ]
+      },
+      "durationMs": 717,
+      "rawResponseBytes": 443,
+      "sentToLlmBytes": 443,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 被执行人：深圳市恒运昌真空技术股份有限公司 - tool: `get_judgment_debtor_info` > 摘要：当前未发现【被执行人】记录，仅表示本次未返回记录，不代表实际不存在或无风险。 > 空结果：未发现该维度记录 > 空结果状态：当前数据源未查到记录（`no_record_in_source`） "
+    },
+    {
+      "turn": 1,
+      "step": 40,
+      "tEndMs": 130810,
+      "serverKey": "tyc",
+      "rawName": "call_tools_batch",
+      "openAiToolName": "tyc__call_tools_batch",
+      "args": {
+        "company_id": "2334993822",
+        "company_name": "深圳精智达技术股份有限公司",
+        "calls": [
+          {
+            "tool_name": "get_judgment_debtor_info",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          }
+        ]
+      },
+      "durationMs": 584,
+      "rawResponseBytes": 434,
+      "sentToLlmBytes": 434,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 被执行人：深圳精智达技术股份有限公司 - tool: `get_judgment_debtor_info` > 摘要：当前未发现【被执行人】记录，仅表示本次未返回记录，不代表实际不存在或无风险。 > 空结果：未发现该维度记录 > 空结果状态：当前数据源未查到记录（`no_record_in_source`） "
+    },
+    {
+      "turn": 1,
+      "step": 41,
+      "tEndMs": 131130,
+      "serverKey": "tyc",
+      "rawName": "call_tools_batch",
+      "openAiToolName": "tyc__call_tools_batch",
+      "args": {
+        "company_id": "2353434136",
+        "company_name": "上海图灵智造机器人股份有限公司",
+        "calls": [
+          {
+            "tool_name": "get_judgment_debtor_info",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          }
+        ]
+      },
+      "durationMs": 316,
+      "rawResponseBytes": 440,
+      "sentToLlmBytes": 440,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 被执行人：上海图灵智造机器人股份有限公司 - tool: `get_judgment_debtor_info` > 摘要：当前未发现【被执行人】记录，仅表示本次未返回记录，不代表实际不存在或无风险。 > 空结果：未发现该维度记录 > 空结果状态：当前数据源未查到记录（`no_record_in_source`） "
+    },
+    {
+      "turn": 1,
+      "step": 42,
+      "tEndMs": 140119,
+      "serverKey": "tyc",
+      "rawName": "get_company_basic_profile",
+      "openAiToolName": "tyc__get_company_basic_profile",
+      "args": {
+        "company_id": "3010866611",
+        "company_name": "上海非夕机器人科技有限公司"
+      },
+      "durationMs": 666,
+      "rawResponseBytes": 6429,
+      "sentToLlmBytes": 6429,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 公司基础画像：上海非夕机器人科技有限公司 - company_name: `上海非夕机器人科技有限公司` - company_id: `3010866611` ## 基础工商登记 > 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。 ### 企业基本信息 #### 概览字段 | 字段 | 值 | |---|---| | 企业名称 | 上海非夕机器人科技有限公司 | | 英文名 | Shanghai Flexiv Robotics Technology Co., Ltd. | | 统一社会信用代码 | 91310112MA1GBEPY9P | | 工商注册号 | 310112001689434 | | 登记状态 | 存续 | | 法定代表人 | 王世全 | | 注册资本 | 30000万人民币 | | 实缴资本 | 10000万人民币 | | 实缴资本币种 | 人民币 | | 核准日期 | 2026-04-20 | | 经营范围 | 一般项目：技术服务、技术开发、技术咨询、技术交流、技术转让、技术推广；机械零件、零部件加工；机械零件、零部件销售；机械设备销售；机械设备租赁；智能机器人的研发；工业机器人制造；工业机器人安装、维修；通用设备制造（不含特种设备制造）；服务消费机器人制造；智能机器人销售；服务消费机器人销售；人工智能硬件销售；软件开发；软件销"
+    },
+    {
+      "turn": 1,
+      "step": 43,
+      "tEndMs": 140664,
+      "serverKey": "tyc",
+      "rawName": "get_company_basic_profile",
+      "openAiToolName": "tyc__get_company_basic_profile",
+      "args": {
+        "company_id": "575047554",
+        "company_name": "上海新时达机器人有限公司"
+      },
+      "durationMs": 537,
+      "rawResponseBytes": 5820,
+      "sentToLlmBytes": 5820,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 公司基础画像：上海新时达机器人有限公司 - company_name: `上海新时达机器人有限公司` - company_id: `575047554` ## 基础工商登记 > 字段口径：人员规模是区间，参保人数是社保口径。两项均无法单独核定实际员工人数。 ### 企业基本信息 #### 概览字段 | 字段 | 值 | |---|---| | 企业名称 | 上海新时达机器人有限公司 | | 英文名 | Shanghai Xinshida Robotics Co., Ltd. | | 统一社会信用代码 | 91310114087992371W | | 工商注册号 | 310114002652664 | | 登记状态 | 存续 | | 法定代表人 | 田永鑫 | | 注册资本 | 43000万人民币 | | 实缴资本 | 43000万人民币 | | 实缴资本币种 | 人民币 | | 核准日期 | 2025-09-19 | | 经营范围 | 一般项目：智能机器人的研发；工业机器人销售；机械设备销售；技术服务、技术开发、技术咨询、技术交流、技术转让、技术推广；货物进出口；技术进出口；工业机器人制造【分支机构经营】。（除依法须经批准的项目外，凭营业执照依法自主开展经营活动） | | 城市 | 上海市 | | 企业类型 | 有限责任公司(自然人投资或控股的法人独资) | | 区县 | 嘉定"
+    },
+    {
+      "turn": 1,
+      "step": 44,
+      "tEndMs": 156035,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_id": "2323849211",
+        "tool_name": "get_products_info"
+      },
+      "durationMs": 515,
+      "rawResponseBytes": 1028,
+      "sentToLlmBytes": 1028,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 经营与公示：2323849211 - tool: `get_products_info` ### 企业业务 #### 概览字段 | 字段 | 值 | |---|---| | 总数 | 1 | | pageNum | 1 | | pageSize | 20 | | 状态 | ok | #### 明细（1 条） | # | 企业名称 | business | 图谱ID | 行业 | 产品 | 融资轮次 | 成立日期 | |---|---|---|---|---|---|---|---| | 1 | 深圳市恒运昌真空技术股份有限公司 | 射频电源研发生产商 | 2323849211 | 生产制造 | 恒运昌 | IPO上市 | 2013-03-19 | ### 产品信息 > 空结果：未发现产品信息记录 ### 上游标识明细 > 原字段和值按来源路径保留；记录主键、局部图节点或同值 ID 不自动表示同一公司或人员。空值不能作为关联键。 | 来源路径（原键） | 所属记录 | 原值（JSON） | |---|---|---| | sources.product.items[0].graphId | 深圳市恒运昌真空技术股份有限公司 | 2323849211 | "
+    },
+    {
+      "turn": 1,
+      "step": 45,
+      "tEndMs": 156256,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_id": "2334993822",
+        "tool_name": "get_products_info"
+      },
+      "durationMs": 214,
+      "rawResponseBytes": 1028,
+      "sentToLlmBytes": 1028,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 经营与公示：2334993822 - tool: `get_products_info` ### 企业业务 #### 概览字段 | 字段 | 值 | |---|---| | 总数 | 1 | | pageNum | 1 | | pageSize | 20 | | 状态 | ok | #### 明细（1 条） | # | 企业名称 | business | 图谱ID | 行业 | 产品 | 融资轮次 | 成立日期 | |---|---|---|---|---|---|---|---| | 1 | 深圳精智达技术股份有限公司 | 触控显示屏检测设备研发生产商 | 2334993822 | 生产制造 | 精智达 | 定向增发 | 2011-05-31 | ### 产品信息 > 空结果：未发现产品信息记录 ### 上游标识明细 > 原字段和值按来源路径保留；记录主键、局部图节点或同值 ID 不自动表示同一公司或人员。空值不能作为关联键。 | 来源路径（原键） | 所属记录 | 原值（JSON） | |---|---|---| | sources.product.items[0].graphId | 深圳精智达技术股份有限公司 | 2334993822 | "
+    },
+    {
+      "turn": 1,
+      "step": 46,
+      "tEndMs": 156471,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_id": "2353434136",
+        "tool_name": "get_products_info"
+      },
+      "durationMs": 207,
+      "rawResponseBytes": 1025,
+      "sentToLlmBytes": 1025,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 经营与公示：2353434136 - tool: `get_products_info` ### 企业业务 #### 概览字段 | 字段 | 值 | |---|---| | 总数 | 1 | | pageNum | 1 | | pageSize | 20 | | 状态 | ok | #### 明细（1 条） | # | 企业名称 | business | 图谱ID | 行业 | 产品 | 融资轮次 | 成立日期 | |---|---|---|---|---|---|---|---| | 1 | 上海图灵智造机器人股份有限公司 | 工业机器人研发商 | 2353434136 | 先进制造 | 图灵机器人 | 拟收购 | 2007-09-10 | ### 产品信息 > 空结果：未发现产品信息记录 ### 上游标识明细 > 原字段和值按来源路径保留；记录主键、局部图节点或同值 ID 不自动表示同一公司或人员。空值不能作为关联键。 | 来源路径（原键） | 所属记录 | 原值（JSON） | |---|---|---| | sources.product.items[0].graphId | 上海图灵智造机器人股份有限公司 | 2353434136 | "
+    },
+    {
+      "turn": 1,
+      "step": 47,
+      "tEndMs": 164643,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_id": "1553538339",
+        "tool_name": "get_products_info"
+      },
+      "durationMs": 584,
+      "rawResponseBytes": 1034,
+      "sentToLlmBytes": 1034,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 经营与公示：1553538339 - tool: `get_products_info` ### 企业业务 #### 概览字段 | 字段 | 值 | |---|---| | 总数 | 1 | | pageNum | 1 | | pageSize | 20 | | 状态 | ok | #### 明细（1 条） | # | 企业名称 | business | 图谱ID | 行业 | 产品 | 融资轮次 | 成立日期 | |---|---|---|---|---|---|---|---| | 1 | 深圳市深科达智能装备股份有限公司 | 触摸屏后段邦定贴合设备研发 | 1553538339 | 硬件 | 深科达 | IPO上市 | 2004-06-14 | ### 产品信息 > 空结果：未发现产品信息记录 ### 上游标识明细 > 原字段和值按来源路径保留；记录主键、局部图节点或同值 ID 不自动表示同一公司或人员。空值不能作为关联键。 | 来源路径（原键） | 所属记录 | 原值（JSON） | |---|---|---| | sources.product.items[0].graphId | 深圳市深科达智能装备股份有限公司 | 1553538339 | "
+    },
+    {
+      "turn": 1,
+      "step": 48,
+      "tEndMs": 166059,
+      "serverKey": "tyc",
+      "rawName": "call_tools_batch",
+      "openAiToolName": "tyc__call_tools_batch",
+      "args": {
+        "company_id": "1553538339",
+        "company_name": "深圳市深科达智能装备股份有限公司",
+        "calls": [
+          {
+            "tool_name": "get_dishonest_info",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          },
+          {
+            "tool_name": "get_judgment_debtor_info",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          },
+          {
+            "tool_name": "get_high_consumption_restriction",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          }
+        ]
+      },
+      "durationMs": 1408,
+      "rawResponseBytes": 1191,
+      "sentToLlmBytes": 1191,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 失信信息：深圳市深科达智能装备股份有限公司 - tool: `get_dishonest_info` > 摘要：当前未发现【失信信息】记录，仅表示本次未返回记录，不代表实际不存在或无风险。 > 空结果：未发现该维度记录 > 空结果状态：当前数据源未查到记录（`no_record_in_source`） # 被执行人：深圳市深科达智能装备股份有限公司 - tool: `get_judgment_debtor_info` > 摘要：当前未发现【被执行人】记录，仅表示本次未返回记录，不代表实际不存在或无风险。 > 空结果：未发现该维度记录 > 空结果状态：当前数据源未查到记录（`no_record_in_source`） # 限制高消费：深圳市深科达智能装备股份有限公司 - tool: `get_high_consumption_restriction` > 摘要：当前未发现【限制高消费】记录，仅表示本次未返回记录，不代表实际不存在或无风险。 > 空结果：未发现该维度记录 > 空结果状态：当前数据源未查到记录（`no_record_in_source`） "
+    },
+    {
+      "turn": 1,
+      "step": 49,
+      "tEndMs": 166427,
+      "serverKey": "tyc",
+      "rawName": "call_tools_batch",
+      "openAiToolName": "tyc__call_tools_batch",
+      "args": {
+        "company_id": "1553538339",
+        "company_name": "深圳市深科达智能装备股份有限公司",
+        "calls": [
+          {
+            "tool_name": "get_business_exception",
+            "arguments": {
+              "page": 1,
+              "page_size": 20
+            }
+          }
+        ]
+      },
+      "durationMs": 361,
+      "rawResponseBytes": 441,
+      "sentToLlmBytes": 441,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 经营异常：深圳市深科达智能装备股份有限公司 - tool: `get_business_exception` > 摘要：当前未发现【经营异常】记录，仅表示本次未返回记录，不代表实际不存在或无风险。 > 空结果：未发现该维度记录 > 空结果状态：当前数据源未查到记录（`no_record_in_source`） "
+    },
+    {
+      "turn": 1,
+      "step": 50,
+      "tEndMs": 175086,
+      "serverKey": "tyc",
+      "rawName": "search_patents",
+      "openAiToolName": "tyc__search_patents",
+      "args": {
+        "applicant": "深圳精智达技术股份有限公司",
+        "page": 1,
+        "page_size": 20
+      },
+      "durationMs": 1119,
+      "rawResponseBytes": 34595,
+      "sentToLlmBytes": 34595,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 专利候选列表 > 计数口径：total 为本次关键词及筛选条件命中的专利记录数。按申请人检索时，它不是企业主体名下专利总数；曾用名记录可能未命中，申请人展示名称也可能反映后续名称变更。企业名下总量请查询 get_patent_info，并按申请号比较差异。 > 分页：第1页；请求每页20条；实际每页20条；本工具每页上限100条；本次返回20条；共302条。还有下一页；调用 `search_patents`，沿用查询条件，传 `page=2`、`page_size=20`。 ## 明细（20 条） | # | 标题 | 专利类型 | 专利状态 | 公开（公告）号 | 申请号 | 申请日期 | 公布日期 | 授权日 | 授权号 | 发明人 | 主分类号 | 申请人 | |---|---|---|---|---|---|---|---|---|---|---|---|---| | 1 | 一种基于线扫图像的激光三角自动对焦方法、系统及装置 | 发明专利 | 专利权的授权 | CN122902030A | CN202611391166.X | 2026-09-09 | 2026-10-13 | 2026-12-11 | CN122902030B | 陈佳俊;徐大鹏 | G02B7/40 | 深圳精智达技术股份有限公司 | | 2 | 一种显示屏桥接缺陷的检测方法、装置和存储介质 | "
+    },
+    {
+      "turn": 1,
+      "step": 51,
+      "tEndMs": 175992,
+      "serverKey": "tyc",
+      "rawName": "search_patents",
+      "openAiToolName": "tyc__search_patents",
+      "args": {
+        "applicant": "深圳市深科达智能装备股份有限公司",
+        "page": 1,
+        "page_size": 20
+      },
+      "durationMs": 899,
+      "rawResponseBytes": 35175,
+      "sentToLlmBytes": 35175,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 专利候选列表 > 计数口径：total 为本次关键词及筛选条件命中的专利记录数。按申请人检索时，它不是企业主体名下专利总数；曾用名记录可能未命中，申请人展示名称也可能反映后续名称变更。企业名下总量请查询 get_patent_info，并按申请号比较差异。 > 分页：第1页；请求每页20条；实际每页20条；本工具每页上限100条；本次返回20条；共374条。还有下一页；调用 `search_patents`，沿用查询条件，传 `page=2`、`page_size=20`。 ## 明细（20 条） | # | 标题 | 专利类型 | 专利状态 | 公开（公告）号 | 申请号 | 申请日期 | 公布日期 | 授权日 | 授权号 | 发明人 | 主分类号 | 申请人 | |---|---|---|---|---|---|---|---|---|---|---|---|---| | 1 | 一种料盘搬运装置 | 发明专利 | 实质审查 | CN123056623A | CN202611286184.1 | 2026-08-24 | 2026-11-06 | - | - | 彭军;黄敏辉;方明登 | H10P72/30 | 深圳市深科达智能装备股份有限公司 | | 2 | 一种基体固定装置 | 实用新型 | 专利权的授权 | - | CN202522423506.X | 2025-11"
+    }
+  ],
+  "events": [
+    {
+      "tMs": 0,
+      "type": "turn_start",
+      "turn": 1,
+      "promptPreview": "请完成以下两项对公业务核查任务：\n【任务一 · 对公白名单寻源】请从真实数据中筛选 3 家同时满足以下条件的企业并附统一社会信用代码与核验依据：① 注册地位于深"
+    },
+    {
+      "tMs": 30518,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "tyc",
+      "tool": "get_parameter_dictionary",
+      "durationMs": 181,
+      "kb": 0.29,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 30602,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "tyc",
+      "tool": "get_parameter_dictionary",
+      "durationMs": 74,
+      "kb": 0.26,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 30676,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "tyc",
+      "tool": "get_parameter_dictionary",
+      "durationMs": 68,
+      "kb": 1.34,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 30758,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "tyc",
+      "tool": "get_parameter_dictionary",
+      "durationMs": 74,
+      "kb": 0.46,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 30968,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "tyc",
+      "tool": "search_companies",
+      "durationMs": 201,
+      "kb": 4.7,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 31374,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "tyc",
+      "tool": "search_companies",
+      "durationMs": 401,
+      "kb": 3.09,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 31377,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 1,
+      "durationMs": 0,
+      "promptTokens": 18515,
+      "cachedTokens": 384,
+      "completionTokens": 717,
+      "totalTokens": 19232,
+      "cumulativeTotalTokens": 19232
+    },
+    {
+      "tMs": 37383,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "tyc",
+      "tool": "get_company_basic_profile",
+      "durationMs": 604,
+      "kb": 4.45,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 37853,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "tyc",
+      "tool": "get_company_basic_profile",
+      "durationMs": 464,
+      "kb": 3.54,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 37910,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 9,
+      "serverKey": "tyc",
+      "tool": "get_parameter_dictionary",
+      "durationMs": 51,
+      "kb": 0.35,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 37962,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 10,
+      "serverKey": "tyc",
+      "tool": "get_parameter_dictionary",
+      "durationMs": 45,
+      "kb": 0.35,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 37964,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 2,
+      "durationMs": 0,
+      "promptTokens": 22055,
+      "cachedTokens": 19200,
+      "completionTokens": 463,
+      "totalTokens": 22518,
+      "cumulativeTotalTokens": 41750
+    },
+    {
+      "tMs": 46146,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 11,
+      "serverKey": "tyc",
+      "tool": "get_parameter_dictionary",
+      "durationMs": 312,
+      "kb": 0.35,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 46273,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 12,
+      "serverKey": "tyc",
+      "tool": "get_parameter_dictionary",
+      "durationMs": 120,
+      "kb": 0.35,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 46365,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 13,
+      "serverKey": "tyc",
+      "tool": "get_parameter_dictionary",
+      "durationMs": 81,
+      "kb": 1.23,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 46915,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 14,
+      "serverKey": "tyc",
+      "tool": "search_companies_by_industry_region",
+      "durationMs": 541,
+      "kb": 5.77,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 47574,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 15,
+      "serverKey": "tyc",
+      "tool": "search_companies_by_industry_region",
+      "durationMs": 653,
+      "kb": 5.78,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 47576,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 3,
+      "durationMs": 0,
+      "promptTokens": 24828,
+      "cachedTokens": 22400,
+      "completionTokens": 693,
+      "totalTokens": 25521,
+      "cumulativeTotalTokens": 67271
+    },
+    {
+      "tMs": 55562,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 16,
+      "serverKey": "tyc",
+      "tool": "get_parameter_dictionary",
+      "durationMs": 339,
+      "kb": 0.62,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 55647,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 17,
+      "serverKey": "tyc",
+      "tool": "get_parameter_dictionary",
+      "durationMs": 78,
+      "kb": 0.47,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 56999,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 18,
+      "serverKey": "tyc",
+      "tool": "search_companies_by_tag",
+      "durationMs": 1348,
+      "kb": 3.1,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 57240,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 19,
+      "serverKey": "tyc",
+      "tool": "search_companies_by_tag",
+      "durationMs": 233,
+      "kb": 1.91,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 57665,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 20,
+      "serverKey": "tyc",
+      "tool": "search_companies_by_tag",
+      "durationMs": 420,
+      "kb": 1.54,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 57872,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 21,
+      "serverKey": "tyc",
+      "tool": "search_companies_by_tag",
+      "durationMs": 200,
+      "kb": 1.5,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 57875,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 4,
+      "durationMs": 0,
+      "promptTokens": 29789,
+      "cachedTokens": 25472,
+      "completionTokens": 1248,
+      "totalTokens": 31037,
+      "cumulativeTotalTokens": 98308
+    },
+    {
+      "tMs": 66915,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 22,
+      "serverKey": "tyc",
+      "tool": "get_company_basic_profile",
+      "durationMs": 794,
+      "kb": 7.16,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 67312,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 23,
+      "serverKey": "tyc",
+      "tool": "get_company_basic_profile",
+      "durationMs": 390,
+      "kb": 6.45,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 67955,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 24,
+      "serverKey": "tyc",
+      "tool": "get_company_basic_profile",
+      "durationMs": 635,
+      "kb": 7.64,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 68279,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 25,
+      "serverKey": "tyc",
+      "tool": "get_company_basic_profile",
+      "durationMs": 316,
+      "kb": 6.9,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 68896,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 26,
+      "serverKey": "tyc",
+      "tool": "get_company_capabilities",
+      "durationMs": 610,
+      "kb": 52.46,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": true
+    },
+    {
+      "tMs": 69311,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 27,
+      "serverKey": "tyc",
+      "tool": "get_company_capabilities",
+      "durationMs": 408,
+      "kb": 52.58,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": true
+    },
+    {
+      "tMs": 70729,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 28,
+      "serverKey": "tyc",
+      "tool": "get_company_capabilities",
+      "durationMs": 1411,
+      "kb": 53.33,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": true
+    },
+    {
+      "tMs": 71133,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 29,
+      "serverKey": "tyc",
+      "tool": "get_company_capabilities",
+      "durationMs": 394,
+      "kb": 54.31,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": true
+    },
+    {
+      "tMs": 71134,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 5,
+      "durationMs": 0,
+      "promptTokens": 33877,
+      "cachedTokens": 30976,
+      "completionTokens": 1468,
+      "totalTokens": 35345,
+      "cumulativeTotalTokens": 133653
+    },
+    {
+      "tMs": 80356,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 30,
+      "serverKey": "tyc",
+      "tool": "call_tools_batch",
+      "durationMs": 525,
+      "kb": 1.16,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 80658,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 31,
+      "serverKey": "tyc",
+      "tool": "call_tools_batch",
+      "durationMs": 298,
+      "kb": 1.13,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 80972,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 32,
+      "serverKey": "tyc",
+      "tool": "call_tools_batch",
+      "durationMs": 309,
+      "kb": 1.15,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 80974,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 6,
+      "durationMs": 0,
+      "promptTokens": 97657,
+      "cachedTokens": 35328,
+      "completionTokens": 1441,
+      "totalTokens": 99098,
+      "cumulativeTotalTokens": 232751
+    },
+    {
+      "tMs": 90097,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 33,
+      "serverKey": "tyc",
+      "tool": "search_listed_companies",
+      "durationMs": 519,
+      "kb": 0.73,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 90376,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 34,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 273,
+      "kb": 0.13,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 90719,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 35,
+      "serverKey": "tyc",
+      "tool": "get_company_capabilities",
+      "durationMs": 337,
+      "kb": 49.03,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": true
+    },
+    {
+      "tMs": 90721,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 7,
+      "durationMs": 0,
+      "promptTokens": 99864,
+      "cachedTokens": 99072,
+      "completionTokens": 1225,
+      "totalTokens": 101089,
+      "cumulativeTotalTokens": 333840
+    },
+    {
+      "tMs": 97136,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 36,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 289,
+      "kb": 1.58,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 97340,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 37,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 197,
+      "kb": 1.28,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 97751,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 38,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 405,
+      "kb": 0.39,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 97753,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 8,
+      "durationMs": 0,
+      "promptTokens": 114086,
+      "cachedTokens": 100992,
+      "completionTokens": 518,
+      "totalTokens": 114604,
+      "cumulativeTotalTokens": 448444
+    },
+    {
+      "tMs": 130218,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 39,
+      "serverKey": "tyc",
+      "tool": "call_tools_batch",
+      "durationMs": 717,
+      "kb": 0.43,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 130810,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 40,
+      "serverKey": "tyc",
+      "tool": "call_tools_batch",
+      "durationMs": 584,
+      "kb": 0.42,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 131130,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 41,
+      "serverKey": "tyc",
+      "tool": "call_tools_batch",
+      "durationMs": 316,
+      "kb": 0.43,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 131133,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 9,
+      "durationMs": 0,
+      "promptTokens": 115491,
+      "cachedTokens": 114560,
+      "completionTokens": 2624,
+      "totalTokens": 118115,
+      "cumulativeTotalTokens": 566559
+    },
+    {
+      "tMs": 140119,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 42,
+      "serverKey": "tyc",
+      "tool": "get_company_basic_profile",
+      "durationMs": 666,
+      "kb": 6.28,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 140664,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 43,
+      "serverKey": "tyc",
+      "tool": "get_company_basic_profile",
+      "durationMs": 537,
+      "kb": 5.68,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 140667,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 10,
+      "durationMs": 0,
+      "promptTokens": 118385,
+      "cachedTokens": 118016,
+      "completionTokens": 838,
+      "totalTokens": 119223,
+      "cumulativeTotalTokens": 685782
+    },
+    {
+      "tMs": 156035,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 44,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 515,
+      "kb": 1,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 156256,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 45,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 214,
+      "kb": 1,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 156471,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 46,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 207,
+      "kb": 1,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 156473,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 11,
+      "durationMs": 0,
+      "promptTokens": 122454,
+      "cachedTokens": 119168,
+      "completionTokens": 2295,
+      "totalTokens": 124749,
+      "cumulativeTotalTokens": 810531
+    },
+    {
+      "tMs": 164643,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 47,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 584,
+      "kb": 1.01,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 166059,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 48,
+      "serverKey": "tyc",
+      "tool": "call_tools_batch",
+      "durationMs": 1408,
+      "kb": 1.16,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 166427,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 49,
+      "serverKey": "tyc",
+      "tool": "call_tools_batch",
+      "durationMs": 361,
+      "kb": 0.43,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 166429,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 12,
+      "durationMs": 0,
+      "promptTokens": 125566,
+      "cachedTokens": 124672,
+      "completionTokens": 968,
+      "totalTokens": 126534,
+      "cumulativeTotalTokens": 937065
+    },
+    {
+      "tMs": 175086,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 50,
+      "serverKey": "tyc",
+      "tool": "search_patents",
+      "durationMs": 1119,
+      "kb": 33.78,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 175992,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 51,
+      "serverKey": "tyc",
+      "tool": "search_patents",
+      "durationMs": 899,
+      "kb": 34.35,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 175995,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 13,
+      "durationMs": 0,
+      "promptTokens": 127155,
+      "cachedTokens": 126464,
+      "completionTokens": 713,
+      "totalTokens": 127868,
+      "cumulativeTotalTokens": 1064933
+    },
+    {
+      "tMs": 212778,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 14,
+      "durationMs": 0,
+      "promptTokens": 147068,
+      "cachedTokens": 127744,
+      "completionTokens": 8330,
+      "totalTokens": 155398,
+      "cumulativeTotalTokens": 1220331
+    },
+    {
+      "tMs": 212869,
+      "type": "turn_end",
+      "turn": 1,
+      "answerLength": 2792
+    }
+  ]
+}

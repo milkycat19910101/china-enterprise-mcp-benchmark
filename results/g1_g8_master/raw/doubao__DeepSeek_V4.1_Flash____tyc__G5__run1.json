@@ -1,0 +1,2262 @@
+{
+  "meta": {
+    "startedAt": "2026-12-16T02:51:38.280Z",
+    "framework": "doubao",
+    "accessMode": "proxy",
+    "modelId": "DeepSeek V4.1 Flash 高",
+    "modelName": "DeepSeek V4.1 Flash 高",
+    "contestantId": "tyc",
+    "contestantName": "天眼查 MCP",
+    "contestantRole": "图谱老道",
+    "accountTier": "天眼AI个人VIP (100次/天, 1000次/月)",
+    "taskId": "G5",
+    "taskTitle": "第5关：大客户/发债主体海量司法降噪（JSON 抗压）",
+    "stageType": "sieve",
+    "financialDomain": "大额授信 / 债券尽调司法审查",
+    "runIndex": 1,
+    "notes": "豆包工作模式实测，共用时 8 分 49 秒 (529s)；61 调（3次SVIP受限）；零内置联网泄漏"
+  },
+  "status": "completed",
+  "fatalError": null,
+  "loopLimitHit": false,
+  "metrics": {
+    "totalDurationMs": 529000,
+    "llmCallsCount": 0,
+    "toolCallsCount": 61,
+    "billableToolCalls": 58,
+    "failedToolCalls": 3,
+    "duplicateToolCalls": 11,
+    "schemaToolsCount": 23,
+    "schemaEstimatedTokens": 13564,
+    "maxSingleResponseKb": 51.86,
+    "totalResponseKb": 540.11,
+    "truncatedToolCount": 0,
+    "contextBloatCount": 2,
+    "usage": {
+      "promptTokens": 0,
+      "cachedTokens": 0,
+      "completionTokens": 0,
+      "totalTokens": 0
+    },
+    "cacheHitRatePct": 0,
+    "llmCost": {
+      "inputCostCny": 0,
+      "cachedCostCny": 0,
+      "outputCostCny": 0,
+      "totalLlmCostCny": 0
+    },
+    "apiCost": {
+      "billableCalls": 58,
+      "failedCalls": 3,
+      "estimatedApiCostCny": 17.4,
+      "capTriggered": false,
+      "billingNote": "按天眼AI官方¥150/500次额度包折算¥0.30/次（VIP自带100次/天、1000次/月免费；G1实扣34次）"
+    },
+    "estimatedTotalCostCny": 17.4
+  },
+  "turnOutputs": [
+    {
+      "turn": 1,
+      "prompt": "针对【恒大地产集团有限公司】与【中国泛海控股集团有限公司】两家高频涉诉大型主体，请勿罗列全部历史小额诉讼。请仅精准筛选并汇总两家各自：\n1. 截至目前的**破产清算 / 预重整最新司法程序进展**（精确到法院与关键裁定时间）；\n2. 近两年（2025–2026年）涉及**金融借款/信托纠纷或单笔标的超 1 亿元**的典型被执行记录（列出执行法院、标的金额与案号）；\n3. 当前被执行总规模与失信/限消概览。",
+      "answer": "微信公众号"
+    }
+  ],
+  "finalAnswer": "# 对公授信与风控合规审查：恒大地产集团有限公司、中国泛海控股集团有限公司\r\n\r\n**数据口径**：以下结果均来自本次已启用的外部企业数据连接器（arena_tyc）实时返回，查询日为 2026-12-16。被执行人“执行标的”为天眼查明细字段的逐条加总，并非法院汇总数；明细不含“案由”字段。终本案件明细需 SVIP，未获取。查不到的字段已标注「未查到」。\r\n\r\n---\r\n\r\n## 一、恒大地产集团有限公司\r\n\r\n### 1. 破产清算 / 预重整最新司法程序进展\r\n\r\n| 时间 | 案号 | 案件类型 | 申请人 / 被申请人 | 进展情况 |\r\n|---|---|---|---|---|\r\n| 2026-08-21 | (2026)粤01破395号 | 破产案件（破产清算） | 申请人：广州农村商业银行股份有限公司华夏支行；被申请人：恒大地产集团有限公司 | 广州市中级人民法院于 2026-08-21 裁定受理破产清算申请，并指定清算组为管理人，债权申报截止 2026-11-21（法院、裁定受理日期、管理人、债权申报截止日来自新闻舆情与公开报道；破产重整工具记录“提交时间”为 2026-08-21，未取得裁定书原文） |\r\n| 2026-12-08 | — | — | — | 第一次债权人会议已召开（新闻舆情口径，自媒体披露“申报债务约1.06万亿元、账面货币资金约3.84亿元”，未经法院文书核验） |\r\n| 2026-12-11 | (2026)琼97破申51号 | 破产审查案件 | 申请人：北京费尔消防技术工程有限公司；被申请人：恒大地产集团有限公司、儋州恒大滨海投资有限公司 | 新增破产审查申请，状态在办；受理法院名称工具未列明（未查到） |\r\n\r\n- 另：风险总览显示强制清算记录 1 条（未展开明细）。\r\n- **预重整**：未查到预重整记录（破产重整维度仅见“破产案件”“破产审查案件”）。\r\n\r\n### 2. 近两年（2025–2026 年）单笔标的超 1 亿元典型被执行记录\r\n\r\n被执行人共 201 条；其中 2025–2026 年立案且单笔执行标的 **超过 1 亿元共 40 条，合计 33,019,578,682 元（约 330.20 亿元）**；另有 3 条标的恰为 1 亿元：(2026)皖1503执恢858号、859号（六安市裕安区人民法院，2026-12-02）、(2026)皖0603执恢461号（淮北市相山区人民法院，2026-11-02）。典型大额记录（前 15 条）如下：\r\n\r\n| 案号 | 立案时间 | 执行法院 | 执行标的（元） |\r\n|---|---|---|---|\r\n| (2026)粤01执1232号 | 2026-02-10 | 广东省广州市中级人民法院 | 4,044,767,230（40.45亿） |\r\n| (2025)粤03执恢1260号 | 2025-09-22 | 广东省深圳市中级人民法院 | 3,897,977,090（38.98亿） |\r\n| (2025)粤01执3321号 | 2025-07-18 | 广东省广州市中级人民法院 | 3,234,448,900（32.34亿） |\r\n| (2025)粤03执恢1259号 | 2025-09-22 | 广东省深圳市中级人民法院 | 2,073,764,100（20.74亿） |\r\n| (2026)黑0110执恢1047号 | 2026-07-10 | 哈尔滨市香坊区人民法院 | 2,068,312,060（20.68亿） |\r\n| (2025)粤03执恢1419号 | 2025-11-24 | 广东省深圳市中级人民法院 | 2,001,435,520（20.01亿） |\r\n| (2025)苏0507执恢294号 | 2025-06-12 | 苏州市相城区人民法院 | 1,539,218,430（15.39亿） |\r\n| (2025)鲁02执恢87号 | 2025-08-13 | 山东省青岛市中级人民法院 | 1,276,436,610（12.76亿） |\r\n| (2026)豫0811执1686号 | 2026-06-25 | 焦作市山阳区人民法院 | 1,117,459,330（11.17亿） |\r\n| (2025)鲁03执1092号 | 2025-11-10 | 山东省淄博市中级人民法院 | 916,083,140（9.16亿） |\r\n| (2026)辽01执834号 | 2026-03-16 | 辽宁省沈阳市中级人民法院 | 893,043,970（8.93亿） |\r\n| (2026)黔01执549号 | 2026-01-29 | 贵州省贵阳市中级人民法院 | 887,866,560（8.88亿） |\r\n| (2026)粤06执1473号 | 2026-09-14 | 广东省佛山市中级人民法院 | 813,883,970（8.14亿） |\r\n| (2025)粤01执3928号 | 2025-08-18 | 广东省广州市中级人民法院 | 785,822,910（7.86亿） |\r\n| (2026)粤03执恢510号 | 2026-06-15 | 广东省深圳市中级人民法院 | 656,009,150（6.56亿） |\r\n\r\n其余 25 条单笔标的 1.18 亿–4.85 亿元（如 (2026)鲁08执恢90号 4.85 亿、济宁中院；(2026)湘0602执恢1474号 4.73 亿、岳阳楼区法院；(2026)甘95执46号 4.39 亿、甘肃矿区法院等）。**案由：未查到**（被执行人明细不提供案由，无法确认其中哪些属于金融借款/信托纠纷，以上按“单笔标的超 1 亿元”口径筛选）。\r\n\r\n### 3. 当前被执行总规模与失信 / 限消概览\r\n\r\n- **被执行人**：201 条，逐条执行标的合计 **35,518,581,145 元（约 355.19 亿元）**（含恢复执行案件及 2 条 2023 年立案的执恢案件）；历史被执行人 5877 条。\r\n- **终本案件**：2200 条；未履行金额明细未获取（需 SVIP，未查到）。\r\n- **失信被执行人**：当前 **354 条**，历史 223 条；最新如 (2026)琼9003执3558号（儋州市人民法院，2026-11-26，涉案 819.56 万元），失信情形包括“有履行能力而拒不履行”“违反财产报告制度”“其他规避执行”。\r\n- **限制消费令**：风险总览口径当前 **2 条**、历史 3563 条；“限制高消费”明细接口返回 60 条，首页受限对象均为公司法定代表人赵长龙（最新：(2025)粤0303执2286号，深圳市罗湖区人民法院，2025-01-16 立案，涉案 472.47 万元）。\r\n\r\n---\r\n\r\n## 二、中国泛海控股集团有限公司\r\n\r\n### 1. 破产清算 / 预重整最新司法程序进展\r\n\r\n- **本主体（中国泛海控股集团有限公司）**：**未查到**破产清算、破产重整或预重整记录（风险总览“自身风险”无破产案件，破产重整维度无记录）。\r\n- **关联主体进展（非本次审查主体，供风险传导判断）**：\r\n  - 控股上市子公司 **泛海控股股份有限公司**（400205，退市“泛海3”）：破产审查案件 (2023)京01破申391号，申请人北京狮王资产管理有限公司，提交时间 2023-04-27，状态在办；未查到后续受理或预重整记录。\r\n  - 泛海控股控股子公司 **武汉中央商务区股份有限公司**：破产审查案件 (2025)鄂01破申33号（申请人武汉高斯美创新产业有限公司，2025-05-15）；破产案件 (2026)鄂01破31号（申请人江苏瑞迪装饰工程有限公司、武汉高斯美创新产业有限公司，2026-08-20）。据泛海控股公告及新闻：**武汉市中级人民法院 2026 年 8 月裁定受理重整申请并指定清算组为管理人，2026-11-11 召开第一次债权人会议**；2026-11-13 公告显示武汉泛海城市广场开发投资有限公司、武汉中心大厦开发投资有限公司亦已召开第一次债权人会议。\r\n\r\n### 2. 近两年（2025–2026 年）典型被执行记录\r\n\r\n被执行人共 20 条，立案时间 2025-03-13 至 2026-10-23；其中单笔执行标的 **超过 1 亿元共 10 条，合计 141,031,110,272 元（约 1410.31 亿元）**：\r\n\r\n| 案号 | 立案时间 | 执行法院 | 执行标的（元） |\r\n|---|---|---|---|\r\n| (2025)京74执1632号 | 2025-10-21 | 北京金融法院 | 127,263,425,000（1272.63亿） |\r\n| (2025)京02执恢388号 | 2025-11-10 | 北京市第二中级人民法院 | 3,460,208,380（34.60亿） |\r\n| (2025)京02执恢369号 | 2025-10-30 | 北京市第二中级人民法院 | 2,816,605,950（28.17亿） |\r\n| (2026)津03执368号 | 2026-05-13 | 天津市第三中级人民法院 | 2,427,180,800（24.27亿） |\r\n| (2026)京02执恢429号 | 2026-10-10 | 北京市第二中级人民法院 | 1,827,852,930（18.28亿） |\r\n| (2025)京03执恢368号 | 2025-12-03 | 北京市第三中级人民法院 | 1,368,163,580（13.68亿） |\r\n| (2026)京02执恢201号 | 2026-04-29 | 北京市第二中级人民法院 | 977,671,360（9.78亿） |\r\n| (2026)京0108执恢758号 | 2026-07-03 | 北京市海淀区人民法院 | 395,000,000（3.95亿） |\r\n| (2025)京74执353号 | 2025-03-13 | 北京金融法院 | 307,537,920（3.08亿） |\r\n| (2026)粤03执2455号 | 2026-10-14 | 广东省深圳市中级人民法院 | 187,464,352（1.87亿） |\r\n\r\n**案由：未查到**（被执行人明细不含案由字段）。风险总览显示，该公司自身裁判文书曾涉及营业信托纠纷 7 条、保证合同纠纷 2 条、委托理财合同纠纷 1 条等，但无法与上述执行案号一一对应。\r\n\r\n### 3. 当前被执行总规模与失信 / 限消概览\r\n\r\n- **被执行人**：20 条，逐条执行标的合计 **141,063,500,603 元（约 1410.64 亿元）**，其中 (2025)京74执1632号 单笔 1272.63 亿元占比约 90%；历史被执行人 263 条。\r\n- **终本案件**：9 条；未履行金额明细未获取（需 SVIP，未查到）。\r\n- **失信被执行人**：**未查到**（数据源无记录）。\r\n- **限制消费令**：当前 **70 条**、历史 6 条；受限对象均为卢志强，近期如 (2026)京74执882号（2026-11-13 立案）、(2026)京74执834号（2026-10-13 立案）、(2026)京74执626号（2026-07-21 立案）等，执行法院均为北京金融法院。\r\n\r\n---\r\n\r\n## 三、风控结论（精炼）\r\n\r\n1. **恒大地产集团有限公司**：广州市中级人民法院已于 2026-08-21 裁定受理其破产清算，2026-12-11 又新增破产审查申请；被执行人 201 条合计 355.19 亿元，失信 354 条，限高记录持续。**建议结论：不得新增授信，存量按破产债权申报与清收保全处置（一票否决类）。**\r\n2. **中国泛海控股集团有限公司**：自身暂未进入破产程序、无失信记录，但被执行 20 条合计 1410.64 亿元（单笔 1272.63 亿元），限高 70 条（卢志强），核心上市平台泛海控股及控股子公司武汉中央商务区股份已进入重整并召开债权人会议，风险传导明显。**建议结论：审慎准入并从严压降，存量授信按一票否决类管理。**\r\n3. **数据边界**：终本案件未履行金额（需 SVIP）、执行案件案由均未查到；恒大破产受理法院与裁定日期、第一次债权人会议信息来自新闻舆情与公开报道，未取得裁定书原文，建议放款/审批前以法院文书核验。",
+  "toolCalls": [
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 166875,
+      "serverKey": "tyc",
+      "rawName": "search_companies",
+      "openAiToolName": "tyc__search_companies",
+      "args": {
+        "match_mode": "exact",
+        "page_size": 10,
+        "query": "恒大地产集团有限公司",
+        "scopes": [
+          "company_name"
+        ]
+      },
+      "durationMs": 498,
+      "rawResponseBytes": 3314,
+      "sentToLlmBytes": 3314,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "> 后续调用建议：基础工商、简介、联系方式、标签、规模、曾用名、地址、园区、Logo 等简单基础信息，直接调用 `get_company_basic_profile`，优先复制候选表中的企业名称传 `company_name`；集团/关联结构轻量识别用 `get_group_info`，集团成员、集团投资方、对外投资、控制链、VIE、关联方追踪用 `get_company_group_profile`；高管、创始人、核心团队等人员问题先用 `get_company_people`，指定人员后直接用 `get_person_profile` 或 `get_person_risk_profile`；股权、司法诉讼、风险、经营公示、知识产权、历史、财务/上市、招投标、舆情等其他专项维度，先调用 `get_company_capabilities`，必须传候选表中的 `company_id`，建议同时传 `company_name` 用于展示和后续主体参数；拿到真实 `tool_name` 后，根据用户需求和工具描述充分调用必要工具，优先用 `call_tool` 单步查询，低依赖事实补齐才用 `call_tools_batch`，这些后续公司维度调用仍优先传 `company_name`。取得真实 `tool_name` 后直接通过代理执行，不需要到平台再次搜索该内部工具名。按公告标题关"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 168407,
+      "serverKey": "tyc",
+      "rawName": "search_companies",
+      "openAiToolName": "tyc__search_companies",
+      "args": {
+        "match_mode": "exact",
+        "page_size": 10,
+        "query": "中国泛海控股集团有限公司",
+        "scopes": [
+          "company_name"
+        ]
+      },
+      "durationMs": 610,
+      "rawResponseBytes": 3758,
+      "sentToLlmBytes": 3758,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "> 后续调用建议：基础工商、简介、联系方式、标签、规模、曾用名、地址、园区、Logo 等简单基础信息，直接调用 `get_company_basic_profile`，优先复制候选表中的企业名称传 `company_name`；集团/关联结构轻量识别用 `get_group_info`，集团成员、集团投资方、对外投资、控制链、VIE、关联方追踪用 `get_company_group_profile`；高管、创始人、核心团队等人员问题先用 `get_company_people`，指定人员后直接用 `get_person_profile` 或 `get_person_risk_profile`；股权、司法诉讼、风险、经营公示、知识产权、历史、财务/上市、招投标、舆情等其他专项维度，先调用 `get_company_capabilities`，必须传候选表中的 `company_id`，建议同时传 `company_name` 用于展示和后续主体参数；拿到真实 `tool_name` 后，根据用户需求和工具描述充分调用必要工具，优先用 `call_tool` 单步查询，低依赖事实补齐才用 `call_tools_batch`，这些后续公司维度调用仍优先传 `company_name`。取得真实 `tool_name` 后直接通过代理执行，不需要到平台再次搜索该内部工具名。按公告标题关"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 172580,
+      "serverKey": "tyc",
+      "rawName": "get_company_capabilities",
+      "openAiToolName": "tyc__get_company_capabilities",
+      "args": {
+        "company_id": "7219966",
+        "company_name": "恒大地产集团有限公司"
+      },
+      "durationMs": 657,
+      "rawResponseBytes": 53107,
+      "sentToLlmBytes": 53107,
+      "truncated": false,
+      "contextBloatWarning": true,
+      "isError": false,
+      "responsePreview": "# 公司工具可用情况：恒大地产集团有限公司 ## 元信息 | 字段 | 值 | | --- | --- | | company_name | 恒大地产集团有限公司 | | company_id | `7219966` | | generated_at | 2026-12-16 10:54:30 | | 权益阶段 | 正式期 | | 当前数据权益 | VIP | | 可调用工具数 | 105 | | 当前未查询到记录的维度数 | 25 | | 按需可调用工具数 | 17 | - 调用：探索式追踪优先用 `call_tool` 单步调用；同一公司下互相独立的低依赖事实补齐才用 `call_tools_batch`，每批最多 3 个。 - 工具名规则：`tool_name` 只能逐字复制下方 `tool_name` 列中的真实工具名；不要把中文维度翻译成英文工具名，不要使用其他系统的工具名，不要凭经验猜测同义工具名。 - 执行衔接：取得真实 `tool_name` 后，按本表参数直接通过 `call_tool` 执行，不需要到平台再次搜索该内部工具名。 - 主体参数规则：后续 `call_tool`/`call_tools_batch` 顶层优先使用 `company_name`；不要仅因为 `search_companies` 返回了 `id` 就改用 `company_id`，只有无"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 174079,
+      "serverKey": "tyc",
+      "rawName": "get_company_capabilities",
+      "openAiToolName": "tyc__get_company_capabilities",
+      "args": {
+        "company_id": "4493851",
+        "company_name": "中国泛海控股集团有限公司"
+      },
+      "durationMs": 462,
+      "rawResponseBytes": 47709,
+      "sentToLlmBytes": 47709,
+      "truncated": false,
+      "contextBloatWarning": true,
+      "isError": false,
+      "responsePreview": "# 公司工具可用情况：中国泛海控股集团有限公司 ## 元信息 | 字段 | 值 | | --- | --- | | company_name | 中国泛海控股集团有限公司 | | company_id | `4493851` | | generated_at | 2026-12-16 10:54:32 | | 权益阶段 | 正式期 | | 当前数据权益 | VIP | | 可调用工具数 | 86 | | 当前未查询到记录的维度数 | 44 | | 按需可调用工具数 | 17 | - 调用：探索式追踪优先用 `call_tool` 单步调用；同一公司下互相独立的低依赖事实补齐才用 `call_tools_batch`，每批最多 3 个。 - 工具名规则：`tool_name` 只能逐字复制下方 `tool_name` 列中的真实工具名；不要把中文维度翻译成英文工具名，不要使用其他系统的工具名，不要凭经验猜测同义工具名。 - 执行衔接：取得真实 `tool_name` 后，按本表参数直接通过 `call_tool` 执行，不需要到平台再次搜索该内部工具名。 - 主体参数规则：后续 `call_tool`/`call_tools_batch` 顶层优先使用 `company_name`；不要仅因为 `search_companies` 返回了 `id` 就改用 `company_id`，"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 187198,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_name": "恒大地产集团有限公司",
+        "tool_name": "get_bankruptcy_reorganization"
+      },
+      "durationMs": 674,
+      "rawResponseBytes": 2224,
+      "sentToLlmBytes": 2224,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 破产重整：恒大地产集团有限公司 - tool: `get_bankruptcy_reorganization` > 摘要：该查询实体共有2条破产重整记录。 ### 概览字段 | 字段 | 值 | |---|---| | 总数 | 2 | | _list | 企业ID=7219966；明细=案号=（2026）琼97破申51号；申请人=申请人=北京费尔消防技术工程有限公司；applicantGid=27046022；案件类型=破产审查案件；respondent=恒大地产集团有限公司, 儋州恒大滨海投资有限公司；状态=1 / 案号=（2026）粤01破395号；申请人=申请人=广州农村商业银行股份有限公司华夏支行；applicantGid=2332411460；案件类型=破产案件；respondent=恒大地产集团有限公司；状态=1；pageNum=1；pageSize=20；总数=2 | | 企业ID | 7219966 | | pageNum | 1 | | pageSize | 20 | ### 破产重整（2 条） | # | 案号 | 申请人 | 案件类型 | 被申请人 | 状态 | 提交时间 | UUID | |---|---|---|---|---|---|---|---| | 1 | （2026）琼97破申51号 | 申请人=北京费尔消防技术工程有限公司；applica"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 188388,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_name": "恒大地产集团有限公司",
+        "tool_name": "get_judgment_debtor_info"
+      },
+      "durationMs": 417,
+      "rawResponseBytes": 3285,
+      "sentToLlmBytes": 3285,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 被执行人：恒大地产集团有限公司 - tool: `get_judgment_debtor_info` > 摘要：该查询实体共有201条被执行人记录。本次展示20条。 > 展示条数：总数 201 条；本次原始返回 20 条，展示 20 条；必要时通过 `page` / `page_size` 翻页或扩大返回。 ### 被执行人（20 条） | # | 被执行人名称 | 案号 | 立案时间 | 执行法院 | 执行标的 | 证件号码 | |---|---|---|---|---|---|---| | 1 | 恒大地产集团有限公司 | (2026)粤07执788号 | 2026-12-03 | 广东省江门市中级人民法院 | 800.0 | 91440101231****152Y | | 2 | 恒大地产集团有限公司 | (2026)粤07执787号 | 2026-12-03 | 广东省江门市中级人民法院 | 2643.0 | 23124515-2 | | 3 | 恒大地产集团有限公司 | (2026)皖1503执恢859号 | 2026-12-02 | 六安市裕安区人民法院 | 100000000.0 | 91440101231****152Y | | 4 | 恒大地产集团有限公司 | (2026)皖1503执恢858号 | 2026-12-02 | 六安市裕安区人民法院 | 1000"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 195765,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {},
+        "company_name": "恒大地产集团有限公司",
+        "tool_name": "get_risk_overview"
+      },
+      "durationMs": 6849,
+      "rawResponseBytes": 29924,
+      "sentToLlmBytes": 29924,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 风险总览：恒大地产集团有限公司 - tool: `get_risk_overview` > 摘要：已返回风险总览摘要；摘要行数、上游计数与企业简介数字可能属于不同口径。 > 警告：risk_current_company_names: 部分关联主体的名称/展示标题未完整核验；逐行 companyNameState/companyNameReason 说明核验结果，原名称/标题保留在 sourceCompanyName/sourceTitle。已核名称来自工商基本信息源快照，不保证实时。 > 数据状态：ok；摘要及诊断行数：71；风险事件总数：未确认。 > 计数口径：total/displayRowCount 是本次返回的风险摘要及诊断行数，不是风险事件总数；上游各层计数单独保留，不跨类别相加，也不从示例推算全量。 > 示例展示：本工具返回的列表是风险统计信息（按关联企业统计、案由统计等），不含具体某一条风险的详细数据；查询某个维度的详细数据须使用对应维度工具。每大类从首页过滤后有有效示例的类型中按数量选取最多 3 个，每个示例列表最多 5 条；自身及历史风险按有效内容展示，周边及预警过滤 relation=unknown，空白行不展示，同数保持来源顺序，未知数量后置。示例不代表风险事件总数；指定风险维度后可分页读取当前快照中的示例。 ### 上游计数来源 | sourcePat"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 210393,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 100
+        },
+        "company_name": "恒大地产集团有限公司",
+        "tool_name": "get_judgment_debtor_info"
+      },
+      "durationMs": 559,
+      "rawResponseBytes": 3285,
+      "sentToLlmBytes": 3285,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 被执行人：恒大地产集团有限公司 - tool: `get_judgment_debtor_info` > 摘要：该查询实体共有201条被执行人记录。本次展示20条。 > 展示条数：总数 201 条；本次原始返回 20 条，展示 20 条；必要时通过 `page` / `page_size` 翻页或扩大返回。 ### 被执行人（20 条） | # | 被执行人名称 | 案号 | 立案时间 | 执行法院 | 执行标的 | 证件号码 | |---|---|---|---|---|---|---| | 1 | 恒大地产集团有限公司 | (2026)粤07执788号 | 2026-12-03 | 广东省江门市中级人民法院 | 800.0 | 91440101231****152Y | | 2 | 恒大地产集团有限公司 | (2026)粤07执787号 | 2026-12-03 | 广东省江门市中级人民法院 | 2643.0 | 23124515-2 | | 3 | 恒大地产集团有限公司 | (2026)皖1503执恢859号 | 2026-12-02 | 六安市裕安区人民法院 | 100000000.0 | 91440101231****152Y | | 4 | 恒大地产集团有限公司 | (2026)皖1503执恢858号 | 2026-12-02 | 六安市裕安区人民法院 | 1000"
+    },
+    {
+      "turn": 1,
+      "step": 9,
+      "tEndMs": 212057,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_name": "中国泛海控股集团有限公司",
+        "tool_name": "get_judgment_debtor_info"
+      },
+      "durationMs": 456,
+      "rawResponseBytes": 3272,
+      "sentToLlmBytes": 3272,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 被执行人：中国泛海控股集团有限公司 - tool: `get_judgment_debtor_info` > 摘要：该查询实体共有20条被执行人记录。 ### 被执行人（20 条） | # | 被执行人名称 | 案号 | 立案时间 | 执行法院 | 执行标的 | 证件号码 | |---|---|---|---|---|---|---| | 1 | 中国泛海控股集团有限公司 | (2026)琼9023执2998号 | 2026-10-23 | 澄迈县人民法院 | 4455393.0 | 91110000101****2936 | | 2 | 中国泛海控股集团有限公司 | (2026)粤03执2455号 | 2026-10-14 | 广东省深圳市中级人民法院 | 187464352.0 | 91110000101****2936 | | 3 | 中国泛海控股集团有限公司 | (2026)京02执恢429号 | 2026-10-10 | 北京市第二中级人民法院 | 1827852930.0 | 91110000101****2936 | | 4 | 中国泛海控股集团有限公司 | (2026)京74执626号 | 2026-07-21 | 北京金融法院 | 135525 | 91110000101****2936 | | 5 | 中国泛海控股集团有限公司 | (2026)京74执584"
+    },
+    {
+      "turn": 1,
+      "step": 10,
+      "tEndMs": 214687,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {},
+        "company_name": "中国泛海控股集团有限公司",
+        "tool_name": "get_risk_overview"
+      },
+      "durationMs": 1603,
+      "rawResponseBytes": 27546,
+      "sentToLlmBytes": 27546,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 风险总览：中国泛海控股集团有限公司 - tool: `get_risk_overview` > 摘要：已返回风险总览摘要；摘要行数、上游计数与企业简介数字可能属于不同口径。 > 警告：risk_current_company_names: 部分关联主体的名称/展示标题未完整核验；逐行 companyNameState/companyNameReason 说明核验结果，原名称/标题保留在 sourceCompanyName/sourceTitle。已核名称来自工商基本信息源快照，不保证实时。 > 数据状态：ok；摘要及诊断行数：57；风险事件总数：未确认。 > 计数口径：total/displayRowCount 是本次返回的风险摘要及诊断行数，不是风险事件总数；上游各层计数单独保留，不跨类别相加，也不从示例推算全量。 > 示例展示：本工具返回的列表是风险统计信息（按关联企业统计、案由统计等），不含具体某一条风险的详细数据；查询某个维度的详细数据须使用对应维度工具。每大类从首页过滤后有有效示例的类型中按数量选取最多 3 个，每个示例列表最多 5 条；自身及历史风险按有效内容展示，周边及预警过滤 relation=unknown，空白行不展示，同数保持来源顺序，未知数量后置。示例不代表风险事件总数；指定风险维度后可分页读取当前快照中的示例。 ### 上游计数来源 | sourceP"
+    },
+    {
+      "turn": 1,
+      "step": 11,
+      "tEndMs": 230789,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 2,
+          "page_size": 20
+        },
+        "company_name": "恒大地产集团有限公司",
+        "tool_name": "get_judgment_debtor_info"
+      },
+      "durationMs": 551,
+      "rawResponseBytes": 3297,
+      "sentToLlmBytes": 3297,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 被执行人：恒大地产集团有限公司 - tool: `get_judgment_debtor_info` > 摘要：该查询实体共有201条被执行人记录。本次展示20条。 > 展示条数：总数 201 条；本次原始返回 20 条，展示 20 条；必要时通过 `page` / `page_size` 翻页或扩大返回。 ### 被执行人（20 条） | # | 被执行人名称 | 案号 | 立案时间 | 执行法院 | 执行标的 | 证件号码 | |---|---|---|---|---|---|---| | 1 | 恒大地产集团有限公司 | (2026)鲁0102执7930号 | 2026-11-05 | 济南市历下区人民法院 | 2066507.0 | 23124515-2 | | 2 | 恒大地产集团有限公司 | (2026)鲁0104执恢931号 | 2026-11-02 | 济南市槐荫区人民法院 | 949738.0 | 91440101231****152Y | | 3 | 恒大地产集团有限公司 | (2026)鲁0104执恢930号 | 2026-11-02 | 济南市槐荫区人民法院 | 675816.0 | 23124515-2 | | 4 | 恒大地产集团有限公司 | (2026)皖0603执恢462号 | 2026-11-02 | 淮北市相山区人民法院 | 28107507"
+    },
+    {
+      "turn": 1,
+      "step": 12,
+      "tEndMs": 231872,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 3,
+          "page_size": 20
+        },
+        "company_name": "恒大地产集团有限公司",
+        "tool_name": "get_judgment_debtor_info"
+      },
+      "durationMs": 205,
+      "rawResponseBytes": 3328,
+      "sentToLlmBytes": 3328,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 被执行人：恒大地产集团有限公司 - tool: `get_judgment_debtor_info` > 摘要：该查询实体共有201条被执行人记录。本次展示20条。 > 展示条数：总数 201 条；本次原始返回 20 条，展示 20 条；必要时通过 `page` / `page_size` 翻页或扩大返回。 ### 被执行人（20 条） | # | 被执行人名称 | 案号 | 立案时间 | 执行法院 | 执行标的 | 证件号码 | |---|---|---|---|---|---|---| | 1 | 恒大地产集团有限公司 | (2026)赣03执620号 | 2026-10-19 | 江西省萍乡市中级人民法院 | 96613760.0 | 91440101231****152Y | | 2 | 恒大地产集团有限公司 | (2026)宁0106执8258号 | 2026-10-19 | 银川市金凤区人民法院 | 748759.0 | 91440101231****152Y | | 3 | 恒大地产集团有限公司 | (2026)苏1003执9532号 | 2026-10-15 | 扬州市邗江区人民法院 | 691399.0 | 91440101231****152Y | | 4 | 恒大地产集团有限公司 | (2026)冀0403执恢1065号 | 2026-10-15 | 邯郸"
+    },
+    {
+      "turn": 1,
+      "step": 13,
+      "tEndMs": 233140,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_name": "中国泛海控股集团有限公司",
+        "tool_name": "get_high_consumption_restriction"
+      },
+      "durationMs": 603,
+      "rawResponseBytes": 10327,
+      "sentToLlmBytes": 10327,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 限制高消费：中国泛海控股集团有限公司 - tool: `get_high_consumption_restriction` > 摘要：该查询实体共有70条限制高消费记录。本次展示20条。 > 展示条数：总数 70 条；本次原始返回 20 条，展示 20 条；必要时通过 `page` / `page_size` 翻页或扩大返回。 ### 限制高消费（20 条） | # | 企业名称 | 案号 | 发布日期 | 涉案金额 | 申请人 | 申请人企业ID | 立案时间 | 企业ID | 执行法院 | 关系图ID | ID | restrictedPerson | |---|---|---|---|---|---|---|---|---|---|---|---|---| | 1 | 中国泛海控股集团有限公司 | (2026)京74执882号 | 2026-11-23 | 0 | 审判第一庭移送执行 | - | 2026-11-13 | 4493851 | - | 1826741477-c4493851 | 91392752 | 卢志强 | | 2 | 中国泛海控股集团有限公司 | (2026)京74执834号 | 2026-11-19 | 0 | 审判第一庭移送执行 | - | 2026-10-13 | 4493851 | - | 1826741477-c4493851 | 91186"
+    },
+    {
+      "turn": 1,
+      "step": 14,
+      "tEndMs": 235384,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20,
+          "risk_dimension": "破产案件",
+          "risk_group": "预警提醒"
+        },
+        "company_name": "中国泛海控股集团有限公司",
+        "tool_name": "get_risk_overview"
+      },
+      "durationMs": 1259,
+      "rawResponseBytes": 1261,
+      "sentToLlmBytes": 1261,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 风险总览：中国泛海控股集团有限公司 - tool: `get_risk_overview` 本列表是风险统计信息（按关联企业统计、案由统计等），不含具体某一条风险的详细数据；查询某个维度的详细数据须使用对应维度工具。分页总数仅指快照中已返回的风险统计条目数；上游风险数量保留在 reportedCounts，不据统计条目数推算风险事件总数。 ### 上游类别数量 | 来源路径 | 上游数量 | |---|---:| | riskList[3].list[2].total | 1 | 第 1 页，共 1 页；本页 1 条，快照风险统计信息共 1 条。 - 来源：`riskList[3].list[2].list[0]` ```json {\"companyId\":144003285,\"companyName\":\"中国民生银行股份有限公司\",\"companyNameFreshness\":\"source_snapshot\",\"companyNameReason\":\"current_name_match\",\"companyNameSource\":\"registration_basic_info\",\"companyNameState\":\"verified\",\"desc\":\"破产案件\",\"id\":288646100,\"riskCount\":1,\"sourceCompanyName\":\"中国民生"
+    },
+    {
+      "turn": 1,
+      "step": 15,
+      "tEndMs": 243715,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 4,
+          "page_size": 20
+        },
+        "company_name": "恒大地产集团有限公司",
+        "tool_name": "get_judgment_debtor_info"
+      },
+      "durationMs": 585,
+      "rawResponseBytes": 3385,
+      "sentToLlmBytes": 3385,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 被执行人：恒大地产集团有限公司 - tool: `get_judgment_debtor_info` > 摘要：该查询实体共有201条被执行人记录。本次展示20条。 > 展示条数：总数 201 条；本次原始返回 20 条，展示 20 条；必要时通过 `page` / `page_size` 翻页或扩大返回。 ### 被执行人（20 条） | # | 被执行人名称 | 案号 | 立案时间 | 执行法院 | 执行标的 | 证件号码 | |---|---|---|---|---|---|---| | 1 | 恒大地产集团有限公司 | (2026)桂06执248号 | 2026-09-21 | 广西壮族自治区防城港市中级人民法院 | 291991392.0 | 91440101231****152Y | | 2 | 恒大地产集团有限公司 | (2026)辽02执1174号 | 2026-09-20 | 辽宁省大连市中级人民法院 | 1011653.0 | 91440101231****152Y | | 3 | 恒大地产集团有限公司 | (2026)辽02执1175号 | 2026-09-20 | 辽宁省大连市中级人民法院 | 5202074.0 | 23124515-2 | | 4 | 恒大地产集团有限公司 | (2026)湘0111执恢1513号 | 2026-09-20 | 长沙市"
+    },
+    {
+      "turn": 1,
+      "step": 16,
+      "tEndMs": 245047,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 5,
+          "page_size": 20
+        },
+        "company_name": "恒大地产集团有限公司",
+        "tool_name": "get_judgment_debtor_info"
+      },
+      "durationMs": 378,
+      "rawResponseBytes": 3280,
+      "sentToLlmBytes": 3280,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 被执行人：恒大地产集团有限公司 - tool: `get_judgment_debtor_info` > 摘要：该查询实体共有201条被执行人记录。本次展示20条。 > 展示条数：总数 201 条；本次原始返回 20 条，展示 20 条；必要时通过 `page` / `page_size` 翻页或扩大返回。 ### 被执行人（20 条） | # | 被执行人名称 | 案号 | 立案时间 | 执行法院 | 执行标的 | 证件号码 | |---|---|---|---|---|---|---| | 1 | 恒大地产集团有限公司 | (2026)赣0802执2995号 | 2026-08-25 | 吉安市吉州区人民法院 | 18178920.0 | 23124515-2 | | 2 | 恒大地产集团有限公司 | (2026)渝0113执16930号 | 2026-08-24 | 重庆市巴南区人民法院 | 15368.0 | 23124515-2 | | 3 | 恒大地产集团有限公司 | (2026)桂0105执7500号 | 2026-08-24 | 南宁市江南区人民法院 | 13017.0 | 23124515-2 | | 4 | 恒大地产集团有限公司 | (2026)湘0304执恢749号 | 2026-08-19 | 湘潭市岳塘区人民法院 | 67137856.0 | 9144"
+    },
+    {
+      "turn": 1,
+      "step": 17,
+      "tEndMs": 248106,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_name": "中国泛海控股集团有限公司",
+        "tool_name": "get_bankruptcy_reorganization"
+      },
+      "durationMs": 428,
+      "rawResponseBytes": 339,
+      "sentToLlmBytes": 339,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 破产重整：中国泛海控股集团有限公司 - tool: `get_bankruptcy_reorganization` > 摘要：当前未发现【破产重整】记录，仅表示本次未返回记录，不代表实际不存在或无风险。 > 空结果：未发现该维度记录 > 空结果状态：当前数据源未查到记录（`no_record_in_source`） "
+    },
+    {
+      "turn": 1,
+      "step": 18,
+      "tEndMs": 255173,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20,
+          "risk_dimension": "强制清算",
+          "risk_group": "自身风险"
+        },
+        "company_name": "恒大地产集团有限公司",
+        "tool_name": "get_risk_overview"
+      },
+      "durationMs": 5999,
+      "rawResponseBytes": 805,
+      "sentToLlmBytes": 805,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 风险总览：恒大地产集团有限公司 - tool: `get_risk_overview` 本列表是风险统计信息（按关联企业统计、案由统计等），不含具体某一条风险的详细数据；查询某个维度的详细数据须使用对应维度工具。分页总数仅指快照中已返回的风险统计条目数；上游风险数量保留在 reportedCounts，不据统计条目数推算风险事件总数。 ### 上游类别数量 | 来源路径 | 上游数量 | |---|---:| | riskList[0].list[2].total | 1 | 第 1 页，共 1 页；本页 1 条，快照风险统计信息共 1 条。 - 来源：`riskList[0].list[2].list[0]` ```json {\"companyId\":null,\"desc\":\"强制清算\",\"id\":26809024875,\"riskCount\":1,\"title\":\"该公司申请其他公司强制清算的案件信息\",\"type\":45} ``` "
+    },
+    {
+      "turn": 1,
+      "step": 19,
+      "tEndMs": 260073,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 6,
+          "page_size": 20
+        },
+        "company_name": "恒大地产集团有限公司",
+        "tool_name": "get_judgment_debtor_info"
+      },
+      "durationMs": 826,
+      "rawResponseBytes": 3302,
+      "sentToLlmBytes": 3302,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 被执行人：恒大地产集团有限公司 - tool: `get_judgment_debtor_info` > 摘要：该查询实体共有201条被执行人记录。本次展示20条。 > 展示条数：总数 201 条；本次原始返回 20 条，展示 20 条；必要时通过 `page` / `page_size` 翻页或扩大返回。 ### 被执行人（20 条） | # | 被执行人名称 | 案号 | 立案时间 | 执行法院 | 执行标的 | 证件号码 | |---|---|---|---|---|---|---| | 1 | 恒大地产集团有限公司 | (2026)湘0602执恢1600号 | 2026-08-06 | 岳阳市岳阳楼区人民法院 | 178237 | 23124515-2 | | 2 | 恒大地产集团有限公司 | (2026)湘0602执恢1590号 | 2026-08-05 | 岳阳市岳阳楼区人民法院 | 300000 | 91440101231****152Y | | 3 | 恒大地产集团有限公司 | (2026)粤0105执11917号 | 2026-08-04 | 广州市海珠区人民法院 | 24036 | 91440101231****152Y | | 4 | 恒大地产集团有限公司 | (2026)黔0115执10957号 | 2026-08-04 | 贵阳市观山湖区人民法院 | "
+    },
+    {
+      "turn": 1,
+      "step": 20,
+      "tEndMs": 260895,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 7,
+          "page_size": 20
+        },
+        "company_name": "恒大地产集团有限公司",
+        "tool_name": "get_judgment_debtor_info"
+      },
+      "durationMs": 423,
+      "rawResponseBytes": 3317,
+      "sentToLlmBytes": 3317,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 被执行人：恒大地产集团有限公司 - tool: `get_judgment_debtor_info` > 摘要：该查询实体共有201条被执行人记录。本次展示20条。 > 展示条数：总数 201 条；本次原始返回 20 条，展示 20 条；必要时通过 `page` / `page_size` 翻页或扩大返回。 ### 被执行人（20 条） | # | 被执行人名称 | 案号 | 立案时间 | 执行法院 | 执行标的 | 证件号码 | |---|---|---|---|---|---|---| | 1 | 恒大地产集团有限公司 | (2026)湘0602执恢1483号 | 2026-07-23 | 岳阳市岳阳楼区人民法院 | 13345 | 91440101231****152Y | | 2 | 恒大地产集团有限公司 | (2026)湘0602执恢1496号 | 2026-07-22 | 岳阳市岳阳楼区人民法院 | 236477 | 23124515-2 | | 3 | 恒大地产集团有限公司 | (2026)湘0602执恢1474号 | 2026-07-21 | 岳阳市岳阳楼区人民法院 | 472931104.0 | 91440101231****152Y | | 4 | 恒大地产集团有限公司 | (2026)琼0107执4446号 | 2026-07-21 | 海口市琼山区人民法"
+    },
+    {
+      "turn": 1,
+      "step": 21,
+      "tEndMs": 271528,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 8,
+          "page_size": 20
+        },
+        "company_name": "恒大地产集团有限公司",
+        "tool_name": "get_judgment_debtor_info"
+      },
+      "durationMs": 5008,
+      "rawResponseBytes": 24,
+      "sentToLlmBytes": 24,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"fetch failed\"}"
+    },
+    {
+      "turn": 1,
+      "step": 22,
+      "tEndMs": 273750,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 9,
+          "page_size": 20
+        },
+        "company_name": "恒大地产集团有限公司",
+        "tool_name": "get_judgment_debtor_info"
+      },
+      "durationMs": 541,
+      "rawResponseBytes": 3376,
+      "sentToLlmBytes": 3376,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 被执行人：恒大地产集团有限公司 - tool: `get_judgment_debtor_info` > 摘要：该查询实体共有201条被执行人记录。本次展示20条。 > 展示条数：总数 201 条；本次原始返回 20 条，展示 20 条；必要时通过 `page` / `page_size` 翻页或扩大返回。 ### 被执行人（20 条） | # | 被执行人名称 | 案号 | 立案时间 | 执行法院 | 执行标的 | 证件号码 | |---|---|---|---|---|---|---| | 1 | 恒大地产集团有限公司 | (2026)湘0602执恢508号 | 2026-04-21 | 岳阳市岳阳楼区人民法院 | 244646 | 91440101231****152Y | | 2 | 恒大地产集团有限公司 | (2026)黔0115执11531号 | 2026-04-20 | 贵阳市观山湖区人民法院 | 116699.0 | 91440101231****152Y | | 3 | 恒大地产集团有限公司 | (2026)黔0115执11506号 | 2026-04-20 | 贵阳市观山湖区人民法院 | 164620.0 | 91440101231****152Y | | 4 | 恒大地产集团有限公司 | (2026)湘0602执恢497号 | 2026-04-20 | 岳"
+    },
+    {
+      "turn": 1,
+      "step": 23,
+      "tEndMs": 280264,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 8,
+          "page_size": 20
+        },
+        "company_name": "恒大地产集团有限公司",
+        "tool_name": "get_judgment_debtor_info"
+      },
+      "durationMs": 588,
+      "rawResponseBytes": 3364,
+      "sentToLlmBytes": 3364,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 被执行人：恒大地产集团有限公司 - tool: `get_judgment_debtor_info` > 摘要：该查询实体共有201条被执行人记录。本次展示20条。 > 展示条数：总数 201 条；本次原始返回 20 条，展示 20 条；必要时通过 `page` / `page_size` 翻页或扩大返回。 ### 被执行人（20 条） | # | 被执行人名称 | 案号 | 立案时间 | 执行法院 | 执行标的 | 证件号码 | |---|---|---|---|---|---|---| | 1 | 恒大地产集团有限公司 | (2026)湘0902执692号 | 2026-06-23 | 益阳市资阳区人民法院 | 241162 | 23124515-2 | | 2 | 恒大地产集团有限公司 | (2026)川0106执恢967号 | 2026-06-18 | 成都市金牛区人民法院 | 4199129.0 | 91440101231****152Y | | 3 | 恒大地产集团有限公司 | (2026)川0106执恢968号 | 2026-06-18 | 成都市金牛区人民法院 | 6450563.0 | 91440101231****152Y | | 4 | 恒大地产集团有限公司 | (2026)湘0602执恢1050号 | 2026-06-16 | 岳阳市岳阳楼区人民法院 |"
+    },
+    {
+      "turn": 1,
+      "step": 24,
+      "tEndMs": 286988,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 10,
+          "page_size": 20
+        },
+        "company_name": "恒大地产集团有限公司",
+        "tool_name": "get_judgment_debtor_info"
+      },
+      "durationMs": 540,
+      "rawResponseBytes": 3396,
+      "sentToLlmBytes": 3396,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 被执行人：恒大地产集团有限公司 - tool: `get_judgment_debtor_info` > 摘要：该查询实体共有201条被执行人记录。本次展示20条。 > 展示条数：总数 201 条；本次原始返回 20 条，展示 20 条；必要时通过 `page` / `page_size` 翻页或扩大返回。 ### 被执行人（20 条） | # | 被执行人名称 | 案号 | 立案时间 | 执行法院 | 执行标的 | 证件号码 | |---|---|---|---|---|---|---| | 1 | 恒大地产集团有限公司 | (2026)黔01执549号 | 2026-01-29 | 贵州省贵阳市中级人民法院 | 887866560.0 | 91440101231****152Y | | 2 | 恒大地产集团有限公司 | (2026)黔01执536号 | 2026-01-28 | 贵州省贵阳市中级人民法院 | 118122760.0 | 91440101231****152Y | | 3 | 恒大地产集团有限公司 | (2026)黔0115执6203号 | 2026-01-23 | 贵阳市观山湖区人民法院 | 2903238 | 91440101231****152Y | | 4 | 恒大地产集团有限公司 | (2026)粤0103执恢33号 | 2026-01-16 | 广"
+    },
+    {
+      "turn": 1,
+      "step": 25,
+      "tEndMs": 291330,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 11,
+          "page_size": 20
+        },
+        "company_name": "恒大地产集团有限公司",
+        "tool_name": "get_judgment_debtor_info"
+      },
+      "durationMs": 375,
+      "rawResponseBytes": 608,
+      "sentToLlmBytes": 608,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 被执行人：恒大地产集团有限公司 - tool: `get_judgment_debtor_info` > 摘要：该查询实体共有201条被执行人记录。本次展示1条。 > 展示条数：总数 201 条；本次原始返回 1 条，展示 1 条；必要时通过 `page` / `page_size` 翻页或扩大返回。 ### 被执行人（1 条） | # | 被执行人名称 | 案号 | 立案时间 | 执行法院 | 执行标的 | 证件号码 | |---|---|---|---|---|---|---| | 1 | 恒大地产集团有限公司 | (2026)渝01执恢330号 | 2023-12-05 | 重庆市第一中级人民法院 | 416975008.0 | 91440101231****152Y | "
+    },
+    {
+      "turn": 1,
+      "step": 26,
+      "tEndMs": 329003,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_name": "恒大地产集团有限公司",
+        "tool_name": "get_dishonest_info"
+      },
+      "durationMs": 530,
+      "rawResponseBytes": 11833,
+      "sentToLlmBytes": 11833,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 失信信息：恒大地产集团有限公司 - tool: `get_dishonest_info` > 摘要：该查询实体共有354条失信信息。本次展示20条。 > 展示条数：总数 354 条；本次原始返回 20 条，展示 20 条；必要时通过 `page` / `page_size` 翻页或扩大返回。 ### 失信信息（20 条） | # | 名称 | 案号 | 法院 | 发布日期 | 涉案金额 | 地区 | basisDoc | basisUnit | cardNumber | disruptTypeName | 生效法律文书确定义务 | 立案日期 | |---|---|---|---|---|---|---|---|---|---|---|---|---| | 1 | 恒大地产集团有限公司 | (2026)琼9003执3558号 | 儋州市人民法院 | 2026-11-26 | 8195602.39 | 海南 | (2023)琼9003民初12003号 | 儋州市人民法院 | 9144010123****152Y | 其他规避执行 | 一、被告儋州恒大滨海投资有限公司应于本判决生效之日 起十五日内向原告北京费尔消防技术工程有限公司支付工程款8195602.39元及利息（以984263.14元为基数，自2023年10月17日起至实际付清之日止；以142640.82元为本金，自2022年"
+    },
+    {
+      "turn": 1,
+      "step": 27,
+      "tEndMs": 330504,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_name": "恒大地产集团有限公司",
+        "tool_name": "get_high_consumption_restriction"
+      },
+      "durationMs": 540,
+      "rawResponseBytes": 6992,
+      "sentToLlmBytes": 6992,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 限制高消费：恒大地产集团有限公司 - tool: `get_high_consumption_restriction` > 摘要：该查询实体共有60条限制高消费记录。本次展示20条。 > 展示条数：总数 60 条；本次原始返回 20 条，展示 20 条；必要时通过 `page` / `page_size` 翻页或扩大返回。 ### 限制高消费（20 条） | # | 案号 | 发布日期 | 涉案金额 | 申请人 | 申请人企业ID | 立案时间 | 企业ID | 执行法院 | 关系图ID | ID | restrictedPerson | |---|---|---|---|---|---|---|---|---|---|---|---| | 1 | (2025)粤0303执2286号 | 2025-02-23 | 4724743 | - | - | 2025-01-16 | 7219966 | 深圳市罗湖区人民法院 | 2196145423-c7219966 | 71777005 | 赵长龙 | | 2 | (2024)粤0112执10542号 | 2024-12-09 | 204862 | - | - | 2024-11-07 | 7219966 | 广州市黄埔区人民法院 | 2196145423-c7219966 | 70353296 | 赵长龙 | | 3 | (2024"
+    },
+    {
+      "turn": 1,
+      "step": 28,
+      "tEndMs": 331596,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 4,
+          "page_size": 20
+        },
+        "company_name": "中国泛海控股集团有限公司",
+        "tool_name": "get_high_consumption_restriction"
+      },
+      "durationMs": 282,
+      "rawResponseBytes": 6192,
+      "sentToLlmBytes": 6192,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 限制高消费：中国泛海控股集团有限公司 - tool: `get_high_consumption_restriction` > 摘要：该查询实体共有70条限制高消费记录。本次展示10条。 > 展示条数：总数 70 条；本次原始返回 10 条，展示 10 条；必要时通过 `page` / `page_size` 翻页或扩大返回。 ### 限制高消费（10 条） | # | 企业名称 | 案号 | 发布日期 | 涉案金额 | 申请人 | 申请人企业ID | 立案时间 | 企业ID | 执行法院 | 关系图ID | ID | restrictedPerson | |---|---|---|---|---|---|---|---|---|---|---|---|---| | 1 | 中国泛海控股集团有限公司 | (2023)京02执1016号 | 2024-06-25 | 0 | 中国民生信托有限公司 | 116259800 | 2023-07-03 | 4493851 | 北京市第二中级人民法院 | 1826741477-c4493851 | 64862929 | 卢志强 | | 2 | 中国泛海控股集团有限公司 | (2023)京02执1005号 | 2024-09-24 | 1595283711.99 | 渤海银行股份有限公司 | 180718892 | 2023-06-28 |"
+    },
+    {
+      "turn": 1,
+      "step": 29,
+      "tEndMs": 370383,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_name": "恒大地产集团有限公司",
+        "tool_name": "get_terminated_cases"
+      },
+      "durationMs": 182,
+      "rawResponseBytes": 405,
+      "sentToLlmBytes": 405,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"Streamable HTTP error: Error POSTing to endpoint: {\\\"currentPlan\\\":\\\"vip\\\",\\\"error\\\":\\\"insufficient_entitlement\\\",\\\"error_description\\\":\\\"data entitlement and package unavailable\\\",\\\"message\\\":\\\"data entitlement and package unavailable\\\",\\\"requiredPlan\\\":\\\"svip\\\",\\\"tools\\\":null,\\\"upgradeUrl\\\":\\\"https://www.tianyancha.com/ai\\\",\\\"usageUrl\\\":\\\"https://www.tianyancha.com/ai/profile?tab=usage\\\"}\"}"
+    },
+    {
+      "turn": 1,
+      "step": 30,
+      "tEndMs": 371231,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_name": "中国泛海控股集团有限公司",
+        "tool_name": "get_terminated_cases"
+      },
+      "durationMs": 88,
+      "rawResponseBytes": 405,
+      "sentToLlmBytes": 405,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"Streamable HTTP error: Error POSTing to endpoint: {\\\"currentPlan\\\":\\\"vip\\\",\\\"error\\\":\\\"insufficient_entitlement\\\",\\\"error_description\\\":\\\"data entitlement and package unavailable\\\",\\\"message\\\":\\\"data entitlement and package unavailable\\\",\\\"requiredPlan\\\":\\\"svip\\\",\\\"tools\\\":null,\\\"upgradeUrl\\\":\\\"https://www.tianyancha.com/ai\\\",\\\"usageUrl\\\":\\\"https://www.tianyancha.com/ai/profile?tab=usage\\\"}\"}"
+    },
+    {
+      "turn": 1,
+      "step": 31,
+      "tEndMs": 372443,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 10
+        },
+        "company_name": "恒大地产集团有限公司",
+        "tool_name": "get_news_sentiment"
+      },
+      "durationMs": 261,
+      "rawResponseBytes": 12826,
+      "sentToLlmBytes": 12826,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 新闻舆情：恒大地产集团有限公司 - tool: `get_news_sentiment` > 摘要：该查询实体的新闻舆情记录最多返回5000；本次展示10条，完整数量以分页结果为准。 > 展示条数：最多返回5000；本次原始返回 10 条，展示 10 条；必要时通过 `page` / `page_size` 翻页继续获取。 ### 新闻舆情（10 条） | # | 标题 | 发布时间 | 来源网站 | 标签 | 新闻链接 | 新闻摘要 | 文档ID | 情感倾向 | |---|---|---|---|---|---|---|---|---| | 1 | 恒大负债率183%断血清算，五年间，同一赛道跑出两种结局 | 2026-12-16 09:56:09 | 今日头条 | 经营业务 | https://www.toutiao.com/article/7719714774384214528/#ocr | 恒大负债率183.1%，借不到一分钱，最终走向退市清算。这个数字不是预测，是结局。五年前它还是销售近4000亿的巨头，五年后成了中国房企暴雷的标志性样本。高周转模式是怎么运转的同一时期，保利发展发债利率低至2.12%，销售榜冲到第二，拿地榜稳居第一。两家企业站在同一片土地上，一个彻底出局，一个逆势上位。差别不在运气，在谁先踩中了那条红线。碧桂园的\"345模式\"曾是行业教科书，拿地3"
+    },
+    {
+      "turn": 1,
+      "step": 32,
+      "tEndMs": 395646,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_name": "恒大地产集团有限公司",
+        "tool_name": "get_court_notice"
+      },
+      "durationMs": 954,
+      "rawResponseBytes": 32977,
+      "sentToLlmBytes": 32977,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 法院公告：恒大地产集团有限公司 - tool: `get_court_notice` > 摘要：该查询实体共有1378条法院公告。本次展示20条。 > 展示条数：总数 1378 条；本次原始返回 20 条，展示 20 条；必要时通过 `page` / `page_size` 翻页或扩大返回。 ### 概览字段 | 字段 | 值 | |---|---| | 总数 | 1378 | | 展示条数 | 20 | | 原始条数 | 20 | | pageNum | 1 | | pageSize | 20 | ### 明细（20 条） | # | 案号 | 法院 | 发布日期 | 内容 | 公告ID | bltnType | 公告编号 | 案由 | 关联主体列表 | ID | 当事人1 | 当事人2 | |---|---|---|---|---|---|---|---|---|---|---|---|---| | 1 | （2025）湘0111民初22711号 | 长沙市雨花区人民法院 | 2026-12-14 | 恒大地产集团长沙置业有限公司、恒大地产集团有限公司：本院受理原告湖南狮门安全工程技术有限公司与被告长沙鑫霖置业有限公司、恒大地产集团长沙置业有限公司、恒大地产集团有限公司票据纠纷一案，已审理终结，判决：一、被告长沙鑫霖置业有限公司于本判决生效之日起七日内向原告湖南狮门安全工程"
+    },
+    {
+      "turn": 1,
+      "step": 33,
+      "tEndMs": 397326,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_name": "恒大地产集团有限公司",
+        "tool_name": "get_company_announcement"
+      },
+      "durationMs": 504,
+      "rawResponseBytes": 6209,
+      "sentToLlmBytes": 6209,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 企业公告：恒大地产集团有限公司 - tool: `get_company_announcement` > 字段口径：仅为对应来源及查询类型的总数；各来源独立分页，不合计为去重公告数。 > 字段口径：type=0为企业研报，type=1为相关公告（默认）；相关公告可能由其他主体发布，不代表被查询企业自身发布。 > 摘要：上市公告共2条，本页返回2条；相关公告共1244条，本页返回20条。各来源独立统计，不合计为去重公告数。 ### 上市公告 > 分页：第1页；请求每页20条；实际每页20条；本工具每页上限20条；本次返回2条；共2条。已到末页。 #### 明细（2 条） | # | 名称 | 企业名称 | 标题 | 公告链接 | announcementType | ID | stock_code | stock_name | time | UUID | |---|---|---|---|---|---|---|---|---|---|---| | 1 | 恒大地产集团有限公司2015年公司债券(第二期)(品种二) | 恒大地产集团有限公司 | 关于15恒大03（122393）盘中临时停牌的公告 | http://stock.tianyancha.com/Announcement/eastmoney/8b7361513090bd74cb1bb56e06bdfffa.pdf | 交"
+    },
+    {
+      "turn": 1,
+      "step": 34,
+      "tEndMs": 399075,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_name": "中国泛海控股集团有限公司",
+        "tool_name": "get_judicial_documents"
+      },
+      "durationMs": 733,
+      "rawResponseBytes": 24451,
+      "sentToLlmBytes": 24451,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 裁判文书：中国泛海控股集团有限公司 - tool: `get_judicial_documents` > 摘要：该查询实体共有53条裁判文书记录。本次展示20条。 > 展示条数：总数 53 条；本次原始返回 20 条，展示 20 条；必要时通过 `page` / `page_size` 翻页或扩大返回。 ### 裁判文书（20 条） | # | 案号 | 法院 | 文书标题 | 诉讼链接 | 当事人 | 案件金额 | 案由 | 案件类型 | 文书类型 | ID | 裁判日期 | 提交时间 | |---|---|---|---|---|---|---|---|---|---|---|---|---| | 1 | （2023）新4004民初848号 | 霍尔果斯市人民法院 | 霍尔果斯某网络科技有限公司、中国某控股集团有限公司债务加入纠纷民事一审民事判决书 | https://www.tianyancha.com/lawsuit/49f17a9ad4f748d4b354486f9866f6ca?icode=5f5ba45bf65defa9a6fb7db405077c0b | 名称=霍尔果斯某网络科技有限公司；角色=原告；企业ID=3294296982；当事人全称=霍尔果斯嗨游网络科技有限公司 / 名称=某控股集团有限公司；角色=被告；企业ID=80506931；当事人全称=中国泛海"
+    },
+    {
+      "turn": 1,
+      "step": 35,
+      "tEndMs": 400331,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_name": "中国泛海控股集团有限公司",
+        "tool_name": "get_case_filing_info"
+      },
+      "durationMs": 455,
+      "rawResponseBytes": 7467,
+      "sentToLlmBytes": 7467,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 立案信息：中国泛海控股集团有限公司 - tool: `get_case_filing_info` > 摘要：该查询实体共有41条立案信息。本次展示20条。 > 展示条数：总数 41 条；本次原始返回 20 条，展示 20 条；必要时通过 `page` / `page_size` 翻页或扩大返回。 ### 明细（20 条） | # | 案号 | 法院 | 内容 | 原告 | 被告 | 地区 | assistant | 案由 | 案件状态 | 案件类型 | 企业ID | 结案日期 | |---|---|---|---|---|---|---|---|---|---|---|---|---| | 1 | （2023）京74民终1232号 | 北京市金融法院 | - | - | 中国民生信托有限公司,中国泛海控股集团有限公司,北京维拓时代建筑设计股份有限公司 | 北京市 | - | 营业信托纠纷 | 已结案 | - | 0 | - | | 2 | （2023）京74民终1234号 | 北京市金融法院 | - | 中国泛海控股集团有限公司 | 伍洲鋆 | 北京市 | - | 营业信托纠纷 | 已结案 | 民事二审 | 0 | - | | 3 | （2023）京74民特20号 | 北京金融法院 | - | 中国泛海控股集团有限公司 | 王某某 | - | - | 申请确认仲裁协议效力 | "
+    },
+    {
+      "turn": 1,
+      "step": 36,
+      "tEndMs": 408896,
+      "serverKey": "tyc",
+      "rawName": "search_companies",
+      "openAiToolName": "tyc__search_companies",
+      "args": {
+        "match_mode": "exact",
+        "page_size": 10,
+        "query": "泛海控股股份有限公司",
+        "scopes": [
+          "company_name"
+        ]
+      },
+      "durationMs": 433,
+      "rawResponseBytes": 2679,
+      "sentToLlmBytes": 2679,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "> 后续调用建议：基础工商、简介、联系方式、标签、规模、曾用名、地址、园区、Logo 等简单基础信息，直接调用 `get_company_basic_profile`，优先复制候选表中的企业名称传 `company_name`；集团/关联结构轻量识别用 `get_group_info`，集团成员、集团投资方、对外投资、控制链、VIE、关联方追踪用 `get_company_group_profile`；高管、创始人、核心团队等人员问题先用 `get_company_people`，指定人员后直接用 `get_person_profile` 或 `get_person_risk_profile`；股权、司法诉讼、风险、经营公示、知识产权、历史、财务/上市、招投标、舆情等其他专项维度，先调用 `get_company_capabilities`，必须传候选表中的 `company_id`，建议同时传 `company_name` 用于展示和后续主体参数；拿到真实 `tool_name` 后，根据用户需求和工具描述充分调用必要工具，优先用 `call_tool` 单步查询，低依赖事实补齐才用 `call_tools_batch`，这些后续公司维度调用仍优先传 `company_name`。取得真实 `tool_name` 后直接通过代理执行，不需要到平台再次搜索该内部工具名。按公告标题关"
+    },
+    {
+      "turn": 1,
+      "step": 37,
+      "tEndMs": 412573,
+      "serverKey": "tyc",
+      "rawName": "search_companies",
+      "openAiToolName": "tyc__search_companies",
+      "args": {
+        "match_mode": "exact",
+        "page_size": 10,
+        "query": "泛海集团有限公司",
+        "scopes": [
+          "company_name"
+        ]
+      },
+      "durationMs": 392,
+      "rawResponseBytes": 3171,
+      "sentToLlmBytes": 3171,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "> 后续调用建议：基础工商、简介、联系方式、标签、规模、曾用名、地址、园区、Logo 等简单基础信息，直接调用 `get_company_basic_profile`，优先复制候选表中的企业名称传 `company_name`；集团/关联结构轻量识别用 `get_group_info`，集团成员、集团投资方、对外投资、控制链、VIE、关联方追踪用 `get_company_group_profile`；高管、创始人、核心团队等人员问题先用 `get_company_people`，指定人员后直接用 `get_person_profile` 或 `get_person_risk_profile`；股权、司法诉讼、风险、经营公示、知识产权、历史、财务/上市、招投标、舆情等其他专项维度，先调用 `get_company_capabilities`，必须传候选表中的 `company_id`，建议同时传 `company_name` 用于展示和后续主体参数；拿到真实 `tool_name` 后，根据用户需求和工具描述充分调用必要工具，优先用 `call_tool` 单步查询，低依赖事实补齐才用 `call_tools_batch`，这些后续公司维度调用仍优先传 `company_name`。取得真实 `tool_name` 后直接通过代理执行，不需要到平台再次搜索该内部工具名。按公告标题关"
+    },
+    {
+      "turn": 1,
+      "step": 38,
+      "tEndMs": 418810,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_name": "泛海控股股份有限公司",
+        "tool_name": "get_bankruptcy_reorganization"
+      },
+      "durationMs": 590,
+      "rawResponseBytes": 1454,
+      "sentToLlmBytes": 1454,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 破产重整：泛海控股股份有限公司 - tool: `get_bankruptcy_reorganization` > 摘要：该查询实体共有1条破产重整记录。 ### 概览字段 | 字段 | 值 | |---|---| | 总数 | 1 | | _list | 企业ID=877576；明细=案号=（2023）京01破申391号；申请人=申请人=北京狮王资产管理有限公司；applicantGid=111401721；案件类型=破产审查案件；respondent=泛海控股股份有限公司；状态=1；pageNum=1；pageSize=20；总数=1 | | 企业ID | 877576 | | pageNum | 1 | | pageSize | 20 | ### 破产重整（1 条） | # | 案号 | 申请人 | 案件类型 | 被申请人 | 状态 | 提交时间 | UUID | |---|---|---|---|---|---|---|---| | 1 | （2023）京01破申391号 | 申请人=北京狮王资产管理有限公司；applicantGid=111401721 | 破产审查案件 | 泛海控股股份有限公司 | 1 | 2023-04-27 | 1436e9c2df5848379292d9e27fbe5816 | ### 上游标识明细 > 原字段和值按来源路径保留；记录主键、局部"
+    },
+    {
+      "turn": 1,
+      "step": 39,
+      "tEndMs": 420758,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {},
+        "company_name": "泛海控股股份有限公司",
+        "tool_name": "get_risk_overview"
+      },
+      "durationMs": 1046,
+      "rawResponseBytes": 26572,
+      "sentToLlmBytes": 26572,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 风险总览：泛海控股股份有限公司 - tool: `get_risk_overview` > 摘要：已返回风险总览摘要；摘要行数、上游计数与企业简介数字可能属于不同口径。 > 警告：risk_current_company_names: 部分关联主体的名称/展示标题未完整核验；逐行 companyNameState/companyNameReason 说明核验结果，原名称/标题保留在 sourceCompanyName/sourceTitle。已核名称来自工商基本信息源快照，不保证实时。 > 数据状态：ok；摘要及诊断行数：54；风险事件总数：未确认。 > 计数口径：total/displayRowCount 是本次返回的风险摘要及诊断行数，不是风险事件总数；上游各层计数单独保留，不跨类别相加，也不从示例推算全量。 > 示例展示：本工具返回的列表是风险统计信息（按关联企业统计、案由统计等），不含具体某一条风险的详细数据；查询某个维度的详细数据须使用对应维度工具。每大类从首页过滤后有有效示例的类型中按数量选取最多 3 个，每个示例列表最多 5 条；自身及历史风险按有效内容展示，周边及预警过滤 relation=unknown，空白行不展示，同数保持来源顺序，未知数量后置。示例不代表风险事件总数；指定风险维度后可分页读取当前快照中的示例。 ### 上游计数来源 | sourcePat"
+    },
+    {
+      "turn": 1,
+      "step": 40,
+      "tEndMs": 432495,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_name": "泛海控股股份有限公司",
+        "tool_name": "get_company_announcement"
+      },
+      "durationMs": 707,
+      "rawResponseBytes": 13540,
+      "sentToLlmBytes": 13540,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 企业公告：泛海控股股份有限公司 - tool: `get_company_announcement` > 字段口径：仅为对应来源及查询类型的总数；各来源独立分页，不合计为去重公告数。 > 字段口径：type=0为企业研报，type=1为相关公告（默认）；相关公告可能由其他主体发布，不代表被查询企业自身发布。 > 摘要：上市公告共4377条，本页返回20条；相关公告共3875条，本页返回20条。各来源独立统计，不合计为去重公告数。 ### 上市公告 > 分页：第1页；请求每页20条；实际每页20条；本工具每页上限20条；本次返回20条；共4377条。还有下一页；通过 `call_tool` 调用 `get_company_announcement`，沿用原企业及人员/筛选参数，传 `page=2`、`page_size=20`。 #### 明细（20 条） | # | 名称 | 企业名称 | 标题 | 公告链接 | announcementType | ID | stock_code | stock_name | time | UUID | |---|---|---|---|---|---|---|---|---|---|---| | 1 | 泛海3 | 泛海控股股份有限公司 | 泛海3:重大诉讼进展公告 | http://stock.tianyancha.com/Announc"
+    },
+    {
+      "turn": 1,
+      "step": 41,
+      "tEndMs": 434134,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 10
+        },
+        "company_name": "泛海控股股份有限公司",
+        "tool_name": "get_news_sentiment"
+      },
+      "durationMs": 465,
+      "rawResponseBytes": 12396,
+      "sentToLlmBytes": 12396,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 新闻舆情：泛海控股股份有限公司 - tool: `get_news_sentiment` > 摘要：该查询实体的新闻舆情记录最多返回5000；本次展示10条，完整数量以分页结果为准。 > 展示条数：最多返回5000；本次原始返回 10 条，展示 10 条；必要时通过 `page` / `page_size` 翻页继续获取。 ### 新闻舆情（10 条） | # | 标题 | 发布时间 | 来源网站 | 标签 | 新闻链接 | 新闻摘要 | 文档ID | 情感倾向 | |---|---|---|---|---|---|---|---|---| | 1 | 联想的股权变迁之路：从国企到外企的转变 | 2026-12-15 05:34:54 | 有驾 | 经营业务；合作经营；上市退市 | https://yoojia.baidu.com/app/tuwen/index?nid=10511013570427321857 | 联想的股权变迁之路：从国企到外企的转变联想的股权变迁历程非常有趣，从1984年成立时的纯国企到如今的外资化，经历了多个关键节点。1984年，联想的前身中科院计算所新技术发展公司完全由中科院控股。到了1988年，某地联想的成立为外资的进入铺平了道路。某地联想与港商吕谭平合作，港商通过借款实现了零成本持股，这样一来，国资开始逐步分流，外资股东也开始出现。1994年，某地"
+    },
+    {
+      "turn": 1,
+      "step": 42,
+      "tEndMs": 435418,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "endTime": "2026-09-05",
+          "page": 1,
+          "page_size": 10,
+          "startTime": "2026-08-15"
+        },
+        "company_name": "恒大地产集团有限公司",
+        "tool_name": "get_news_sentiment"
+      },
+      "durationMs": 197,
+      "rawResponseBytes": 12940,
+      "sentToLlmBytes": 12940,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 新闻舆情：恒大地产集团有限公司 - tool: `get_news_sentiment` > 摘要：该查询实体共有4058条新闻舆情记录。本次展示10条。 > 展示条数：总数 4058 条；本次原始返回 10 条，展示 10 条；必要时通过 `page` / `page_size` 翻页或扩大返回。 ### 新闻舆情（10 条） | # | 标题 | 发布时间 | 来源网站 | 标签 | 新闻链接 | 新闻摘要 | 文档ID | 情感倾向 | |---|---|---|---|---|---|---|---|---| | 1 | 许家印被判无期，球迷、球员、教练...@江泰隆的动态 | 2026-09-04 23:51:15 | 有驾 | 高管变动；涉诉违规 | https://yoojia.baidu.com/app/tuwen/index?nid=4651200014643036142 | 许家印被判无期，球迷、球员、教练、员工、业主都有话要说……2026年8月20日上午，许家印被判无期徒刑，恒大集团处罚金88.2亿人民币，恒大地产处罚金70亿人民币。当天，球迷、球员、教练、员工、业主、许家印的同学、家乡的村民纷纷发表了他们的看法。球迷、队员、教练当然记得，恒大足球拿过八次中超联赛冠军，两次亚冠联赛冠军，在支持中国足球事业发展作出了突出贡献。那十年时间，很多不看中国足球的球"
+    },
+    {
+      "turn": 1,
+      "step": 43,
+      "tEndMs": 436446,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_name": "泛海控股股份有限公司",
+        "tool_name": "get_court_notice"
+      },
+      "durationMs": 328,
+      "rawResponseBytes": 4947,
+      "sentToLlmBytes": 4947,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 法院公告：泛海控股股份有限公司 - tool: `get_court_notice` > 摘要：该查询实体共有3条法院公告。 ### 概览字段 | 字段 | 值 | |---|---| | 总数 | 3 | | pageNum | 1 | | pageSize | 20 | ### 明细（3 条） | # | 法院 | 发布日期 | 内容 | 公告ID | bltnType | 公告编号 | 案由 | 关联主体列表 | ID | 当事人1 | 当事人2 | 省份 | |---|---|---|---|---|---|---|---|---|---|---|---|---| | 1 | 湖北省襄阳市中级人民法院 | 2023-02-09 | 张某：本院受理的上诉人刘某某、吕某某与被上诉人湖北光彩建设有限公司、原审第三人张某建设工程合同纠纷一案，因无法联系上你，现依法向你们公告送达开庭传票。自本公告发布之日起30日，即视为送达。本案定于2023年3月16日15时在本院第九审判庭公开开庭审理本案，若未在规定时间到庭参加诉讼，本案将依法缺席判决。 | 3020301442403931 | 开庭传票 | 23020301442403931 | 建设工程合同纠纷 | 名称=泛海控股股份有限公司；ID=877576 | 223198759 | 刘某某,吕某某 | 泛海控股股份有限公司 | 湖"
+    },
+    {
+      "turn": 1,
+      "step": 44,
+      "tEndMs": 466692,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {},
+        "company_name": "恒大地产集团有限公司",
+        "tool_name": "get_risk_overview"
+      },
+      "durationMs": 6301,
+      "rawResponseBytes": 29924,
+      "sentToLlmBytes": 29924,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 风险总览：恒大地产集团有限公司 - tool: `get_risk_overview` > 摘要：已返回风险总览摘要；摘要行数、上游计数与企业简介数字可能属于不同口径。 > 警告：risk_current_company_names: 部分关联主体的名称/展示标题未完整核验；逐行 companyNameState/companyNameReason 说明核验结果，原名称/标题保留在 sourceCompanyName/sourceTitle。已核名称来自工商基本信息源快照，不保证实时。 > 数据状态：ok；摘要及诊断行数：71；风险事件总数：未确认。 > 计数口径：total/displayRowCount 是本次返回的风险摘要及诊断行数，不是风险事件总数；上游各层计数单独保留，不跨类别相加，也不从示例推算全量。 > 示例展示：本工具返回的列表是风险统计信息（按关联企业统计、案由统计等），不含具体某一条风险的详细数据；查询某个维度的详细数据须使用对应维度工具。每大类从首页过滤后有有效示例的类型中按数量选取最多 3 个，每个示例列表最多 5 条；自身及历史风险按有效内容展示，周边及预警过滤 relation=unknown，空白行不展示，同数保持来源顺序，未知数量后置。示例不代表风险事件总数；指定风险维度后可分页读取当前快照中的示例。 ### 上游计数来源 | sourcePat"
+    },
+    {
+      "turn": 1,
+      "step": 45,
+      "tEndMs": 469966,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {},
+        "company_name": "中国泛海控股集团有限公司",
+        "tool_name": "get_risk_overview"
+      },
+      "durationMs": 1784,
+      "rawResponseBytes": 27546,
+      "sentToLlmBytes": 27546,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 风险总览：中国泛海控股集团有限公司 - tool: `get_risk_overview` > 摘要：已返回风险总览摘要；摘要行数、上游计数与企业简介数字可能属于不同口径。 > 警告：risk_current_company_names: 部分关联主体的名称/展示标题未完整核验；逐行 companyNameState/companyNameReason 说明核验结果，原名称/标题保留在 sourceCompanyName/sourceTitle。已核名称来自工商基本信息源快照，不保证实时。 > 数据状态：ok；摘要及诊断行数：57；风险事件总数：未确认。 > 计数口径：total/displayRowCount 是本次返回的风险摘要及诊断行数，不是风险事件总数；上游各层计数单独保留，不跨类别相加，也不从示例推算全量。 > 示例展示：本工具返回的列表是风险统计信息（按关联企业统计、案由统计等），不含具体某一条风险的详细数据；查询某个维度的详细数据须使用对应维度工具。每大类从首页过滤后有有效示例的类型中按数量选取最多 3 个，每个示例列表最多 5 条；自身及历史风险按有效内容展示，周边及预警过滤 relation=unknown，空白行不展示，同数保持来源顺序，未知数量后置。示例不代表风险事件总数；指定风险维度后可分页读取当前快照中的示例。 ### 上游计数来源 | sourceP"
+    },
+    {
+      "turn": 1,
+      "step": 46,
+      "tEndMs": 472191,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "endTime": "2026-11-16",
+          "page": 1,
+          "page_size": 10,
+          "startTime": "2026-11-05"
+        },
+        "company_name": "泛海控股股份有限公司",
+        "tool_name": "get_news_sentiment"
+      },
+      "durationMs": 529,
+      "rawResponseBytes": 2907,
+      "sentToLlmBytes": 2907,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 新闻舆情：泛海控股股份有限公司 - tool: `get_news_sentiment` > 摘要：该查询实体共有2条新闻舆情记录。 ### 新闻舆情（2 条） | # | 标题 | 发布时间 | 来源网站 | 标签 | 新闻链接 | 新闻摘要 | 文档ID | 情感倾向 | |---|---|---|---|---|---|---|---|---| | 1 | 又一位民营大佬挥别民生银行 | 2026-11-13 17:03:12 | 腾讯网 | 债务抵押；股权变动；重大交易 等5项 | https://new.qq.com/rain/a/20261113A0ASJJ00 | 民生银行的股份，再次被摆上了拍卖台，不过，持有方仍是东方集团。日前，沈阳市中级人民法院挂出的公告显示，东方集团持有的民生银行1.26亿股无限售流通股，拆成26个包，定于2026年12月7日同步开拍，展示价合计约3.95亿元。若全部成交，东方集团所持股份将从约2.02亿股降至约7600万股，不足该行总股本的0.2%。这家1999年入股、与民生银行打了27年交道的民营企业，手里的银行股权已所剩不多。高峰时期，东方集团持有约12.8亿股；2000年上市前，其持股比例一度达到9.42%，与泛海并列第二大股东。创始人张宏伟2000年4月起任副董事长，连续25年，2025年3月辞任。曾在民生银行董事会长期 | dp"
+    },
+    {
+      "turn": 1,
+      "step": 47,
+      "tEndMs": 478942,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 2,
+          "page_size": 20
+        },
+        "company_name": "泛海控股股份有限公司",
+        "tool_name": "get_company_announcement"
+      },
+      "durationMs": 812,
+      "rawResponseBytes": 13654,
+      "sentToLlmBytes": 13654,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 企业公告：泛海控股股份有限公司 - tool: `get_company_announcement` > 字段口径：仅为对应来源及查询类型的总数；各来源独立分页，不合计为去重公告数。 > 字段口径：type=0为企业研报，type=1为相关公告（默认）；相关公告可能由其他主体发布，不代表被查询企业自身发布。 > 摘要：上市公告共4377条，本页返回20条；相关公告共3875条，本页返回20条。各来源独立统计，不合计为去重公告数。 ### 上市公告 > 分页：第2页；请求每页20条；实际每页20条；本工具每页上限20条；本次返回20条；共4377条。还有下一页；通过 `call_tool` 调用 `get_company_announcement`，沿用原企业及人员/筛选参数，传 `page=3`、`page_size=20`。 #### 明细（20 条） | # | 名称 | 企业名称 | 标题 | 公告链接 | announcementType | ID | stock_code | stock_name | time | UUID | |---|---|---|---|---|---|---|---|---|---|---| | 1 | 泛海3 | 泛海控股股份有限公司 | 泛海3:2026年半年度报告 | http://stock.tianyancha.com/Annou"
+    },
+    {
+      "turn": 1,
+      "step": 48,
+      "tEndMs": 516924,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_name": "中国泛海控股集团有限公司",
+        "tool_name": "get_judgment_debtor_info"
+      },
+      "durationMs": 801,
+      "rawResponseBytes": 3272,
+      "sentToLlmBytes": 3272,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 被执行人：中国泛海控股集团有限公司 - tool: `get_judgment_debtor_info` > 摘要：该查询实体共有20条被执行人记录。 ### 被执行人（20 条） | # | 被执行人名称 | 案号 | 立案时间 | 执行法院 | 执行标的 | 证件号码 | |---|---|---|---|---|---|---| | 1 | 中国泛海控股集团有限公司 | (2026)琼9023执2998号 | 2026-10-23 | 澄迈县人民法院 | 4455393.0 | 91110000101****2936 | | 2 | 中国泛海控股集团有限公司 | (2026)粤03执2455号 | 2026-10-14 | 广东省深圳市中级人民法院 | 187464352.0 | 91110000101****2936 | | 3 | 中国泛海控股集团有限公司 | (2026)京02执恢429号 | 2026-10-10 | 北京市第二中级人民法院 | 1827852930.0 | 91110000101****2936 | | 4 | 中国泛海控股集团有限公司 | (2026)京74执626号 | 2026-07-21 | 北京金融法院 | 135525 | 91110000101****2936 | | 5 | 中国泛海控股集团有限公司 | (2026)京74执584"
+    },
+    {
+      "turn": 1,
+      "step": 49,
+      "tEndMs": 518794,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 10
+        },
+        "company_name": "恒大地产集团有限公司",
+        "tool_name": "get_high_consumption_restriction"
+      },
+      "durationMs": 596,
+      "rawResponseBytes": 3977,
+      "sentToLlmBytes": 3977,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 限制高消费：恒大地产集团有限公司 - tool: `get_high_consumption_restriction` > 摘要：该查询实体共有60条限制高消费记录。本次展示10条。 > 展示条数：总数 60 条；本次原始返回 10 条，展示 10 条；必要时通过 `page` / `page_size` 翻页或扩大返回。 ### 限制高消费（10 条） | # | 案号 | 发布日期 | 涉案金额 | 申请人 | 申请人企业ID | 立案时间 | 企业ID | 执行法院 | 关系图ID | ID | restrictedPerson | |---|---|---|---|---|---|---|---|---|---|---|---| | 1 | (2025)粤0303执2286号 | 2025-02-23 | 4724743 | - | - | 2025-01-16 | 7219966 | 深圳市罗湖区人民法院 | 2196145423-c7219966 | 71777005 | 赵长龙 | | 2 | (2024)粤0112执10542号 | 2024-12-09 | 204862 | - | - | 2024-11-07 | 7219966 | 广州市黄埔区人民法院 | 2196145423-c7219966 | 70353296 | 赵长龙 | | 3 | (2024"
+    },
+    {
+      "turn": 1,
+      "step": 50,
+      "tEndMs": 522226,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 10
+        },
+        "company_name": "恒大地产集团有限公司",
+        "tool_name": "get_dishonest_info"
+      },
+      "durationMs": 2105,
+      "rawResponseBytes": 6138,
+      "sentToLlmBytes": 6138,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 失信信息：恒大地产集团有限公司 - tool: `get_dishonest_info` > 摘要：该查询实体共有354条失信信息。本次展示10条。 > 展示条数：总数 354 条；本次原始返回 10 条，展示 10 条；必要时通过 `page` / `page_size` 翻页或扩大返回。 ### 失信信息（10 条） | # | 名称 | 案号 | 法院 | 发布日期 | 涉案金额 | 地区 | basisDoc | basisUnit | cardNumber | disruptTypeName | 生效法律文书确定义务 | 立案日期 | |---|---|---|---|---|---|---|---|---|---|---|---|---| | 1 | 恒大地产集团有限公司 | (2026)琼9003执3558号 | 儋州市人民法院 | 2026-11-26 | 8195602.39 | 海南 | (2023)琼9003民初12003号 | 儋州市人民法院 | 9144010123****152Y | 其他规避执行 | 一、被告儋州恒大滨海投资有限公司应于本判决生效之日 起十五日内向原告北京费尔消防技术工程有限公司支付工程款8195602.39元及利息（以984263.14元为基数，自2023年10月17日起至实际付清之日止；以142640.82元为本金，自2022年"
+    },
+    {
+      "turn": 1,
+      "step": 51,
+      "tEndMs": 547253,
+      "serverKey": "tyc",
+      "rawName": "search_companies",
+      "openAiToolName": "tyc__search_companies",
+      "args": {
+        "match_mode": "exact",
+        "page_size": 5,
+        "query": "武汉中央商务区股份有限公司",
+        "scopes": [
+          "company_name"
+        ]
+      },
+      "durationMs": 457,
+      "rawResponseBytes": 2733,
+      "sentToLlmBytes": 2733,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "> 后续调用建议：基础工商、简介、联系方式、标签、规模、曾用名、地址、园区、Logo 等简单基础信息，直接调用 `get_company_basic_profile`，优先复制候选表中的企业名称传 `company_name`；集团/关联结构轻量识别用 `get_group_info`，集团成员、集团投资方、对外投资、控制链、VIE、关联方追踪用 `get_company_group_profile`；高管、创始人、核心团队等人员问题先用 `get_company_people`，指定人员后直接用 `get_person_profile` 或 `get_person_risk_profile`；股权、司法诉讼、风险、经营公示、知识产权、历史、财务/上市、招投标、舆情等其他专项维度，先调用 `get_company_capabilities`，必须传候选表中的 `company_id`，建议同时传 `company_name` 用于展示和后续主体参数；拿到真实 `tool_name` 后，根据用户需求和工具描述充分调用必要工具，优先用 `call_tool` 单步查询，低依赖事实补齐才用 `call_tools_batch`，这些后续公司维度调用仍优先传 `company_name`。取得真实 `tool_name` 后直接通过代理执行，不需要到平台再次搜索该内部工具名。按公告标题关"
+    },
+    {
+      "turn": 1,
+      "step": 52,
+      "tEndMs": 549135,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 5
+        },
+        "company_name": "中国泛海控股集团有限公司",
+        "tool_name": "get_high_consumption_restriction"
+      },
+      "durationMs": 693,
+      "rawResponseBytes": 3171,
+      "sentToLlmBytes": 3171,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 限制高消费：中国泛海控股集团有限公司 - tool: `get_high_consumption_restriction` > 摘要：该查询实体共有70条限制高消费记录。本次展示5条。 > 展示条数：总数 70 条；本次原始返回 5 条，展示 5 条；必要时通过 `page` / `page_size` 翻页或扩大返回。 ### 限制高消费（5 条） | # | 企业名称 | 案号 | 发布日期 | 涉案金额 | 申请人 | 申请人企业ID | 立案时间 | 企业ID | 关系图ID | ID | restrictedPerson | |---|---|---|---|---|---|---|---|---|---|---|---| | 1 | 中国泛海控股集团有限公司 | (2026)京74执882号 | 2026-11-23 | 0 | 审判第一庭移送执行 | - | 2026-11-13 | 4493851 | 1826741477-c4493851 | 91392752 | 卢志强 | | 2 | 中国泛海控股集团有限公司 | (2026)京74执834号 | 2026-11-19 | 0 | 审判第一庭移送执行 | - | 2026-10-13 | 4493851 | 1826741477-c4493851 | 91186456 | 卢志强 | | 3 | 中国泛海控"
+    },
+    {
+      "turn": 1,
+      "step": 53,
+      "tEndMs": 553449,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_name": "武汉中央商务区股份有限公司",
+        "tool_name": "get_bankruptcy_reorganization"
+      },
+      "durationMs": 449,
+      "rawResponseBytes": 2377,
+      "sentToLlmBytes": 2377,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 破产重整：武汉中央商务区股份有限公司 - tool: `get_bankruptcy_reorganization` > 摘要：该查询实体共有2条破产重整记录。 ### 概览字段 | 字段 | 值 | |---|---| | 总数 | 2 | | _list | 企业ID=3218293614；明细=案号=（2026）鄂01破31号；申请人=申请人=江苏瑞迪装饰工程有限公司；applicantGid=2318150828 / 申请人=武汉高斯美创新产业有限公司；案件类型=破产案件；respondent=武汉中央商务区股份有限公司；状态=1 / 案号=（2025）鄂01破申33号；申请人=申请人=武汉高斯美创新产业有限公司；applicantGid=2354099925；案件类型=破产审查案件；respondent=武汉中央商务区股份有限公司；状态=1；pageNum=1；pageSize=20；总数=2 | | 企业ID | 3218293614 | | pageNum | 1 | | pageSize | 20 | ### 破产重整（2 条） | # | 案号 | 申请人 | 案件类型 | 被申请人 | 状态 | 提交时间 | UUID | |---|---|---|---|---|---|---|---| | 1 | （2026）鄂01破31号 | 申请人=江苏瑞迪装饰工程"
+    },
+    {
+      "turn": 1,
+      "step": 54,
+      "tEndMs": 560386,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 10
+        },
+        "company_name": "中国泛海控股集团有限公司",
+        "tool_name": "get_dishonest_info"
+      },
+      "durationMs": 829,
+      "rawResponseBytes": 328,
+      "sentToLlmBytes": 328,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 失信信息：中国泛海控股集团有限公司 - tool: `get_dishonest_info` > 摘要：当前未发现【失信信息】记录，仅表示本次未返回记录，不代表实际不存在或无风险。 > 空结果：未发现该维度记录 > 空结果状态：当前数据源未查到记录（`no_record_in_source`） "
+    },
+    {
+      "turn": 1,
+      "step": 55,
+      "tEndMs": 578033,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_name": "中国泛海控股集团有限公司",
+        "tool_name": "get_judicial_documents"
+      },
+      "durationMs": 2291,
+      "rawResponseBytes": 24451,
+      "sentToLlmBytes": 24451,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 裁判文书：中国泛海控股集团有限公司 - tool: `get_judicial_documents` > 摘要：该查询实体共有53条裁判文书记录。本次展示20条。 > 展示条数：总数 53 条；本次原始返回 20 条，展示 20 条；必要时通过 `page` / `page_size` 翻页或扩大返回。 ### 裁判文书（20 条） | # | 案号 | 法院 | 文书标题 | 诉讼链接 | 当事人 | 案件金额 | 案由 | 案件类型 | 文书类型 | ID | 裁判日期 | 提交时间 | |---|---|---|---|---|---|---|---|---|---|---|---|---| | 1 | （2023）新4004民初848号 | 霍尔果斯市人民法院 | 霍尔果斯某网络科技有限公司、中国某控股集团有限公司债务加入纠纷民事一审民事判决书 | https://www.tianyancha.com/lawsuit/49f17a9ad4f748d4b354486f9866f6ca?icode=5f5ba45bf65defa9a6fb7db405077c0b | 名称=霍尔果斯某网络科技有限公司；角色=原告；企业ID=3294296982；当事人全称=霍尔果斯嗨游网络科技有限公司 / 名称=某控股集团有限公司；角色=被告；企业ID=80506931；当事人全称=中国泛海"
+    },
+    {
+      "turn": 1,
+      "step": 56,
+      "tEndMs": 579841,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 1,
+          "page_size": 20
+        },
+        "company_name": "中国泛海控股集团有限公司",
+        "tool_name": "get_case_filing_info"
+      },
+      "durationMs": 797,
+      "rawResponseBytes": 7467,
+      "sentToLlmBytes": 7467,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 立案信息：中国泛海控股集团有限公司 - tool: `get_case_filing_info` > 摘要：该查询实体共有41条立案信息。本次展示20条。 > 展示条数：总数 41 条；本次原始返回 20 条，展示 20 条；必要时通过 `page` / `page_size` 翻页或扩大返回。 ### 明细（20 条） | # | 案号 | 法院 | 内容 | 原告 | 被告 | 地区 | assistant | 案由 | 案件状态 | 案件类型 | 企业ID | 结案日期 | |---|---|---|---|---|---|---|---|---|---|---|---|---| | 1 | （2023）京74民终1232号 | 北京市金融法院 | - | - | 中国民生信托有限公司,中国泛海控股集团有限公司,北京维拓时代建筑设计股份有限公司 | 北京市 | - | 营业信托纠纷 | 已结案 | - | 0 | - | | 2 | （2023）京74民终1234号 | 北京市金融法院 | - | 中国泛海控股集团有限公司 | 伍洲鋆 | 北京市 | - | 营业信托纠纷 | 已结案 | 民事二审 | 0 | - | | 3 | （2023）京74民特20号 | 北京金融法院 | - | 中国泛海控股集团有限公司 | 王某某 | - | - | 申请确认仲裁协议效力 | "
+    },
+    {
+      "turn": 1,
+      "step": 57,
+      "tEndMs": 592554,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 4,
+          "page_size": 20
+        },
+        "company_name": "恒大地产集团有限公司",
+        "tool_name": "get_judgment_debtor_info"
+      },
+      "durationMs": 558,
+      "rawResponseBytes": 3385,
+      "sentToLlmBytes": 3385,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 被执行人：恒大地产集团有限公司 - tool: `get_judgment_debtor_info` > 摘要：该查询实体共有201条被执行人记录。本次展示20条。 > 展示条数：总数 201 条；本次原始返回 20 条，展示 20 条；必要时通过 `page` / `page_size` 翻页或扩大返回。 ### 被执行人（20 条） | # | 被执行人名称 | 案号 | 立案时间 | 执行法院 | 执行标的 | 证件号码 | |---|---|---|---|---|---|---| | 1 | 恒大地产集团有限公司 | (2026)桂06执248号 | 2026-09-21 | 广西壮族自治区防城港市中级人民法院 | 291991392.0 | 91440101231****152Y | | 2 | 恒大地产集团有限公司 | (2026)辽02执1174号 | 2026-09-20 | 辽宁省大连市中级人民法院 | 1011653.0 | 91440101231****152Y | | 3 | 恒大地产集团有限公司 | (2026)辽02执1175号 | 2026-09-20 | 辽宁省大连市中级人民法院 | 5202074.0 | 23124515-2 | | 4 | 恒大地产集团有限公司 | (2026)湘0111执恢1513号 | 2026-09-20 | 长沙市"
+    },
+    {
+      "turn": 1,
+      "step": 58,
+      "tEndMs": 593849,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 7,
+          "page_size": 20
+        },
+        "company_name": "恒大地产集团有限公司",
+        "tool_name": "get_judgment_debtor_info"
+      },
+      "durationMs": 518,
+      "rawResponseBytes": 3317,
+      "sentToLlmBytes": 3317,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 被执行人：恒大地产集团有限公司 - tool: `get_judgment_debtor_info` > 摘要：该查询实体共有201条被执行人记录。本次展示20条。 > 展示条数：总数 201 条；本次原始返回 20 条，展示 20 条；必要时通过 `page` / `page_size` 翻页或扩大返回。 ### 被执行人（20 条） | # | 被执行人名称 | 案号 | 立案时间 | 执行法院 | 执行标的 | 证件号码 | |---|---|---|---|---|---|---| | 1 | 恒大地产集团有限公司 | (2026)湘0602执恢1483号 | 2026-07-23 | 岳阳市岳阳楼区人民法院 | 13345 | 91440101231****152Y | | 2 | 恒大地产集团有限公司 | (2026)湘0602执恢1496号 | 2026-07-22 | 岳阳市岳阳楼区人民法院 | 236477 | 23124515-2 | | 3 | 恒大地产集团有限公司 | (2026)湘0602执恢1474号 | 2026-07-21 | 岳阳市岳阳楼区人民法院 | 472931104.0 | 91440101231****152Y | | 4 | 恒大地产集团有限公司 | (2026)琼0107执4446号 | 2026-07-21 | 海口市琼山区人民法"
+    },
+    {
+      "turn": 1,
+      "step": 59,
+      "tEndMs": 595176,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 8,
+          "page_size": 20
+        },
+        "company_name": "恒大地产集团有限公司",
+        "tool_name": "get_judgment_debtor_info"
+      },
+      "durationMs": 390,
+      "rawResponseBytes": 3364,
+      "sentToLlmBytes": 3364,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 被执行人：恒大地产集团有限公司 - tool: `get_judgment_debtor_info` > 摘要：该查询实体共有201条被执行人记录。本次展示20条。 > 展示条数：总数 201 条；本次原始返回 20 条，展示 20 条；必要时通过 `page` / `page_size` 翻页或扩大返回。 ### 被执行人（20 条） | # | 被执行人名称 | 案号 | 立案时间 | 执行法院 | 执行标的 | 证件号码 | |---|---|---|---|---|---|---| | 1 | 恒大地产集团有限公司 | (2026)湘0902执692号 | 2026-06-23 | 益阳市资阳区人民法院 | 241162 | 23124515-2 | | 2 | 恒大地产集团有限公司 | (2026)川0106执恢967号 | 2026-06-18 | 成都市金牛区人民法院 | 4199129.0 | 91440101231****152Y | | 3 | 恒大地产集团有限公司 | (2026)川0106执恢968号 | 2026-06-18 | 成都市金牛区人民法院 | 6450563.0 | 91440101231****152Y | | 4 | 恒大地产集团有限公司 | (2026)湘0602执恢1050号 | 2026-06-16 | 岳阳市岳阳楼区人民法院 |"
+    },
+    {
+      "turn": 1,
+      "step": 60,
+      "tEndMs": 596800,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 9,
+          "page_size": 20
+        },
+        "company_name": "恒大地产集团有限公司",
+        "tool_name": "get_judgment_debtor_info"
+      },
+      "durationMs": 437,
+      "rawResponseBytes": 3376,
+      "sentToLlmBytes": 3376,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 被执行人：恒大地产集团有限公司 - tool: `get_judgment_debtor_info` > 摘要：该查询实体共有201条被执行人记录。本次展示20条。 > 展示条数：总数 201 条；本次原始返回 20 条，展示 20 条；必要时通过 `page` / `page_size` 翻页或扩大返回。 ### 被执行人（20 条） | # | 被执行人名称 | 案号 | 立案时间 | 执行法院 | 执行标的 | 证件号码 | |---|---|---|---|---|---|---| | 1 | 恒大地产集团有限公司 | (2026)湘0602执恢508号 | 2026-04-21 | 岳阳市岳阳楼区人民法院 | 244646 | 91440101231****152Y | | 2 | 恒大地产集团有限公司 | (2026)黔0115执11531号 | 2026-04-20 | 贵阳市观山湖区人民法院 | 116699.0 | 91440101231****152Y | | 3 | 恒大地产集团有限公司 | (2026)黔0115执11506号 | 2026-04-20 | 贵阳市观山湖区人民法院 | 164620.0 | 91440101231****152Y | | 4 | 恒大地产集团有限公司 | (2026)湘0602执恢497号 | 2026-04-20 | 岳"
+    },
+    {
+      "turn": 1,
+      "step": 61,
+      "tEndMs": 598134,
+      "serverKey": "tyc",
+      "rawName": "call_tool",
+      "openAiToolName": "tyc__call_tool",
+      "args": {
+        "arguments": {
+          "page": 10,
+          "page_size": 20
+        },
+        "company_name": "恒大地产集团有限公司",
+        "tool_name": "get_judgment_debtor_info"
+      },
+      "durationMs": 404,
+      "rawResponseBytes": 3396,
+      "sentToLlmBytes": 3396,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "# 被执行人：恒大地产集团有限公司 - tool: `get_judgment_debtor_info` > 摘要：该查询实体共有201条被执行人记录。本次展示20条。 > 展示条数：总数 201 条；本次原始返回 20 条，展示 20 条；必要时通过 `page` / `page_size` 翻页或扩大返回。 ### 被执行人（20 条） | # | 被执行人名称 | 案号 | 立案时间 | 执行法院 | 执行标的 | 证件号码 | |---|---|---|---|---|---|---| | 1 | 恒大地产集团有限公司 | (2026)黔01执549号 | 2026-01-29 | 贵州省贵阳市中级人民法院 | 887866560.0 | 91440101231****152Y | | 2 | 恒大地产集团有限公司 | (2026)黔01执536号 | 2026-01-28 | 贵州省贵阳市中级人民法院 | 118122760.0 | 91440101231****152Y | | 3 | 恒大地产集团有限公司 | (2026)黔0115执6203号 | 2026-01-23 | 贵阳市观山湖区人民法院 | 2903238 | 91440101231****152Y | | 4 | 恒大地产集团有限公司 | (2026)粤0103执恢33号 | 2026-01-16 | 广"
+    }
+  ],
+  "events": [
+    {
+      "tMs": 0,
+      "type": "turn_start",
+      "turn": 1,
+      "promptPreview": "针对【恒大地产集团有限公司】与【中国泛海控股集团有限公司】两家高频涉诉大型主体，请勿罗列全部历史小额诉讼。请仅精准筛选并汇总两家各自：\n1. 截至目前的**破产"
+    },
+    {
+      "tMs": 166875,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "tyc",
+      "tool": "search_companies",
+      "durationMs": 498,
+      "kb": 3.24,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 168407,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "tyc",
+      "tool": "search_companies",
+      "durationMs": 610,
+      "kb": 3.67,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 172580,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "tyc",
+      "tool": "get_company_capabilities",
+      "durationMs": 657,
+      "kb": 51.86,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": true
+    },
+    {
+      "tMs": 174079,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "tyc",
+      "tool": "get_company_capabilities",
+      "durationMs": 462,
+      "kb": 46.59,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": true
+    },
+    {
+      "tMs": 187198,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 674,
+      "kb": 2.17,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 188388,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 417,
+      "kb": 3.21,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 195765,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 6849,
+      "kb": 29.22,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 210393,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 559,
+      "kb": 3.21,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 212057,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 9,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 456,
+      "kb": 3.2,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 214687,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 10,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 1603,
+      "kb": 26.9,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 230789,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 11,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 551,
+      "kb": 3.22,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 231872,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 12,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 205,
+      "kb": 3.25,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 233140,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 13,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 603,
+      "kb": 10.08,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 235384,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 14,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 1259,
+      "kb": 1.23,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 243715,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 15,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 585,
+      "kb": 3.31,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 245047,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 16,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 378,
+      "kb": 3.2,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 248106,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 17,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 428,
+      "kb": 0.33,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 255173,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 18,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 5999,
+      "kb": 0.79,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 260073,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 19,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 826,
+      "kb": 3.22,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 260895,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 20,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 423,
+      "kb": 3.24,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 271528,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 21,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 5008,
+      "kb": 0.02,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 273750,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 22,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 541,
+      "kb": 3.3,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 280264,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 23,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 588,
+      "kb": 3.29,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 286988,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 24,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 540,
+      "kb": 3.32,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 291330,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 25,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 375,
+      "kb": 0.59,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 329003,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 26,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 530,
+      "kb": 11.56,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 330504,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 27,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 540,
+      "kb": 6.83,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 331596,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 28,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 282,
+      "kb": 6.05,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 370383,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 29,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 182,
+      "kb": 0.4,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 371231,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 30,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 88,
+      "kb": 0.4,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 372443,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 31,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 261,
+      "kb": 12.53,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 395646,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 32,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 954,
+      "kb": 32.2,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 397326,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 33,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 504,
+      "kb": 6.06,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 399075,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 34,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 733,
+      "kb": 23.88,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 400331,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 35,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 455,
+      "kb": 7.29,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 408896,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 36,
+      "serverKey": "tyc",
+      "tool": "search_companies",
+      "durationMs": 433,
+      "kb": 2.62,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 412573,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 37,
+      "serverKey": "tyc",
+      "tool": "search_companies",
+      "durationMs": 392,
+      "kb": 3.1,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 418810,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 38,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 590,
+      "kb": 1.42,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 420758,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 39,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 1046,
+      "kb": 25.95,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 432495,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 40,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 707,
+      "kb": 13.22,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 434134,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 41,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 465,
+      "kb": 12.11,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 435418,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 42,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 197,
+      "kb": 12.64,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 436446,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 43,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 328,
+      "kb": 4.83,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 466692,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 44,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 6301,
+      "kb": 29.22,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 469966,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 45,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 1784,
+      "kb": 26.9,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 472191,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 46,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 529,
+      "kb": 2.84,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 478942,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 47,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 812,
+      "kb": 13.33,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 516924,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 48,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 801,
+      "kb": 3.2,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 518794,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 49,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 596,
+      "kb": 3.88,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 522226,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 50,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 2105,
+      "kb": 5.99,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 547253,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 51,
+      "serverKey": "tyc",
+      "tool": "search_companies",
+      "durationMs": 457,
+      "kb": 2.67,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 549135,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 52,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 693,
+      "kb": 3.1,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 553449,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 53,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 449,
+      "kb": 2.32,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 560386,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 54,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 829,
+      "kb": 0.32,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 578033,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 55,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 2291,
+      "kb": 23.88,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 579841,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 56,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 797,
+      "kb": 7.29,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 592554,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 57,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 558,
+      "kb": 3.31,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 593849,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 58,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 518,
+      "kb": 3.24,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 595176,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 59,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 390,
+      "kb": 3.29,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 596800,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 60,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 437,
+      "kb": 3.3,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 598134,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 61,
+      "serverKey": "tyc",
+      "tool": "call_tool",
+      "durationMs": 404,
+      "kb": 3.32,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 805808,
+      "type": "turn_end",
+      "turn": 1,
+      "answerLength": 5
+    }
+  ]
+}

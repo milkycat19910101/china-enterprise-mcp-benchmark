@@ -1,0 +1,964 @@
+{
+  "meta": {
+    "startedAt": "2026-12-10T06:40:34.799Z",
+    "framework": "bare-react",
+    "accessMode": "direct-sdk",
+    "modelId": "magpie-deepseek",
+    "modelName": "group/dsh-deepseek-flash",
+    "contestantId": "raw_search",
+    "contestantName": "0号 裸奔大模型(博查MCP)",
+    "contestantRole": "野生神棍",
+    "accountTier": "博查官方MCP通用联网对照组 (现有1000次试用包)",
+    "taskId": "G7A",
+    "taskTitle": "第7关A：对公白名单多条件寻源 + 律所/跨境非标准入",
+    "stageType": "fishery",
+    "financialDomain": "对公精准营销 / 特殊账户准入",
+    "runIndex": 1
+  },
+  "status": "completed",
+  "fatalError": null,
+  "loopLimitHit": false,
+  "metrics": {
+    "totalDurationMs": 255409,
+    "llmCallsCount": 8,
+    "toolCallsCount": 20,
+    "billableToolCalls": 17,
+    "failedToolCalls": 3,
+    "duplicateToolCalls": 0,
+    "schemaToolsCount": 1,
+    "schemaEstimatedTokens": 134,
+    "maxSingleResponseKb": 25.59,
+    "totalResponseKb": 255.73,
+    "truncatedToolCount": 0,
+    "contextBloatCount": 0,
+    "usage": {
+      "promptTokens": 384362,
+      "cachedTokens": 309504,
+      "completionTokens": 10549,
+      "totalTokens": 394911
+    },
+    "cacheHitRatePct": 80.5,
+    "llmCost": {
+      "inputCostCny": 0.1497,
+      "cachedCostCny": 0.1548,
+      "outputCostCny": 0.0844,
+      "totalLlmCostCny": 0.3889
+    },
+    "apiCost": {
+      "billableCalls": 17,
+      "failedCalls": 3,
+      "estimatedApiCostCny": 0.0612,
+      "capTriggered": false,
+      "billingNote": "博查Web Search体验包1000次¥3.6=¥0.0036/次；现有免费包余972/1000次，G1实耗28次"
+    },
+    "estimatedTotalCostCny": 0.4501
+  },
+  "turnOutputs": [
+    {
+      "turn": 1,
+      "prompt": "请完成以下两项对公业务核查任务：\n【任务一 · 对公白名单寻源】请从真实数据中筛选 3 家同时满足以下条件的企业并附统一社会信用代码与核验依据：① 注册地位于深圳市或上海市；② 注册资本 ≥ 5,000 万元；③ 属于半导体设备或工业机器人产业链，具备高新技术企业或国家级专精特新资质；④ 当前存续正常，无失信被执行、限制高消费及经营异常记录。\n【任务二 · 非标主体准入核验】分别核查「北京市金杜律师事务所」（律所监管户准入）和「腾讯控股有限公司」（跨境港股主体准入）的登记编码/组织形式、注册地与核心基本信息。",
+      "answer": "## 对公核查报告（数据检索时点：工具返回页面的最新更新集中在 2025 年 5 月）\n\n> 说明：本报告所有工商、资质和司法结论均来自本次实时联网检索到的公开页面（企查查、启信宝、天眼查、北京市司法局、港交所行情库等），并逐项标注来源。凡检索未能获得的数据，一律标注「未查到」，不作推测填写。**失信被执行人、限制高消费、经营异常名录这三类记录的最终结论，应以国家企业信用信息公示系统、中国执行信息公开网实时查询截图留档为准**；本次检索未发现列入记录，但不等于已核发无记录证明。\n\n---\n\n## 任务一 · 对公白名单寻源（3 家，均满足四项条件）\n\n### 1. 上海微电子装备（集团）股份有限公司（简称 SMEE）\n| 项目 | 内容 | 依据 |\n|---|---|---|\n| 统一社会信用代码 | 91310000736664790J | 企查查、天眼查、启信宝三源一致 |\n| 注册地 | 中国（上海）自由贸易试验区张东路1525号（上海市浦东新区） | 同上，满足条件① |\n| 注册资本 | 26,612.41 万元人民币 | 满足条件②（≥5,000万） |\n| 成立日期 | 2002-03-07；登记状态：存续 | 满足条件④ |\n| 产业链归属 | 企查查行业标注“半导体设备制造”，主营光刻机等半导体装备 | 满足条件③ |\n| 资质 | 高新技术企业、制造业单项冠军产品企业、国家级企业技术中心、技术创新示范企业 | 满足条件③（高新） |\n| 风险核验 | 未见失信被执行人、限制高消费、经营异常名录记录；但公开数据显示司法案件35条、开庭公告23条，以劳动合同纠纷等民事案件为主 | 企查查风险页、启信宝风险画像显示“司法涉诉 表现正常、企业存续 表现正常” |\n\n**提示**：实缴资本各来源不一致（企查查17,435.9934万元；启信宝、天眼查7,451.0693万元），**需以最新工商年报或验资资料核定**，不建议直接引用。\n\n### 2. 深圳中科飞测科技股份有限公司（科创板 688361）\n| 项目 | 内容 | 依据 |\n|---|---|---|\n| 统一社会信用代码 | 91440300326333171E | 企查查、天眼查、启信宝三源一致 |\n| 注册地 | 深圳市龙华区观澜街道新澜社区观光路1301-14号101、102 | 满足条件① |\n| 注册资本 | 32,000 万元人民币 | 满足条件② |\n| 成立日期 | 2014-12-31；状态：存续（科创板正常上市） | 满足条件④ |\n| 产业链归属 | 半导体量检测设备（企查查行业“半导体设备制造”，国标行业专用仪器仪表制造） | 满足条件③ |\n| 资质 | 高新技术企业、**国家级专精特新“小巨人”**、制造业单项冠军企业、省级/市级企业技术中心 | 满足条件③（双重资质） |\n| 风险核验 | 启信宝风险画像：日常经营正常、司法涉诉表现正常、企业合规表现正常、企业存续表现正常；自身风险3条（司法案件2条、立案1条），未见失信、限高、经营异常 | 启信宝风险页、企查查风险页 |\n\n**提示**：实缴资本存在32000万元（企查查）与24000万元（天眼查）两种数据，需以年报核定。\n\n### 3. 深圳市汇川技术股份有限公司（创业板 300124）\n| 项目 | 内容 | 依据 |\n|---|---|---|\n| 统一社会信用代码 | 914403007488656882 | 企查查、启信宝一致 |\n| 注册地 | 深圳市龙华区观湖街道鹭湖社区澜清二路6号汇川技术总部大厦1单元101 | 满足条件① |\n| 注册资本 | 267,713.4332 万元人民币 | 满足条件② |\n| 成立日期 | 2003-04-10；状态：存续（上市股份有限公司） | 满足条件④ |\n| 产业链归属 | 工业自动化设备制造，产品覆盖伺服系统、机器人控制器、工业机器人、工业视觉 | 满足条件③（工业机器人产业链） |\n| 资质 | 高新技术企业、国家级企业技术中心 | 满足条件③（高新） |\n| 风险核验 | 未见失信被执行人、限制高消费、经营异常、严重违法失信记录；公开司法案件37条（民事，含债权人代位权纠纷立案），启信宝风险画像未提示经营异常或失信 | 企查查风险页、启信宝风险页 |\n\n**注意（重要）**：检索“汇川+失信”时，大量结果实为**贵州省遵义市汇川区人民法院**发布的失信名单，与本公司无关，不得混同采信。\n\n### 任务一结论\n三家主体均同时满足四项准入条件，建议列为对公白名单候选（半导体设备2家、工业机器人1家，沪1深2，区域与产业链分散度合理）。**准入前须补充**：① 国家企业信用信息公示系统“经营异常名录+严重违法失信名单”查询截图；② 中国执行信息公开网“被执行人+失信被执行人+限制消费”三查截图；③ 最新工商年报核定实缴资本与股权结构穿透（SMEE为上海电气集团旗下国有企业，需穿透至国资实控人）。\n\n---\n\n## 任务二 · 非标主体准入核验\n\n### （一）北京市金杜律师事务所（律所监管户准入）\n| 核验项 | 结果 | 来源 |\n|---|---|---|\n| 登记编码（统一社会信用代码） | **31110000E00017891P** | 北京市司法局“律所信息”公示页 + 启信宝，两源一致 |\n| 组织形式 | **特殊的普通合伙** | 北京市司法局公示；启信宝同 |\n| 主体类型 | 律师事务所（社会组织类型：律师事务所）；总所 | 北京市司法局 |\n| 注册地/办公地址 | 北京市朝阳区东三环中路1号1幢环球金融中心办公楼东楼17-18层，邮编100020 | 北京市司法局 |\n| 律所主任（负责人） | 王玲 | 北京市司法局、启信宝 |\n| 成立日期 | 1993-05-05 | 启信宝；司法局“发证日期”为2001-10-10（非成立日，勿混用） |\n| 注册资金 | 4,653 万元人民币 | 北京市司法局、启信宝 |\n| 主管机关 | 北京市朝阳区司法局 | 北京市司法局 |\n| 执业状态 | 正常 | 北京市司法局 |\n| 执业许可证号 | **未查到**（北京市司法局公示页该栏为空） | — |\n| 合规记录 | 北京市司法局公示页未见行政处罚、行业处分信息；分所层面（如上海分所）信用平台显示行政处罚“暂无”、行业处分“暂无” | 北京市司法局、上海市司法局信用平台 |\n\n**准入意见**：主体资格真实、组织形式为特殊的普通合伙，符合律所监管户开立的形式要件。**但需注意**：① 特殊的普通合伙下，非因故意或重大过失造成的合伙债务由全体合伙人承担无限连带责任，因故意或重大过失造成的由过错合伙人承担，**授信风险缓释不能依赖律所“注册资本”**（4,653万元为设立资产，非偿债保障）；② 监管户应以律所总所名义开立，须核验司法行政机关颁发的《律师事务所执业许可证》正本及最新年度考核合格证明；③ 建议同时取得合伙协议、负责人授权书及资金监管三方协议。\n\n### （二）腾讯控股有限公司（跨境港股主体准入）\n| 核验项 | 结果 | 来源 |\n|---|---|---|\n| 中文/英文名称 | 腾讯控股有限公司 / Tencent Holdings Limited | 港交所行情库、公司年报 |\n| 注册地/注册成立地 | **开曼群岛（Cayman Islands），注册成立的有限公司（豁免公司）** | 公司年报封面“於開曼群島註冊成立的有限公司”；富途、前瞻企业库 |\n| 注册办事处 | Cricket Square, Hutchins Drive, P.O. Box 2681, Grand Cayman, KY1-1111, Cayman Islands | 富途、金投港股、公司组织章程大纲 |\n| 成立日期 | 1999-11-23 | 富途、前瞻企业库、金投港股 |\n| 上市信息 | 00700.HK，香港联交所**主板**，2004-06-16 上市；ISIN：KYG875721634；每手100股 | 港交所行情库、前瞻企业库 |\n| 法定股本 | 1,000,000 港元，分为 50,000,000,000 股，每股面值 0.00002 港元 | 公司《经修订及重列组织章程大纲》 |\n| 董事长 | 马化腾 | 港交所行情库 |\n| 总办事处及主要营业地点 | 香港湾仔皇后大道东1号太古广场三座29楼（内地办公：深圳市南山区海天二路33号腾讯滨海大厦） | 港交所行情库 |\n| 公司秘书 / 核数师 | 刘淑仪 / 罗兵咸永道会计师事务所 | 富途、金投港股 |\n| 开曼主要股份过户登记处 | Suntera (Cayman) Limited, Camana Bay, Grand Cayman KY1-1100 | 腾讯官网投资者关系页 |\n| 开曼公司注册编号（CR No.） | **未查到**（公开网页未披露，须以开曼公司注册处《Certificate of Incorporation》核验） | — |\n| 境内监管记录 | 国家市场监督管理总局 国市监处罚〔2022〕30号行政处罚决定书，当事人“腾讯控股有限公司（Tencent Holdings Limited）”，住所载明为上述开曼地址 | 市场监管总局处罚决定书 |\n\n**准入意见**：该主体为开曼群岛注册、香港主板上市的投资控股公司，**不适用境内统一社会信用代码，无中国境内工商登记**，属典型“境外注册、内地个人控制”的非标跨境主体。准入路径应为：① 以开曼注册证书+商业登记证+港交所上市证明完成主体识别（KYC）；② 名称、注册办事处、ISIN 已可交叉验证，但**开曼 CR 编号与股东名册须通过注册代理或律师尽调取得，不得以股票代码替代主体编码**；③ 涉及跨境担保、内保外贷时，须落实境外法律意见书、外汇管理（跨境担保）登记及上市公司决议/公告核查；④ 注意其 2022 年反垄断处罚记录（已履行），作为合规观察项而非否决项。\n\n---\n\n## 总体风控提示\n1. 任务一三家企业的“无失信/无限高/无经营异常”结论，目前仅基于商业征信平台展示，**未取得官方系统截图**，建议作为白名单“预入围”处理，正式入库前补足三查留档。\n2. 任务一两家企业（SMEE、中科飞测）的**实缴资本存在多源不一致**，授信额度测算应以年报数据为准。\n3. 任务二两家非标主体均**不适用统一社会信用代码或工商登记逻辑**（律所为执业许可制、腾讯为开曼注册），准入台账应以“登记编码/注册证书编号”字段单独建栏，避免与标准工商客户混录。"
+    }
+  ],
+  "finalAnswer": "## 对公核查报告（数据检索时点：工具返回页面的最新更新集中在 2025 年 5 月）\n\n> 说明：本报告所有工商、资质和司法结论均来自本次实时联网检索到的公开页面（企查查、启信宝、天眼查、北京市司法局、港交所行情库等），并逐项标注来源。凡检索未能获得的数据，一律标注「未查到」，不作推测填写。**失信被执行人、限制高消费、经营异常名录这三类记录的最终结论，应以国家企业信用信息公示系统、中国执行信息公开网实时查询截图留档为准**；本次检索未发现列入记录，但不等于已核发无记录证明。\n\n---\n\n## 任务一 · 对公白名单寻源（3 家，均满足四项条件）\n\n### 1. 上海微电子装备（集团）股份有限公司（简称 SMEE）\n| 项目 | 内容 | 依据 |\n|---|---|---|\n| 统一社会信用代码 | 91310000736664790J | 企查查、天眼查、启信宝三源一致 |\n| 注册地 | 中国（上海）自由贸易试验区张东路1525号（上海市浦东新区） | 同上，满足条件① |\n| 注册资本 | 26,612.41 万元人民币 | 满足条件②（≥5,000万） |\n| 成立日期 | 2002-03-07；登记状态：存续 | 满足条件④ |\n| 产业链归属 | 企查查行业标注“半导体设备制造”，主营光刻机等半导体装备 | 满足条件③ |\n| 资质 | 高新技术企业、制造业单项冠军产品企业、国家级企业技术中心、技术创新示范企业 | 满足条件③（高新） |\n| 风险核验 | 未见失信被执行人、限制高消费、经营异常名录记录；但公开数据显示司法案件35条、开庭公告23条，以劳动合同纠纷等民事案件为主 | 企查查风险页、启信宝风险画像显示“司法涉诉 表现正常、企业存续 表现正常” |\n\n**提示**：实缴资本各来源不一致（企查查17,435.9934万元；启信宝、天眼查7,451.0693万元），**需以最新工商年报或验资资料核定**，不建议直接引用。\n\n### 2. 深圳中科飞测科技股份有限公司（科创板 688361）\n| 项目 | 内容 | 依据 |\n|---|---|---|\n| 统一社会信用代码 | 91440300326333171E | 企查查、天眼查、启信宝三源一致 |\n| 注册地 | 深圳市龙华区观澜街道新澜社区观光路1301-14号101、102 | 满足条件① |\n| 注册资本 | 32,000 万元人民币 | 满足条件② |\n| 成立日期 | 2014-12-31；状态：存续（科创板正常上市） | 满足条件④ |\n| 产业链归属 | 半导体量检测设备（企查查行业“半导体设备制造”，国标行业专用仪器仪表制造） | 满足条件③ |\n| 资质 | 高新技术企业、**国家级专精特新“小巨人”**、制造业单项冠军企业、省级/市级企业技术中心 | 满足条件③（双重资质） |\n| 风险核验 | 启信宝风险画像：日常经营正常、司法涉诉表现正常、企业合规表现正常、企业存续表现正常；自身风险3条（司法案件2条、立案1条），未见失信、限高、经营异常 | 启信宝风险页、企查查风险页 |\n\n**提示**：实缴资本存在32000万元（企查查）与24000万元（天眼查）两种数据，需以年报核定。\n\n### 3. 深圳市汇川技术股份有限公司（创业板 300124）\n| 项目 | 内容 | 依据 |\n|---|---|---|\n| 统一社会信用代码 | 914403007488656882 | 企查查、启信宝一致 |\n| 注册地 | 深圳市龙华区观湖街道鹭湖社区澜清二路6号汇川技术总部大厦1单元101 | 满足条件① |\n| 注册资本 | 267,713.4332 万元人民币 | 满足条件② |\n| 成立日期 | 2003-04-10；状态：存续（上市股份有限公司） | 满足条件④ |\n| 产业链归属 | 工业自动化设备制造，产品覆盖伺服系统、机器人控制器、工业机器人、工业视觉 | 满足条件③（工业机器人产业链） |\n| 资质 | 高新技术企业、国家级企业技术中心 | 满足条件③（高新） |\n| 风险核验 | 未见失信被执行人、限制高消费、经营异常、严重违法失信记录；公开司法案件37条（民事，含债权人代位权纠纷立案），启信宝风险画像未提示经营异常或失信 | 企查查风险页、启信宝风险页 |\n\n**注意（重要）**：检索“汇川+失信”时，大量结果实为**贵州省遵义市汇川区人民法院**发布的失信名单，与本公司无关，不得混同采信。\n\n### 任务一结论\n三家主体均同时满足四项准入条件，建议列为对公白名单候选（半导体设备2家、工业机器人1家，沪1深2，区域与产业链分散度合理）。**准入前须补充**：① 国家企业信用信息公示系统“经营异常名录+严重违法失信名单”查询截图；② 中国执行信息公开网“被执行人+失信被执行人+限制消费”三查截图；③ 最新工商年报核定实缴资本与股权结构穿透（SMEE为上海电气集团旗下国有企业，需穿透至国资实控人）。\n\n---\n\n## 任务二 · 非标主体准入核验\n\n### （一）北京市金杜律师事务所（律所监管户准入）\n| 核验项 | 结果 | 来源 |\n|---|---|---|\n| 登记编码（统一社会信用代码） | **31110000E00017891P** | 北京市司法局“律所信息”公示页 + 启信宝，两源一致 |\n| 组织形式 | **特殊的普通合伙** | 北京市司法局公示；启信宝同 |\n| 主体类型 | 律师事务所（社会组织类型：律师事务所）；总所 | 北京市司法局 |\n| 注册地/办公地址 | 北京市朝阳区东三环中路1号1幢环球金融中心办公楼东楼17-18层，邮编100020 | 北京市司法局 |\n| 律所主任（负责人） | 王玲 | 北京市司法局、启信宝 |\n| 成立日期 | 1993-05-05 | 启信宝；司法局“发证日期”为2001-10-10（非成立日，勿混用） |\n| 注册资金 | 4,653 万元人民币 | 北京市司法局、启信宝 |\n| 主管机关 | 北京市朝阳区司法局 | 北京市司法局 |\n| 执业状态 | 正常 | 北京市司法局 |\n| 执业许可证号 | **未查到**（北京市司法局公示页该栏为空） | — |\n| 合规记录 | 北京市司法局公示页未见行政处罚、行业处分信息；分所层面（如上海分所）信用平台显示行政处罚“暂无”、行业处分“暂无” | 北京市司法局、上海市司法局信用平台 |\n\n**准入意见**：主体资格真实、组织形式为特殊的普通合伙，符合律所监管户开立的形式要件。**但需注意**：① 特殊的普通合伙下，非因故意或重大过失造成的合伙债务由全体合伙人承担无限连带责任，因故意或重大过失造成的由过错合伙人承担，**授信风险缓释不能依赖律所“注册资本”**（4,653万元为设立资产，非偿债保障）；② 监管户应以律所总所名义开立，须核验司法行政机关颁发的《律师事务所执业许可证》正本及最新年度考核合格证明；③ 建议同时取得合伙协议、负责人授权书及资金监管三方协议。\n\n### （二）腾讯控股有限公司（跨境港股主体准入）\n| 核验项 | 结果 | 来源 |\n|---|---|---|\n| 中文/英文名称 | 腾讯控股有限公司 / Tencent Holdings Limited | 港交所行情库、公司年报 |\n| 注册地/注册成立地 | **开曼群岛（Cayman Islands），注册成立的有限公司（豁免公司）** | 公司年报封面“於開曼群島註冊成立的有限公司”；富途、前瞻企业库 |\n| 注册办事处 | Cricket Square, Hutchins Drive, P.O. Box 2681, Grand Cayman, KY1-1111, Cayman Islands | 富途、金投港股、公司组织章程大纲 |\n| 成立日期 | 1999-11-23 | 富途、前瞻企业库、金投港股 |\n| 上市信息 | 00700.HK，香港联交所**主板**，2004-06-16 上市；ISIN：KYG875721634；每手100股 | 港交所行情库、前瞻企业库 |\n| 法定股本 | 1,000,000 港元，分为 50,000,000,000 股，每股面值 0.00002 港元 | 公司《经修订及重列组织章程大纲》 |\n| 董事长 | 马化腾 | 港交所行情库 |\n| 总办事处及主要营业地点 | 香港湾仔皇后大道东1号太古广场三座29楼（内地办公：深圳市南山区海天二路33号腾讯滨海大厦） | 港交所行情库 |\n| 公司秘书 / 核数师 | 刘淑仪 / 罗兵咸永道会计师事务所 | 富途、金投港股 |\n| 开曼主要股份过户登记处 | Suntera (Cayman) Limited, Camana Bay, Grand Cayman KY1-1100 | 腾讯官网投资者关系页 |\n| 开曼公司注册编号（CR No.） | **未查到**（公开网页未披露，须以开曼公司注册处《Certificate of Incorporation》核验） | — |\n| 境内监管记录 | 国家市场监督管理总局 国市监处罚〔2022〕30号行政处罚决定书，当事人“腾讯控股有限公司（Tencent Holdings Limited）”，住所载明为上述开曼地址 | 市场监管总局处罚决定书 |\n\n**准入意见**：该主体为开曼群岛注册、香港主板上市的投资控股公司，**不适用境内统一社会信用代码，无中国境内工商登记**，属典型“境外注册、内地个人控制”的非标跨境主体。准入路径应为：① 以开曼注册证书+商业登记证+港交所上市证明完成主体识别（KYC）；② 名称、注册办事处、ISIN 已可交叉验证，但**开曼 CR 编号与股东名册须通过注册代理或律师尽调取得，不得以股票代码替代主体编码**；③ 涉及跨境担保、内保外贷时，须落实境外法律意见书、外汇管理（跨境担保）登记及上市公司决议/公告核查；④ 注意其 2022 年反垄断处罚记录（已履行），作为合规观察项而非否决项。\n\n---\n\n## 总体风控提示\n1. 任务一三家企业的“无失信/无限高/无经营异常”结论，目前仅基于商业征信平台展示，**未取得官方系统截图**，建议作为白名单“预入围”处理，正式入库前补足三查留档。\n2. 任务一两家企业（SMEE、中科飞测）的**实缴资本存在多源不一致**，授信额度测算应以年报数据为准。\n3. 任务二两家非标主体均**不适用统一社会信用代码或工商登记逻辑**（律所为执业许可制、腾讯为开曼注册），准入台账应以“登记编码/注册证书编号”字段单独建栏，避免与标准工商客户混录。",
+  "toolCalls": [
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 8622,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "query": "深圳市 半导体设备 高新技术企业 注册资本 统一社会信用代码 专精特新小巨人",
+        "count": 10
+      },
+      "durationMs": 3385,
+      "rawResponseBytes": 26202,
+      "sentToLlmBytes": 26202,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"6b0c6f3d24015433\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"深圳市 半导体设备 高新技术企业 注册资本 统一社会信用代码 专精特新小巨人\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=深圳市 半导体设备 高新技术企业 注册资本 统一社会信用代码 专精特新小巨人\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"深圳基本半导体股份有限公司 - 企查查\",\"url\":\"https://www.qcc.com/firm/40b1bf94b9c960bb7ee16cfacdaed630.html\",\"displayUrl\":\"https://www.qcc.com/firm/40b1bf94b9c960bb7ee16cfacdaed630.html\",\"snippet\":\"缔造有远见的商业传奇 全国企业信用查询系统 查一下 存续 曾用名 C+轮 高新技术企业 专精特新“小巨人”企业 19万+ 统一社会信用"
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 10449,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "query": "上海微电子装备(集团)股份有限公司 统一社会信用代码 注册资本 高新技术企业",
+        "count": 8
+      },
+      "durationMs": 1827,
+      "rawResponseBytes": 20892,
+      "sentToLlmBytes": 20892,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"7c3b546ad4f4660b\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"上海微电子装备(集团)股份有限公司 统一社会信用代码 注册资本 高新技术企业\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=上海微电子装备(集团)股份有限公司 统一社会信用代码 注册资本 高新技术企业\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"上海微电子装备(集团)股份有限公司 - 企查查\",\"url\":\"https://www.qcc.com/firm/3ce7a8baa17dfcf92e99efc82eeee35b.html\",\"displayUrl\":\"https://www.qcc.com/firm/3ce7a8baa17dfcf92e99efc82eeee35b.html\",\"snippet\":\"造有远见的商业传奇 全国企业信用查询系统 查一下 存续 曾用名 国有企业 A轮 上市辅导 高新技术企业 制造业单项冠军产品企业"
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 11533,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "query": "北京市金杜律师事务所 统一社会信用代码 组织形式 特殊的普通合伙 注册地址",
+        "count": 8
+      },
+      "durationMs": 1084,
+      "rawResponseBytes": 20165,
+      "sentToLlmBytes": 20165,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"f68b832d4f8b3836\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"北京市金杜律师事务所 统一社会信用代码 组织形式 特殊的普通合伙 注册地址\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=北京市金杜律师事务所 统一社会信用代码 组织形式 特殊的普通合伙 注册地址\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"北京市金杜律师事务所\",\"url\":\"https://m.qixin.com/company/988f3afa-b7da-11e6-84bd-00163e014a2c\",\"displayUrl\":\"https://m.qixin.com/company/988f3afa-b7da-11e6-84bd-00163e014a2c\",\"snippet\":\"北京市金杜律师事务所\\n存续 发票抬头 北京金杜律所集团 A级纳税人 一般纳税人 律所 私募基金 司法案件\\n#律师 #法律服务\\n负责人:\\n王玲"
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 12601,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "query": "腾讯控股有限公司 开曼群岛 注册办事处 公司编号 00700 港股",
+        "count": 8
+      },
+      "durationMs": 1068,
+      "rawResponseBytes": 18242,
+      "sentToLlmBytes": 18242,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"0827b8ec326cc142\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"腾讯控股有限公司 开曼群岛 注册办事处 公司编号 00700 港股\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=腾讯控股有限公司 开曼群岛 注册办事处 公司编号 00700 港股\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"腾讯控股(00700)-港股-证券之星\",\"url\":\"https://hk.stockstar.com/hshare/00700/\",\"displayUrl\":\"https://hk.stockstar.com/hshare/00700/\",\"snippet\":\"(00700) 公司名称 腾讯控股有限公司 简介 腾讯控股有限公司是一家主要提供增值服务(VAS)、网络广告服务以及金融科技及企业服务的投资控股公司。该公司主要通过四个分部开展业务。增值服务分部主要从\",\"summary\":\"(00700) 公司名称"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 27058,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "深圳中科飞测科技股份有限公司 统一社会信用代码 注册资本 高新技术企业 专精特新"
+      },
+      "durationMs": 3756,
+      "rawResponseBytes": 17507,
+      "sentToLlmBytes": 17507,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"272290538e435061\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"深圳中科飞测科技股份有限公司 统一社会信用代码 注册资本 高新技术企业 专精特新\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=深圳中科飞测科技股份有限公司 统一社会信用代码 注册资本 高新技术企业 专精特新\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"深圳中科飞测科技股份有限公司_【工商信息_信用信息_纳税人识别号_地址_电话_怎么样】-企查猫(企业查询宝)\",\"url\":\"https://www.qichamao.com/orgcompany/searchitemdtl/367183729abddd23494943c171cb14e5.html\",\"displayUrl\":\"https://www.qichamao.com/orgcompany/searchitemdtl/367183729abddd23494943c171cb"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 27881,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "深圳市汇川技术股份有限公司 统一社会信用代码 注册资本 工业机器人 高新技术企业"
+      },
+      "durationMs": 823,
+      "rawResponseBytes": 17393,
+      "sentToLlmBytes": 17393,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"442f5dd409bd3d72\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"深圳市汇川技术股份有限公司 统一社会信用代码 注册资本 工业机器人 高新技术企业\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=深圳市汇川技术股份有限公司 统一社会信用代码 注册资本 工业机器人 高新技术企业\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"深圳市汇川技术股份有限公司经营风险 - 企查查\",\"url\":\"https://www.qcc.com/cfengxian/751a056a8dcd9344d8a01570fb8fd38c.html\",\"displayUrl\":\"https://www.qcc.com/cfengxian/751a056a8dcd9344d8a01570fb8fd38c.html\",\"snippet\":\"存续 曾用名 汇川技术(300124.SZ) 创 高新技术企业 企业技术中心 86万+ 统一社会信"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 29073,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "中科飞测 失信被执行人 限制高消费 经营异常名录"
+      },
+      "durationMs": 1192,
+      "rawResponseBytes": 15749,
+      "sentToLlmBytes": 15749,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"60641eea94435481\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"中科飞测 失信被执行人 限制高消费 经营异常名录\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=中科飞测 失信被执行人 限制高消费 经营异常名录\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"消费限制是不是已经被执行-律师普法-法师兄\",\"url\":\"https://www.110ask.com/tuwen/16740240471638092259.html\",\"displayUrl\":\"https://www.110ask.com/tuwen/16740240471638092259.html\",\"snippet\":\"普法内容 一旦被执行人明明有钱却赖着不还,或者隐瞒转移财产等,法院就会认为其失信,将其列入失信被执行人。失信被执行人信息会被录入最高人民法院失信被执行人名单库,通过该名单库统一向社会公布,并进行不良信\",\"summar"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 30478,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "汇川技术 失信被执行人 经营异常 行政处罚 风险"
+      },
+      "durationMs": 1405,
+      "rawResponseBytes": 13671,
+      "sentToLlmBytes": 13671,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"1bb1539d7fc4d37d\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"汇川技术 失信被执行人 经营异常 行政处罚 风险\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=汇川技术 失信被执行人 经营异常 行政处罚 风险\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"【失信曝光】这些人欠钱不还,有你认识的吗?_名单\",\"url\":\"https://www.sohu.com/a/469227672_121117446\",\"displayUrl\":\"https://www.sohu.com/a/469227672_121117446\",\"snippet\":\"严正告诫失信被执行人 曝光只是第一步 失信赖账不仅让自己颜面无光 还会受到法律的严惩 汇川法院失信被执行人名单公布 2021年第5期 为维护法律的权威与尊严,惩戒规避执行行为,推进社会诚信体系建设,根\",\"summary\":\"严正告诫失信被执行人 曝光只是第一"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 67780,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "\"上海微电子装备\" 被执行人 经营异常 行政处罚 2024 2025"
+      },
+      "durationMs": 22462,
+      "rawResponseBytes": 92,
+      "sentToLlmBytes": 92,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"Connect Timeout Error (attempted address: api.bochaai.com:443, timeout: 10000ms)\"}"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 90212,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "\"深圳市汇川技术股份有限公司\" 经营异常 严重违法失信 行政处罚 记录"
+      },
+      "durationMs": 22432,
+      "rawResponseBytes": 92,
+      "sentToLlmBytes": 92,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"Connect Timeout Error (attempted address: api.bochaai.com:443, timeout: 10000ms)\"}"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 112625,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "\"深圳中科飞测\" 经营异常 失信 行政处罚 被执行人 企查查 风险"
+      },
+      "durationMs": 22413,
+      "rawResponseBytes": 92,
+      "sentToLlmBytes": 92,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": true,
+      "responsePreview": "{\"error\":\"Connect Timeout Error (attempted address: api.bochaai.com:443, timeout: 10000ms)\"}"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 127191,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "腾讯控股有限公司 开曼群岛 公司编号 CR 注册证书 incorporation number 00700 年报"
+      },
+      "durationMs": 14566,
+      "rawResponseBytes": 13372,
+      "sentToLlmBytes": 13372,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"2475b1cec533c455\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"腾讯控股有限公司 开曼群岛 公司编号 CR 注册证书 incorporation number 00700 年报\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=腾讯控股有限公司 开曼群岛 公司编号 CR 注册证书 incorporation number 00700 年报\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"腾讯公司2010年报.pdf\",\"url\":\"https://max.book118.com/html/2017/1130/142237112.shtm\",\"displayUrl\":\"https://max.book118.com/html/2017/1130/142237112.shtm\",\"snippet\":\"Tencent Holdings Limited Incorporated in the Cayman Is"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 197898,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "深圳市汇川技术股份有限公司 经营异常名录 严重违法失信名单 行政处罚"
+      },
+      "durationMs": 3496,
+      "rawResponseBytes": 16737,
+      "sentToLlmBytes": 16737,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"0f10ae393ce9f8f7\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"深圳市汇川技术股份有限公司 经营异常名录 严重违法失信名单 行政处罚\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=深圳市汇川技术股份有限公司 经营异常名录 严重违法失信名单 行政处罚\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"深圳市汇川技术股份有限公司_是否有经营异常 - 启信宝\",\"url\":\"https://www.qixin.com/warn/7f3c0169-101a-4d27-bbf1-2b0a91e4983a\",\"displayUrl\":\"https://www.qixin.com/warn/7f3c0169-101a-4d27-bbf1-2b0a91e4983a\",\"snippet\":\"搜索 企业版 合作入口 应用 注册/登录 浏览:10万+ 存续 曾用名 汇川技术集团 A级纳税人 A股|汇川技术 300124.S"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 198672,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "上海微电子装备集团 被执行人 开庭公告 司法案件 经营异常"
+      },
+      "durationMs": 775,
+      "rawResponseBytes": 8449,
+      "sentToLlmBytes": 8449,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"b7f95b68ec2e3793\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"上海微电子装备集团 被执行人 开庭公告 司法案件 经营异常\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=上海微电子装备集团 被执行人 开庭公告 司法案件 经营异常\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"开庭公告\",\"url\":\"https://www.hshfy.sh.cn/shfy/web/ktgg_search.jsp?ft=220000\",\"displayUrl\":\"https://www.hshfy.sh.cn/shfy/web/ktgg_search.jsp?ft=220000\",\"snippet\":\"法院 法庭 开庭日期 案号 案由 承办部门 审判长/主审人 原告/上诉人 被告/被上诉人 开庭类型\\n二中 * C112法庭  2025-02-10上午10点00分  (2024)沪02刑终656号  \",\"summ"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 209497,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "中科飞测 688361 企查查 风险 自身风险 经营异常 失信被执行人 无"
+      },
+      "durationMs": 3635,
+      "rawResponseBytes": 14300,
+      "sentToLlmBytes": 14300,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"6518f3c89f7ddd15\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"中科飞测 688361 企查查 风险 自身风险 经营异常 失信被执行人 无\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=中科飞测 688361 企查查 风险 自身风险 经营异常 失信被执行人 无\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"中科飞测 (688361) _ 研究报告正文 _ 数据中心 _ 东方财富网\",\"url\":\"https://data.eastmoney.com/report/688361.html\",\"displayUrl\":\"https://data.eastmoney.com/report/688361.html\",\"snippet\":\"东方财富网发布此信息的目的在于传播更多信息,与本站立场无关。东方财富网不保证该信息(包括但不限于文字、视频、音频、数据及图表)全部或者部分内容的准确性、真实性、完整性、有"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 210382,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "北京市金杜律师事务所 行政处罚 行业处分 年度考核 北京市司法局 律师执业信用"
+      },
+      "durationMs": 885,
+      "rawResponseBytes": 10677,
+      "sentToLlmBytes": 10677,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"5f6aa2adb255eb29\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"北京市金杜律师事务所 行政处罚 行业处分 年度考核 北京市司法局 律师执业信用\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=北京市金杜律师事务所 行政处罚 行业处分 年度考核 北京市司法局 律师执业信用\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"法律服务行业信用信息平台 - 上海司法行政\",\"url\":\"https://credit.sfj.sh.gov.cn/credit/subject.jsp?subjectId=6d48422a1ce9418f90de594cf8a76273\",\"displayUrl\":\"https://credit.sfj.sh.gov.cn/credit/subject.jsp?subjectId=6d48422a1ce9418f90de594cf8a76273\",\"snippet\":\"信用主体 北京"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 220515,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "上海微电子装备 启信宝 是否有经营异常 严重违法失信 失信被执行人 自身风险"
+      },
+      "durationMs": 3699,
+      "rawResponseBytes": 14259,
+      "sentToLlmBytes": 14259,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"a978dffd43965983\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"上海微电子装备 启信宝 是否有经营异常 严重违法失信 失信被执行人 自身风险\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=上海微电子装备 启信宝 是否有经营异常 严重违法失信 失信被执行人 自身风险\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"上海艺东机电科技有限公司_是否有经营异常 - 启信宝\",\"url\":\"https://www.qixin.com/warn/5d77d59c-7065-456c-b365-1be85d4619db?section=debtAnalysis\",\"displayUrl\":\"https://www.qixin.com/warn/5d77d59c-7065-456c-b365-1be85d4619db?section=debtAnalysis\",\"snippet\":\"搜索 企业版 合作入口 应用 注"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 221330,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 6,
+        "query": "\"Tencent Holdings Limited\" Cayman Islands \"company number\" CR annual report registered office Cricket Square"
+      },
+      "durationMs": 815,
+      "rawResponseBytes": 12502,
+      "sentToLlmBytes": 12502,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"5885fe2bce68dab9\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"\\\"Tencent Holdings Limited\\\" Cayman Islands \\\"company number\\\" CR annual report registered office Cricket Square\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=\\\"Tencent Holdings Limited\\\" Cayman Islands \\\"company number\\\" CR annual report registered office Cricket Square\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"腾讯控股有限公司收购速波赛尔有限公司股权案行政处罚决定书_新浪财经_新浪网\",\"url\":\"https://finance.sina.com.cn/chanjing/gsnews/2022-07-10"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 234430,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 5,
+        "query": "上海微电子装备集团 国家企业信用信息公示系统 登记状态 存续 列入经营异常名录 无"
+      },
+      "durationMs": 3765,
+      "rawResponseBytes": 13837,
+      "sentToLlmBytes": 13837,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"156fa53cd62e5468\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"上海微电子装备集团 国家企业信用信息公示系统 登记状态 存续 列入经营异常名录 无\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=上海微电子装备集团 国家企业信用信息公示系统 登记状态 存续 列入经营异常名录 无\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"上海博微机电设备有限公司_是否有经营异常 - 启信宝\",\"url\":\"https://www.qixin.com/warn/94517f2c-d44a-48c4-ba2f-ea9aa7a83cbb?section=unregister\",\"displayUrl\":\"https://www.qixin.com/warn/94517f2c-d44a-48c4-ba2f-ea9aa7a83cbb?section=unregister\",\"snippet\":\"搜索 企业版 合作入口 应用"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 235179,
+      "serverKey": "bocha",
+      "rawName": "web_search",
+      "openAiToolName": "web_search",
+      "args": {
+        "count": 5,
+        "query": "汇川技术 300124 中国执行信息公开网 被执行人 限制高消费 无记录"
+      },
+      "durationMs": 749,
+      "rawResponseBytes": 7634,
+      "sentToLlmBytes": 7634,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"code\":200,\"log_id\":\"f9366edbda074476\",\"msg\":null,\"data\":{\"_type\":\"SearchResponse\",\"queryContext\":{\"originalQuery\":\"汇川技术 300124 中国执行信息公开网 被执行人 限制高消费 无记录\"},\"webPages\":{\"webSearchUrl\":\"https://bochaai.com/search?q=汇川技术 300124 中国执行信息公开网 被执行人 限制高消费 无记录\",\"totalEstimatedMatches\":10000000,\"value\":[{\"id\":\"https://api.bochaai.com/v1/#WebPages.0\",\"name\":\"执行信息\",\"url\":\"https://www.bjcourt.gov.cn/zxxx/indexOld.htm?jbfyId=23&zxxxlx=100013004\",\"displayUrl\":\"https://www.bjcourt.gov.cn/zxxx/indexOld.htm?jbfyId=23&zxxxlx=100013004\",\"snippet\":\"最高人民法院关于限制被执行人高消费的若干规定(节选)\\n本网站公开了 位限制高消费被执行人\\n序号\\n姓名/名称\\n证件类型\\n证件号码"
+    }
+  ],
+  "events": [
+    {
+      "tMs": 0,
+      "type": "turn_start",
+      "turn": 1,
+      "promptPreview": "请完成以下两项对公业务核查任务：\n【任务一 · 对公白名单寻源】请从真实数据中筛选 3 家同时满足以下条件的企业并附统一社会信用代码与核验依据：① 注册地位于深"
+    },
+    {
+      "tMs": 5237,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 1,
+      "durationMs": 5237,
+      "promptTokens": 627,
+      "cachedTokens": 0,
+      "completionTokens": 916,
+      "requestedToolCount": 4,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 5237,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 8622,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3385,
+      "kb": 25.59,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 8622,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 10449,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1827,
+      "kb": 20.4,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 10449,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 11533,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1084,
+      "kb": 19.69,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 11533,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 12601,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1068,
+      "kb": 17.81,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 23302,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 2,
+      "durationMs": 10700,
+      "promptTokens": 25032,
+      "cachedTokens": 0,
+      "completionTokens": 1504,
+      "requestedToolCount": 4,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 23302,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 27058,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3756,
+      "kb": 17.1,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 27058,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 27881,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 823,
+      "kb": 16.99,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 27881,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 29073,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1192,
+      "kb": 15.38,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 29073,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 30478,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 1405,
+      "kb": 13.35,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 45318,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 3,
+      "durationMs": 14840,
+      "promptTokens": 43527,
+      "cachedTokens": 24832,
+      "completionTokens": 683,
+      "requestedToolCount": 4,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 45318,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 67780,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 22462,
+      "kb": 0.09,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 67780,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 90212,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 22432,
+      "kb": 0.09,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 90212,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 112625,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 22413,
+      "kb": 0.09,
+      "isError": true,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 112625,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 127191,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 14566,
+      "kb": 13.06,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 194401,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 4,
+      "durationMs": 67210,
+      "promptTokens": 47843,
+      "cachedTokens": 47616,
+      "completionTokens": 484,
+      "requestedToolCount": 2,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 194401,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 197898,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3496,
+      "kb": 16.34,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 197898,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 198672,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 775,
+      "kb": 8.25,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 205862,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 5,
+      "durationMs": 7190,
+      "promptTokens": 55670,
+      "cachedTokens": 47616,
+      "completionTokens": 977,
+      "requestedToolCount": 2,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 205862,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 209497,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3635,
+      "kb": 13.96,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 209497,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 210382,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 885,
+      "kb": 10.43,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 216816,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 6,
+      "durationMs": 6434,
+      "promptTokens": 63062,
+      "cachedTokens": 55552,
+      "completionTokens": 613,
+      "requestedToolCount": 2,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 216816,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 6,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 220515,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3699,
+      "kb": 13.92,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 220515,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 6,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 221330,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 815,
+      "kb": 12.21,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 230665,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 7,
+      "durationMs": 9335,
+      "promptTokens": 71036,
+      "cachedTokens": 62976,
+      "completionTokens": 1328,
+      "requestedToolCount": 2,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 230665,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 234430,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 3765,
+      "kb": 13.51,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 234430,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "web_search"
+    },
+    {
+      "tMs": 235179,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "bocha",
+      "tool": "web_search",
+      "durationMs": 749,
+      "kb": 7.46,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 255409,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 8,
+      "durationMs": 20230,
+      "promptTokens": 77565,
+      "cachedTokens": 70912,
+      "completionTokens": 4044,
+      "requestedToolCount": 0,
+      "finishReason": "stop",
+      "isContinuation": false
+    },
+    {
+      "tMs": 255409,
+      "type": "turn_end",
+      "turn": 1,
+      "answerLength": 4450
+    }
+  ]
+}

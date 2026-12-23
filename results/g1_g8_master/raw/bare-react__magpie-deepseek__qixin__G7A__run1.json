@@ -1,0 +1,2501 @@
+{
+  "meta": {
+    "startedAt": "2026-12-17T08:04:02.700Z",
+    "framework": "bare-react",
+    "accessMode": "direct-sdk",
+    "modelId": "magpie-deepseek",
+    "modelName": "group/dsh-deepseek-flash",
+    "contestantId": "qixin",
+    "contestantName": "启信慧眼 MCP",
+    "contestantRole": "穿透特种兵",
+    "accountTier": "启信AI平台正式账户 (ai.qixin.com · 现有600额度)",
+    "taskId": "G7A",
+    "taskTitle": "第7关A：对公白名单多条件寻源 + 律所/跨境非标准入",
+    "stageType": "fishery",
+    "financialDomain": "对公精准营销 / 特殊账户准入",
+    "runIndex": 1
+  },
+  "status": "completed",
+  "fatalError": null,
+  "loopLimitHit": false,
+  "metrics": {
+    "totalDurationMs": 90000,
+    "llmCallsCount": 11,
+    "toolCallsCount": 57,
+    "billableToolCalls": 57,
+    "failedToolCalls": 0,
+    "duplicateToolCalls": 0,
+    "schemaToolsCount": 11,
+    "schemaEstimatedTokens": 6041,
+    "maxSingleResponseKb": 5.37,
+    "totalResponseKb": 51.64,
+    "truncatedToolCount": 0,
+    "contextBloatCount": 0,
+    "usage": {
+      "promptTokens": 201210,
+      "cachedTokens": 157696,
+      "completionTokens": 11317,
+      "totalTokens": 212527
+    },
+    "cacheHitRatePct": 78.4,
+    "llmCost": {
+      "inputCostCny": 0.087,
+      "cachedCostCny": 0.0788,
+      "outputCostCny": 0.0905,
+      "totalLlmCostCny": 0.2564
+    },
+    "apiCost": {
+      "billableCalls": 57,
+      "failedCalls": 0,
+      "estimatedApiCostCny": 8.664,
+      "capTriggered": false,
+      "billingNote": "G1控制台实测校准：62次调用实扣94额度(1元=10额度=¥9.40)，均值¥0.152/次；当前剩506额度+每日赠100"
+    },
+    "estimatedTotalCostCny": 8.9204
+  },
+  "turnOutputs": [
+    {
+      "turn": 1,
+      "prompt": "请完成以下两项对公业务核查任务：\n【任务一 · 对公白名单寻源】请从真实数据中筛选 3 家同时满足以下条件的企业并附统一社会信用代码与核验依据：① 注册地位于深圳市或上海市；② 注册资本 ≥ 5,000 万元；③ 属于半导体设备或工业机器人产业链，具备高新技术企业或国家级专精特新资质；④ 当前存续正常，无失信被执行、限制高消费及经营异常记录。\n【任务二 · 非标主体准入核验】分别核查「北京市金杜律师事务所」（律所监管户准入）和「腾讯控股有限公司」（跨境港股主体准入）的登记编码/组织形式、注册地与核心基本信息。",
+      "answer": "# 对公核查报告（数据来源：启信慧眼；查询时点：2026-12-17）\n\n---\n\n## 任务一 · 对公白名单寻源（3 家）\n\n### 筛选规则（可溯源）\n`enterprise_filter` 参数：district_code = 440300（深圳市）、310000（上海）；capi_from = 5000（万元）；industry_code = C3562（半导体器件专用设备制造）、C3491（工业机器人制造）、C3492（特殊作业机器人制造）；techcorp_type = 10201001（高新企业）、10201020（专精特新小巨人）；status = 1（存续）；has_abnormal = N、has_execution = N。\n初筛共命中 22 家（深圳 11 家、上海 11 家）。随后，对候选企业逐家进行 4 项风险复核：失信被执行、被执行企业、限制高消费、经营异常。\n\n### 入选名单\n\n| # | 企业全称 | 统一社会信用代码 | 注册地（区划码） | 注册资本 | 成立日/法定代表人 | 产业链及行业码 | 资质 |\n|---|---|---|---|---|---|---|---|\n| 1 | 中微半导体设备（上海）股份有限公司 | 913101157626272806 | 上海市浦东新区金桥出口加工区（南区）泰华路188号（310115） | 95,784.2348万元（实收同额） | 2004-05-31／尹志尧 | 半导体设备（C3562） | 高新企业 |\n| 2 | 深圳精智达技术股份有限公司 | 91440300576369572U | 深圳市龙华区龙华街道清湖社区清湖村富安娜公司1号101工业园D栋1楼东（440309） | 9,412.8154万元（实收同额） | 2011-05-31／张滨 | 半导体设备（C3562） | 高新企业＋国家级专精特新小巨人＋制造业单项冠军 |\n| 3 | 节卡机器人股份有限公司 | 9131000039865525XN | 上海市闵行区剑川路646号6幢（310112） | 6,364.0765万元（实收6,185.567万元） | 2014-07-15／李明洋 | 工业机器人（C3491） | 高新企业＋国家级专精特新小巨人＋重点小巨人 |\n\n### 逐家核验依据\n\n**1）中微半导体设备（上海）股份有限公司** — 工商照面：企业类型为股份有限公司（外商投资、上市）；登记状态为「存续（在营、开业、在册）」；经营范围含集成电路设备、泛半导体设备研发组装（核准日期2026-07-30）。资质标签（cn_company_concept_labels，type=科技认定）：高新企业、科技型企业、历史国家级企业技术中心。风险复核：失信被执行无记录、被执行企业无记录、限制高消费无记录、经营异常 0 条。\n\n**2）深圳精智达技术股份有限公司** — 工商照面：企业类型为其他股份有限公司（上市）；登记状态为「存续（在营、开业、在册）」；经营范围为自动化检测、机器视觉、智能机器人相关产品的研发与生产。资质标签：高新企业、专精特新小巨人、**国家级专精特新小巨人**、制造业单项冠军。风险复核：4 项风险均无记录或 0 条。\n\n**3）节卡机器人股份有限公司** — 工商照面：企业类型为股份有限公司（外商投资、未上市）；登记状态为「存续（在营、开业、在册）」；经营范围含工业机器人制造、销售、安装维修，以及工业自动控制系统装置制造。资质标签：高新企业、国家级专精特新小巨人、重点小巨人。风险复核：4 项风险均无记录或 0 条。\n\n### 复核中被剔除的初筛命中企业（提示：筛选接口的标记不能替代逐项核验）\n- **深圳中科飞测科技股份有限公司**（91440300326333171E）：被执行企业 2 条，分别为（2026）粤0309执15826号（2026-08-03，40.47万元）和（2026）粤0309执14707号（2026-07-13，5.35万元），均由深圳市龙华区人民法院执行，因此不满足条件④。\n- **深圳市大族封测科技股份有限公司**（91440300667077559G）：存在被执行记录（2015）郑法执一字第00677号，执行金额 945万元；另有 1 条经营异常记录，于 2015-08-17 因未按期公示年报被列入，并于 2015-09-06 移出，因此不满足条件④。\n- 其余初筛命中企业的注册资本或行业码虽然符合条件，但未纳入本次 3 家名单。例如，盛美半导体（91310000774331663A）、理想万里晖（913100000693217773）、上海新松机器人（91310115312568447Y）等可以作为备选池，如需扩大名单可继续核验。\n\n---\n\n## 任务二 · 非标主体准入核验\n\n### A. 北京市金杜律师事务所（律所监管户准入）\n\n| 项目 | 核验结果 |\n|---|---|\n| 登记编码 | 统一社会信用代码 **31110000E00017891P**；登记号（regNo）21101199310089150 |\n| 组织形式 | **特殊的普通合伙**（律所，非企业法人；英译名 King And Wood PRC Lawyers） |\n| 注册地 | 北京市朝阳区东三环中路1号1幢环球金融中心办公楼东楼17-18层，邮编100020（区划码110105 朝阳区） |\n| 负责人 | 龚牧龙（律所主任、负责人） |\n| 成立日期 | 1993-05-05 |\n| 照面资本字段 | 4,653万元人民币（律所出资或开办性质字段，**不是公司注册资本实缴概念**） |\n| 登记状态 | 正常（存续） |\n| 主管机关 | 北京市朝阳区司法局 |\n| 其他 | 电话 58785588；行业：律师及相关法律服务；简介显示，金杜在全球有27个办公室，中国区近300名合伙人、1,200余名律师 |\n\n准入提示：① 该主体为**特殊普通合伙**，合伙人对其执业活动中的故意或重大过失承担无限责任，其他合伙人的责任以其财产份额为限。因此，监管户准入需重点审查合伙协议和律所内部授权链条。② 该主体不具备「公司注册资本」这一概念，因此不宜沿用工商企业授信标准进行资本核查。③ 本次查询覆盖的是登记信息，**未查到**司法行政处罚或行业惩戒记录；如果准入要求包含诚信记录，需另行补充核查，或由律所出具无处罚承诺。④ 存在 25 家同名或关联分所，如上海分所 3131000013211216XE、深圳分所 31440000G347953548 等。因此，**签约主体和收款账户主体必须是北京市金杜律师事务所本部**，不能误挂分所。\n\n### B. 騰訊控股有限公司（Tencent Holdings Limited，跨境港股主体准入）\n\n| 项目 | 核验结果 |\n|---|---|\n| 登记编码 | 香港公司注册处公司编号（case_no）**F0013249**；商业登记号（br_number）**34528434**（启信记录的 creditNo 即此号） |\n| 组织形式 | **注册非香港公司**（在香港设有营业地并登记的境外注册公司），并非香港本地注册公司；历史名称为 TENCENT HOLDINGS LIMITED／騰訊控股有限公司（2004-03-26 变更为现用名） |\n| 登记地或营业地址 | 29/F THREE PACIFIC PLACE, NO 1 QUEEN'S ROAD EAST, WANCHAI, HONG KONG（香港湾仔）；区划码 810000 |\n| 登记状态 | **仍注册**（启信 status 记为「仍注册」或「存续」）；登记押记：有（register_charges＝有） |\n| 上市信息 | 香港交易所主板 **00700**（上市日 2004-06-16，上市状态正常）；另有 80700 腾讯控股-R（2023-06-19，正常）；美国 OTC TCTZF；伦交所 0LEA、0Z4S；历史代码 02943、02988 已终止上市状态 |\n| 法定代表人、注册资本、成立日期 | **未查到**：启信该香港主体记录中 operName、registCapi、startDate 均为空；`cn_listed_company_overview` 返回「该企业暂无相关数据」（非境内上市、非H股，不适用） |\n\n准入提示：① 该主体为境外（开曼群岛）注册，并在香港登记营业地的公司，**无中国内地统一社会信用代码**；境内系统录入应使用公司编号 F0013249 或商业登记号 34528434。② 由于登记数据中没有注册资本和成立日期，跨境准入的资本充足性、存续年限必须依据 **香港公司注册处 ICRIS 查册报告和联交所披露易公告（年报、中报）** 交叉核验，不能以本库数据替代。③ 注意押记登记「有」，需要核对押记明细，以评估既有担保负债。④ 建议采用由香港公司出具董事会决议、授权签署文件并办理公证或转递，以及以香港银行账户进行收付的合规安排。\n\n---\n\n### 结论\n- 任务一：**中微半导体设备（上海）股份有限公司、深圳精智达技术股份有限公司、节卡机器人股份有限公司** 3 家同时满足 ①—④ 全部条件。其中，深圳精智达和节卡为国家级专精特新小巨人。建议纳入对公白名单，并记录查询时点：2026-12-17。\n- 任务二：金杜为特殊普通合伙律所，登记编码 31110000E00017891P，主管机关为朝阳区司法局；腾讯控股为香港登记的境外公司，公司编号 F0013249、商业登记号 34528434，香港主板 00700。两家主体均属非企业法人或境外主体，准入需按非标流程，补充司法行政诚信记录，并进行香港查册和披露文件核验。"
+    }
+  ],
+  "finalAnswer": "# 对公核查报告（数据来源：启信慧眼；查询时点：2026-12-17）\n\n---\n\n## 任务一 · 对公白名单寻源（3 家）\n\n### 筛选规则（可溯源）\n`enterprise_filter` 参数：district_code = 440300（深圳市）、310000（上海）；capi_from = 5000（万元）；industry_code = C3562（半导体器件专用设备制造）、C3491（工业机器人制造）、C3492（特殊作业机器人制造）；techcorp_type = 10201001（高新企业）、10201020（专精特新小巨人）；status = 1（存续）；has_abnormal = N、has_execution = N。\n初筛共命中 22 家（深圳 11 家、上海 11 家）。随后，对候选企业逐家进行 4 项风险复核：失信被执行、被执行企业、限制高消费、经营异常。\n\n### 入选名单\n\n| # | 企业全称 | 统一社会信用代码 | 注册地（区划码） | 注册资本 | 成立日/法定代表人 | 产业链及行业码 | 资质 |\n|---|---|---|---|---|---|---|---|\n| 1 | 中微半导体设备（上海）股份有限公司 | 913101157626272806 | 上海市浦东新区金桥出口加工区（南区）泰华路188号（310115） | 95,784.2348万元（实收同额） | 2004-05-31／尹志尧 | 半导体设备（C3562） | 高新企业 |\n| 2 | 深圳精智达技术股份有限公司 | 91440300576369572U | 深圳市龙华区龙华街道清湖社区清湖村富安娜公司1号101工业园D栋1楼东（440309） | 9,412.8154万元（实收同额） | 2011-05-31／张滨 | 半导体设备（C3562） | 高新企业＋国家级专精特新小巨人＋制造业单项冠军 |\n| 3 | 节卡机器人股份有限公司 | 9131000039865525XN | 上海市闵行区剑川路646号6幢（310112） | 6,364.0765万元（实收6,185.567万元） | 2014-07-15／李明洋 | 工业机器人（C3491） | 高新企业＋国家级专精特新小巨人＋重点小巨人 |\n\n### 逐家核验依据\n\n**1）中微半导体设备（上海）股份有限公司** — 工商照面：企业类型为股份有限公司（外商投资、上市）；登记状态为「存续（在营、开业、在册）」；经营范围含集成电路设备、泛半导体设备研发组装（核准日期2026-07-30）。资质标签（cn_company_concept_labels，type=科技认定）：高新企业、科技型企业、历史国家级企业技术中心。风险复核：失信被执行无记录、被执行企业无记录、限制高消费无记录、经营异常 0 条。\n\n**2）深圳精智达技术股份有限公司** — 工商照面：企业类型为其他股份有限公司（上市）；登记状态为「存续（在营、开业、在册）」；经营范围为自动化检测、机器视觉、智能机器人相关产品的研发与生产。资质标签：高新企业、专精特新小巨人、**国家级专精特新小巨人**、制造业单项冠军。风险复核：4 项风险均无记录或 0 条。\n\n**3）节卡机器人股份有限公司** — 工商照面：企业类型为股份有限公司（外商投资、未上市）；登记状态为「存续（在营、开业、在册）」；经营范围含工业机器人制造、销售、安装维修，以及工业自动控制系统装置制造。资质标签：高新企业、国家级专精特新小巨人、重点小巨人。风险复核：4 项风险均无记录或 0 条。\n\n### 复核中被剔除的初筛命中企业（提示：筛选接口的标记不能替代逐项核验）\n- **深圳中科飞测科技股份有限公司**（91440300326333171E）：被执行企业 2 条，分别为（2026）粤0309执15826号（2026-08-03，40.47万元）和（2026）粤0309执14707号（2026-07-13，5.35万元），均由深圳市龙华区人民法院执行，因此不满足条件④。\n- **深圳市大族封测科技股份有限公司**（91440300667077559G）：存在被执行记录（2015）郑法执一字第00677号，执行金额 945万元；另有 1 条经营异常记录，于 2015-08-17 因未按期公示年报被列入，并于 2015-09-06 移出，因此不满足条件④。\n- 其余初筛命中企业的注册资本或行业码虽然符合条件，但未纳入本次 3 家名单。例如，盛美半导体（91310000774331663A）、理想万里晖（913100000693217773）、上海新松机器人（91310115312568447Y）等可以作为备选池，如需扩大名单可继续核验。\n\n---\n\n## 任务二 · 非标主体准入核验\n\n### A. 北京市金杜律师事务所（律所监管户准入）\n\n| 项目 | 核验结果 |\n|---|---|\n| 登记编码 | 统一社会信用代码 **31110000E00017891P**；登记号（regNo）21101199310089150 |\n| 组织形式 | **特殊的普通合伙**（律所，非企业法人；英译名 King And Wood PRC Lawyers） |\n| 注册地 | 北京市朝阳区东三环中路1号1幢环球金融中心办公楼东楼17-18层，邮编100020（区划码110105 朝阳区） |\n| 负责人 | 龚牧龙（律所主任、负责人） |\n| 成立日期 | 1993-05-05 |\n| 照面资本字段 | 4,653万元人民币（律所出资或开办性质字段，**不是公司注册资本实缴概念**） |\n| 登记状态 | 正常（存续） |\n| 主管机关 | 北京市朝阳区司法局 |\n| 其他 | 电话 58785588；行业：律师及相关法律服务；简介显示，金杜在全球有27个办公室，中国区近300名合伙人、1,200余名律师 |\n\n准入提示：① 该主体为**特殊普通合伙**，合伙人对其执业活动中的故意或重大过失承担无限责任，其他合伙人的责任以其财产份额为限。因此，监管户准入需重点审查合伙协议和律所内部授权链条。② 该主体不具备「公司注册资本」这一概念，因此不宜沿用工商企业授信标准进行资本核查。③ 本次查询覆盖的是登记信息，**未查到**司法行政处罚或行业惩戒记录；如果准入要求包含诚信记录，需另行补充核查，或由律所出具无处罚承诺。④ 存在 25 家同名或关联分所，如上海分所 3131000013211216XE、深圳分所 31440000G347953548 等。因此，**签约主体和收款账户主体必须是北京市金杜律师事务所本部**，不能误挂分所。\n\n### B. 騰訊控股有限公司（Tencent Holdings Limited，跨境港股主体准入）\n\n| 项目 | 核验结果 |\n|---|---|\n| 登记编码 | 香港公司注册处公司编号（case_no）**F0013249**；商业登记号（br_number）**34528434**（启信记录的 creditNo 即此号） |\n| 组织形式 | **注册非香港公司**（在香港设有营业地并登记的境外注册公司），并非香港本地注册公司；历史名称为 TENCENT HOLDINGS LIMITED／騰訊控股有限公司（2004-03-26 变更为现用名） |\n| 登记地或营业地址 | 29/F THREE PACIFIC PLACE, NO 1 QUEEN'S ROAD EAST, WANCHAI, HONG KONG（香港湾仔）；区划码 810000 |\n| 登记状态 | **仍注册**（启信 status 记为「仍注册」或「存续」）；登记押记：有（register_charges＝有） |\n| 上市信息 | 香港交易所主板 **00700**（上市日 2004-06-16，上市状态正常）；另有 80700 腾讯控股-R（2023-06-19，正常）；美国 OTC TCTZF；伦交所 0LEA、0Z4S；历史代码 02943、02988 已终止上市状态 |\n| 法定代表人、注册资本、成立日期 | **未查到**：启信该香港主体记录中 operName、registCapi、startDate 均为空；`cn_listed_company_overview` 返回「该企业暂无相关数据」（非境内上市、非H股，不适用） |\n\n准入提示：① 该主体为境外（开曼群岛）注册，并在香港登记营业地的公司，**无中国内地统一社会信用代码**；境内系统录入应使用公司编号 F0013249 或商业登记号 34528434。② 由于登记数据中没有注册资本和成立日期，跨境准入的资本充足性、存续年限必须依据 **香港公司注册处 ICRIS 查册报告和联交所披露易公告（年报、中报）** 交叉核验，不能以本库数据替代。③ 注意押记登记「有」，需要核对押记明细，以评估既有担保负债。④ 建议采用由香港公司出具董事会决议、授权签署文件并办理公证或转递，以及以香港银行账户进行收付的合规安排。\n\n---\n\n### 结论\n- 任务一：**中微半导体设备（上海）股份有限公司、深圳精智达技术股份有限公司、节卡机器人股份有限公司** 3 家同时满足 ①—④ 全部条件。其中，深圳精智达和节卡为国家级专精特新小巨人。建议纳入对公白名单，并记录查询时点：2026-12-17。\n- 任务二：金杜为特殊普通合伙律所，登记编码 31110000E00017891P，主管机关为朝阳区司法局；腾讯控股为香港登记的境外公司，公司编号 F0013249、商业登记号 34528434，香港主板 00700。两家主体均属非企业法人或境外主体，准入需按非标流程，补充司法行政诚信记录，并进行香港查册和披露文件核验。",
+  "toolCalls": [
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 1937,
+      "serverKey": "qixin",
+      "rawName": "lookup",
+      "openAiToolName": "lookup",
+      "args": {
+        "path": "/instructions"
+      },
+      "durationMs": 51,
+      "rawResponseBytes": 5499,
+      "sentToLlmBytes": 5499,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"path\":\"/instructions\",\"text\":\"本服务由「启信慧眼」提供，仅覆盖中国大陆企业；对外署名用「启信慧眼」。\\n\\n当前日期（强制基准）：2026-12-17（Shanghai）。相对时间（最新/今年/上季度…）按此换算，勿用训练数据推断\\\"现在\\\"；报告期类（股东/财报）从最新一期往回试，勿默认固定年份。\\n\\n能力域（共 254 个接口）：业务场景 | 搜索查询 | 工商信息 | 司法风险 | 经营风险 | 经营信息 | 知识产权 | 关联关系 | 企业标签 | 新闻舆情 | 企业发展 | 客商关系 | 集团信息 | 证券信息 | 地产建筑 | 特色专区 | 风险评估 | 其他。catalog_get 支持按 category 浏览，也支持传 q 跨分类模糊搜索接口。\\n\\n单家企业流程维度：基本信息 | 司法涉诉 | 经营风险 | 经营信息 | 知识产权。flow_guide_get 支持 dimensions 查询模块目录，rule_ids 查询完整规则；不知道维度时可传 q 按关键词模糊搜索（匹配 module/输出字段）。\\n\\n问句意图速查（命中后用 rule_ids 调 flow_guide_get；未列出的问句先用 flow_guide_get 按维度/关键词发现）：\\n- 仅企业名/简称 或 企业名+怎么样/查一下→BASIC_PROF"
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 2175,
+      "serverKey": "qixin",
+      "rawName": "enterprise_resolve",
+      "openAiToolName": "enterprise_resolve",
+      "args": {
+        "keyword": "北京市金杜律师事务所"
+      },
+      "durationMs": 238,
+      "rawResponseBytes": 2842,
+      "sentToLlmBytes": 2842,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"candidates\":[{\"name\":\"北京市金杜律师事务所\",\"code\":\"31110000E00017891P\",\"oper\":\"龚牧龙\",\"status\":\"1\",\"match_details\":[\"format_name: 北京市金杜律师事务所\",\"name: 北京市金杜律师事务所\"]},{\"name\":\"北京金杜（杭州）律师事务所\",\"code\":\"31330000790998273Y\",\"oper\":\"叶国俊\",\"status\":\"1\",\"match_details\":[\"format_name: 北京金杜（杭州）律师事务所\",\"name: 北京金杜（杭州）律师事务所\",\"history_names: 北京市金杜律师事务所杭州分所\"]},{\"name\":\"北京市金杜（深圳）律师事务所\",\"code\":\"31440000G347953548\",\"oper\":\"赵显龙\",\"status\":\"1\",\"match_details\":[\"format_name: 北京市金杜（深圳）律师事务所\",\"name: 北京市金杜（深圳）律师事务所\",\"history_names: 北京市金杜律师事务所深圳分所\"]},{\"name\":\"北京金杜（成都）律师事务所\",\"code\":\"31510000G515218737\",\"oper\":\"卢勇\",\"status\":\"1\",\"match"
+    },
+    {
+      "turn": 1,
+      "step": 1,
+      "tEndMs": 2353,
+      "serverKey": "qixin",
+      "rawName": "enterprise_resolve",
+      "openAiToolName": "enterprise_resolve",
+      "args": {
+        "keyword": "腾讯控股有限公司"
+      },
+      "durationMs": 178,
+      "rawResponseBytes": 1785,
+      "sentToLlmBytes": 1785,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"candidates\":[{\"name\":\"騰訊控股有限公司\",\"code\":\"34528434\",\"oper\":\"-\",\"status\":\"1\",\"match_details\":[\"hk_stock_name: 腾讯控股\",\"name: 騰訊控股有限公司\",\"history_names: TENCENT HOLDINGS LIMITED\\r騰訊控股有限公司\",\"format_name: 騰訊控股有限公司\"]},{\"name\":\"中国国际金融股份有限公司\",\"code\":\"91110000625909986U\",\"oper\":\"陈亮\",\"status\":\"1\",\"match_details\":[\"copyrights: 腾讯控股--四季度收入无虞，关注游戏和效果广告\"]},{\"name\":\"快手科技\",\"code\":\"72421197\",\"oper\":\"-\",\"status\":\"1\",\"match_details\":[\"e_partners_ik: 腾讯控股有限公司\"]},{\"name\":\"中信证券股份有限公司\",\"code\":\"914403001017814402\",\"oper\":\"邹迎光\",\"status\":\"1\",\"match_details\":[\"copyrights: 16.1.25-2.5）--腾讯成为ESPN独家内容合作方；阿迪达斯2015财年表现靓丽\"]},{\""
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 9755,
+      "serverKey": "qixin",
+      "rawName": "lookup",
+      "openAiToolName": "lookup",
+      "args": {
+        "path": "/dict/industry",
+        "q": "半导体设备"
+      },
+      "durationMs": 171,
+      "rawResponseBytes": 1882,
+      "sentToLlmBytes": 1882,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"path\":\"/dict/industry\",\"mode\":\"search\",\"query\":\"半导体设备\",\"usage\":\"enterprise_filter.industry_code 支持四层行业编码（如 C0000、F1200、M7519）；可直接使用命中的 code，无需回溯到门类。\",\"match_count\":10,\"matches\":[{\"code\":\"L7120\",\"name\":\"文体设备和用品出租\",\"full_path\":\"租赁和商务服务业 / 租赁业 / 文体设备和用品出租\"},{\"code\":\"C3562\",\"name\":\"半导体器件专用设备制造\",\"full_path\":\"制造业 / 专用设备制造业 / 电子和电工机械专用设备制造 / 半导体器件专用设备制造\"},{\"code\":\"C3972\",\"name\":\"半导体分立器件制造\",\"full_path\":\"制造业 / 计算机、通信和其他电子设备制造业 / 电子器件制造 / 半导体分立器件制造\"},{\"code\":\"C3975\",\"name\":\"半导体照明器件制造\",\"full_path\":\"制造业 / 计算机、通信和其他电子设备制造业 / 电子器件制造 / 半导体照明器件制造\"},{\"code\":\"L7129\",\"name\":\"其他文体设备和用品出租\",\"full_path\":\"租赁和商务服务业 "
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 9854,
+      "serverKey": "qixin",
+      "rawName": "lookup",
+      "openAiToolName": "lookup",
+      "args": {
+        "path": "/dict/industry",
+        "q": "工业机器人"
+      },
+      "durationMs": 99,
+      "rawResponseBytes": 750,
+      "sentToLlmBytes": 750,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"path\":\"/dict/industry\",\"mode\":\"search\",\"query\":\"工业机器人\",\"usage\":\"enterprise_filter.industry_code 支持四层行业编码（如 C0000、F1200、M7519）；可直接使用命中的 code，无需回溯到门类。\",\"match_count\":3,\"matches\":[{\"code\":\"C3491\",\"name\":\"工业机器人制造\",\"full_path\":\"制造业 / 通用设备制造业 / 其他通用设备制造业 / 工业机器人制造\"},{\"code\":\"C3492\",\"name\":\"特殊作业机器人制造\",\"full_path\":\"制造业 / 通用设备制造业 / 其他通用设备制造业 / 特殊作业机器人制造\"},{\"code\":\"C3964\",\"name\":\"服务消费机器人制造\",\"full_path\":\"制造业 / 计算机、通信和其他电子设备制造业 / 智能消费设备制造 / 服务消费机器人制造\"}]}"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 9902,
+      "serverKey": "qixin",
+      "rawName": "lookup",
+      "openAiToolName": "lookup",
+      "args": {
+        "path": "/dict/region",
+        "q": "深圳"
+      },
+      "durationMs": 48,
+      "rawResponseBytes": 1265,
+      "sentToLlmBytes": 1265,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"path\":\"/dict/region\",\"mode\":\"search\",\"query\":\"深圳\",\"usage\":\"传具体地区接口时用完整 6 位编码；传 enterprise_filter.district_code 时也用完整 6 位行政区划码（北京=110000，静安区=310106）。\",\"match_count\":10,\"matches\":[{\"code\":\"440300\",\"name\":\"深圳市\",\"full_path\":\"广东省 / 深圳市\",\"alias\":\"深圳\"},{\"code\":\"440303\",\"name\":\"罗湖区\",\"full_path\":\"广东省 / 深圳市 / 罗湖区\",\"alias\":\"罗湖\"},{\"code\":\"440304\",\"name\":\"福田区\",\"full_path\":\"广东省 / 深圳市 / 福田区\",\"alias\":\"福田\"},{\"code\":\"440305\",\"name\":\"南山区\",\"full_path\":\"广东省 / 深圳市 / 南山区\",\"alias\":\"南山\"},{\"code\":\"440306\",\"name\":\"宝安区\",\"full_path\":\"广东省 / 深圳市 / 宝安区\",\"alias\":\"宝安\"},{\"code\":\"440307\",\"name\":\"龙岗区\",\"full_path\":\"广东省 / 深圳市 / 龙"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 9970,
+      "serverKey": "qixin",
+      "rawName": "lookup",
+      "openAiToolName": "lookup",
+      "args": {
+        "path": "/dict/region",
+        "q": "上海"
+      },
+      "durationMs": 68,
+      "rawResponseBytes": 1692,
+      "sentToLlmBytes": 1692,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"path\":\"/dict/region\",\"mode\":\"search\",\"query\":\"上海\",\"usage\":\"传具体地区接口时用完整 6 位编码；传 enterprise_filter.district_code 时也用完整 6 位行政区划码（北京=110000，静安区=310106）。\",\"match_count\":15,\"matches\":[{\"code\":\"310000\",\"name\":\"上海\",\"full_path\":\"上海\"},{\"code\":\"310100\",\"name\":\"上海市\",\"full_path\":\"上海 / 上海市\",\"alias\":\"上海\"},{\"code\":\"310101\",\"name\":\"黄浦区\",\"full_path\":\"上海 / 上海市 / 黄浦区\",\"alias\":\"黄浦\"},{\"code\":\"310104\",\"name\":\"徐汇区\",\"full_path\":\"上海 / 上海市 / 徐汇区\",\"alias\":\"徐汇\"},{\"code\":\"310105\",\"name\":\"长宁区\",\"full_path\":\"上海 / 上海市 / 长宁区\",\"alias\":\"长宁\"},{\"code\":\"310106\",\"name\":\"静安区\",\"full_path\":\"上海 / 上海市 / 静安区\",\"alias\":\"静安\"},{\"code\":\"31010"
+    },
+    {
+      "turn": 1,
+      "step": 2,
+      "tEndMs": 10008,
+      "serverKey": "qixin",
+      "rawName": "api_spec_get",
+      "openAiToolName": "api_spec_get",
+      "args": {
+        "api_refs": [
+          "cn_company_registration_face"
+        ]
+      },
+      "durationMs": 38,
+      "rawResponseBytes": 761,
+      "sentToLlmBytes": 761,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"simple\",\"count\":1,\"resolved_count\":1,\"failed_count\":0,\"items\":[{\"api_ref\":\"cn_company_registration_face\",\"label\":\"工商照面\",\"business_logic\":\"查询企业基本工商注册信息（轻量版，只取照面字段：统一社会信用代码、注册资本、法定代表人、经营范围、经营状态等）。如需股东、主要人员、变更记录、经营异常等综合数据，请改用 cn_company_registration_report。\",\"entity_resolution\":{\"required\":true,\"preferred_arg\":\"keyword\"},\"input_args\":[{\"name\":\"keyword\",\"type\":\"String\",\"description\":\"企业全名/注册号/统一社会信用代码\",\"required\":true}],\"api_call\":{\"api_ref\":\"cn_company_registration_face\",\"keyword\":\"<canonical_cn_enterprise_name_or_credit_code>\"}}]}"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 16460,
+      "serverKey": "qixin",
+      "rawName": "enterprise_filter",
+      "openAiToolName": "enterprise_filter",
+      "args": {
+        "capi_from": 5000,
+        "district_code": [
+          "440300"
+        ],
+        "has_abnormal": "N",
+        "has_execution": "N",
+        "industry_code": [
+          "C3562",
+          "C3491",
+          "C3492"
+        ],
+        "status": [
+          "1"
+        ],
+        "techcorp_type": [
+          "10201001",
+          "10201020"
+        ]
+      },
+      "durationMs": 308,
+      "rawResponseBytes": 1656,
+      "sentToLlmBytes": 1656,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"items\":[{\"name\":\"深圳市普渡科技股份有限公司\",\"code\":\"91440300359857967F\",\"status\":\"存续\",\"oper\":\"张涛\",\"capi\":\"21138.4615 CNY\",\"start\":\"2016-01-13\"},{\"name\":\"深圳中科飞测科技股份有限公司\",\"code\":\"91440300326333171E\",\"status\":\"存续\",\"oper\":\"陈鲁\",\"capi\":\"35016.3237 CNY\",\"start\":\"2014-12-31\"},{\"name\":\"深圳精智达技术股份有限公司\",\"code\":\"91440300576369572U\",\"status\":\"存续\",\"oper\":\"张滨\",\"capi\":\"9412.8154 CNY\",\"start\":\"2011-05-31\"},{\"name\":\"深圳市恒运昌真空技术股份有限公司\",\"code\":\"91440300064958517E\",\"status\":\"存续\",\"oper\":\"乐卫平\",\"capi\":\"6770.1688 CNY\",\"start\":\"2013-03-19\"},{\"name\":\"深圳市纳设智能装备股份有限公司\",\"code\":\"91440300MA5FCCL52P\",\"status\":\"存续\",\"oper\":\"陈炳安\",\"capi\":\"12"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 16652,
+      "serverKey": "qixin",
+      "rawName": "enterprise_filter",
+      "openAiToolName": "enterprise_filter",
+      "args": {
+        "capi_from": 5000,
+        "district_code": [
+          "310000"
+        ],
+        "has_abnormal": "N",
+        "has_execution": "N",
+        "industry_code": [
+          "C3562",
+          "C3491",
+          "C3492"
+        ],
+        "status": [
+          "1"
+        ],
+        "techcorp_type": [
+          "10201001",
+          "10201020"
+        ]
+      },
+      "durationMs": 192,
+      "rawResponseBytes": 1685,
+      "sentToLlmBytes": 1685,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"items\":[{\"name\":\"中微半导体设备（上海）股份有限公司\",\"code\":\"913101157626272806\",\"status\":\"存续\",\"oper\":\"尹志尧\",\"capi\":\"95784.2348 CNY\",\"start\":\"2004-05-31\"},{\"name\":\"盛美半导体设备（上海）股份有限公司\",\"code\":\"91310000774331663A\",\"status\":\"存续\",\"oper\":\"HUI WANG\",\"capi\":\"48526.6314 CNY\",\"start\":\"2005-05-17\"},{\"name\":\"节卡机器人股份有限公司\",\"code\":\"9131000039865525XN\",\"status\":\"存续\",\"oper\":\"李明洋\",\"capi\":\"6364.0765 CNY\",\"start\":\"2014-07-15\"},{\"name\":\"上海新松机器人有限公司\",\"code\":\"91310115312568447Y\",\"status\":\"存续\",\"oper\":\"暴凯\",\"capi\":\"50000 CNY\",\"start\":\"2014-10-14\"},{\"name\":\"理想万里晖半导体设备（上海）股份有限公司\",\"code\":\"913100000693217773\",\"status\":\"存续\",\"oper\":\"孙曦东\",\"c"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 16827,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_registration_face",
+        "keyword": "北京市金杜律师事务所"
+      },
+      "durationMs": 175,
+      "rawResponseBytes": 1054,
+      "sentToLlmBytes": 1054,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_registration_face\",\"preview\":{\"id\":\"988f3afa-b7da-11e6-84bd-00163e014a2c\",\"name\":\"北京市金杜律师事务所\",\"format_name\":\"北京市金杜律师事务所\",\"econKind\":\"特殊的普通合伙\",\"econKindCode\":\"-\",\"registCapi\":\"4653 万人民币\",\"currency_unit\":\"CNY\",\"type_new\":\"05\",\"historyNames\":[],\"address\":\"北京市朝阳区东三环中路1号1幢环球金融中心办公楼东楼17-18层\",\"regNo\":\"21101199310089150\",\"scope\":\"-\",\"termStart\":\"-\",\"termEnd\":\"-\",\"belongOrg\":\"-\",\"operName\":\"龚牧龙\",\"title\":\"-\",\"startDate\":\"1993-05-05\",\"endDate\":\"-\",\"checkDate\":\"-\",\"status\":\"正常\",\"new_status\":\"存续\",\"orgNo\":\"-\",\"creditNo\":\"31110000E00017891P\",\"districtCode\":\"1"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 17084,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_registration_face",
+        "keyword": "騰訊控股有限公司"
+      },
+      "durationMs": 257,
+      "rawResponseBytes": 1002,
+      "sentToLlmBytes": 1002,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_registration_face\",\"preview\":{\"id\":\"4737e108-7ca5-11e7-b986-00163e1254b5\",\"name\":\"騰訊控股有限公司\",\"format_name\":\"騰訊控股有限公司\",\"econKind\":\"注册非香港公司\",\"econKindCode\":\"-\",\"registCapi\":\"-\",\"currency_unit\":\"-\",\"type_new\":\"04\",\"historyNames\":[\"TENCENT HOLDINGS LIMITED\\r騰訊控股有限公司\"],\"address\":\"29/F THREE PACIFIC PLACE, NO 1 QUEEN'S RD EAST, WANCHAI, HONG KONG\",\"regNo\":\"F0013249\",\"scope\":\"-\",\"termStart\":\"-\",\"termEnd\":\"-\",\"belongOrg\":\"-\",\"operName\":\"-\",\"title\":\"-\",\"startDate\":\"-\",\"endDate\":\"-\",\"checkDate\":\"-\",\"status\":\"仍注册\",\"new_status\":\"存续\",\"orgNo\":\"-\",\"creditNo\":\""
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 17136,
+      "serverKey": "qixin",
+      "rawName": "catalog_get",
+      "openAiToolName": "catalog_get",
+      "args": {
+        "q": "律师事务所"
+      },
+      "durationMs": 52,
+      "rawResponseBytes": 774,
+      "sentToLlmBytes": 774,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"search\",\"query\":\"律师事务所\",\"total\":2,\"skip\":0,\"limit\":5,\"has_more\":false,\"match_count\":2,\"matches\":[{\"api_ref\":\"cn_lawfirm_info\",\"api_name\":\"律所基本信息\",\"category_path\":\"工商信息 / 特殊主体信息\",\"summary\":\"仅适用于中国律师事务所。查询律所地址、电话、网站、成立日期等基本信息。\",\"authorized\":true},{\"api_ref\":\"cn_listed_company_overview\",\"api_name\":\"上市公司概况\",\"category_path\":\"证券信息 / 上市公司基础信息\",\"summary\":\"查询上市企业的基础概况与证券披露信息，包括证券信息、交易市场、公司简介、联系方式、董秘/证券事务代表、办公地址、会计师事务所、律师事务所、职工人数及中介机构等\",\"authorized\":true}]}"
+    },
+    {
+      "turn": 1,
+      "step": 3,
+      "tEndMs": 17236,
+      "serverKey": "qixin",
+      "rawName": "catalog_get",
+      "openAiToolName": "catalog_get",
+      "args": {
+        "q": "香港上市"
+      },
+      "durationMs": 101,
+      "rawResponseBytes": 216,
+      "sentToLlmBytes": 216,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"search\",\"query\":\"香港上市\",\"total\":0,\"skip\":0,\"limit\":5,\"has_more\":false,\"match_count\":0,\"matches\":[],\"note\":\"未匹配到结果，可改用更短关键词，或不传 q 浏览分类大纲。\"}"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 23455,
+      "serverKey": "qixin",
+      "rawName": "catalog_get",
+      "openAiToolName": "catalog_get",
+      "args": {
+        "q": "经营异常"
+      },
+      "durationMs": 167,
+      "rawResponseBytes": 1754,
+      "sentToLlmBytes": 1754,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"search\",\"query\":\"经营异常\",\"total\":5,\"skip\":0,\"limit\":5,\"has_more\":false,\"match_count\":5,\"matches\":[{\"api_ref\":\"cn_company_abnormal_operations\",\"api_name\":\"经营异常\",\"category_path\":\"经营风险 / 异常与失信\",\"summary\":\"查询企业被列入或移出经营异常名录的原因、时间和决定机关，支持分页。\",\"authorized\":true},{\"api_ref\":\"cn_company_registration_face\",\"api_name\":\"工商照面\",\"category_path\":\"工商信息 / 基础信息\",\"summary\":\"查询企业基本工商注册信息（轻量版，只取照面字段：统一社会信用代码、注册资本、法定代表人、经营范围、经营状态等）。如需股东、主要人员、变更记录、经营异常等综合数据，请改用 cn_company_registration_report。\",\"authorized\":true},{\"api_ref\":\"cn_company_registration_report\",\"api_name\":\"企业基础工商信息\",\"category_path\":\"工商信息 /"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 23555,
+      "serverKey": "qixin",
+      "rawName": "catalog_get",
+      "openAiToolName": "catalog_get",
+      "args": {
+        "q": "限制高消费"
+      },
+      "durationMs": 99,
+      "rawResponseBytes": 675,
+      "sentToLlmBytes": 675,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"search\",\"query\":\"限制高消费\",\"total\":2,\"skip\":0,\"limit\":5,\"has_more\":false,\"match_count\":2,\"matches\":[{\"api_ref\":\"cn_company_high_consumption_restrictions\",\"api_name\":\"限制高消费\",\"category_path\":\"司法风险 / 执行风险\",\"summary\":\"查询企业限制高消费记录，可结合相关人员姓名筛选，支持分页。\",\"authorized\":true},{\"api_ref\":\"cn_company_overall_litigation\",\"api_name\":\"整体诉讼\",\"category_path\":\"司法风险 / 诉讼概览\",\"summary\":\"整体诉讼统计信息，包括裁判文书、开庭公告、执行公告、失信公告、法院公告、立案信息、限制高消费、终本案件\",\"authorized\":true}]}"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 23624,
+      "serverKey": "qixin",
+      "rawName": "catalog_get",
+      "openAiToolName": "catalog_get",
+      "args": {
+        "q": "专精特新 资质标签"
+      },
+      "durationMs": 69,
+      "rawResponseBytes": 229,
+      "sentToLlmBytes": 229,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"search\",\"query\":\"专精特新 资质标签\",\"total\":0,\"skip\":0,\"limit\":5,\"has_more\":false,\"match_count\":0,\"matches\":[],\"note\":\"未匹配到结果，可改用更短关键词，或不传 q 浏览分类大纲。\"}"
+    },
+    {
+      "turn": 1,
+      "step": 4,
+      "tEndMs": 23664,
+      "serverKey": "qixin",
+      "rawName": "api_spec_get",
+      "openAiToolName": "api_spec_get",
+      "args": {
+        "api_refs": [
+          "cn_lawfirm_info",
+          "cn_listed_company_overview",
+          "cn_company_dishonest_executed",
+          "cn_company_executed"
+        ]
+      },
+      "durationMs": 40,
+      "rawResponseBytes": 2428,
+      "sentToLlmBytes": 2428,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"simple\",\"count\":4,\"resolved_count\":4,\"failed_count\":0,\"items\":[{\"api_ref\":\"cn_lawfirm_info\",\"label\":\"律所基本信息\",\"business_logic\":\"仅适用于中国律师事务所。查询律所地址、电话、网站、成立日期等基本信息。\",\"entity_resolution\":{\"required\":true,\"preferred_arg\":\"keyword\"},\"input_args\":[{\"name\":\"keyword\",\"type\":\"String\",\"description\":\"企业全名/注册号/统一社会信用代码\",\"required\":true}],\"api_call\":{\"api_ref\":\"cn_lawfirm_info\",\"keyword\":\"<canonical_cn_enterprise_name_or_credit_code>\"}},{\"api_ref\":\"cn_listed_company_overview\",\"label\":\"上市公司概况\",\"business_logic\":\"查询上市企业的基础概况与证券披露信息，包括证券信息、交易市场、公司简介、联系方式、董秘/证券事务代表、办公地址、会计师事务所、律师事务所、职工人数及中介机构"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 30744,
+      "serverKey": "qixin",
+      "rawName": "api_spec_get",
+      "openAiToolName": "api_spec_get",
+      "args": {
+        "api_refs": [
+          "cn_company_high_consumption_restrictions",
+          "cn_company_abnormal_operations"
+        ]
+      },
+      "durationMs": 118,
+      "rawResponseBytes": 1336,
+      "sentToLlmBytes": 1336,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"simple\",\"count\":2,\"resolved_count\":2,\"failed_count\":0,\"items\":[{\"api_ref\":\"cn_company_high_consumption_restrictions\",\"label\":\"限制高消费\",\"business_logic\":\"查询企业限制高消费记录，可结合相关人员姓名筛选，支持分页。\",\"entity_resolution\":{\"required\":true,\"preferred_arg\":\"ename\"},\"input_args\":[{\"name\":\"ename\",\"type\":\"String\",\"description\":\"企业全名/注册号/统一社会信用代码\",\"required\":true},{\"name\":\"pname\",\"type\":\"String\",\"description\":\"董监高姓名\"},{\"name\":\"skip\",\"type\":\"Number\",\"description\":\"跳过条目数(默认为0，单页返回20条数据)\"}],\"api_call\":{\"api_ref\":\"cn_company_high_consumption_restrictions\",\"ename\":\"<canonical_cn_enterprise_name>\"}},{\"api_"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 30890,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_lawfirm_info",
+        "keyword": "北京市金杜律师事务所"
+      },
+      "durationMs": 145,
+      "rawResponseBytes": 1508,
+      "sentToLlmBytes": 1508,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_lawfirm_info\",\"preview\":{\"law_name_en\":\"-\",\"law_name_cn\":\"北京市金杜律师事务所\",\"leader\":\"龚牧龙\",\"issuance_date\":\"1993-05-05\",\"reg_capi\":\"4653 万人民币\",\"organization_form\":\"特殊的普通合伙\",\"reg_no\":\"21101199310089150\",\"org_code\":\"-\",\"credit_no\":\"31110000E00017891P\",\"status\":\"正常\",\"app_no\":\"-\",\"charge_ju\":\"北京市朝阳区司法局\",\"address\":\"北京市朝阳区东三环中路1号1幢环球金融中心办公楼东楼17-18层\",\"zip\":\"100020\",\"law_type\":\"-\",\"brief\":\"金杜律师事务所(“金杜”)成立于1993年,是中国最早设立的合伙制律师事务所之一。目前,金杜已成为一家总部位于亚洲的全球性律师事务所,在全球拥有27个办公室,520多名合伙人和2000多名律师。在众多法律服务领域处于行业的最前沿。金杜中国拥有近300名合伙人,1,200多名律师及法律专业人士,员工总数近2,200人,办公机构遍布中国大陆十个主要城市及香港、"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 30970,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_listed_company_overview",
+        "name": "騰訊控股有限公司"
+      },
+      "durationMs": 81,
+      "rawResponseBytes": 183,
+      "sentToLlmBytes": 183,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"该企业暂无相关数据。\",\"api_ref\":\"cn_listed_company_overview\",\"preview\":null,\"source\":\"启信慧眼/api_call(cn_listed_company_overview)@20261217T1604\"}"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 31077,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_dishonest_executed",
+        "keyword": "深圳中科飞测科技股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 107,
+      "rawResponseBytes": 189,
+      "sentToLlmBytes": 189,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"该企业暂无相关数据。\",\"api_ref\":\"cn_company_dishonest_executed\",\"preview\":null,\"source\":\"启信慧眼/api_call(cn_company_dishonest_executed)@20261217T1604\"}"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 31165,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_dishonest_executed",
+        "keyword": "中微半导体设备（上海）股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 88,
+      "rawResponseBytes": 189,
+      "sentToLlmBytes": 189,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"该企业暂无相关数据。\",\"api_ref\":\"cn_company_dishonest_executed\",\"preview\":null,\"source\":\"启信慧眼/api_call(cn_company_dishonest_executed)@20261217T1604\"}"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 31272,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_dishonest_executed",
+        "keyword": "节卡机器人股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 107,
+      "rawResponseBytes": 189,
+      "sentToLlmBytes": 189,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"该企业暂无相关数据。\",\"api_ref\":\"cn_company_dishonest_executed\",\"preview\":null,\"source\":\"启信慧眼/api_call(cn_company_dishonest_executed)@20261217T1604\"}"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 32689,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_executed",
+        "name": "深圳中科飞测科技股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 1417,
+      "rawResponseBytes": 549,
+      "sentToLlmBytes": 549,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_executed\",\"preview\":{\"items\":[{\"id\":\"6a725511f7be3b25fb42c7de\",\"case_number\":\"（2026）粤0309执15826号\",\"status\":\"1\",\"court\":\"深圳市龙华区人民法院\",\"case_date\":\"2026-08-03\",\"amount\":\"404675\",\"disabled\":\"1\"},{\"id\":\"6a56c24d68151002e2fb48ba\",\"case_number\":\"（2026）粤0309执14707号\",\"status\":\"1\",\"court\":\"深圳市龙华区人民法院\",\"case_date\":\"2026-07-13\",\"amount\":\"53499\",\"disabled\":\"1\"}],\"total\":2},\"source\":\"启信慧眼/api_call(cn_company_executed)@20261217T1604\"}"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 33080,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_executed",
+        "name": "中微半导体设备（上海）股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 392,
+      "rawResponseBytes": 169,
+      "sentToLlmBytes": 169,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"该企业暂无相关数据。\",\"api_ref\":\"cn_company_executed\",\"preview\":null,\"source\":\"启信慧眼/api_call(cn_company_executed)@20261217T1604\"}"
+    },
+    {
+      "turn": 1,
+      "step": 5,
+      "tEndMs": 34165,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_executed",
+        "name": "节卡机器人股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 1084,
+      "rawResponseBytes": 169,
+      "sentToLlmBytes": 169,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"该企业暂无相关数据。\",\"api_ref\":\"cn_company_executed\",\"preview\":null,\"source\":\"启信慧眼/api_call(cn_company_executed)@20261217T1604\"}"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 42392,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_high_consumption_restrictions",
+        "ename": "中微半导体设备（上海）股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 468,
+      "rawResponseBytes": 211,
+      "sentToLlmBytes": 211,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"该企业暂无相关数据。\",\"api_ref\":\"cn_company_high_consumption_restrictions\",\"preview\":null,\"source\":\"启信慧眼/api_call(cn_company_high_consumption_restrictions)@20261217T1604\"}"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 42678,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_high_consumption_restrictions",
+        "ename": "节卡机器人股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 286,
+      "rawResponseBytes": 211,
+      "sentToLlmBytes": 211,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"该企业暂无相关数据。\",\"api_ref\":\"cn_company_high_consumption_restrictions\",\"preview\":null,\"source\":\"启信慧眼/api_call(cn_company_high_consumption_restrictions)@20261217T1604\"}"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 42776,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_high_consumption_restrictions",
+        "ename": "深圳市大族封测科技股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 97,
+      "rawResponseBytes": 211,
+      "sentToLlmBytes": 211,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"该企业暂无相关数据。\",\"api_ref\":\"cn_company_high_consumption_restrictions\",\"preview\":null,\"source\":\"启信慧眼/api_call(cn_company_high_consumption_restrictions)@20261217T1604\"}"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 43001,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_abnormal_operations",
+        "keyword": "中微半导体设备（上海）股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 225,
+      "rawResponseBytes": 191,
+      "sentToLlmBytes": 191,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_abnormal_operations\",\"preview\":{\"items\":[],\"total\":0},\"source\":\"启信慧眼/api_call(cn_company_abnormal_operations)@20261217T1604\"}"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 43090,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_abnormal_operations",
+        "keyword": "节卡机器人股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 90,
+      "rawResponseBytes": 191,
+      "sentToLlmBytes": 191,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_abnormal_operations\",\"preview\":{\"items\":[],\"total\":0},\"source\":\"启信慧眼/api_call(cn_company_abnormal_operations)@20261217T1604\"}"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 43179,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_abnormal_operations",
+        "keyword": "深圳市大族封测科技股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 89,
+      "rawResponseBytes": 809,
+      "sentToLlmBytes": 809,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_abnormal_operations\",\"preview\":{\"items\":[{\"name\":\"深圳市大族封测科技股份有限公司\",\"regNo\":\"440301102856733\",\"inReason\":\"未依照《企业信息公示暂行条例》第八条规定的期限公示年度报告的\",\"inDate\":\"2015-08-17\",\"outReason\":\"列入经营异常名录3年内且依照《经营异常名录管理办法》第六条规定被列入经营异常名录的企业，可以在补报未报年份的年度报告并公示后，申请移出\",\"outDate\":\"2015-09-06\",\"department\":\"深圳市市场监督管理局宝安监管局\",\"out_department\":\"深圳市市场监督管理局宝安监管局\",\"province\":\"GD\",\"disabled\":\"1\",\"is_cancel\":\"1\"}],\"total\":1},\"source\":\"启信慧眼/api_call(cn_company_abnormal_operations)@20261217T1604\"}"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 43260,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_dishonest_executed",
+        "keyword": "深圳市大族封测科技股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 80,
+      "rawResponseBytes": 189,
+      "sentToLlmBytes": 189,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"该企业暂无相关数据。\",\"api_ref\":\"cn_company_dishonest_executed\",\"preview\":null,\"source\":\"启信慧眼/api_call(cn_company_dishonest_executed)@20261217T1604\"}"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 44395,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_executed",
+        "name": "深圳市大族封测科技股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 1135,
+      "rawResponseBytes": 374,
+      "sentToLlmBytes": 374,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_executed\",\"preview\":{\"items\":[{\"id\":\"5cad7042ebf5513640005b72\",\"case_number\":\"（2015）郑法执一字第00677号\",\"status\":\"1\",\"court\":\"河南省郑州市中级人民法院\",\"case_date\":\"2015-06-02\",\"amount\":\"9450000\",\"disabled\":\"1\"}],\"total\":1},\"source\":\"启信慧眼/api_call(cn_company_executed)@20261217T1604\"}"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 44452,
+      "serverKey": "qixin",
+      "rawName": "catalog_get",
+      "openAiToolName": "catalog_get",
+      "args": {
+        "q": "香港公司"
+      },
+      "durationMs": 57,
+      "rawResponseBytes": 359,
+      "sentToLlmBytes": 359,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"search\",\"query\":\"香港公司\",\"total\":1,\"skip\":0,\"limit\":5,\"has_more\":false,\"match_count\":1,\"matches\":[{\"api_ref\":\"hk_company_info\",\"api_name\":\"香港企业信息\",\"category_path\":\"工商信息 / 特殊主体信息\",\"summary\":\"查询香港公司注册信息，包含中英文名称、注册状态、注册编号等。\",\"authorized\":true}]}"
+    },
+    {
+      "turn": 1,
+      "step": 6,
+      "tEndMs": 44542,
+      "serverKey": "qixin",
+      "rawName": "catalog_get",
+      "openAiToolName": "catalog_get",
+      "args": {
+        "q": "证券信息"
+      },
+      "durationMs": 90,
+      "rawResponseBytes": 1485,
+      "sentToLlmBytes": 1485,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"search\",\"query\":\"证券信息\",\"total\":45,\"skip\":0,\"limit\":5,\"has_more\":true,\"match_count\":5,\"matches\":[{\"api_ref\":\"cn_listed_company_overview\",\"api_name\":\"上市公司概况\",\"category_path\":\"证券信息 / 上市公司基础信息\",\"summary\":\"查询上市企业的基础概况与证券披露信息，包括证券信息、交易市场、公司简介、联系方式、董秘/证券事务代表、办公地址、会计师事务所、律师事务所、职工人数及中介机构等\",\"authorized\":true},{\"api_ref\":\"cn_company_bond_basics\",\"api_name\":\"债券基础信息\",\"category_path\":\"证券信息 / 债券信息\",\"summary\":\"债券信息，包括债券基础信息、发行信息、信用等级等\",\"authorized\":true},{\"api_ref\":\"cn_company_stock_quote\",\"api_name\":\"股票行情\",\"category_path\":\"证券信息 / 上市公司基础信息\",\"summary\":\"获取企业股票详情\",\"authorized\":true},{\"api_ref\""
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 51234,
+      "serverKey": "qixin",
+      "rawName": "api_spec_get",
+      "openAiToolName": "api_spec_get",
+      "args": {
+        "api_refs": [
+          "hk_company_info",
+          "cn_company_stock_info"
+        ]
+      },
+      "durationMs": 157,
+      "rawResponseBytes": 973,
+      "sentToLlmBytes": 973,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"simple\",\"count\":2,\"resolved_count\":2,\"failed_count\":0,\"items\":[{\"api_ref\":\"hk_company_info\",\"label\":\"香港企业信息\",\"business_logic\":\"查询香港公司注册信息，包含中英文名称、注册状态、注册编号等。\",\"entity_resolution\":{\"required\":false,\"preferred_arg\":\"keyword\"},\"input_args\":[{\"name\":\"keyword\",\"type\":\"String\",\"description\":\"公司全名（中文或英文）/商业登记证号\",\"required\":true}],\"api_call\":{\"api_ref\":\"hk_company_info\",\"keyword\":\"<hk_company_name_cn_or_en>\"}},{\"api_ref\":\"cn_company_stock_info\",\"label\":\"股票信息\",\"business_logic\":\"企业股票信息，包括股票简称、股票代码、交易市场、上市状态等\",\"entity_resolution\":{\"required\":true,\"preferred_arg\":\"name\"},\"input_args\":[{"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 51462,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_dishonest_executed",
+        "keyword": "深圳精智达技术股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 228,
+      "rawResponseBytes": 189,
+      "sentToLlmBytes": 189,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"该企业暂无相关数据。\",\"api_ref\":\"cn_company_dishonest_executed\",\"preview\":null,\"source\":\"启信慧眼/api_call(cn_company_dishonest_executed)@20261217T1604\"}"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 51882,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_executed",
+        "name": "深圳精智达技术股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 420,
+      "rawResponseBytes": 169,
+      "sentToLlmBytes": 169,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"该企业暂无相关数据。\",\"api_ref\":\"cn_company_executed\",\"preview\":null,\"source\":\"启信慧眼/api_call(cn_company_executed)@20261217T1604\"}"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 52133,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_high_consumption_restrictions",
+        "ename": "深圳精智达技术股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 251,
+      "rawResponseBytes": 211,
+      "sentToLlmBytes": 211,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"该企业暂无相关数据。\",\"api_ref\":\"cn_company_high_consumption_restrictions\",\"preview\":null,\"source\":\"启信慧眼/api_call(cn_company_high_consumption_restrictions)@20261217T1604\"}"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 52249,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_abnormal_operations",
+        "keyword": "深圳精智达技术股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 116,
+      "rawResponseBytes": 191,
+      "sentToLlmBytes": 191,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_abnormal_operations\",\"preview\":{\"items\":[],\"total\":0},\"source\":\"启信慧眼/api_call(cn_company_abnormal_operations)@20261217T1604\"}"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 52349,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_dishonest_executed",
+        "keyword": "深圳市恒运昌真空技术股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 100,
+      "rawResponseBytes": 189,
+      "sentToLlmBytes": 189,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"该企业暂无相关数据。\",\"api_ref\":\"cn_company_dishonest_executed\",\"preview\":null,\"source\":\"启信慧眼/api_call(cn_company_dishonest_executed)@20261217T1604\"}"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 52575,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_executed",
+        "name": "深圳市恒运昌真空技术股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 226,
+      "rawResponseBytes": 169,
+      "sentToLlmBytes": 169,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"该企业暂无相关数据。\",\"api_ref\":\"cn_company_executed\",\"preview\":null,\"source\":\"启信慧眼/api_call(cn_company_executed)@20261217T1604\"}"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 52756,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_high_consumption_restrictions",
+        "ename": "深圳市恒运昌真空技术股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 180,
+      "rawResponseBytes": 211,
+      "sentToLlmBytes": 211,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"该企业暂无相关数据。\",\"api_ref\":\"cn_company_high_consumption_restrictions\",\"preview\":null,\"source\":\"启信慧眼/api_call(cn_company_high_consumption_restrictions)@20261217T1604\"}"
+    },
+    {
+      "turn": 1,
+      "step": 7,
+      "tEndMs": 52838,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_abnormal_operations",
+        "keyword": "深圳市恒运昌真空技术股份有限公司",
+        "skip": 0
+      },
+      "durationMs": 83,
+      "rawResponseBytes": 191,
+      "sentToLlmBytes": 191,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_abnormal_operations\",\"preview\":{\"items\":[],\"total\":0},\"source\":\"启信慧眼/api_call(cn_company_abnormal_operations)@20261217T1604\"}"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 58504,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "hk_company_info",
+        "keyword": "騰訊控股有限公司"
+      },
+      "durationMs": 174,
+      "rawResponseBytes": 642,
+      "sentToLlmBytes": 642,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"hk_company_info\",\"preview\":{\"case_no\":\"F0013249\",\"id\":\"4737e108-7ca5-11e7-b986-00163e1254b5\",\"name_cn\":\"騰訊控股有限公司\",\"name_jt\":\"腾讯控股有限公司\",\"name_en\":\"TENCENT HOLDINGS LIMITED\",\"type\":\"注冊非香港公司\",\"date\":\"-\",\"status\":\"仍注册\",\"condition\":\"-\",\"model\":\"-\",\"dissolution_date\":\"-\",\"register_charges\":\"有\",\"important_matter\":\"-\",\"br_number\":\"34528434\",\"format_name\":\"騰訊控股有限公司\",\"name_list\":[{\"names\":[\"TENCENT HOLDINGS LIMITED\",\"騰訊控股有限公司\"],\"date\":\"2004-03-26\"}]},\"source\":\"启信慧眼/api_call(hk_company_info)@20261217T1605\"}"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 58683,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_stock_info",
+        "name": "騰訊控股有限公司"
+      },
+      "durationMs": 180,
+      "rawResponseBytes": 1903,
+      "sentToLlmBytes": 1903,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_stock_info\",\"preview\":{\"list\":[{\"eid\":\"4737e108-7ca5-11e7-b986-00163e1254b5\",\"e_name\":\"騰訊控股有限公司\",\"securitysname\":\"腾讯控股-R\",\"trademarket\":\"香港交易所主板\",\"securitycode\":\"80700\",\"securitytype\":\"非H股\",\"liststate\":\"0\",\"listdate\":\"2023-06-19\"},{\"eid\":\"4737e108-7ca5-11e7-b986-00163e1254b5\",\"e_name\":\"騰訊控股有限公司\",\"securitysname\":\"腾讯控股\",\"trademarket\":\"美国场外柜台交易系统\",\"securitycode\":\"TCTZF\",\"securitytype\":\"美股\",\"liststate\":\"0\",\"listdate\":\"-\"},{\"eid\":\"4737e108-7ca5-11e7-b986-00163e1254b5\",\"e_name\":\"騰訊控股有限公司\",\"securitysname\":\"腾讯控股\",\"trademarket\":\"香港交易所主板\",\"securitycode\":"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 58886,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_registration_face",
+        "keyword": "中微半导体设备（上海）股份有限公司"
+      },
+      "durationMs": 202,
+      "rawResponseBytes": 1704,
+      "sentToLlmBytes": 1704,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_registration_face\",\"preview\":{\"id\":\"eedc94d5-2759-4566-a057-b31a28c38376\",\"name\":\"中微半导体设备（上海）股份有限公司\",\"format_name\":\"中微半导体设备（上海）股份有限公司\",\"econKind\":\"股份有限公司（外商投资、上市）\",\"econKindCode\":\"5260\",\"registCapi\":\"95784.2348 万人民币\",\"currency_unit\":\"CNY\",\"type_new\":\"01\",\"historyNames\":[\"中微半导体设备（上海）有限公司\"],\"address\":\"上海市浦东新区金桥出口加工区（南区）泰华路188号\",\"regNo\":\"310115400151472\",\"scope\":\"研发、组装集成电路设备、泛半导体设备和其他微观加工设备及环保设备，包括配套设备和零配件，销售自产产品。提供技术咨询、技术服务。【不涉及国营贸易管理商品，涉及配额、许可证管理商品的，按照国家有关规定办理申请；依法须经批准的项目，经相关部门批准后方可开展经营活动】。\",\"termStart\":\"2004-05-31\",\"termEnd\":\"-\",\"belongOrg\":\"上海"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 59113,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_registration_face",
+        "keyword": "深圳精智达技术股份有限公司"
+      },
+      "durationMs": 228,
+      "rawResponseBytes": 1966,
+      "sentToLlmBytes": 1966,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_registration_face\",\"preview\":{\"id\":\"16d541e3-2607-4d79-a697-ff8e731e6ef5\",\"name\":\"深圳精智达技术股份有限公司\",\"format_name\":\"深圳精智达技术股份有限公司\",\"econKind\":\"其他股份有限公司（上市）\",\"econKindCode\":\"1219\",\"registCapi\":\"9412.8154 万人民币\",\"currency_unit\":\"CNY\",\"type_new\":\"01\",\"historyNames\":[\"深圳市精智达技术有限公司\"],\"address\":\"深圳市龙华区龙华街道清湖社区清湖村富安娜公司1号101工业园D栋1楼东\",\"regNo\":\"440301105444070\",\"scope\":\"一般经营项目：自动化检测技术、机器视觉技术、智能机器人技术的研发；电容触摸屏自动化检测设备、机电一体化生产设备、机器视觉相关产品、智能机器人相关产品的研发、销售；计算机软件的技术开发及销售、技术咨询；自动化相关模组和器件、自动化生产技术咨询；国内贸易，经营进出口业务（以上法律、行政法规、国务院决定禁止的项目除外，限制的项目须取得许可后方可经营）。许可经营项目：电容触摸屏自动化检测设"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 59320,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_registration_face",
+        "keyword": "节卡机器人股份有限公司"
+      },
+      "durationMs": 206,
+      "rawResponseBytes": 1902,
+      "sentToLlmBytes": 1902,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_registration_face\",\"preview\":{\"id\":\"d883190f-b775-4b0b-8c56-dae7266b7a39\",\"name\":\"节卡机器人股份有限公司\",\"format_name\":\"节卡机器人股份有限公司\",\"econKind\":\"股份有限公司（外商投资、未上市）\",\"econKindCode\":\"5250\",\"registCapi\":\"6364.0765 万人民币\",\"currency_unit\":\"CNY\",\"type_new\":\"01\",\"historyNames\":[\"上海节卡机器人科技有限公司\"],\"address\":\"上海市闵行区剑川路646号6幢\",\"regNo\":\"310112001399958\",\"scope\":\"一般项目：智能机器人的研发；智能机器人销售；人工智能硬件销售；货物进出口；技术进出口；技术服务、技术开发、技术咨询、技术交流、技术转让、技术推广；工业机器人制造；工业机器人销售；工业机器人安装、维修；工业设计服务；工业自动控制系统装置制造；工业自动控制系统装置销售；服务消费机器人制造；服务消费机器人销售；人工智能基础软件开发；软件开发；软件销售；人工智能应用软件开发；人工智能理论与算法软件开发。（除依法须经批准的项目外"
+    },
+    {
+      "turn": 1,
+      "step": 8,
+      "tEndMs": 59381,
+      "serverKey": "qixin",
+      "rawName": "catalog_get",
+      "openAiToolName": "catalog_get",
+      "args": {
+        "q": "企业标签"
+      },
+      "durationMs": 61,
+      "rawResponseBytes": 1408,
+      "sentToLlmBytes": 1408,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"search\",\"query\":\"企业标签\",\"total\":9,\"skip\":0,\"limit\":5,\"has_more\":true,\"match_count\":5,\"matches\":[{\"api_ref\":\"cn_company_regional_recognition_label\",\"api_name\":\"地区认定标签\",\"category_path\":\"企业标签 / 企业标签\",\"summary\":\"用于金融机构涉农业务中企业所属地区的判定\",\"authorized\":true},{\"api_ref\":\"cn_company_startup_characteristics\",\"api_name\":\"企业特点（初创企业）\",\"category_path\":\"企业标签 / 企业标签\",\"summary\":\"根据企业名称返回该企业特点，如该企业是否为初创企业\",\"authorized\":false},{\"api_ref\":\"cn_customer_due_diligence\",\"api_name\":\"客户信息尽调\",\"category_path\":\"业务场景 / 客户尽调\",\"summary\":\"场景聚合报告接口，聚合企业基础画像、集团、历史沿革、资质、域名、融资等多块尽调信息。\",\"authorized\":true,\"is_aggrega"
+    },
+    {
+      "turn": 1,
+      "step": 9,
+      "tEndMs": 64231,
+      "serverKey": "qixin",
+      "rawName": "api_spec_get",
+      "openAiToolName": "api_spec_get",
+      "args": {
+        "api_refs": [
+          "cn_company_concept_labels"
+        ]
+      },
+      "durationMs": 76,
+      "rawResponseBytes": 1537,
+      "sentToLlmBytes": 1537,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"simple\",\"count\":1,\"resolved_count\":1,\"failed_count\":0,\"items\":[{\"api_ref\":\"cn_company_concept_labels\",\"label\":\"概念标签\",\"business_logic\":\"查询企业概念标签与画像标签，如高新企业、互联网、外贸等。\",\"entity_resolution\":{\"required\":true,\"preferred_arg\":\"name\"},\"input_args\":[{\"name\":\"name\",\"type\":\"String\",\"description\":\"企业全名/注册号/统一社会信用代码\",\"required\":true},{\"name\":\"type_id\",\"type\":\"String\",\"description\":\"概念标签类型id, 支持多个输入，多个输入用，分隔。以下为type_id和type_name枚举： 001\\t业务概念 002\\t榜单企业 003\\t企业类型 004\\t企业特点 005\\t生物医药 006\\t规上企业 007\\t高成长企业 008\\t企业规模 009\\t自贸区 010\\t区域类型 011\\t风险特征 012\\t资金扩张 013\\t业务扩张 014\\t人员扩张 015\\t技术领先 016\\t地域扩张 "
+    },
+    {
+      "turn": 1,
+      "step": 9,
+      "tEndMs": 64330,
+      "serverKey": "qixin",
+      "rawName": "catalog_get",
+      "openAiToolName": "catalog_get",
+      "args": {
+        "q": "专精特新"
+      },
+      "durationMs": 99,
+      "rawResponseBytes": 216,
+      "sentToLlmBytes": 216,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"mode\":\"search\",\"query\":\"专精特新\",\"total\":0,\"skip\":0,\"limit\":5,\"has_more\":false,\"match_count\":0,\"matches\":[],\"note\":\"未匹配到结果，可改用更短关键词，或不传 q 浏览分类大纲。\"}"
+    },
+    {
+      "turn": 1,
+      "step": 10,
+      "tEndMs": 68303,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_concept_labels",
+        "name": "中微半导体设备（上海）股份有限公司",
+        "type_id": "201"
+      },
+      "durationMs": 100,
+      "rawResponseBytes": 725,
+      "sentToLlmBytes": 725,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_concept_labels\",\"preview\":{\"items\":[{\"type_id\":\"201\",\"type_name\":\"科技认定\",\"tags\":[{\"tag_id\":\"10201001\",\"tag_name\":\"高新企业\"},{\"tag_id\":\"10201021\",\"tag_name\":\"科技型企业\"},{\"tag_id\":\"10201095\",\"tag_name\":\"历史科技小巨人企业\"},{\"tag_id\":\"10201122\",\"tag_name\":\"历史企业技术中心\"},{\"tag_id\":\"10201137\",\"tag_name\":\"历史国家级企业技术中心\"},{\"tag_id\":\"10201138\",\"tag_name\":\"历史省级企业技术中心\"},{\"tag_id\":\"10201156\",\"tag_name\":\"历史省级科技小巨人企业\"},{\"tag_id\":\"10201187\",\"tag_name\":\"历史制造业单项冠军产品企业\"}]}]},\"source\":\"启信慧眼/api_call(cn_company_concept_labels)@20261217T1605\"}"
+    },
+    {
+      "turn": 1,
+      "step": 10,
+      "tEndMs": 68411,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_concept_labels",
+        "name": "深圳精智达技术股份有限公司",
+        "type_id": "201"
+      },
+      "durationMs": 108,
+      "rawResponseBytes": 701,
+      "sentToLlmBytes": 701,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_concept_labels\",\"preview\":{\"items\":[{\"type_id\":\"201\",\"type_name\":\"科技认定\",\"tags\":[{\"tag_id\":\"10201001\",\"tag_name\":\"高新企业\"},{\"tag_id\":\"10201020\",\"tag_name\":\"专精特新小巨人\"},{\"tag_id\":\"10201021\",\"tag_name\":\"科技型企业\"},{\"tag_id\":\"10201027\",\"tag_name\":\"制造业单项冠军\"},{\"tag_id\":\"10201061\",\"tag_name\":\"国家级专精特新小巨人\"},{\"tag_id\":\"10201076\",\"tag_name\":\"省级制造业单项冠军\"},{\"tag_id\":\"10201082\",\"tag_name\":\"历史科技型中小企业\"},{\"tag_id\":\"10201083\",\"tag_name\":\"历史国家级科技型中小企业\"}]}]},\"source\":\"启信慧眼/api_call(cn_company_concept_labels)@20261217T1605\"}"
+    },
+    {
+      "turn": 1,
+      "step": 10,
+      "tEndMs": 68509,
+      "serverKey": "qixin",
+      "rawName": "api_call",
+      "openAiToolName": "api_call",
+      "args": {
+        "api_ref": "cn_company_concept_labels",
+        "name": "节卡机器人股份有限公司",
+        "type_id": "201"
+      },
+      "durationMs": 98,
+      "rawResponseBytes": 1022,
+      "sentToLlmBytes": 1022,
+      "truncated": false,
+      "contextBloatWarning": false,
+      "isError": false,
+      "responsePreview": "{\"ok\":true,\"message\":\"调用成功\",\"api_ref\":\"cn_company_concept_labels\",\"preview\":{\"items\":[{\"type_id\":\"201\",\"type_name\":\"科技认定\",\"tags\":[{\"tag_id\":\"10201001\",\"tag_name\":\"高新企业\"},{\"tag_id\":\"10201015\",\"tag_name\":\"专精特新中小企业\"},{\"tag_id\":\"10201020\",\"tag_name\":\"专精特新小巨人\"},{\"tag_id\":\"10201021\",\"tag_name\":\"科技型企业\"},{\"tag_id\":\"10201055\",\"tag_name\":\"省级专精特新中小企业\"},{\"tag_id\":\"10201061\",\"tag_name\":\"国家级专精特新小巨人\"},{\"tag_id\":\"10201082\",\"tag_name\":\"历史科技型中小企业\"},{\"tag_id\":\"10201083\",\"tag_name\":\"历史国家级科技型中小企业\"},{\"tag_id\":\"10201084\",\"tag_name\":\"历史省级科技型中小企业\"},{\"tag_id\":\"10201095\",\"tag_name\":\"历史科技小巨人企业\"},{\"tag_id\":\"10201156\",\"tag"
+    }
+  ],
+  "events": [
+    {
+      "tMs": 0,
+      "type": "turn_start",
+      "turn": 1,
+      "promptPreview": "请完成以下两项对公业务核查任务：\n【任务一 · 对公白名单寻源】请从真实数据中筛选 3 家同时满足以下条件的企业并附统一社会信用代码与核验依据：① 注册地位于深"
+    },
+    {
+      "tMs": 1886,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 1,
+      "durationMs": 1886,
+      "promptTokens": 5990,
+      "cachedTokens": 0,
+      "completionTokens": 205,
+      "requestedToolCount": 3,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 1886,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "lookup"
+    },
+    {
+      "tMs": 1937,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "qixin",
+      "tool": "lookup",
+      "durationMs": 51,
+      "kb": 5.37,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 1937,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "enterprise_resolve"
+    },
+    {
+      "tMs": 2175,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "qixin",
+      "tool": "enterprise_resolve",
+      "durationMs": 238,
+      "kb": 2.78,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 2175,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 1,
+      "tool": "enterprise_resolve"
+    },
+    {
+      "tMs": 2353,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 1,
+      "serverKey": "qixin",
+      "tool": "enterprise_resolve",
+      "durationMs": 178,
+      "kb": 1.74,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 9584,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 2,
+      "durationMs": 7231,
+      "promptTokens": 8824,
+      "cachedTokens": 5888,
+      "completionTokens": 1009,
+      "requestedToolCount": 5,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 9584,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "lookup"
+    },
+    {
+      "tMs": 9755,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "qixin",
+      "tool": "lookup",
+      "durationMs": 171,
+      "kb": 1.84,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 9755,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "lookup"
+    },
+    {
+      "tMs": 9854,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "qixin",
+      "tool": "lookup",
+      "durationMs": 99,
+      "kb": 0.73,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 9854,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "lookup"
+    },
+    {
+      "tMs": 9902,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "qixin",
+      "tool": "lookup",
+      "durationMs": 48,
+      "kb": 1.24,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 9902,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "lookup"
+    },
+    {
+      "tMs": 9970,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "qixin",
+      "tool": "lookup",
+      "durationMs": 68,
+      "kb": 1.65,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 9970,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 2,
+      "tool": "api_spec_get"
+    },
+    {
+      "tMs": 10008,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 2,
+      "serverKey": "qixin",
+      "tool": "api_spec_get",
+      "durationMs": 38,
+      "kb": 0.74,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 16151,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 3,
+      "durationMs": 6143,
+      "promptTokens": 11512,
+      "cachedTokens": 8704,
+      "completionTokens": 936,
+      "requestedToolCount": 6,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 16151,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "enterprise_filter"
+    },
+    {
+      "tMs": 16460,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "qixin",
+      "tool": "enterprise_filter",
+      "durationMs": 308,
+      "kb": 1.62,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 16460,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "enterprise_filter"
+    },
+    {
+      "tMs": 16652,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "qixin",
+      "tool": "enterprise_filter",
+      "durationMs": 192,
+      "kb": 1.65,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 16652,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 16827,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 175,
+      "kb": 1.03,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 16827,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 17084,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 257,
+      "kb": 0.98,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 17084,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "catalog_get"
+    },
+    {
+      "tMs": 17136,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "qixin",
+      "tool": "catalog_get",
+      "durationMs": 52,
+      "kb": 0.76,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 17136,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 3,
+      "tool": "catalog_get"
+    },
+    {
+      "tMs": 17236,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 3,
+      "serverKey": "qixin",
+      "tool": "catalog_get",
+      "durationMs": 101,
+      "kb": 0.21,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 23288,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 4,
+      "durationMs": 6052,
+      "promptTokens": 14427,
+      "cachedTokens": 11264,
+      "completionTokens": 771,
+      "requestedToolCount": 4,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 23288,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "catalog_get"
+    },
+    {
+      "tMs": 23455,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "qixin",
+      "tool": "catalog_get",
+      "durationMs": 167,
+      "kb": 1.71,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 23455,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "catalog_get"
+    },
+    {
+      "tMs": 23555,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "qixin",
+      "tool": "catalog_get",
+      "durationMs": 99,
+      "kb": 0.66,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 23555,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "catalog_get"
+    },
+    {
+      "tMs": 23624,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "qixin",
+      "tool": "catalog_get",
+      "durationMs": 69,
+      "kb": 0.22,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 23624,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 4,
+      "tool": "api_spec_get"
+    },
+    {
+      "tMs": 23664,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 4,
+      "serverKey": "qixin",
+      "tool": "api_spec_get",
+      "durationMs": 40,
+      "kb": 2.37,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 30627,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 5,
+      "durationMs": 6962,
+      "promptTokens": 16464,
+      "cachedTokens": 0,
+      "completionTokens": 1032,
+      "requestedToolCount": 9,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 30627,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "api_spec_get"
+    },
+    {
+      "tMs": 30744,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "qixin",
+      "tool": "api_spec_get",
+      "durationMs": 118,
+      "kb": 1.3,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 30744,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 30890,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 145,
+      "kb": 1.47,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 30890,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 30970,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 81,
+      "kb": 0.18,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 30970,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 31077,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 107,
+      "kb": 0.18,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 31077,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 31165,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 88,
+      "kb": 0.18,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 31165,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 31272,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 107,
+      "kb": 0.18,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 31272,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 32689,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 1417,
+      "kb": 0.54,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 32689,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 33080,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 392,
+      "kb": 0.17,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 33080,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 5,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 34165,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 5,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 1084,
+      "kb": 0.17,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 41924,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 6,
+      "durationMs": 7759,
+      "promptTokens": 18812,
+      "cachedTokens": 16384,
+      "completionTokens": 1112,
+      "requestedToolCount": 10,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 41924,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 6,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 42392,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 468,
+      "kb": 0.21,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 42392,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 6,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 42678,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 286,
+      "kb": 0.21,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 42678,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 6,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 42776,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 97,
+      "kb": 0.21,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 42776,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 6,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 43001,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 225,
+      "kb": 0.19,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 43001,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 6,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 43090,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 90,
+      "kb": 0.19,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 43090,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 6,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 43179,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 89,
+      "kb": 0.79,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 43179,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 6,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 43260,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 80,
+      "kb": 0.18,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 43260,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 6,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 44395,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 1135,
+      "kb": 0.37,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 44395,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 6,
+      "tool": "catalog_get"
+    },
+    {
+      "tMs": 44452,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "qixin",
+      "tool": "catalog_get",
+      "durationMs": 57,
+      "kb": 0.35,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 44452,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 6,
+      "tool": "catalog_get"
+    },
+    {
+      "tMs": 44542,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 6,
+      "serverKey": "qixin",
+      "tool": "catalog_get",
+      "durationMs": 90,
+      "kb": 1.45,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 51077,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 7,
+      "durationMs": 6535,
+      "promptTokens": 21124,
+      "cachedTokens": 18688,
+      "completionTokens": 1033,
+      "requestedToolCount": 9,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 51077,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "api_spec_get"
+    },
+    {
+      "tMs": 51234,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "qixin",
+      "tool": "api_spec_get",
+      "durationMs": 157,
+      "kb": 0.95,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 51234,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 51462,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 228,
+      "kb": 0.18,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 51462,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 51882,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 420,
+      "kb": 0.17,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 51882,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 52133,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 251,
+      "kb": 0.21,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 52133,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 52249,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 116,
+      "kb": 0.19,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 52249,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 52349,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 100,
+      "kb": 0.18,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 52349,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 52575,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 226,
+      "kb": 0.17,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 52575,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 52756,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 180,
+      "kb": 0.21,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 52756,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 7,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 52838,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 7,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 83,
+      "kb": 0.19,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 58329,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 8,
+      "durationMs": 5491,
+      "promptTokens": 22943,
+      "cachedTokens": 20992,
+      "completionTokens": 626,
+      "requestedToolCount": 6,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 58329,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 8,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 58504,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 174,
+      "kb": 0.63,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 58504,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 8,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 58683,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 180,
+      "kb": 1.86,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 58683,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 8,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 58886,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 202,
+      "kb": 1.66,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 58886,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 8,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 59113,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 228,
+      "kb": 1.92,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 59113,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 8,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 59320,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 206,
+      "kb": 1.86,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 59320,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 8,
+      "tool": "catalog_get"
+    },
+    {
+      "tMs": 59381,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 8,
+      "serverKey": "qixin",
+      "tool": "catalog_get",
+      "durationMs": 61,
+      "kb": 1.38,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 64155,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 9,
+      "durationMs": 4774,
+      "promptTokens": 26232,
+      "cachedTokens": 22784,
+      "completionTokens": 243,
+      "requestedToolCount": 2,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 64155,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 9,
+      "tool": "api_spec_get"
+    },
+    {
+      "tMs": 64231,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 9,
+      "serverKey": "qixin",
+      "tool": "api_spec_get",
+      "durationMs": 76,
+      "kb": 1.5,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 64231,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 9,
+      "tool": "catalog_get"
+    },
+    {
+      "tMs": 64330,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 9,
+      "serverKey": "qixin",
+      "tool": "catalog_get",
+      "durationMs": 99,
+      "kb": 0.21,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 68204,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 10,
+      "durationMs": 3874,
+      "promptTokens": 26954,
+      "cachedTokens": 26112,
+      "completionTokens": 271,
+      "requestedToolCount": 3,
+      "finishReason": "tool_calls",
+      "isContinuation": false
+    },
+    {
+      "tMs": 68204,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 10,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 68303,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 10,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 100,
+      "kb": 0.71,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 68303,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 10,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 68411,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 10,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 108,
+      "kb": 0.68,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 68411,
+      "type": "tool_call_start",
+      "turn": 1,
+      "step": 10,
+      "tool": "api_call"
+    },
+    {
+      "tMs": 68509,
+      "type": "tool_call_end",
+      "turn": 1,
+      "step": 10,
+      "serverKey": "qixin",
+      "tool": "api_call",
+      "durationMs": 98,
+      "kb": 1,
+      "isError": false,
+      "truncated": false,
+      "contextBloatWarning": false
+    },
+    {
+      "tMs": 90000,
+      "type": "llm_response",
+      "turn": 1,
+      "step": 11,
+      "durationMs": 21492,
+      "promptTokens": 27928,
+      "cachedTokens": 26880,
+      "completionTokens": 4079,
+      "requestedToolCount": 0,
+      "finishReason": "stop",
+      "isContinuation": false
+    },
+    {
+      "tMs": 90000,
+      "type": "turn_end",
+      "turn": 1,
+      "answerLength": 4102
+    }
+  ]
+}
